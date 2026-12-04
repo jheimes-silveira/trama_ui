@@ -1,0 +1,82 @@
+# This file is intentionally sorted by category, not alphabetically.
+# ignore_for_file: sort_pub_dependencies
+
+name: trama_ui
+description: "Trama UI — Flutter Design System library with interwoven tokens, themes, and components."
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI Components
+  cupertino_icons: ^1.0.8
+  font_awesome_flutter: ^10.8.0
+  google_fonts: ^6.2.1
+  phosphor_flutter: ^2.1.0
+
+  # Image handling
+  cached_network_image: ^3.4.1
+  flutter_svg: ^2.2.4
+  image_picker: ^1.1.2
+  vector_graphics: ^1.1.21
+
+  # Layout
+  carousel_slider: ^5.1.2
+  custom_refresh_indicator: ^4.0.1
+  flutter_animate: ^4.5.2
+  flutter_appbar: ^1.9.0
+  flutter_html: ^3.0.0
+  html: '>=0.15.4 <0.15.6'
+  flutter_layout_grid: ^2.0.7
+  flutter_screenutil: ^5.9.3
+  flutter_staggered_grid_view: ^0.7.0
+  shimmer: ^3.0.0
+  skeletonizer: ^2.1.3
+
+  # Documents
+  file_picker: ^11.0.2
+  pdf: ^3.11.0
+  pdfx: ^2.6.0
+  syncfusion_flutter_pdfviewer: ^28.2.5
+
+  # Data grids
+  pluto_grid: ^8.0.1
+  super_drag_and_drop: ^0.9.1
+
+  # Animation & Effects
+  lottie: ^3.3.3
+  timelines_plus: ^1.0.0
+
+  # Navigation & Menu
+  easy_sidemenu: ^1.0.0
+
+  # Forms & Input
+  mask_text_input_formatter: ^2.9.0
+
+  # Utilities
+  intl: ^0.20.2
+  path_provider: ^2.1.5
+  photo_view: ^0.15.0
+  top_snackbar_flutter: ^3.3.0
+  web: ^1.1.0
+  webview_flutter: ^4.13.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/ds/
+    - assets/ds/icons/category/
+    - assets/ds/icons/ecommerce/
+    - assets/ds/icons/navigation/
+    - assets/ds/icons/ui/
+    - assets/animations/

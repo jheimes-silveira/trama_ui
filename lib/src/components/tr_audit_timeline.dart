@@ -1,0 +1,159 @@
+import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
+
+/// Ação registrada em um evento de auditoria.
+enum TrAuditAction { create, update, delete }
+
+/// Tipo de ator que realizou a alteração auditada.
+enum TrAuditActorType { admin, client, system }
+
+/// Modelo de registro de auditoria exibido pela [TrAuditTimeline].
+class TrAuditFieldLog {
+  const TrAuditFieldLog({
+    required this.displayName,
+    required this.changedByType,
+    required this.action,
+    required this.formattedFieldName,
+    required this.formattedTimestamp,
+    this.changedByRole,
+    this.oldValue,
+    this.newValue,
+    this.isStatusChange = false,
+  });
+
+  final String displayName;
+  final String? changedByRole;
+  final TrAuditActorType changedByType;
+  final TrAuditAction action;
+  final String formattedFieldName;
+  final String formattedTimestamp;
+  final String? oldValue;
+  final String? newValue;
+  final bool isStatusChange;
+}
+
+class TrAuditTimeline extends StatelessWidget {
+  const TrAuditTimeline({
+    required this.auditLogs,
+    super.key,
+    this.isAdmin = true,
+    this.padding = EdgeInsets.zero,
+  });
+
+  final List<TrAuditFieldLog> auditLogs;
+  final bool isAdmin;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final ds = TrTheme.of(context);
+
+    if (auditLogs.isEmpty) {
+      return Padding(
+        padding: padding,
+        child: TrCard(
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.all(ds.spacing.lg),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.history,
+                    size: 48,
+                    color: ds.colors.onSurfaceVariant,
+                  ),
+                  SizedBox(height: ds.spacing.md),
+                  Text(
+                    'Nenhum historico disponivel',
+                    style: ds.typography.bodyMedium.copyWith(
+                      color: ds.colors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    final displayLogs = isAdmin
+        ? auditLogs
+        : auditLogs
+              .where(
+                (log) =>
+                    log.changedByType == TrAuditActorType.client ||
+                    log.changedByType == TrAuditActorType.system ||
+                    (log.changedByType == TrAuditActorType.admin &&
+                        log.isStatusChange),
+              )
+              .toList();
+
+    final items = displayLogs.map(_mapToTimelineItem).toList();
+
+    return Padding(
+      padding: padding,
+      child: TrTimeline(items: items),
+    );
+  }
+
+  TrTimelineItem _mapToTimelineItem(TrAuditFieldLog log) {
+    final displayName = log.displayName;
+    final subtitle = log.changedByRole;
+
+    String title;
+    final details = <String>[];
+
+    if (log.isStatusChange) {
+      title = displayName == 'Voce'
+          ? 'Voce alterou o status'
+          : displayName == 'Contabilidade'
+          ? 'Status alterado'
+          : 'Status alterado por $displayName';
+    } else if (log.action == TrAuditAction.create) {
+      title = displayName == 'Voce'
+          ? 'Voce criou o registro'
+          : displayName == 'Contabilidade'
+          ? 'Registro criado'
+          : '$displayName criou o registro';
+    } else if (log.action == TrAuditAction.delete) {
+      title = displayName == 'Voce'
+          ? 'Voce deletou'
+          : displayName == 'Contabilidade'
+          ? 'Registro deletado'
+          : '$displayName deletou';
+    } else {
+      title = displayName == 'Voce'
+          ? 'Voce atualizou ${log.formattedFieldName}'
+          : displayName == 'Contabilidade'
+          ? 'Campo atualizado'
+          : '$displayName atualizou ${log.formattedFieldName}';
+    }
+
+    if (isAdmin && log.oldValue != null && log.oldValue!.isNotEmpty) {
+      details.add('De: ${log.oldValue}');
+    }
+    if (log.newValue != null && log.newValue!.isNotEmpty) {
+      details.add('Para: ${log.newValue}');
+    }
+
+    Color accentColor;
+    switch (log.changedByType) {
+      case TrAuditActorType.admin:
+        accentColor = const Color(0xFF2196F3);
+      case TrAuditActorType.client:
+        accentColor = const Color(0xFF4CAF50);
+      case TrAuditActorType.system:
+        accentColor = const Color(0xFF9E9E9E);
+    }
+
+    return TrTimelineItem(
+      title: title,
+      timestamp: log.formattedTimestamp,
+      subtitle: subtitle,
+      details: details,
+      accentColor: accentColor,
+    );
+  }
+}
