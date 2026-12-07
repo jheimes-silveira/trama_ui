@@ -49,7 +49,7 @@ class CardOverviewPage extends StatelessWidget {
             borderRadius: ds.borderRadius.sm,
           ),
           child: Text(
-            'Container',
+            'Contêiner',
             style: ds.typography.labelMedium.copyWith(
               color: ds.colors.onPrimaryContainer,
             ),
@@ -57,9 +57,9 @@ class CardOverviewPage extends StatelessWidget {
         ),
         SizedBox(height: ds.spacing.md),
         Text(
-          'TrCard is a versatile container component that displays content in a bordered, '
-          'elevated surface. It supports tap interactions and customizable padding, making it '
-          'ideal for displaying grouped content, list items, and interactive elements.',
+          'O TrCard é um componente contêiner versátil que exibe conteúdo em uma superfície elevada '
+          'com borda. Ele oferece suporte a interações de toque e espaçamento interno personalizável, '
+          'sendo ideal para exibir conteúdo agrupado, itens de lista e elementos interativos.',
           style: ds.typography.bodyLarge.copyWith(
             color: ds.colors.onSurfaceVariant,
           ),
@@ -72,12 +72,12 @@ class CardOverviewPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Definition'),
+        _buildSectionTitle(ds, 'Definição'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'A card is a sheet of material that serves as an entry point to more detailed '
-          'information. Cards display content composed of different elements whose size or '
-          'supported actions vary.',
+          'Um card é uma superfície de material que serve como ponto de entrada para informações '
+          'mais detalhadas. Cards exibem conteúdo composto por diferentes elementos, cujo tamanho ou '
+          'ações suportadas podem variar.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -86,20 +86,23 @@ class CardOverviewPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Key Characteristics',
+                'Características Principais',
                 style: ds.typography.titleSmall.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               SizedBox(height: ds.spacing.sm),
-              _buildBulletPoint(ds, 'Elevated surface with subtle shadow'),
-              _buildBulletPoint(ds, 'Bordered container with rounded corners'),
+              _buildBulletPoint(ds, 'Superfície elevada com sombra sutil'),
+              _buildBulletPoint(ds, 'Contêiner com borda e cantos arredondados'),
               _buildBulletPoint(
                 ds,
-                'Supports tap interactions via onTap callback',
+                'Suporte a interações de toque via callback onTap',
               ),
-              _buildBulletPoint(ds, 'Customizable padding'),
-              _buildBulletPoint(ds, 'Optional elevation control'),
+              _buildBulletPoint(
+                ds,
+                'Espaçamento interno (padding) personalizável',
+              ),
+              _buildBulletPoint(ds, 'Controle opcional de elevação'),
             ],
           ),
         ),
@@ -111,11 +114,11 @@ class CardOverviewPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Anatomy'),
+        _buildSectionTitle(ds, 'Anatomia'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'The TrCard component consists of the following parts that work together '
-          'to create a visually distinct container.',
+          'O componente TrCard é composto pelas seguintes partes, que trabalham juntas '
+          'para criar um contêiner visualmente distinto.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -126,31 +129,31 @@ class CardOverviewPage extends StatelessWidget {
               _buildAnatomyPart(
                 ds,
                 '1. Container',
-                'The outer wrapper that provides the elevated surface with shadow and border.',
+                'O invólucro externo que fornece a superfície elevada com sombra e borda.',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildAnatomyPart(
                 ds,
                 '2. ClipRRect',
-                'Clips the content to match the rounded corners.',
+                'Recorta o conteúdo para acompanhar os cantos arredondados.',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildAnatomyPart(
                 ds,
                 '3. Material + InkWell',
-                'Provides the ripple effect on tap interactions.',
+                'Fornece o efeito ripple nas interações de toque.',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildAnatomyPart(
                 ds,
                 '4. Padding',
-                'Internal spacing around the content (defaults to ds.spacing.md).',
+                'Espaçamento interno ao redor do conteúdo (padrão: ds.spacing.md).',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildAnatomyPart(
                 ds,
-                '5. Child Content',
-                'The actual content displayed inside the card.',
+                '5. Conteúdo Filho (child)',
+                'O conteúdo propriamente dito exibido dentro do card.',
               ),
             ],
           ),
@@ -194,7 +197,7 @@ class CardOverviewPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'When to Use'),
+        _buildSectionTitle(ds, 'Quando Usar'),
         SizedBox(height: ds.spacing.md),
         TrLayoutGrid(
           minColumnWidth: 250,
@@ -208,7 +211,7 @@ class CardOverviewPage extends StatelessWidget {
                       TrIcon(TrIcons.checkCircle, color: ds.colors.success),
                       SizedBox(width: ds.spacing.sm),
                       Text(
-                        'Use When',
+                        'Use Quando',
                         style: ds.typography.titleSmall.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -218,13 +221,13 @@ class CardOverviewPage extends StatelessWidget {
                   SizedBox(height: ds.spacing.sm),
                   _buildBulletPoint(
                     ds,
-                    'Displaying grouped or related content',
+                    'Exibir conteúdo agrupado ou relacionado',
                   ),
-                  _buildBulletPoint(ds, 'Creating interactive list items'),
-                  _buildBulletPoint(ds, 'Showing document summaries'),
+                  _buildBulletPoint(ds, 'Criar itens de lista interativos'),
+                  _buildBulletPoint(ds, 'Mostrar resumos de documentos'),
                   _buildBulletPoint(
                     ds,
-                    'Presenting action-oriented information',
+                    'Apresentar informações orientadas a ações',
                   ),
                 ],
               ),
@@ -238,7 +241,7 @@ class CardOverviewPage extends StatelessWidget {
                       TrIcon(TrIcons.cancel, color: ds.colors.error),
                       SizedBox(width: ds.spacing.sm),
                       Text(
-                        'Avoid When',
+                        'Evite Quando',
                         style: ds.typography.titleSmall.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -246,13 +249,16 @@ class CardOverviewPage extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: ds.spacing.sm),
-                  _buildBulletPoint(ds, 'Simple, non-interactive text display'),
                   _buildBulletPoint(
                     ds,
-                    'Creating complex layouts (use containers)',
+                    'Exibição simples de texto não interativo',
                   ),
-                  _buildBulletPoint(ds, 'Displaying large data tables'),
-                  _buildBulletPoint(ds, 'Simple decorative elements'),
+                  _buildBulletPoint(
+                    ds,
+                    'Criação de layouts complexos (use contêineres)',
+                  ),
+                  _buildBulletPoint(ds, 'Exibição de grandes tabelas de dados'),
+                  _buildBulletPoint(ds, 'Elementos puramente decorativos'),
                 ],
               ),
             ),
@@ -266,30 +272,30 @@ class CardOverviewPage extends StatelessWidget {
     final practices = [
       _buildBestPracticeCard(
         ds,
-        'Content Hierarchy',
-        'Use cards to group related content together. Keep the content focused on a single topic or action.',
+        'Hierarquia de Conteúdo',
+        'Use cards para agrupar conteúdo relacionado. Mantenha o conteúdo focado em um único tópico ou ação.',
       ),
       _buildBestPracticeCard(
         ds,
-        'Consistent Padding',
-        'Use the design system spacing tokens for consistent padding throughout your cards.',
+        'Espaçamento Consistente',
+        'Use os tokens de espaçamento do design system para manter um padding consistente em todos os cards.',
       ),
       _buildBestPracticeCard(
         ds,
-        'Interactive Feedback',
-        'Always provide visual feedback when a card is tappable. Use hover states on web and ripple effects on mobile.',
+        'Feedback Interativo',
+        'Forneça sempre feedback visual quando um card for clicável. Use estados de hover na web e efeitos ripple no mobile.',
       ),
       _buildBestPracticeCard(
         ds,
-        'Elevation Usage',
-        'Use elevation sparingly. Higher elevation should indicate higher importance or interactivity.',
+        'Uso de Elevação',
+        'Use a elevação com moderação. Elevações maiores devem indicar maior importância ou interatividade.',
       ),
     ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Best Practices'),
+        _buildSectionTitle(ds, 'Boas Práticas'),
         SizedBox(height: ds.spacing.md),
         TrLayoutGrid(minColumnWidth: 250, children: practices),
       ],

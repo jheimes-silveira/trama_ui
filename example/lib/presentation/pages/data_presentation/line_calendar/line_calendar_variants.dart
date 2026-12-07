@@ -31,9 +31,9 @@ class _LineCalendarVariantsPageState extends State<LineCalendarVariantsPage> {
     final ds = TrTheme.of(context);
 
     return DocumentationPage(
-      title: 'TrLineCalendar â€” Variantes',
+      title: 'TrLineCalendar — Variantes',
       description:
-          'Bloqueio de datas especÃ­ficas por selectableDayPredicate e customizaÃ§Ã£o dimensional.',
+          'Bloqueio de datas específicas por selectableDayPredicate e customização dimensional.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -54,7 +54,7 @@ class _LineCalendarVariantsPageState extends State<LineCalendarVariantsPage> {
             ),
           ),
           const ComponentSection(
-            title: 'Estados de CÃ©lula',
+            title: 'Estados de Célula',
             description: 'Estados visuais suportados na faixa horizontal.',
             child: StateList(
               states: <StateItem>[

@@ -14,10 +14,10 @@ class ContextMenuVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Variantes de TrContextMenu',
-      description: 'Controle individual de gatilhos (apenas botÃ£o direito ou apenas long-press).',
+      description: 'Controle individual de gatilhos (apenas botão direito ou apenas long-press).',
       componentPath: 'lib/src/components/context_menu/tr_context_menu_style.dart',
       child: ComponentSection(
-        title: 'Gatilhos ConfigurÃ¡veis',
+        title: 'Gatilhos Configuráveis',
         description: 'Habilite ou desabilite enableSecondaryTap e enableLongPress conforme a plataforma.',
         child: TrCard(
           child: TrContextMenu(
@@ -33,7 +33,7 @@ class ContextMenuVariantsPage extends StatelessWidget {
             ],
             child: Padding(
               padding: EdgeInsets.all(ds.spacing.md),
-              child: const Text('Alvo com botÃ£o direito e long-press ativos'),
+              child: const Text('Alvo com botão direito e long-press ativos'),
             ),
           ),
         ),

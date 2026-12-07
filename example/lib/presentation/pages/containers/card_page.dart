@@ -28,12 +28,12 @@ class _CardPageState extends State<CardPage>
   int _selectedTabIndex = 0;
 
   final List<_CardTab> _tabs = [
-    _CardTab(id: 'overview', label: 'Overview', icon: TrIcons.visibility),
-    _CardTab(id: 'variations', label: 'Variations', icon: TrIcons.gridFour),
-    _CardTab(id: 'code', label: 'Code', icon: TrIcons.fileText),
+    _CardTab(id: 'overview', label: 'Visão Geral', icon: TrIcons.visibility),
+    _CardTab(id: 'variations', label: 'Variações', icon: TrIcons.gridFour),
+    _CardTab(id: 'code', label: 'Código', icon: TrIcons.fileText),
     _CardTab(
       id: 'accessibility',
-      label: 'Accessibility',
+      label: 'Acessibilidade',
       icon: TrIcons.accessibility,
     ),
   ];

@@ -111,7 +111,7 @@ class _ChosenGroupsPageState extends State<ChosenGroupsPage> {
             onChanged: (value) {
               setState(() => _selectedTeamWithGroup = value);
             },
-            placeholder: 'Choose a NFL team...',
+            placeholder: 'Escolha um time da NFL...',
             width: 300,
           ),
           if (_selectedTeamWithGroup != null) ...[

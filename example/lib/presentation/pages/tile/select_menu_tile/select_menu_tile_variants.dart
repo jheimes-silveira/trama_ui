@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -14,17 +14,17 @@ class SelectMenuTileVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Variantes de TrSelectMenuTile',
-      description: 'Uso nÃ£o-controlado (initialValue) e estado desabilitado.',
+      description: 'Uso não controlado (initialValue) e estado desabilitado.',
       componentPath:
           'lib/src/components/select_menu_tile/tr_select_menu_tile.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           ComponentSection(
-            title: 'NÃ£o Controlado',
+            title: 'Não Controlado',
             description: 'Gerencia estado interno a partir de initialValue.',
             child: TrSelectMenuTile<String>(
-              title: const Text('Fuso HorÃ¡rio'),
+              title: const Text('Fuso Horário'),
               initialValue: 'BRT (UTC-3)',
               options: const <TrSelectMenuTileOption<String>>[
                 TrSelectMenuTileOption<String>(
@@ -43,7 +43,7 @@ class SelectMenuTileVariantsPage extends StatelessWidget {
             title: 'Desabilitado',
             description: 'Bloqueia abertura do popover quando enabled: false.',
             child: TrSelectMenuTile<String>(
-              title: Text('RegiÃ£o'),
+              title: Text('Região'),
               initialValue: 'Brasil',
               enabled: false,
               options: <TrSelectMenuTileOption<String>>[

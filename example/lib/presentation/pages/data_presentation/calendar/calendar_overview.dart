@@ -82,7 +82,7 @@ class _CalendarOverviewPageState extends State<CalendarOverviewPage> {
     return DocumentationPage(
       title: 'TrCalendar',
       description:
-          'CalendÃ¡rio mensal/anual sobre TrLocalDate, TrDateRange e TrLocalizations, suportando seleÃ§Ã£o Ãºnica, mÃºltipla e intervalo com navegaÃ§Ã£o rÃ¡pida de mÃªs e ano.',
+          'Calendário mensal/anual sobre TrLocalDate, TrDateRange e TrLocalizations, suportando seleção única, múltipla e intervalo com navegação rápida de mês e ano.',
       componentPath: 'lib/src/components/calendar/tr_calendar.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,7 +90,7 @@ class _CalendarOverviewPageState extends State<CalendarOverviewPage> {
           ComponentSection(
             title: 'Playground Interativo',
             description:
-                'Alterne entre os modos de seleÃ§Ã£o e toque no cabeÃ§alho mÃªs/ano para navegar rapidamente.',
+                'Alterne entre os modos de seleção e toque no cabeçalho mês/ano para navegar rapidamente.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,14 +100,14 @@ class _CalendarOverviewPageState extends State<CalendarOverviewPage> {
                     runSpacing: ds.spacing.sm,
                     children: <Widget>[
                       TrButton(
-                        label: 'Ãšnica',
+                        label: 'Única',
                         variant: _mode == _CalendarMode.single
                             ? TrButtonVariant.primary
                             : TrButtonVariant.outline,
                         onPressed: () => _switchMode(_CalendarMode.single),
                       ),
                       TrButton(
-                        label: 'MÃºltipla',
+                        label: 'Múltipla',
                         variant: _mode == _CalendarMode.multiple
                             ? TrButtonVariant.primary
                             : TrButtonVariant.outline,
@@ -135,7 +135,7 @@ class _CalendarOverviewPageState extends State<CalendarOverviewPage> {
                     listenable: _controller,
                     builder: (context, _) {
                       return Text(
-                        'SeleÃ§Ã£o atual: ${_formatSelection()}',
+                        'Seleção atual: ${_formatSelection()}',
                         style: ds.typography.bodyMedium,
                       );
                     },

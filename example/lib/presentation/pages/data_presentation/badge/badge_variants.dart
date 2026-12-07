@@ -14,7 +14,7 @@ class BadgeVariantsPage extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return DocumentationPage(
-      title: 'TrBadge â€” Variantes',
+      title: 'TrBadge — Variantes',
       description:
           'Todas as 4 variantes mapeadas para TrColors em claro e escuro.',
       child: Column(
@@ -37,7 +37,7 @@ class BadgeVariantsPage extends StatelessWidget {
             ),
           ),
           const ComponentSection(
-            title: 'CatÃ¡logo de Variantes',
+            title: 'Catálogo de Variantes',
             description: 'Valores do enum TrBadgeVariant.',
             child: VariantList(
               variants: <VariantItem>[

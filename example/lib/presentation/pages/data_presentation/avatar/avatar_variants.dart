@@ -14,16 +14,16 @@ class AvatarVariantsPage extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return DocumentationPage(
-      title: 'TrAvatar â€” Variantes',
+      title: 'TrAvatar — Variantes',
       description:
-          'Exemplos de tamanhos, iniciais, Ã­cones customizados via TrAvatar.raw e placeholder automÃ¡tico.',
+          'Exemplos de tamanhos, iniciais, ícones customizados via TrAvatar.raw e placeholder automático.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
-            title: 'ComposiÃ§Ã£o de ConteÃºdo',
+            title: 'Composição de Conteúdo',
             description:
-                'Suporta iniciais, widgets arbitrÃ¡rios via TrAvatar.raw e placeholder sem crash quando vazio.',
+                'Suporta iniciais, widgets arbitrários via TrAvatar.raw e placeholder sem crash quando vazio.',
             child: TrCard(
               child: Wrap(
                 spacing: ds.spacing.md,
@@ -52,11 +52,11 @@ class AvatarVariantsPage extends StatelessWidget {
           ),
           const ComponentSection(
             title: 'Modos de Fallback',
-            description: 'Hierarquia determinÃ­stica de renderizaÃ§Ã£o.',
+            description: 'Hierarquia determinística de renderização.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
-                  name: 'ImageProvider vÃ¡lido',
+                  name: 'ImageProvider válido',
                   description: 'Exibe imagem recortada com BoxFit.cover.',
                 ),
                 VariantItem(
@@ -65,7 +65,7 @@ class AvatarVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'Placeholder seguro',
-                  description: 'Ãcone TrIcons.user centralizado quando image e fallback sÃ£o null.',
+                  description: 'Ícone TrIcons.user centralizado quando image e fallback são null.',
                 ),
               ],
             ),

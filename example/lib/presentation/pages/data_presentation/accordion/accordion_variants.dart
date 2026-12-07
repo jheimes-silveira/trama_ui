@@ -29,36 +29,36 @@ class _AccordionVariantsPageState extends State<AccordionVariantsPage> {
   @override
   Widget build(BuildContext context) {
     return DocumentationPage(
-      title: 'TrAccordion â€” Variantes',
+      title: 'TrAccordion — Variantes',
       description:
-          'RestriÃ§Ãµes de abertura (min/max), itens desabilitados e estilo sem divisores.',
+          'Restrições de abertura (min/max), itens desabilitados e estilo sem divisores.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
-            title: 'Com MÃ­nimo/MÃ¡ximo (min: 1, max: 2) e Item Desabilitado',
+            title: 'Com Mínimo/Máximo (min: 1, max: 2) e Item Desabilitado',
             description:
-                'Garante ao menos 1 painel aberto e bloqueia interaÃ§Ã£o em itens desabilitados.',
+                'Garante ao menos 1 painel aberto e bloqueia interação em itens desabilitados.',
             child: TrCard(
               child: TrAccordion(
                 controller: _minOneController,
                 children: const <TrAccordionItem>[
                   TrAccordionItem(
-                    title: Text('SeÃ§Ã£o obrigatÃ³ria (min: 1)'),
+                    title: Text('Seção obrigatória (min: 1)'),
                     child: Text(
-                      'NÃ£o pode ser recolhida se for a Ãºnica seÃ§Ã£o atualmente aberta.',
+                      'Não pode ser recolhida se for a única seção atualmente aberta.',
                     ),
                   ),
                   TrAccordionItem(
-                    title: Text('SeÃ§Ã£o complementar'),
+                    title: Text('Seção complementar'),
                     child: Text(
-                      'Pode ser aberta em conjunto atÃ© o limite max: 2.',
+                      'Pode ser aberta em conjunto até o limite max: 2.',
                     ),
                   ),
                   TrAccordionItem(
-                    title: Text('SeÃ§Ã£o bloqueada'),
+                    title: Text('Seção bloqueada'),
                     enabled: false,
-                    child: Text('ConteÃºdo inacessÃ­vel quando enabled: false.'),
+                    child: Text('Conteúdo inacessível quando enabled: false.'),
                   ),
                 ],
               ),
@@ -70,16 +70,16 @@ class _AccordionVariantsPageState extends State<AccordionVariantsPage> {
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
-                  name: 'PadrÃ£o (min: 0, max: null)',
-                  description: 'Permite expandir e recolher mÃºltiplas seÃ§Ãµes livremente.',
+                  name: 'Padrão (min: 0, max: null)',
+                  description: 'Permite expandir e recolher múltiplas seções livremente.',
                 ),
                 VariantItem(
                   name: 'TrAccordionController.radio',
-                  description: 'MantÃ©m no mÃ¡ximo 1 seÃ§Ã£o aberta, alternando automaticamente.',
+                  description: 'Mantém no máximo 1 seção aberta, alternando automaticamente.',
                 ),
                 VariantItem(
                   name: 'Item desabilitado',
-                  description: 'Exibe cores de TrColors.disabled e bloqueia ativaÃ§Ã£o.',
+                  description: 'Exibe cores de TrColors.disabled e bloqueia ativação.',
                 ),
               ],
             ),

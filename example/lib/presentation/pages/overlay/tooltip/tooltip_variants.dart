@@ -14,11 +14,11 @@ class TooltipVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Variantes de TrTooltip',
-      description: 'Posicionamento acima/abaixo e customizaÃ§Ã£o de delays e estilo.',
+      description: 'Posicionamento acima/abaixo e customização de delays e estilo.',
       componentPath: 'lib/src/components/tooltip/tr_tooltip_style.dart',
       child: ComponentSection(
         title: 'Ancoragem e Delay',
-        description: 'Tooltip instantÃ¢neo acima e tooltip abaixo com estilo primÃ¡rio.',
+        description: 'Tooltip instantâneo acima e tooltip abaixo com estilo primário.',
         child: TrCard(
           child: Wrap(
             spacing: ds.spacing.md,
@@ -26,9 +26,9 @@ class TooltipVariantsPage extends StatelessWidget {
             children: <Widget>[
               TrTooltip(
                 hoverEnterDuration: Duration.zero,
-                tip: const Text('ExibiÃ§Ã£o imediata (0ms)'),
+                tip: const Text('Exibição imediata (0ms)'),
                 child: TrButton(
-                  label: 'InstantÃ¢neo',
+                  label: 'Instantâneo',
                   onPressed: () {},
                 ),
               ),
@@ -43,9 +43,9 @@ class TooltipVariantsPage extends StatelessWidget {
                     color: ds.colors.onPrimary,
                   ),
                 ),
-                tip: const Text('Ancorado abaixo com cor primÃ¡ria'),
+                tip: const Text('Ancorado abaixo com cor primária'),
                 child: TrButton(
-                  label: 'Abaixo (PrimÃ¡rio)',
+                  label: 'Abaixo (Primário)',
                   variant: TrButtonVariant.outline,
                   onPressed: () {},
                 ),

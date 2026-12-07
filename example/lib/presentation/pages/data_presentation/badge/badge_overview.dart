@@ -23,7 +23,7 @@ class _BadgeOverviewPageState extends State<BadgeOverviewPage> {
     return DocumentationPage(
       title: 'TrBadge',
       description:
-          'PÃ­lula compacta de status e categorizaÃ§Ã£o com 4 variantes semÃ¢nticas (primary, secondary, destructive e outline) derivadas de TrTheme.',
+          'Pílula compacta de status e categorização com 4 variantes semânticas (primary, secondary, destructive e outline) derivadas de TrTheme.',
       componentPath: 'lib/src/components/badge/tr_badge.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,7 +31,7 @@ class _BadgeOverviewPageState extends State<BadgeOverviewPage> {
           ComponentSection(
             title: 'Playground Interativo',
             description:
-                'Alterne entre as 4 variantes semÃ¢nticas e visualize com ou sem Ã­cone.',
+                'Alterne entre as 4 variantes semânticas e visualize com ou sem ícone.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,7 +53,7 @@ class _BadgeOverviewPageState extends State<BadgeOverviewPage> {
                   SizedBox(height: ds.spacing.sm),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Exibir Ã­cone inicial'),
+                    title: const Text('Exibir ícone inicial'),
                     value: _showLeading,
                     onChanged: (value) => setState(() => _showLeading = value),
                   ),
@@ -81,8 +81,8 @@ class _BadgeOverviewPageState extends State<BadgeOverviewPage> {
   String _badgeLabel(TrBadgeVariant variant) {
     return switch (variant) {
       TrBadgeVariant.primary => 'Destaque',
-      TrBadgeVariant.secondary => 'Em anÃ¡lise',
-      TrBadgeVariant.destructive => 'CrÃ­tico',
+      TrBadgeVariant.secondary => 'Em análise',
+      TrBadgeVariant.destructive => 'Crítico',
       TrBadgeVariant.outline => 'Rascunho',
     };
   }

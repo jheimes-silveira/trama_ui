@@ -190,7 +190,7 @@ class GettingStartedPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Wrap your app with TrThemeProvider:',
+                  'Envolva seu aplicativo com TrThemeProvider:',
                   style: ds.typography.bodyMedium,
                 ),
                 SizedBox(height: ds.spacing.sm),

@@ -19,13 +19,13 @@ class _SelectionGroupPageState extends State<SelectionGroupPage> {
     return DocumentationPage(
       title: 'TrSelectionGroup',
       description:
-          'Grupo de selacao segmentada com pílulas. Use para filtros rapidos mutuamente exclusivos.',
+          'Grupo de seleção segmentada com pílulas. Use para filtros rápidos mutuamente exclusivos.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ComponentSection(
             title: 'Filtro de Status',
-            description: 'Exemplo de filtro de status com selacao unica.',
+            description: 'Exemplo de filtro de status com seleção única.',
             child: StatefulBuilder(
               builder: (context, setState) {
                 return Column(
@@ -54,8 +54,8 @@ class _SelectionGroupPageState extends State<SelectionGroupPage> {
             ),
           ),
           ComponentSection(
-            title: 'Filtro de Periodo',
-            description: 'Filtro de periodo com4 opcoes.',
+            title: 'Filtro de Período',
+            description: 'Filtro de período com 4 opções.',
             child: StatefulBuilder(
               builder: (context, setState) {
                 String selectedPeriod = 'today';
@@ -63,7 +63,7 @@ class _SelectionGroupPageState extends State<SelectionGroupPage> {
                   items: [
                     TrSelectionItem(value: 'today', label: 'Hoje'),
                     TrSelectionItem(value: 'week', label: 'Semana'),
-                    TrSelectionItem(value: 'month', label: 'Mes'),
+                    TrSelectionItem(value: 'month', label: 'Mês'),
                     TrSelectionItem(value: 'year', label: 'Ano'),
                   ],
                   selectedValue: selectedPeriod,
@@ -76,30 +76,30 @@ class _SelectionGroupPageState extends State<SelectionGroupPage> {
           ),
           ComponentSection(
             title: 'Regras de Uso',
-            description: 'Boas praticas para grupos de selacao.',
+            description: 'Boas práticas para grupos de seleção.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _UsageRule(
                   rule: 'Mutuamente Exclusivo',
                   description:
-                      'Use para opcoes que nao podem ser selecionadas juntas.',
+                      'Use para opções que não podem ser selecionadas juntas.',
                 ),
                 _UsageRule(
-                  rule: 'Max 5 Opcoes',
+                  rule: 'Máx. 5 Opções',
                   description:
-                      'Para mais opcoes, use dropdown ou modal de filtros.',
+                      'Para mais opções, use dropdown ou modal de filtros.',
                 ),
                 _UsageRule(
-                  rule: 'Label Claro',
+                  rule: 'Rótulo Claro',
                   description:
-                      'Cada opcao deve ter um label curto e auto-explicativo.',
+                      'Cada opção deve ter um rótulo curto e autoexplicativo.',
                 ),
               ],
             ),
           ),
           ComponentSection(
-            title: 'Uso em Codigo',
+            title: 'Uso em Código',
             description: 'Exemplos de uso do TrSelectionGroup.',
             child: Container(
               padding: EdgeInsets.all(ds.spacing.md),

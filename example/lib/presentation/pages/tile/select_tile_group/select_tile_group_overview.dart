@@ -32,17 +32,17 @@ class _SelectTileGroupOverviewPageState
     return DocumentationPage(
       title: 'TrSelectTileGroup',
       description:
-          'Grupo de tiles selecionÃ¡veis com suporte a seleÃ§Ã£o Ãºnica (radio) e mÃºltipla, controller reativo, bloqueio por item e integraÃ§Ã£o com FormField.',
+          'Grupo de tiles selecionáveis com suporte a seleção única (radio) e múltipla, controller reativo, bloqueio por item e integração com FormField.',
       componentPath:
           'lib/src/components/select_tile_group/tr_select_tile_group.dart',
       child: ComponentSection(
-        title: 'SeleÃ§Ã£o Ãšnica',
-        description: 'Toque em uma opÃ§Ã£o para alternar o tema selecionado.',
+        title: 'Seleção Única',
+        description: 'Toque em uma opção para alternar o tema selecionado.',
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             TrSelectTileGroup<String>(
-              label: const Text('AparÃªncia'),
+              label: const Text('Aparência'),
               controller: _controller,
               onChange: (_) => setState(() {}),
               children: const <TrSelectTile<String>>[

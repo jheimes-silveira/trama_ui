@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -33,7 +33,7 @@ class _PersistentSheetOverviewPageState
     return DocumentationPage(
       title: 'TrPersistentSheet',
       description:
-          'Folha persistente nÃ£o-modal integrada ao TrScaffold que mantÃ©m o conteÃºdo subjacente interativo enquanto aberta e suporta close() idempotente via TrPersistentSheetController.',
+          'Folha persistente não modal integrada ao TrScaffold que mantém o conteúdo subjacente interativo enquanto aberta e suporta close() idempotente via TrPersistentSheetController.',
       componentPath:
           'lib/src/components/persistent_sheet/tr_persistent_sheet.dart',
       child: Column(
@@ -42,7 +42,7 @@ class _PersistentSheetOverviewPageState
           ComponentSection(
             title: 'Playground Interativo com TrScaffold',
             description:
-                'Abra e feche o sheet persistente enquanto interage com o botÃ£o no body do TrScaffold.',
+                'Abra e feche o sheet persistente enquanto interage com o botão no body do TrScaffold.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +82,7 @@ class _PersistentSheetOverviewPageState
                         padding: EdgeInsets.all(ds.spacing.md),
                         children: <Widget>[
                           Text(
-                            'ConteÃºdo do TrScaffold',
+                            'Conteúdo do TrScaffold',
                             style: ds.typography.titleMedium,
                           ),
                           SizedBox(height: ds.spacing.xs),
@@ -96,7 +96,7 @@ class _PersistentSheetOverviewPageState
                           Align(
                             alignment: Alignment.centerLeft,
                             child: TrButton(
-                              label: 'AÃ§Ã£o no Body',
+                              label: 'Ação no Body',
                               onPressed: () =>
                                   setState(() => _bodyActionCount++),
                             ),
@@ -116,7 +116,7 @@ class _PersistentSheetOverviewPageState
                               ),
                               SizedBox(height: ds.spacing.xxs),
                               Text(
-                                'O body permanece clicÃ¡vel mesmo com este painel visÃ­vel.',
+                                'O body permanece clicável mesmo com este painel visível.',
                                 style: ds.typography.bodySmall.copyWith(
                                   color: ds.colors.onSurfaceVariant,
                                 ),

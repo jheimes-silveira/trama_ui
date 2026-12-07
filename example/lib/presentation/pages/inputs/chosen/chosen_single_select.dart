@@ -139,7 +139,7 @@ class _ChosenSingleSelectPageState extends State<ChosenSingleSelectPage> {
             onChanged: (value) {
               setState(() => _selectedCountry = value);
             },
-            placeholder: 'Choose a country...',
+            placeholder: 'Escolha um país...',
             width: 300,
           ),
           if (_selectedCountry != null) ...[
@@ -170,7 +170,7 @@ class _ChosenSingleSelectPageState extends State<ChosenSingleSelectPage> {
             onChanged: (value) {
               setState(() => _selectedAnimal = value);
             },
-            placeholder: 'Choose an animal...',
+            placeholder: 'Escolha um animal...',
             width: 250,
           ),
           if (_selectedAnimal != null) ...[
@@ -198,7 +198,7 @@ class _ChosenSingleSelectPageState extends State<ChosenSingleSelectPage> {
         onChanged: (value) {
           setState(() => _selectedAnimal = value);
         },
-        placeholder: 'Choose an animal (no search)...',
+        placeholder: 'Escolha um animal (sem busca)...',
         disableSearchThreshold: 10,
         width: 250,
       ),
@@ -216,7 +216,7 @@ class _ChosenSingleSelectPageState extends State<ChosenSingleSelectPage> {
         onChanged: (value) {
           setState(() => _selectedTeam = value);
         },
-        placeholder: 'Choose a team...',
+        placeholder: 'Escolha um time...',
         allowClear: true,
         width: 250,
       ),

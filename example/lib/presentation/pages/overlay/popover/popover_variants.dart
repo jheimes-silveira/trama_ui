@@ -15,11 +15,11 @@ class PopoverVariantsPage extends StatelessWidget {
     return DocumentationPage(
       title: 'Variantes de TrPopover',
       description:
-          'Exemplos de ancoragem direcional e customizaÃ§Ã£o via TrPopoverStyle.inherit(TrTheme).copyWith(...).',
+          'Exemplos de ancoragem direcional e customização via TrPopoverStyle.inherit(TrTheme).copyWith(...).',
       componentPath: 'lib/src/components/popover/tr_popover_style.dart',
       child: ComponentSection(
         title: 'Ancoragem e Estilo Customizado',
-        description: 'Popover padrÃ£o abaixo do gatilho e popover acima com estilo customizado.',
+        description: 'Popover padrão abaixo do gatilho e popover acima com estilo customizado.',
         child: TrCard(
           child: Wrap(
             spacing: ds.spacing.md,
@@ -30,7 +30,7 @@ class PopoverVariantsPage extends StatelessWidget {
                   'Ancorado abaixo (bottomStart -> topStart).',
                 ),
                 builder: (context, controller, _) => TrButton(
-                  label: 'Abaixo (PadrÃ£o)',
+                  label: 'Abaixo (Padrão)',
                   onPressed: controller.toggle,
                 ),
               ),
@@ -43,7 +43,7 @@ class PopoverVariantsPage extends StatelessWidget {
                   borderWidth: 1.5,
                 ),
                 popoverBuilder: (context, _) => const Text(
-                  'Ancorado acima com borda primÃ¡ria.',
+                  'Ancorado acima com borda primária.',
                 ),
                 builder: (context, controller, _) => TrButton(
                   label: 'Acima (Customizado)',

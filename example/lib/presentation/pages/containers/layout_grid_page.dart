@@ -9,9 +9,9 @@ class LayoutGridPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DocumentationPage(
-      title: 'Layout Grid',
+      title: 'Grade de Layout',
       description:
-          'TrLayoutGrid automatically arranges children in a responsive grid that adapts to the available width. It computes columns based on minColumnWidth and can be constrained with maxColumns.',
+          'O TrLayoutGrid organiza automaticamente os filhos em uma grade responsiva que se adapta à largura disponível. Ele calcula as colunas com base em minColumnWidth e pode ser limitado com maxColumns.',
       child: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -33,9 +33,9 @@ class _BasicLayoutGridSection extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return ComponentSection(
-      title: 'Basic Layout Grid',
+      title: 'Grade de Layout Básica',
       description:
-          'Default grid with minColumnWidth of 200px. The grid automatically adjusts columns based on available space.',
+          'Grade padrão com minColumnWidth de 200px. A grade ajusta automaticamente o número de colunas conforme o espaço disponível.',
       child: TrLayoutGrid(
         children: List.generate(
           6,
@@ -57,9 +57,9 @@ class _MinColumnWidthSection extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return ComponentSection(
-      title: 'Custom minColumnWidth',
+      title: 'minColumnWidth Personalizado',
       description:
-          'Adjust the minimum column width to control how many items fit per row. Smaller values create more columns.',
+          'Ajuste a largura mínima da coluna para controlar quantos itens cabem por linha. Valores menores criam mais colunas.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -112,9 +112,9 @@ class _MaxColumnsSection extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return ComponentSection(
-      title: 'Max Columns',
+      title: 'Máximo de Colunas',
       description:
-          'Limit the maximum number of columns even if more would fit based on minColumnWidth.',
+          'Limite o número máximo de colunas mesmo quando houver espaço para mais itens com base em minColumnWidth.',
       child: TrLayoutGrid(
         minColumnWidth: 150,
         maxColumns: 3,
@@ -138,8 +138,8 @@ class _CustomGapSection extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return ComponentSection(
-      title: 'Custom Gaps',
-      description: 'Adjust column and row spacing between items.',
+      title: 'Espaçamentos Personalizados',
+      description: 'Ajuste o espaçamento de colunas e linhas entre os itens.',
       child: TrLayoutGrid(
         columnGap: ds.spacing.lg,
         rowGap: ds.spacing.lg,

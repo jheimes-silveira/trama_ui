@@ -23,8 +23,8 @@ class TileGroupVariantsPage extends StatelessWidget {
             title: 'Estado de Erro',
             description: 'Borda e mensagem de erro abaixo do grupo.',
             child: TrTileGroup(
-              label: const Text('PermissÃµes'),
-              error: const Text('Selecione ao menos uma permissÃ£o.'),
+              label: const Text('Permissões'),
+              error: const Text('Selecione ao menos uma permissão.'),
               children: const <Widget>[
                 TrTile(title: Text('Leitura')),
                 TrTile(title: Text('Escrita')),

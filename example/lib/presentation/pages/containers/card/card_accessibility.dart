@@ -34,12 +34,12 @@ class CardAccessibilityPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Accessibility Overview'),
+        _buildSectionTitle(ds, 'Visão Geral de Acessibilidade'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'TrCard is built with accessibility in mind. The component uses InkWell '
-          'which provides proper touch feedback and integrates with the platform\'s '
-          'accessibility features.',
+          'O TrCard foi desenvolvido pensando em acessibilidade. O componente utiliza InkWell, '
+          'que fornece feedback tátil adequado e se integra aos recursos de acessibilidade '
+          'da plataforma.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -48,16 +48,19 @@ class CardAccessibilityPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Built-in Accessibility Features',
+                'Recursos Nativos de Acessibilidade',
                 style: ds.typography.titleSmall.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               SizedBox(height: ds.spacing.sm),
-              _buildBulletPoint(ds, 'InkWell provides native touch feedback'),
-              _buildBulletPoint(ds, 'Proper semantic widget wrapping'),
-              _buildBulletPoint(ds, 'Support for custom semantic labels'),
-              _buildBulletPoint(ds, 'Keyboard navigation support'),
+              _buildBulletPoint(ds, 'InkWell fornece feedback nativo de toque'),
+              _buildBulletPoint(ds, 'Envolvimento semântico adequado dos widgets'),
+              _buildBulletPoint(
+                ds,
+                'Suporte a rótulos semânticos personalizados',
+              ),
+              _buildBulletPoint(ds, 'Suporte à navegação por teclado'),
             ],
           ),
         ),
@@ -69,11 +72,11 @@ class CardAccessibilityPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Keyboard Navigation'),
+        _buildSectionTitle(ds, 'Navegação por Teclado'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'When a card is interactive (has onTap), users should be able to '
-          'navigate to it and activate it using keyboard:',
+          'Quando um card é interativo (possui onTap), os usuários devem conseguir '
+          'navegar até ele e ativá-lo usando o teclado:',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -81,41 +84,41 @@ class CardAccessibilityPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildKeyRow(ds, 'Tab', 'Move focus to the card'),
+              _buildKeyRow(ds, 'Tab', 'Move o foco para o card'),
               Divider(color: ds.colors.outlineVariant),
               _buildKeyRow(
                 ds,
-                'Enter / Space',
-                'Activate the card (trigger onTap)',
+                'Enter / Espaço',
+                'Ativa o card (dispara onTap)',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildKeyRow(
                 ds,
-                'Arrow Keys',
-                'Navigate within card content if focusable elements exist',
+                'Setas',
+                'Navega dentro do conteúdo do card caso existam elementos focáveis',
               ),
             ],
           ),
         ),
         SizedBox(height: ds.spacing.md),
         Text(
-          'For interactive cards, ensure proper FocusableActionDetector or '
-          'Semantics wrapping:',
+          'Para cards interativos, garanta o envolvimento adequado com '
+          'FocusableActionDetector ou Semantics:',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
         _buildCodeSnippet(ds, '''
-// Interactive card with proper accessibility
+// Card interativo com acessibilidade adequada
 TrCard(
   onTap: () => _onCardTap(),
   child: Semantics(
     button: true,
-    label: 'Open document details for quarterly report',
-    hint: 'Double tap to open',
+    label: 'Abrir detalhes do relatório trimestral',
+    hint: 'Toque duas vezes para abrir',
     child: Row(
       children: [
         TrIcon(TrIcons.fileText),
-        Expanded(child: Text('Quarterly Report')),
+        Expanded(child: Text('Relatório Trimestral')),
       ],
     ),
   ),
@@ -159,21 +162,21 @@ TrCard(
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Screen Reader Support'),
+        _buildSectionTitle(ds, 'Suporte a Leitores de Tela'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Use Semantics widget to provide meaningful descriptions for screen readers:',
+          'Use o widget Semantics para fornecer descrições significativas para leitores de tela:',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
         _buildCodeSnippet(ds, '''
-// Document card with screen reader support
+// Card de documento com suporte a leitor de tela
 TrCard(
   onTap: () => _openDocument(doc),
   child: Semantics(
-    label: 'Document: Annual Report 2024, '
-           'Status: Approved, '
-           'Created on March 15, 2024',
+    label: 'Documento: Relatório Anual 2024, '
+           'Status: Aprovado, '
+           'Criado em 15 de março de 2024',
     child: Row(
       children: [
         TrIcon(TrIcons.fileText),
@@ -181,8 +184,8 @@ TrCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Annual Report 2024'),
-              Text('Approved'),
+              Text('Relatório Anual 2024'),
+              Text('Aprovado'),
             ],
           ),
         ),
@@ -191,8 +194,8 @@ TrCard(
   ),
 )
 
-// List item card with counter
-// Example with category object:
+// Card de item de lista com contador
+// Exemplo com objeto Category:
 class Category {
   final String name;
   final int itemCount;
@@ -204,8 +207,8 @@ void example(Category category) {
     onTap: () => _openCategory(category),
     child: Semantics(
       label: '\${category.name}, '
-             '\${category.itemCount} items, '
-             'tap to view',
+             '\${category.itemCount} itens, '
+             'toque para visualizar',
       child: Row(
         children: [
           TrIcon(TrIcons.folder),
@@ -236,15 +239,15 @@ void example(Category category) {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Best Practice',
+                      'Boa Prática',
                       style: ds.typography.titleSmall.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     SizedBox(height: ds.spacing.xxs),
                     Text(
-                      'Include all relevant information in the semantic label: '
-                      'title, status, metadata, and expected action.',
+                      'Inclua todas as informações relevantes no rótulo semântico: '
+                      'título, status, metadados e ação esperada.',
                       style: ds.typography.bodySmall,
                     ),
                   ],
@@ -261,10 +264,10 @@ void example(Category category) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Touch Target Size'),
+        _buildSectionTitle(ds, 'Tamanho da Área de Toque'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Ensure interactive cards meet minimum touch target requirements:',
+          'Garanta que cards interativos atendam aos requisitos mínimos de área de toque:',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -297,13 +300,13 @@ void example(Category category) {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Minimum Touch Target',
+                          'Área de Toque Mínima',
                           style: ds.typography.titleSmall.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         Text(
-                          '48x48px as per WCAG 2.1 Level AA',
+                          '48x48px conforme WCAG 2.1 Nível AA',
                           style: ds.typography.bodySmall.copyWith(
                             color: ds.colors.onSurfaceVariant,
                           ),
@@ -318,9 +321,9 @@ void example(Category category) {
         ),
         SizedBox(height: ds.spacing.md),
         Text(
-          'TrCard automatically provides a full-surface tap target. For cards '
-          'with multiple interactive elements inside, ensure each element also '
-          'meets the minimum size requirement.',
+          'O TrCard oferece automaticamente uma área de toque em toda a sua superfície. Para cards '
+          'com múltiplos elementos interativos internos, garanta que cada elemento também '
+          'atenda ao requisito de tamanho mínimo.',
           style: ds.typography.bodyMedium,
         ),
       ],
@@ -331,11 +334,11 @@ void example(Category category) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Color Contrast'),
+        _buildSectionTitle(ds, 'Contraste de Cores'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'TrCard uses design system colors that meet WCAG contrast requirements. '
-          'When customizing card content, ensure text contrast:',
+          'O TrCard utiliza cores do design system que atendem aos requisitos de contraste da WCAG. '
+          'Ao personalizar o conteúdo do card, garanta o contraste do texto:',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -345,28 +348,28 @@ void example(Category category) {
             children: [
               _buildContrastRow(
                 ds,
-                'Body Text',
+                'Texto Comum',
                 ds.colors.onSurface,
                 ds.colors.surface,
-                '4.5:1 minimum (AA)',
+                'Mínimo 4.5:1 (AA)',
                 true,
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildContrastRow(
                 ds,
-                'Large Text',
+                'Texto Grande',
                 ds.colors.onSurface,
                 ds.colors.surface,
-                '3:1 minimum (AA)',
+                'Mínimo 3:1 (AA)',
                 true,
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildContrastRow(
                 ds,
-                'UI Components',
+                'Componentes de UI',
                 ds.colors.onSurfaceVariant,
                 ds.colors.surface,
-                '3:1 minimum (AA)',
+                'Mínimo 3:1 (AA)',
                 true,
               ),
             ],
@@ -374,8 +377,8 @@ void example(Category category) {
         ),
         SizedBox(height: ds.spacing.md),
         Text(
-          'When adding custom colored elements inside cards, verify contrast ratios '
-          'using tools like WebAIM Contrast Checker.',
+          'Ao adicionar elementos com cores personalizadas dentro de cards, verifique as taxas de contraste '
+          'usando ferramentas como o WebAIM Contrast Checker.',
           style: ds.typography.bodyMedium,
         ),
       ],
@@ -440,10 +443,10 @@ void example(Category category) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Accessibility Checklist'),
+        _buildSectionTitle(ds, 'Checklist de Acessibilidade'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Use this checklist when implementing cards:',
+          'Use este checklist ao implementar cards:',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -453,34 +456,37 @@ void example(Category category) {
             children: [
               _buildChecklistItem(
                 ds,
-                'Add descriptive semantic labels to interactive cards',
+                'Adicionar rótulos semânticos descritivos a cards interativos',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildChecklistItem(
                 ds,
-                'Ensure onTap callbacks are keyboard accessible',
-              ),
-              Divider(color: ds.colors.outlineVariant),
-              _buildChecklistItem(ds, 'Verify color contrast for all text'),
-              Divider(color: ds.colors.outlineVariant),
-              _buildChecklistItem(
-                ds,
-                'Test with screen readers (TalkBack, VoiceOver)',
+                'Garantir que os callbacks onTap sejam acessíveis pelo teclado',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildChecklistItem(
                 ds,
-                'Ensure touch targets meet 48x48px minimum',
+                'Verificar o contraste de cores de todos os textos',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildChecklistItem(
                 ds,
-                'Avoid relying solely on color to convey information',
+                'Testar com leitores de tela (TalkBack, VoiceOver)',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildChecklistItem(
                 ds,
-                'Provide visual focus indicators for keyboard navigation',
+                'Garantir que as áreas de toque atendam ao mínimo de 48x48px',
+              ),
+              Divider(color: ds.colors.outlineVariant),
+              _buildChecklistItem(
+                ds,
+                'Evitar depender apenas da cor para transmitir informações',
+              ),
+              Divider(color: ds.colors.outlineVariant),
+              _buildChecklistItem(
+                ds,
+                'Fornecer indicadores visuais de foco para navegação por teclado',
               ),
             ],
           ),

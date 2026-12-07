@@ -14,19 +14,19 @@ class DialogVariantsPage extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return DocumentationPage(
-      title: 'TrDialog â€” Variantes',
+      title: 'TrDialog — Variantes',
       description:
-          'Construtores para disposiÃ§Ã£o horizontal, vertical, adaptativa e conteÃºdo livre (raw).',
+          'Construtores para disposição horizontal, vertical, adaptativa e conteúdo livre (raw).',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
-            title: 'DisposiÃ§Ã£o Horizontal',
+            title: 'Disposição Horizontal',
             description:
-                'Alinha aÃ§Ãµes Ã  direita em linha e quebra automaticamente em coluna se faltar espaÃ§o.',
+                'Alinha ações à direita em linha e quebra automaticamente em coluna se faltar espaço.',
             child: TrDialog.horizontal(
               title: const Text('Descartar rascunho?'),
-              body: const Text('As alteraÃ§Ãµes nÃ£o salvas serÃ£o perdidas.'),
+              body: const Text('As alterações não salvas serão perdidas.'),
               actions: <Widget>[
                 TrButton(
                   label: 'Voltar',
@@ -38,13 +38,13 @@ class DialogVariantsPage extends StatelessWidget {
             ),
           ),
           ComponentSection(
-            title: 'DisposiÃ§Ã£o Vertical',
+            title: 'Disposição Vertical',
             description:
-                'Empilha aÃ§Ãµes em largura total para fluxos de confirmaÃ§Ã£o mobile.',
+                'Empilha ações em largura total para fluxos de confirmação mobile.',
             child: TrDialog.vertical(
               title: const Text('Atualizar aplicativo'),
               body: const Text(
-                'Uma nova versÃ£o estÃ¡ disponÃ­vel com melhorias de desempenho.',
+                'Uma nova versão está disponível com melhorias de desempenho.',
               ),
               actions: <Widget>[
                 TrButton(label: 'Atualizar agora', onPressed: () {}),
@@ -57,8 +57,8 @@ class DialogVariantsPage extends StatelessWidget {
             ),
           ),
           ComponentSection(
-            title: 'ConteÃºdo Livre (TrDialog.raw)',
-            description: 'SuperfÃ­cie estilizada para composiÃ§Ãµes customizadas.',
+            title: 'Conteúdo Livre (TrDialog.raw)',
+            description: 'Superfície estilizada para composições customizadas.',
             child: TrDialog.raw(
               child: Row(
                 children: <Widget>[
@@ -72,17 +72,17 @@ class DialogVariantsPage extends StatelessWidget {
             ),
           ),
           const ComponentSection(
-            title: 'CatÃ¡logo de Construtores',
+            title: 'Catálogo de Construtores',
             description: 'Modos suportados por TrDialog.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
                   name: 'TrDialog / horizontal',
-                  description: 'AÃ§Ãµes lado a lado alinhadas ao fim.',
+                  description: 'Ações lado a lado alinhadas ao fim.',
                 ),
                 VariantItem(
                   name: 'TrDialog.vertical',
-                  description: 'AÃ§Ãµes empilhadas com largura total.',
+                  description: 'Ações empilhadas com largura total.',
                 ),
                 VariantItem(
                   name: 'TrDialog.adaptive',
@@ -90,7 +90,7 @@ class DialogVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'TrDialog.raw',
-                  description: 'Renderiza qualquer child sem slots padrÃ£o.',
+                  description: 'Renderiza qualquer child sem slots padrão.',
                 ),
               ],
             ),

@@ -31,15 +31,15 @@ class _SelectTileGroupVariantsPageState
 
     return DocumentationPage(
       title: 'Variantes de TrSelectTileGroup',
-      description: 'SeleÃ§Ã£o mÃºltipla e bloqueio de opÃ§Ãµes desabilitadas.',
+      description: 'Seleção múltipla e bloqueio de opções desabilitadas.',
       componentPath:
           'lib/src/components/select_tile_group/tr_select_tile_group.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           ComponentSection(
-            title: 'SeleÃ§Ã£o MÃºltipla',
-            description: 'Permite marcar e desmarcar vÃ¡rias opÃ§Ãµes.',
+            title: 'Seleção Múltipla',
+            description: 'Permite marcar e desmarcar várias opções.',
             child: TrSelectTileGroup<String>(
               label: const Text('Conectividade'),
               controller: _multiController,

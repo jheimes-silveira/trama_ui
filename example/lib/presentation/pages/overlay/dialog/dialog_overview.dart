@@ -15,7 +15,7 @@ class DialogOverviewPage extends StatefulWidget {
 class _DialogOverviewPageState extends State<DialogOverviewPage> {
   Axis _direction = Axis.horizontal;
   bool _barrierDismissible = true;
-  String _lastOutcome = 'Nenhuma aÃ§Ã£o executada';
+  String _lastOutcome = 'Nenhuma ação executada';
 
   Future<void> _openDialog() async {
     final confirmed = await showTrDialog<bool>(
@@ -24,9 +24,9 @@ class _DialogOverviewPageState extends State<DialogOverviewPage> {
       builder: (dialogContext) {
         return TrDialog(
           direction: _direction,
-          title: const Text('Confirmar publicaÃ§Ã£o'),
+          title: const Text('Confirmar publicação'),
           body: const Text(
-            'Deseja publicar as alteraÃ§Ãµes do catÃ¡logo agora? Esta aÃ§Ã£o ficarÃ¡ visÃ­vel para toda a equipe.',
+            'Deseja publicar as alterações do catálogo agora? Esta ação ficará visível para toda a equipe.',
           ),
           actions: <Widget>[
             TrButton(
@@ -46,8 +46,8 @@ class _DialogOverviewPageState extends State<DialogOverviewPage> {
     if (!mounted) return;
     setState(() {
       _lastOutcome = switch (confirmed) {
-        true => 'Confirmado pelo usuÃ¡rio',
-        false => 'Cancelado pelo botÃ£o',
+        true => 'Confirmado pelo usuário',
+        false => 'Cancelado pelo botão',
         null => 'Fechado por scrim ou Escape',
       };
     });
@@ -60,7 +60,7 @@ class _DialogOverviewPageState extends State<DialogOverviewPage> {
     return DocumentationPage(
       title: 'TrDialog',
       description:
-          'DiÃ¡logo modal estilizado via TrDialogStyle.inherit(TrTheme) com FocusScope (focus trap), Semantics(scopesRoute: true, namesRoute: true), suporte a Escape e layouts horizontal, vertical e adaptativo.',
+          'Diálogo modal estilizado via TrDialogStyle.inherit(TrTheme) com FocusScope (focus trap), Semantics(scopesRoute: true, namesRoute: true), suporte a Escape e layouts horizontal, vertical e adaptativo.',
       componentPath: 'lib/src/components/dialog/tr_dialog.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,7 +68,7 @@ class _DialogOverviewPageState extends State<DialogOverviewPage> {
           ComponentSection(
             title: 'Playground Interativo',
             description:
-                'Configure a direÃ§Ã£o das aÃ§Ãµes e o comportamento do scrim antes de abrir o diÃ¡logo.',
+                'Configure a direção das ações e o comportamento do scrim antes de abrir o diálogo.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,7 +78,7 @@ class _DialogOverviewPageState extends State<DialogOverviewPage> {
                     runSpacing: ds.spacing.sm,
                     children: <Widget>[
                       TrButton(
-                        label: 'AÃ§Ãµes: Horizontal',
+                        label: 'Ações: Horizontal',
                         variant: _direction == Axis.horizontal
                             ? TrButtonVariant.primary
                             : TrButtonVariant.outline,
@@ -86,7 +86,7 @@ class _DialogOverviewPageState extends State<DialogOverviewPage> {
                             setState(() => _direction = Axis.horizontal),
                       ),
                       TrButton(
-                        label: 'AÃ§Ãµes: Vertical',
+                        label: 'Ações: Vertical',
                         variant: _direction == Axis.vertical
                             ? TrButtonVariant.primary
                             : TrButtonVariant.outline,
@@ -114,7 +114,7 @@ class _DialogOverviewPageState extends State<DialogOverviewPage> {
                         onPressed: _openDialog,
                       ),
                       Text(
-                        'Ãšltimo resultado: $_lastOutcome',
+                        'Último resultado: $_lastOutcome',
                         style: ds.typography.bodySmall.copyWith(
                           color: ds.colors.onSurfaceVariant,
                         ),

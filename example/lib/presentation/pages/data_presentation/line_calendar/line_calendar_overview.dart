@@ -33,7 +33,7 @@ class _LineCalendarOverviewPageState extends State<LineCalendarOverviewPage> {
     return DocumentationPage(
       title: 'TrLineCalendar',
       description:
-          'Faixa horizontal lazy (ListView.builder) para seleÃ§Ã£o rÃ¡pida de datas TrLocalDate com rÃ³tulos localizados e suporte a bloqueio por predicado.',
+          'Faixa horizontal lazy (ListView.builder) para seleção rápida de datas TrLocalDate com rótulos localizados e suporte a bloqueio por predicado.',
       componentPath: 'lib/src/components/line_calendar/tr_line_calendar.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

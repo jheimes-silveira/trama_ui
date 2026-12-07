@@ -1,4 +1,4 @@
-﻿import 'package:trama_ui/src/iconography/tr_icon.dart';
+import 'package:trama_ui/src/iconography/tr_icon.dart';
 import 'package:trama_ui/src/iconography/tr_icons.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/material.dart';
@@ -801,7 +801,7 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
         ),
       ),
       child: Semantics(
-        label: 'Search field',
+        label: 'Campo de busca',
         textField: true,
         child: TextField(
           controller: _searchController,
@@ -863,7 +863,7 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
     return Semantics(
       container: true,
       explicitChildNodes: true,
-      label: 'Options list',
+      label: 'Lista de opções',
       child: LayoutBuilder(
         builder: (context, constraints) {
           return ListView.builder(
@@ -1024,7 +1024,7 @@ class _ClearButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Clear selection',
+      label: 'Limpar seleção',
       child: InkWell(
         onTap: onTap,
         borderRadius: ds.borderRadius.full,
@@ -1056,7 +1056,7 @@ class _SelectedChip<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Remove $label',
+      label: 'Remover $label',
       child: Container(
         constraints: const BoxConstraints(minHeight: 32),
         padding: EdgeInsets.symmetric(

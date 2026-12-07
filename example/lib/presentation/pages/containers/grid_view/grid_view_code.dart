@@ -37,14 +37,14 @@ class GridViewCodePage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Code',
+          'Código',
           style: ds.typography.headlineMedium.copyWith(
             fontWeight: FontWeight.bold,
           ),
         ),
         SizedBox(height: ds.spacing.sm),
         Text(
-          'Implementation examples and usage patterns for TrGridView component.',
+          'Exemplos de implementação e padrões de uso do componente TrGridView.',
           style: ds.typography.bodyLarge.copyWith(
             color: ds.colors.onSurfaceVariant,
           ),
@@ -55,8 +55,8 @@ class GridViewCodePage extends StatelessWidget {
 
   Widget _buildBasicUsage(TrTheme ds) {
     return ComponentSection(
-      title: 'Basic Usage',
-      description: 'Simple grid with 2 columns and default settings.',
+      title: 'Uso Básico',
+      description: 'Grade simples com 2 colunas e configurações padrão.',
       child: _CodeBlock(
         code: '''TrGridView(
   itemCount: 6,
@@ -70,8 +70,8 @@ class GridViewCodePage extends StatelessWidget {
 
   Widget _buildCustomColumns(TrTheme ds) {
     return ComponentSection(
-      title: 'Custom Column Count',
-      description: 'Adjust the number of columns using crossAxisCount.',
+      title: 'Número Personalizado de Colunas',
+      description: 'Ajuste o número de colunas usando crossAxisCount.',
       child: _CodeBlock(
         code: '''TrGridView(
   itemCount: 9,
@@ -86,8 +86,9 @@ class GridViewCodePage extends StatelessWidget {
 
   Widget _buildWithSpacing(TrTheme ds) {
     return ComponentSection(
-      title: 'With Custom Spacing',
-      description: 'Add spacing between items and padding around the grid.',
+      title: 'Com Espaçamento Personalizado',
+      description:
+          'Adicione espaçamento entre os itens e preenchimento interno ao redor da grade.',
       child: _CodeBlock(
         code: '''TrGridView(
   itemCount: 6,
@@ -103,8 +104,8 @@ class GridViewCodePage extends StatelessWidget {
 
   Widget _buildProductGrid(TrTheme ds) {
     return ComponentSection(
-      title: 'Product Grid Example',
-      description: 'Real-world example showing a product catalog layout.',
+      title: 'Exemplo de Grade de Produtos',
+      description: 'Exemplo prático demonstrando um layout de catálogo de produtos.',
       child: _CodeBlock(
         code: '''TrGridView(
   crossAxisCount: 2,
@@ -124,8 +125,8 @@ class GridViewCodePage extends StatelessWidget {
 
   Widget _buildParameters(TrTheme ds) {
     return ComponentSection(
-      title: 'Parameters',
-      description: 'Complete list of available parameters for TrGridView.',
+      title: 'Parâmetros',
+      description: 'Lista completa de parâmetros disponíveis para o TrGridView.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -133,71 +134,71 @@ class GridViewCodePage extends StatelessWidget {
             param: 'itemCount',
             type: 'int',
             isRequired: true,
-            description: 'Number of items in the grid.',
+            description: 'Número de itens na grade.',
           ),
           ParamRow(
             param: 'itemBuilder',
             type: 'IndexedWidgetBuilder',
             isRequired: true,
-            description: 'Function that builds each grid item.',
+            description: 'Função que constrói cada item da grade.',
           ),
           ParamRow(
             param: 'crossAxisCount',
             type: 'int',
             defaultValue: '2',
-            description: 'Number of columns in the grid.',
+            description: 'Número de colunas na grade.',
           ),
           ParamRow(
             param: 'crossAxisSpacing',
             type: 'double',
             defaultValue: '0',
-            description: 'Horizontal spacing between columns.',
+            description: 'Espaçamento horizontal entre as colunas.',
           ),
           ParamRow(
             param: 'mainAxisSpacing',
             type: 'double',
             defaultValue: '0',
-            description: 'Vertical spacing between rows.',
+            description: 'Espaçamento vertical entre as linhas.',
           ),
           ParamRow(
             param: 'padding',
             type: 'EdgeInsetsGeometry?',
-            description: 'Padding around the entire grid.',
+            description: 'Espaçamento interno ao redor de toda a grade.',
           ),
           ParamRow(
             param: 'controller',
             type: 'ScrollController?',
-            description: 'Controller for scroll position.',
+            description: 'Controlador da posição de rolagem.',
           ),
           ParamRow(
             param: 'physics',
             type: 'ScrollPhysics?',
             defaultValue: 'NeverScrollableScrollPhysics',
-            description: 'Scroll behavior for the grid.',
+            description: 'Comportamento de rolagem da grade.',
           ),
           ParamRow(
             param: 'shrinkWrap',
             type: 'bool',
             defaultValue: 'false',
-            description: 'Whether to shrink-wrap the content.',
+            description: 'Define se a grade deve se ajustar ao tamanho do conteúdo.',
           ),
           ParamRow(
             param: 'primary',
             type: 'bool?',
             defaultValue: 'null',
-            description: 'Whether this is the primary scroll view.',
+            description: 'Define se esta é a visualização de rolagem primária.',
           ),
           ParamRow(
             param: 'reverse',
             type: 'bool',
             defaultValue: 'false',
-            description: 'Whether to reverse the scroll direction.',
+            description: 'Define se a direção de rolagem deve ser invertida.',
           ),
           ParamRow(
             param: 'clipBehavior',
             type: 'Clip',
             defaultValue: 'Clip.hardEdge',
-            description: 'Clipping behavior for overflow.',
+            description: 'Comportamento de recorte para conteúdo excedente.',
           ),
         ],
       ),

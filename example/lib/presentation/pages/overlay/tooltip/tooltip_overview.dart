@@ -28,12 +28,12 @@ class _TooltipOverviewPageState extends State<TooltipOverviewPage> {
     return DocumentationPage(
       title: 'TrTooltip',
       description:
-          'Dica flutuante ancorada via TrPortal, disparada por hover (com hoverEnterDuration e hoverExitDuration) e long-press, com cancelamento automÃ¡tico de timers no dispose() e Semantics(tooltip: ...).',
+          'Dica flutuante ancorada via TrPortal, disparada por hover (com hoverEnterDuration e hoverExitDuration) e long-press, com cancelamento automático de timers no dispose() e Semantics(tooltip: ...).',
       componentPath: 'lib/src/components/tooltip/tr_tooltip.dart',
       child: ComponentSection(
         title: 'Playground Interativo',
         description:
-            'Passe o mouse sobre o botÃ£o ou pressione e segure para exibir a dica.',
+            'Passe o mouse sobre o botão ou pressione e segure para exibir a dica.',
         child: TrCard(
           child: Wrap(
             spacing: ds.spacing.md,

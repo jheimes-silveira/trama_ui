@@ -24,7 +24,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
     return DocumentationPage(
       title: 'TrCard',
       description:
-          'Container de superfÃ­cie estruturado com slots opcionais de imagem, tÃ­tulo, subtÃ­tulo e corpo, alÃ©m de interaÃ§Ã£o acessÃ­vel via TrTappable.',
+          'Container de superfície estruturado com slots opcionais de imagem, título, subtítulo e corpo, além de interação acessível via TrTappable.',
       componentPath: 'lib/src/components/card/tr_card.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,7 +45,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Exibir mÃ­dia superior (image)'),
+                    title: const Text('Exibir mídia superior (image)'),
                     value: _showImage,
                     onChanged: (value) => setState(() => _showImage = value),
                   ),
@@ -73,7 +73,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                     child: Text(
                       _interactive
                           ? 'Toques registrados: $_tapCount'
-                          : 'Card estÃ¡tico (sem handler de clique).',
+                          : 'Card estático (sem handler de clique).',
                       style: ds.typography.labelLarge.copyWith(
                         color: ds.colors.primary,
                       ),

@@ -49,7 +49,7 @@ class GridViewOverviewPage extends StatelessWidget {
             borderRadius: ds.borderRadius.sm,
           ),
           child: Text(
-            'Layout • Animation',
+            'Layout • Animação',
             style: ds.typography.labelMedium.copyWith(
               color: ds.colors.onPrimaryContainer,
             ),
@@ -57,9 +57,9 @@ class GridViewOverviewPage extends StatelessWidget {
         ),
         SizedBox(height: ds.spacing.md),
         Text(
-          'TrGridView is a responsive grid component with staggered reveal animations. '
-          'It uses an aligned grid layout with configurable cross-axis count and spacing, '
-          'providing an elegant entrance animation for grid items.',
+          'TrGridView é um componente de grade responsiva com animações escalonadas de revelação. '
+          'Ele utiliza um layout de grade alinhada com número de colunas e espaçamentos configuráveis, '
+          'oferecendo uma animação de entrada elegante para os itens da grade.',
           style: ds.typography.bodyLarge.copyWith(
             color: ds.colors.onSurfaceVariant,
           ),
@@ -72,12 +72,12 @@ class GridViewOverviewPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Definition'),
+        _buildSectionTitle(ds, 'Definição'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'A grid view is a layout component that arranges items in a grid of rows and columns. '
-          'TrGridView provides a staggered reveal animation where items animate in sequence, '
-          'creating a polished visual experience.',
+          'Uma grade (grid view) é um componente de layout que organiza itens em linhas e colunas. '
+          'O TrGridView oferece uma animação escalonada de revelação em que os itens entram em sequência, '
+          'criando uma experiência visual refinada.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -86,7 +86,7 @@ class GridViewOverviewPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Key Characteristics',
+                'Principais Características',
                 style: ds.typography.titleSmall.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -94,15 +94,21 @@ class GridViewOverviewPage extends StatelessWidget {
               SizedBox(height: ds.spacing.sm),
               _buildBulletPoint(
                 ds,
-                'Aligned grid layout with configurable columns',
+                'Layout de grade alinhada com colunas configuráveis',
               ),
-              _buildBulletPoint(ds, 'Staggered reveal animation for items'),
               _buildBulletPoint(
                 ds,
-                'Customizable spacing (cross-axis and main-axis)',
+                'Animação escalonada de revelação para os itens',
               ),
-              _buildBulletPoint(ds, 'Built-in scroll behavior control'),
-              _buildBulletPoint(ds, 'Responsive to different screen sizes'),
+              _buildBulletPoint(
+                ds,
+                'Espaçamento personalizável nos eixos transversal e principal',
+              ),
+              _buildBulletPoint(
+                ds,
+                'Controle integrado de comportamento de rolagem',
+              ),
+              _buildBulletPoint(ds, 'Responsivo a diferentes tamanhos de tela'),
             ],
           ),
         ),
@@ -114,10 +120,10 @@ class GridViewOverviewPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Anatomy'),
+        _buildSectionTitle(ds, 'Anatomia'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'The TrGridView component consists of the following parts:',
+          'O componente TrGridView é composto pelas seguintes partes:',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -128,25 +134,25 @@ class GridViewOverviewPage extends StatelessWidget {
               _buildAnatomyPart(
                 ds,
                 '1. ConstrainedBox',
-                'Sets up height constraints for the grid container.',
+                'Define as restrições de altura para o contêiner da grade.',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildAnatomyPart(
                 ds,
                 '2. AlignedGridView.count',
-                'The underlying grid implementation with configurable columns and spacing.',
+                'Implementação base da grade com colunas e espaçamentos configuráveis.',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildAnatomyPart(
                 ds,
                 '3. AnimationController',
-                'Controls the staggered reveal animation timing based on item count.',
+                'Controla a temporização da animação escalonada de revelação com base na quantidade de itens.',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildAnatomyPart(
                 ds,
                 '4. _DSGridStaggeredItem',
-                'Wrapper that applies opacity, translate, and scale animations to each item.',
+                'Wrapper que aplica animações de opacidade, translação e escala a cada item.',
               ),
             ],
           ),
@@ -190,7 +196,7 @@ class GridViewOverviewPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'When to Use'),
+        _buildSectionTitle(ds, 'Quando Usar'),
         SizedBox(height: ds.spacing.md),
         TrLayoutGrid(
           minColumnWidth: 250,
@@ -204,7 +210,7 @@ class GridViewOverviewPage extends StatelessWidget {
                       TrIcon(TrIcons.checkCircle, color: ds.colors.success),
                       SizedBox(width: ds.spacing.sm),
                       Text(
-                        'Use When',
+                        'Use Quando',
                         style: ds.typography.titleSmall.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -214,11 +220,11 @@ class GridViewOverviewPage extends StatelessWidget {
                   SizedBox(height: ds.spacing.sm),
                   _buildBulletPoint(
                     ds,
-                    'Displaying product catalogs or collections',
+                    'Exibir catálogos de produtos ou coleções',
                   ),
-                  _buildBulletPoint(ds, 'Creating image galleries'),
-                  _buildBulletPoint(ds, 'Showing dashboard widgets'),
-                  _buildBulletPoint(ds, 'Building card-based layouts'),
+                  _buildBulletPoint(ds, 'Criar galerias de imagens'),
+                  _buildBulletPoint(ds, 'Apresentar widgets de dashboard'),
+                  _buildBulletPoint(ds, 'Construir layouts baseados em cards'),
                 ],
               ),
             ),
@@ -231,7 +237,7 @@ class GridViewOverviewPage extends StatelessWidget {
                       TrIcon(TrIcons.cancel, color: ds.colors.error),
                       SizedBox(width: ds.spacing.sm),
                       Text(
-                        'Avoid When',
+                        'Evite Quando',
                         style: ds.typography.titleSmall.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -239,10 +245,16 @@ class GridViewOverviewPage extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: ds.spacing.sm),
-                  _buildBulletPoint(ds, 'Large datasets (use pagination)'),
-                  _buildBulletPoint(ds, 'Complex master-detail layouts'),
-                  _buildBulletPoint(ds, 'Inline editing within cells'),
-                  _buildBulletPoint(ds, 'Fixed-height row requirements'),
+                  _buildBulletPoint(
+                    ds,
+                    'Grandes volumes de dados (prefira paginação)',
+                  ),
+                  _buildBulletPoint(
+                    ds,
+                    'Layouts complexos do tipo mestre-detalhe',
+                  ),
+                  _buildBulletPoint(ds, 'Edição inline dentro das células'),
+                  _buildBulletPoint(ds, 'Necessidade de linhas com altura fixa'),
                 ],
               ),
             ),
@@ -256,30 +268,30 @@ class GridViewOverviewPage extends StatelessWidget {
     final practices = [
       _buildBestPracticeCard(
         ds,
-        'Animation Duration',
-        'The animation duration scales with item count. For grids with many items, consider loading fewer items initially.',
+        'Duração da Animação',
+        'A duração da animação escala conforme a quantidade de itens. Em grades muito extensas, considere carregar menos itens inicialmente.',
       ),
       _buildBestPracticeCard(
         ds,
-        'Spacing Consistency',
-        'Use design system spacing tokens (ds.spacing) for consistent gaps between items.',
+        'Consistência de Espaçamento',
+        'Use os tokens de espaçamento do design system (ds.spacing) para manter intervalos consistentes entre os itens.',
       ),
       _buildBestPracticeCard(
         ds,
-        'Responsive Columns',
-        'Adjust crossAxisCount based on screen width using LayoutBuilder for optimal layouts.',
+        'Colunas Responsivas',
+        'Ajuste crossAxisCount conforme a largura da tela usando LayoutBuilder para obter layouts ideais.',
       ),
       _buildBestPracticeCard(
         ds,
-        'Empty State',
-        'Handle the empty state case to avoid showing a grid with zero items animating.',
+        'Estado Vazio',
+        'Trate o cenário de estado vazio para evitar exibir uma grade animando sem nenhum item.',
       ),
     ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Best Practices'),
+        _buildSectionTitle(ds, 'Boas Práticas'),
         SizedBox(height: ds.spacing.md),
         TrLayoutGrid(minColumnWidth: 250, children: practices),
       ],

@@ -33,9 +33,9 @@ class _CalendarVariantsPageState extends State<CalendarVariantsPage> {
     final ds = TrTheme.of(context);
 
     return DocumentationPage(
-      title: 'TrCalendar â€” Variantes',
+      title: 'TrCalendar — Variantes',
       description:
-          'Bloqueios por start/end e selectableDayPredicate, alÃ©m dos trÃªs controllers nativos.',
+          'Bloqueios por start/end e selectableDayPredicate, além dos três controllers nativos.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -53,21 +53,21 @@ class _CalendarVariantsPageState extends State<CalendarVariantsPage> {
           ),
           SizedBox(height: ds.spacing.md),
           const ComponentSection(
-            title: 'Controllers DisponÃ­veis',
-            description: 'FÃ¡bricas tipadas em TrCalendarController.',
+            title: 'Controllers Disponíveis',
+            description: 'Fábricas tipadas em TrCalendarController.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
                   name: 'TrCalendarController.date',
-                  description: 'SeleÃ§Ã£o Ãºnica retornando TrLocalDate?.',
+                  description: 'Seleção única retornando TrLocalDate?.',
                 ),
                 VariantItem(
                   name: 'TrCalendarController.dates',
-                  description: 'SeleÃ§Ã£o mÃºltipla retornando Set<TrLocalDate>.',
+                  description: 'Seleção múltipla retornando Set<TrLocalDate>.',
                 ),
                 VariantItem(
                   name: 'TrCalendarController.range',
-                  description: 'SeleÃ§Ã£o de intervalo retornando TrDateRange?.',
+                  description: 'Seleção de intervalo retornando TrDateRange?.',
                 ),
               ],
             ),

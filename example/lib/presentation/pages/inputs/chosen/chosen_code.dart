@@ -74,7 +74,7 @@ class ChosenCodePage extends StatelessWidget {
           '  options: countries,\n'
           '  value: _selectedCountry,\n'
           '  onChanged: (value) => setState(() => _selectedCountry = value),\n'
-          '  placeholder: "Choose a country...",\n'
+          '  placeholder: "Escolha um país...",\n'
           ')',
           style: TextStyle(fontFamily: 'monospace'),
         ),
@@ -100,7 +100,7 @@ class ChosenCodePage extends StatelessWidget {
           '  options: categories,\n'
           '  values: _selectedCategories,\n'
           '  onChanged: (values) => setState(() => _selectedCategories = values),\n'
-          '  placeholder: "Select categories...",\n'
+          '  placeholder: "Selecione categorias...",\n'
           '  maxSelectedOptions: 5,\n'
           ')',
           style: TextStyle(fontFamily: 'monospace'),
@@ -184,7 +184,7 @@ class ChosenCodePage extends StatelessWidget {
             param: 'multiple',
             type: 'bool',
             defaultValue: 'false',
-            description: 'Habilita seleção multipla.',
+            description: 'Habilita seleção múltipla.',
           ),
           ParamRow(
             param: 'allowClear',

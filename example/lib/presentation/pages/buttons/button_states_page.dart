@@ -11,13 +11,13 @@ class ButtonStatesPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrButton - Estados',
-      description: 'Estados de interacao do botao: normal, loading, disabled.',
+      description: 'Estados de interação do botão: normal, carregamento e desabilitado.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ComponentSection(
             title: 'Estado Normal',
-            description: 'Botao pronto para interacao.',
+            description: 'Botão pronto para interação.',
             child: TrButton(
               label: 'Clique aqui',
               variant: TrButtonVariant.primary,
@@ -25,8 +25,8 @@ class ButtonStatesPage extends StatelessWidget {
             ),
           ),
           ComponentSection(
-            title: 'Estado Loading',
-            description: 'Indica que uma acao esta em progresso.',
+            title: 'Estado de Carregamento (Loading)',
+            description: 'Indica que uma ação está em progresso.',
             child: Column(
               children: [
                 TrButton(
@@ -46,8 +46,8 @@ class ButtonStatesPage extends StatelessWidget {
             ),
           ),
           ComponentSection(
-            title: 'Estado Disabled',
-            description: 'Botao nao interativo (onPressed: null).',
+            title: 'Estado Desabilitado (Disabled)',
+            description: 'Botão não interativo (onPressed: null).',
             child: Column(
               children: [
                 TrButton(
@@ -71,7 +71,7 @@ class ButtonStatesPage extends StatelessWidget {
             ),
           ),
           ComponentSection(
-            title: 'Combinacoes',
+            title: 'Combinações',
             description: 'Loading + Disabled em diferentes variantes.',
             child: Column(
               children: [
@@ -107,33 +107,33 @@ class ButtonStatesPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Regras de Estado',
-            description: 'Boas praticas para estados de botao.',
+            description: 'Boas práticas para estados de botão.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _RuleItem(
                   icon: TrIcons.checkCircle,
-                  title: 'Loading State',
+                  title: 'Estado de Carregamento',
                   description:
-                      'Use quando a acao demorar mais que 200ms. Nunca mostre spinner sem texto indicando o que esta acontecendo.',
+                      'Use quando a ação demorar mais de 200ms. Nunca mostre spinner sem texto indicando o que está acontecendo.',
                 ),
                 _RuleItem(
                   icon: TrIcons.cancel,
-                  title: 'Disabled State',
+                  title: 'Estado Desabilitado',
                   description:
-                      'Use quando o botao nao pode ser clicado. Sempre forneca contexto visual (ex: cor cinza).',
+                      'Use quando o botão não pode ser clicado. Sempre forneça contexto visual (ex.: cor cinza).',
                 ),
                 _RuleItem(
                   icon: TrIcons.tune,
                   title: 'Feedback Imediato',
                   description:
-                      'Apos clique, mude para loading IMEDIATAMENTE para evitar double-tap.',
+                      'Após o clique, mude para loading IMEDIATAMENTE para evitar clique duplo.',
                 ),
               ],
             ),
           ),
           ComponentSection(
-            title: 'Uso em Codigo',
+            title: 'Uso em Código',
             description: 'Exemplos de estados.',
             child: Container(
               padding: EdgeInsets.all(ds.spacing.md),

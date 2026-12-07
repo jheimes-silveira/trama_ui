@@ -41,10 +41,10 @@ class _CardVariationsPageState extends State<CardVariationsPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Basic Card'),
+        _buildSectionTitle(ds, 'Card Básico'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'A simple card with default padding and styling.',
+          'Um card simples com espaçamento interno e estilização padrão.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -52,10 +52,10 @@ class _CardVariationsPageState extends State<CardVariationsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Card Title', style: ds.typography.titleMedium),
+              Text('Título do Card', style: ds.typography.titleMedium),
               SizedBox(height: ds.spacing.xs),
               Text(
-                'This is a basic card component with default styling. It includes a subtle border and shadow for visual separation.',
+                'Este é um componente de card básico com estilização padrão. Ele inclui borda e sombra sutis para separação visual.',
                 style: ds.typography.bodyMedium.copyWith(
                   color: ds.colors.onSurfaceVariant,
                 ),
@@ -69,8 +69,8 @@ TrCard(
   child: Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text('Card Title'),
-      Text('Card content description...'),
+      Text('Título do Card'),
+      Text('Descrição do conteúdo do card...'),
     ],
   ),
 )
@@ -83,10 +83,10 @@ TrCard(
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Interactive Card'),
+        _buildSectionTitle(ds, 'Card Interativo'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Cards can respond to user taps using the onTap callback. The entire card surface is tappable.',
+          'Cards podem responder a toques do usuário por meio do callback onTap. Toda a superfície do card é clicável.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -95,7 +95,9 @@ TrCard(
             setState(() => _tappedCount++);
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Card tapped! (\$_tappedCount times)'),
+                content: Text(
+                  'Card tocado! ($_tappedCount ${_tappedCount == 1 ? 'vez' : 'vezes'})',
+                ),
                 behavior: SnackBarBehavior.floating,
                 shape: RoundedRectangleBorder(borderRadius: ds.borderRadius.sm),
               ),
@@ -121,10 +123,10 @@ TrCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Interactive Card', style: ds.typography.titleMedium),
+                    Text('Card Interativo', style: ds.typography.titleMedium),
                     SizedBox(height: ds.spacing.xxs),
                     Text(
-                      'Tap anywhere on this card',
+                      'Toque em qualquer lugar deste card',
                       style: ds.typography.bodySmall.copyWith(
                         color: ds.colors.onSurfaceVariant,
                       ),
@@ -144,7 +146,7 @@ TrCard(
         _buildCodeSnippet(ds, '''
 TrCard(
   onTap: () {
-    // Handle tap
+    // Trata o toque
   },
   child: Row(
     children: [
@@ -152,8 +154,8 @@ TrCard(
       Expanded(
         child: Column(
           children: [
-            Text('Interactive Card'),
-            Text('Tap anywhere'),
+            Text('Card Interativo'),
+            Text('Toque em qualquer lugar'),
           ],
         ),
       ),
@@ -170,10 +172,10 @@ TrCard(
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Document Card'),
+        _buildSectionTitle(ds, 'Card de Documento'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Use this pattern for displaying document information with status indicators.',
+          'Use este padrão para exibir informações de documentos com indicadores de status.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -186,7 +188,7 @@ TrCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Document Card', style: ds.typography.titleMedium),
+                    Text('Card de Documento', style: ds.typography.titleMedium),
                     SizedBox(height: ds.spacing.xxs),
                     Text(
                       'lucrativa_2024.pdf',
@@ -207,7 +209,7 @@ TrCard(
                   borderRadius: ds.borderRadius.xs,
                 ),
                 child: Text(
-                  'Approved',
+                  'Aprovado',
                   style: ds.typography.labelSmall.copyWith(
                     color: ds.colors.onSuccessContainer,
                   ),
@@ -226,8 +228,8 @@ TrCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Document Card'),
-            Text('filename.pdf'),
+            Text('Card de Documento'),
+            Text('documento.pdf'),
           ],
         ),
       ),
@@ -237,7 +239,7 @@ TrCard(
           color: ds.colors.successContainer,
           borderRadius: ds.borderRadius.xs,
         ),
-        child: Text('Approved'),
+        child: Text('Aprovado'),
       ),
     ],
   ),
@@ -251,10 +253,10 @@ TrCard(
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Event Card'),
+        _buildSectionTitle(ds, 'Card de Evento'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Use this pattern for displaying event or appointment information.',
+          'Use este padrão para exibir informações de eventos ou compromissos.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -266,12 +268,12 @@ TrCard(
                 children: [
                   TrIcon(TrIcons.calendar, size: 20, color: ds.colors.primary),
                   SizedBox(width: ds.spacing.sm),
-                  Text('Event Details', style: ds.typography.titleSmall),
+                  Text('Detalhes do Evento', style: ds.typography.titleSmall),
                 ],
               ),
               SizedBox(height: ds.spacing.sm),
               Text(
-                'Planning meeting for next quarter. Participants: accounting team.',
+                'Reunião de planejamento para o próximo trimestre. Participantes: equipe de contabilidade.',
                 style: ds.typography.bodyMedium.copyWith(
                   color: ds.colors.onSurfaceVariant,
                 ),
@@ -299,7 +301,7 @@ TrCard(
                   ),
                   SizedBox(width: ds.spacing.xxs),
                   Text(
-                    'Meeting Room A',
+                    'Sala de Reuniões A',
                     style: ds.typography.bodySmall.copyWith(
                       color: ds.colors.onSurfaceVariant,
                     ),
@@ -319,11 +321,11 @@ TrCard(
         children: [
           TrIcon(TrIcons.calendar),
           SizedBox(width: 8),
-          Text('Event Details'),
+          Text('Detalhes do Evento'),
         ],
       ),
       SizedBox(height: 8),
-      Text('Event description...'),
+      Text('Descrição do evento...'),
       SizedBox(height: 16),
       Row(
         children: [
@@ -331,7 +333,7 @@ TrCard(
           Text('14:00 - 15:30'),
           SizedBox(width: 16),
           TrIcon(TrIcons.locationOn),
-          Text('Meeting Room A'),
+          Text('Sala de Reuniões A'),
         ],
       ),
     ],
@@ -346,10 +348,10 @@ TrCard(
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Statistics Card'),
+        _buildSectionTitle(ds, 'Card de Estatísticas'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Use this pattern for displaying key metrics and statistics.',
+          'Use este padrão para exibir métricas e estatísticas principais.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -369,7 +371,7 @@ TrCard(
                     ),
                     child: Center(
                       child: Text(
-                        '\$',
+                        'R\$',
                         style: ds.typography.titleSmall.copyWith(
                           color: ds.colors.onSecondaryContainer,
                           fontWeight: FontWeight.bold,
@@ -383,11 +385,11 @@ TrCard(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Monthly Revenue',
+                          'Receita Mensal',
                           style: ds.typography.bodyMedium,
                         ),
                         Text(
-                          'May 2024',
+                          'Maio de 2024',
                           style: ds.typography.bodySmall.copyWith(
                             color: ds.colors.onSurfaceVariant,
                           ),
@@ -399,7 +401,7 @@ TrCard(
               ),
               SizedBox(height: ds.spacing.md),
               Text(
-                '\$125,450.00',
+                'R\$ 125.450,00',
                 style: ds.typography.headlineMedium.copyWith(
                   fontWeight: FontWeight.bold,
                   color: ds.colors.primary,
@@ -411,7 +413,7 @@ TrCard(
                   TrIcon(TrIcons.chartBar, size: 16, color: ds.colors.success),
                   SizedBox(width: ds.spacing.xxs),
                   Text(
-                    '+12.5% from previous month',
+                    '+12,5% em relação ao mês anterior',
                     style: ds.typography.bodySmall.copyWith(
                       color: ds.colors.success,
                     ),
@@ -437,26 +439,26 @@ TrCard(
               color: ds.colors.secondaryContainer,
               borderRadius: ds.borderRadius.full,
             ),
-            child: Center(child: Text('\$')),
+            child: Center(child: Text('R\$')),
           ),
           SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Monthly Revenue'),
-                Text('May 2024'),
+                Text('Receita Mensal'),
+                Text('Maio de 2024'),
               ],
             ),
           ),
         ],
       ),
       SizedBox(height: 16),
-      Text('\$125,450.00', style: headlineMedium),
+      Text('R\$ 125.450,00', style: headlineMedium),
       Row(
         children: [
           Icon(Icons.bar_chart),
-          Text('+12.5% from previous month'),
+          Text('+12,5% em relação ao mês anterior'),
         ],
       ),
     ],
@@ -471,36 +473,36 @@ TrCard(
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Custom Padding'),
+        _buildSectionTitle(ds, 'Padding Personalizado'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'You can customize the padding of the card content.',
+          'Você pode personalizar o espaçamento interno (padding) do conteúdo do card.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
         TrCard(
           padding: EdgeInsets.all(ds.spacing.lg),
           child: Text(
-            'Card with custom padding (ds.spacing.lg on all sides). '
-            'The padding controls the space between the card border and its content.',
+            'Card com padding personalizado (ds.spacing.lg em todos os lados). '
+            'O padding controla o espaço entre a borda do card e seu conteúdo.',
             style: ds.typography.bodyMedium,
           ),
         ),
         SizedBox(height: ds.spacing.md),
         _buildCodeSnippet(ds, '''
-// All sides
+// Todos os lados
 TrCard(
   padding: EdgeInsets.all(ds.spacing.lg),
-  child: Text('Content'),
+  child: Text('Conteúdo'),
 )
 
-// Horizontal only
+// Apenas horizontal
 TrCard(
   padding: EdgeInsets.symmetric(horizontal: ds.spacing.lg),
-  child: Text('Content'),
+  child: Text('Conteúdo'),
 )
 
-// Specific sides
+// Lados específicos
 TrCard(
   padding: EdgeInsets.only(
     left: ds.spacing.lg,
@@ -508,7 +510,7 @@ TrCard(
     top: ds.spacing.sm,
     bottom: ds.spacing.sm,
   ),
-  child: Text('Content'),
+  child: Text('Conteúdo'),
 )
 '''),
       ],

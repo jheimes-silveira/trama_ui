@@ -35,15 +35,15 @@ class GridViewAccessibilityPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Accessibility',
+          'Acessibilidade',
           style: ds.typography.headlineMedium.copyWith(
             fontWeight: FontWeight.bold,
           ),
         ),
         SizedBox(height: ds.spacing.sm),
         Text(
-          'TrGridView is built with accessibility in mind, but certain considerations '
-          'should be taken when implementing grid-based layouts.',
+          'O TrGridView foi construído com foco em acessibilidade, mas algumas considerações '
+          'devem ser observadas ao implementar layouts em grade.',
           style: ds.typography.bodyLarge.copyWith(
             color: ds.colors.onSurfaceVariant,
           ),
@@ -54,9 +54,9 @@ class GridViewAccessibilityPage extends StatelessWidget {
 
   Widget _buildSemanticStructure(TrTheme ds) {
     return ComponentSection(
-      title: 'Semantic Structure',
+      title: 'Estrutura Semântica',
       description:
-          'Grid items should have proper semantic meaning for assistive technologies.',
+          'Os itens da grade devem ter significado semântico adequado para tecnologias assistivas.',
       child: TrLayoutGrid(
         minColumnWidth: 300,
         children: [
@@ -69,7 +69,7 @@ class GridViewAccessibilityPage extends StatelessWidget {
                     TrIcon(TrIcons.checkCircle, color: ds.colors.success),
                     SizedBox(width: ds.spacing.sm),
                     Text(
-                      'Semantically Meaningful Content',
+                      'Conteúdo Semanticamente Significativo',
                       style: ds.typography.titleSmall.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -78,8 +78,8 @@ class GridViewAccessibilityPage extends StatelessWidget {
                 ),
                 SizedBox(height: ds.spacing.sm),
                 Text(
-                  'Grid items should contain meaningful content that can be '
-                  'understood by screen readers, not just decorative visuals.',
+                  'Os itens da grade devem conter informações significativas que possam ser '
+                  'compreendidas por leitores de tela, não apenas elementos decorativos.',
                   style: ds.typography.bodySmall.copyWith(
                     color: ds.colors.onSurfaceVariant,
                   ),
@@ -96,7 +96,7 @@ class GridViewAccessibilityPage extends StatelessWidget {
                     TrIcon(TrIcons.checkCircle, color: ds.colors.success),
                     SizedBox(width: ds.spacing.sm),
                     Text(
-                      'Descriptive Labels',
+                      'Rótulos Descritivos',
                       style: ds.typography.titleSmall.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -105,8 +105,8 @@ class GridViewAccessibilityPage extends StatelessWidget {
                 ),
                 SizedBox(height: ds.spacing.sm),
                 Text(
-                  'Use semanticTextFraction or accessibilityLabel on interactive '
-                  'elements to provide clear descriptions.',
+                  'Use semanticTextFraction ou accessibilityLabel em elementos interativos '
+                  'para fornecer descrições claras.',
                   style: ds.typography.bodySmall.copyWith(
                     color: ds.colors.onSurfaceVariant,
                   ),
@@ -121,29 +121,29 @@ class GridViewAccessibilityPage extends StatelessWidget {
 
   Widget _buildKeyboardNavigation(TrTheme ds) {
     return ComponentSection(
-      title: 'Keyboard Navigation',
+      title: 'Navegação por Teclado',
       description:
-          'Ensure grid content is navigable via keyboard for power users.',
+          'Garanta que o conteúdo da grade possa ser navegado pelo teclado.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           UsageRule(
-            rule: 'Tab Navigation',
+            rule: 'Navegação com Tab',
             description:
-                'Each interactive element in the grid should be reachable via Tab key.',
+                'Cada elemento interativo na grade deve ser alcançável pela tecla Tab.',
           ),
           SizedBox(height: ds.spacing.sm),
           UsageRule(
-            rule: 'Arrow Keys',
+            rule: 'Teclas de Seta',
             description:
-                'Consider implementing arrow key navigation within the grid for dense content.',
+                'Considere implementar navegação pelas teclas de seta dentro da grade em conteúdos densos.',
           ),
           SizedBox(height: ds.spacing.sm),
           UsageRule(
-            rule: 'Focus Indicators',
+            rule: 'Indicadores de Foco',
             description:
-                'Ensure visible focus indicators on interactive elements. Use '
-                'Focus or TrFocusable for custom widgets.',
+                'Garanta indicadores de foco visíveis nos elementos interativos. Use '
+                'Focus ou TrFocusable para widgets personalizados.',
           ),
         ],
       ),
@@ -152,9 +152,9 @@ class GridViewAccessibilityPage extends StatelessWidget {
 
   Widget _buildScreenReader(TrTheme ds) {
     return ComponentSection(
-      title: 'Screen Reader Support',
+      title: 'Suporte a Leitores de Tela',
       description:
-          'Recommendations for making grid content accessible to screen reader users.',
+          'Recomendações para tornar o conteúdo da grade acessível a usuários de leitores de tela.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -163,7 +163,7 @@ class GridViewAccessibilityPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Grid Layout Announcements',
+                  'Anúncios de Layout da Grade',
                   style: ds.typography.titleSmall.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -171,15 +171,15 @@ class GridViewAccessibilityPage extends StatelessWidget {
                 SizedBox(height: ds.spacing.sm),
                 _buildBulletPoint(
                   ds,
-                  'Screen readers may announce grid position as "row X, column Y"',
+                  'Leitores de tela podem anunciar a posição na grade como "linha X, coluna Y"',
                 ),
                 _buildBulletPoint(
                   ds,
-                  'Ensure the grid has a proper label or title for context',
+                  'Garanta que a grade tenha um rótulo ou título adequado para fornecer contexto',
                 ),
                 _buildBulletPoint(
                   ds,
-                  'Consider wrapping the grid in a Semantics widget for custom announcements',
+                  'Considere envolver a grade com um widget Semantics para anúncios personalizados',
                 ),
               ],
             ),
@@ -190,7 +190,7 @@ class GridViewAccessibilityPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Item Content',
+                  'Conteúdo dos Itens',
                   style: ds.typography.titleSmall.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -198,15 +198,15 @@ class GridViewAccessibilityPage extends StatelessWidget {
                 SizedBox(height: ds.spacing.sm),
                 _buildBulletPoint(
                   ds,
-                  'Each item should have unique, descriptive text content',
+                  'Cada item deve ter um conteúdo textual único e descritivo',
                 ),
                 _buildBulletPoint(
                   ds,
-                  'Avoid placeholder text like "Item 1" as the only content',
+                  'Evite textos genéricos como "Item 1" como único conteúdo',
                 ),
                 _buildBulletPoint(
                   ds,
-                  'Images should have alt text or be marked as decorative',
+                  'Imagens devem possuir texto alternativo ou ser marcadas como decorativas',
                 ),
               ],
             ),
@@ -218,9 +218,9 @@ class GridViewAccessibilityPage extends StatelessWidget {
 
   Widget _buildMotionConsiderations(TrTheme ds) {
     return ComponentSection(
-      title: 'Motion Considerations',
+      title: 'Considerações sobre Movimento',
       description:
-          'The staggered reveal animation should respect user preferences.',
+          'A animação escalonada de revelação deve respeitar as preferências do usuário.',
       child: TrLayoutGrid(
         minColumnWidth: 300,
         children: [
@@ -233,7 +233,7 @@ class GridViewAccessibilityPage extends StatelessWidget {
                     TrIcon(TrIcons.checkCircle, color: ds.colors.success),
                     SizedBox(width: ds.spacing.sm),
                     Text(
-                      'Reduced Motion Support',
+                      'Suporte a Movimento Reduzido',
                       style: ds.typography.titleSmall.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -242,9 +242,9 @@ class GridViewAccessibilityPage extends StatelessWidget {
                 ),
                 SizedBox(height: ds.spacing.sm),
                 Text(
-                  'The animation is brief and subtle. For stricter compliance, '
-                  'consider checking MediaQuery.disableAnimations and showing items '
-                  'immediately when reduced motion is preferred.',
+                  'A animação é breve e sutil. Para maior conformidade, '
+                  'considere verificar MediaQuery.disableAnimations e exibir os itens '
+                  'imediatamente quando o usuário preferir movimento reduzido.',
                   style: ds.typography.bodySmall.copyWith(
                     color: ds.colors.onSurfaceVariant,
                   ),
@@ -261,7 +261,7 @@ class GridViewAccessibilityPage extends StatelessWidget {
                     TrIcon(TrIcons.accessibility, color: ds.colors.primary),
                     SizedBox(width: ds.spacing.sm),
                     Text(
-                      'Animation Duration',
+                      'Duração da Animação',
                       style: ds.typography.titleSmall.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -270,9 +270,9 @@ class GridViewAccessibilityPage extends StatelessWidget {
                 ),
                 SizedBox(height: ds.spacing.sm),
                 Text(
-                  'The staggered animation duration scales with item count '
-                  '(280ms + 40ms per item, max ~1.5s for 32 items). This is '
-                  'intentionally quick to minimize disruption.',
+                  'A duração da animação escalonada cresce conforme a quantidade de itens '
+                  '(280 ms + 40 ms por item, com máximo de ~1,5 s para 32 itens). Ela é '
+                  'intencionalmente rápida para minimizar distrações.',
                   style: ds.typography.bodySmall.copyWith(
                     color: ds.colors.onSurfaceVariant,
                   ),

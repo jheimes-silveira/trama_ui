@@ -33,15 +33,15 @@ class GridViewVariationsPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Variations',
+          'Variações',
           style: ds.typography.headlineMedium.copyWith(
             fontWeight: FontWeight.bold,
           ),
         ),
         SizedBox(height: ds.spacing.sm),
         Text(
-          'TrGridView offers various configuration options to create different grid layouts '
-          'and visual effects suitable for different use cases.',
+          'TrGridView oferece diversas opções de configuração para criar diferentes layouts de grade '
+          'e efeitos visuais adequados a cada caso de uso.',
           style: ds.typography.bodyLarge.copyWith(
             color: ds.colors.onSurfaceVariant,
           ),
@@ -54,10 +54,10 @@ class GridViewVariationsPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Column Configurations'),
+        _buildSectionTitle(ds, 'Configurações de Colunas'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Adjust the number of columns using crossAxisCount parameter.',
+          'Ajuste o número de colunas usando o parâmetro crossAxisCount.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.lg),
@@ -65,8 +65,8 @@ class GridViewVariationsPage extends StatelessWidget {
         // 2 Columns
         _buildVariationExample(
           ds,
-          'crossAxisCount: 2 (Default)',
-          'Two columns is ideal for mobile-sized content cards.',
+          'crossAxisCount: 2 (Padrão)',
+          'Duas colunas são ideais para cards de conteúdo em telas móveis.',
           TrGridView(
             itemCount: 4,
             crossAxisCount: 2,
@@ -82,7 +82,7 @@ class GridViewVariationsPage extends StatelessWidget {
         _buildVariationExample(
           ds,
           'crossAxisCount: 3',
-          'Three columns work well for compact items or thumbnails.',
+          'Três colunas funcionam bem para itens compactos ou miniaturas.',
           TrGridView(
             itemCount: 6,
             crossAxisCount: 3,
@@ -98,7 +98,7 @@ class GridViewVariationsPage extends StatelessWidget {
         _buildVariationExample(
           ds,
           'crossAxisCount: 4',
-          'Four columns are suitable for small widgets or icons.',
+          'Quatro colunas são adequadas para widgets pequenos ou ícones.',
           TrGridView(
             itemCount: 8,
             crossAxisCount: 4,
@@ -115,10 +115,10 @@ class GridViewVariationsPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Spacing Variations'),
+        _buildSectionTitle(ds, 'Variações de Espaçamento'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Control the spacing between grid items with crossAxisSpacing and mainAxisSpacing.',
+          'Controle o espaçamento entre os itens da grade com crossAxisSpacing e mainAxisSpacing.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.lg),
@@ -126,8 +126,8 @@ class GridViewVariationsPage extends StatelessWidget {
         // No spacing
         _buildVariationExample(
           ds,
-          'No Spacing',
-          'Items are tightly packed with no gaps.',
+          'Sem Espaçamento',
+          'Os itens ficam agrupados sem espaços entre si.',
           TrGridView(
             itemCount: 4,
             crossAxisCount: 2,
@@ -140,8 +140,8 @@ class GridViewVariationsPage extends StatelessWidget {
         // Small spacing
         _buildVariationExample(
           ds,
-          'Small Spacing (ds.spacing.sm)',
-          'Minimal gaps for a clean, compact layout.',
+          'Espaçamento Pequeno (ds.spacing.sm)',
+          'Intervalos mínimos para um layout limpo e compacto.',
           TrGridView(
             itemCount: 4,
             crossAxisCount: 2,
@@ -156,8 +156,8 @@ class GridViewVariationsPage extends StatelessWidget {
         // Large spacing
         _buildVariationExample(
           ds,
-          'Large Spacing (ds.spacing.lg)',
-          'Generous gaps for a spacious, breathable layout.',
+          'Espaçamento Grande (ds.spacing.lg)',
+          'Intervalos generosos para um layout amplo e arejado.',
           TrGridView(
             itemCount: 4,
             crossAxisCount: 2,
@@ -176,10 +176,10 @@ class GridViewVariationsPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Content Variations'),
+        _buildSectionTitle(ds, 'Variações de Conteúdo'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'TrGridView can display various types of content including images, icons, and text.',
+          'TrGridView pode exibir diversos tipos de conteúdo, incluindo imagens, ícones e textos.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.lg),
@@ -187,8 +187,8 @@ class GridViewVariationsPage extends StatelessWidget {
         // Product Cards
         _buildVariationExample(
           ds,
-          'Product Cards',
-          'Real-world example with product cards containing image, title, price, and action.',
+          'Cards de Produto',
+          'Exemplo prático com cards de produto contendo imagem, título, preço e ação.',
           TrGridView(
             itemCount: 2,
             crossAxisCount: 2,
@@ -203,8 +203,8 @@ class GridViewVariationsPage extends StatelessWidget {
         // Icon Grid
         _buildVariationExample(
           ds,
-          'Icon Grid',
-          'Perfect for feature grids or tool selector interfaces.',
+          'Grade de Ícones',
+          'Ideal para grades de recursos ou interfaces de seleção de ferramentas.',
           TrGridView(
             itemCount: 6,
             crossAxisCount: 3,
@@ -221,10 +221,10 @@ class GridViewVariationsPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Scroll Behavior'),
+        _buildSectionTitle(ds, 'Comportamento de Rolagem'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Control how the grid handles scrolling with the physics parameter.',
+          'Controle como a grade lida com a rolagem por meio do parâmetro physics.',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.lg),
@@ -250,8 +250,8 @@ class GridViewVariationsPage extends StatelessWidget {
                   ),
                   SizedBox(height: ds.spacing.sm),
                   Text(
-                    'Default behavior. The grid does not scroll independently and relies on '
-                    'parent scroll container. Use this when embedding in a scrollable parent.',
+                    'Comportamento padrão. A grade não rola de forma independente e depende do '
+                    'contêiner rolável pai. Use quando o componente estiver inserido em um pai rolável.',
                     style: ds.typography.bodySmall.copyWith(
                       color: ds.colors.onSurfaceVariant,
                     ),
@@ -281,8 +281,8 @@ class GridViewVariationsPage extends StatelessWidget {
                   ),
                   SizedBox(height: ds.spacing.sm),
                   Text(
-                    'Enables independent scrolling. Use when the grid needs its own scroll behavior '
-                    'outside of a scrollable parent.',
+                    'Habilita a rolagem independente. Use quando a grade precisar de rolagem própria '
+                    'fora de um contêiner pai rolável.',
                     style: ds.typography.bodySmall.copyWith(
                       color: ds.colors.onSurfaceVariant,
                     ),
@@ -472,12 +472,12 @@ class _FeatureTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
     final features = [
-      (TrIcons.uploadSimple, 'Cloud Sync'),
-      (TrIcons.buildings, 'Security'),
-      (TrIcons.chartBar, 'Analytics'),
-      (TrIcons.users, 'Team'),
-      (TrIcons.gear, 'Settings'),
-      (TrIcons.chat, 'Support'),
+      (TrIcons.uploadSimple, 'Nuvem'),
+      (TrIcons.buildings, 'Segurança'),
+      (TrIcons.chartBar, 'Análises'),
+      (TrIcons.users, 'Equipe'),
+      (TrIcons.gear, 'Configurações'),
+      (TrIcons.chat, 'Suporte'),
     ];
     final (icon, label) = features[index % features.length];
 

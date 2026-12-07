@@ -23,7 +23,7 @@ class _ItemGroupOverviewPageState extends State<ItemGroupOverviewPage> {
     return DocumentationPage(
       title: 'TrItemGroup',
       description:
-          'Container agrupador de itens com borda unificada e inserÃ§Ã£o automÃ¡tica de exatamente N-1 divisores entre N filhos (e 0 quando vazio).',
+          'Container agrupador de itens com borda unificada e inserção automática de exatamente N-1 divisores entre N filhos (e 0 quando vazio).',
       componentPath: 'lib/src/components/item_group/tr_item_group.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,7 +31,7 @@ class _ItemGroupOverviewPageState extends State<ItemGroupOverviewPage> {
           ComponentSection(
             title: 'Playground Interativo',
             description:
-                'Toque nos itens agrupados ou alterne a exibiÃ§Ã£o automÃ¡tica de divisores.',
+                'Toque nos itens agrupados ou alterne a exibição automática de divisores.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,8 +45,8 @@ class _ItemGroupOverviewPageState extends State<ItemGroupOverviewPage> {
                   SizedBox(height: ds.spacing.sm),
                   TrItemGroup(
                     showDividers: _showDividers,
-                    label: const Text('PreferÃªncias da conta'),
-                    description: Text('Ãšltima aÃ§Ã£o: $_lastTapped'),
+                    label: const Text('Preferências da conta'),
+                    description: Text('Última ação: $_lastTapped'),
                     children: <Widget>[
                       TrItem(
                         prefix: TrIcon(TrIcons.user),
@@ -56,17 +56,17 @@ class _ItemGroupOverviewPageState extends State<ItemGroupOverviewPage> {
                       ),
                       TrItem(
                         prefix: TrIcon(TrIcons.notifications),
-                        title: const Text('NotificaÃ§Ãµes'),
+                        title: const Text('Notificações'),
                         suffix: TrIcon(TrIcons.chevronRight),
                         onPress: () =>
-                            setState(() => _lastTapped = 'NotificaÃ§Ãµes'),
+                            setState(() => _lastTapped = 'Notificações'),
                       ),
                       TrItem(
                         prefix: TrIcon(TrIcons.key),
-                        title: const Text('SeguranÃ§a'),
+                        title: const Text('Segurança'),
                         suffix: TrIcon(TrIcons.chevronRight),
                         onPress: () =>
-                            setState(() => _lastTapped = 'SeguranÃ§a'),
+                            setState(() => _lastTapped = 'Segurança'),
                       ),
                     ],
                   ),

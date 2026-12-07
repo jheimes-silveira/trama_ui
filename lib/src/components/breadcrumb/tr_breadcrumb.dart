@@ -152,7 +152,7 @@ class _TrBreadcrumbItemWidget extends StatelessWidget {
         builder: (context, controller, child) {
           return Semantics(
             button: true,
-            label: item.semanticsLabel ?? 'More breadcrumbs',
+            label: item.semanticsLabel ?? 'Mais itens de navegação',
             child: TrTappable(
               onPress: controller.toggle,
               child: Padding(

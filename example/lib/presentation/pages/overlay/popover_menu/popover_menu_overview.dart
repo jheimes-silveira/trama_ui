@@ -14,7 +14,7 @@ class PopoverMenuOverviewPage extends StatefulWidget {
 }
 
 class _PopoverMenuOverviewPageState extends State<PopoverMenuOverviewPage> {
-  String _lastAction = 'Nenhuma aÃ§Ã£o selecionada';
+  String _lastAction = 'Nenhuma ação selecionada';
 
   @override
   Widget build(BuildContext context) {
@@ -23,11 +23,11 @@ class _PopoverMenuOverviewPageState extends State<PopoverMenuOverviewPage> {
     return DocumentationPage(
       title: 'TrPopoverMenu',
       description:
-          'Menu suspenso ancorado que compÃµe TrPopover com TrItemGroup e TrItem, fechando automaticamente ao selecionar um item, clicar fora ou pressionar Escape.',
+          'Menu suspenso ancorado que compõe TrPopover com TrItemGroup e TrItem, fechando automaticamente ao selecionar um item, clicar fora ou pressionar Escape.',
       componentPath: 'lib/src/components/popover_menu/tr_popover_menu.dart',
       child: ComponentSection(
         title: 'Playground Interativo',
-        description: 'Abra o menu e selecione uma aÃ§Ã£o para ver o feedback.',
+        description: 'Abra o menu e selecione uma ação para ver o feedback.',
         child: TrCard(
           child: Wrap(
             spacing: ds.spacing.md,
@@ -59,7 +59,7 @@ class _PopoverMenuOverviewPageState extends State<PopoverMenuOverviewPage> {
                 ),
               ),
               Text(
-                'Ãšltima aÃ§Ã£o: $_lastAction',
+                'Última ação: $_lastAction',
                 style: ds.typography.bodySmall.copyWith(
                   color: ds.colors.onSurfaceVariant,
                 ),

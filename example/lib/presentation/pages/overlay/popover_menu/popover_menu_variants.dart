@@ -14,11 +14,11 @@ class PopoverMenuVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Variantes de TrPopoverMenu',
-      description: 'Menu com mÃºltiplos grupos e menu persistente (closeOnSelect: false).',
+      description: 'Menu com múltiplos grupos e menu persistente (closeOnSelect: false).',
       componentPath: 'lib/src/components/popover_menu/tr_popover_menu_style.dart',
       child: ComponentSection(
-        title: 'MÃºltiplos Grupos',
-        description: 'Agrupamento semÃ¢ntico de aÃ§Ãµes com TrItemGroup.',
+        title: 'Múltiplos Grupos',
+        description: 'Agrupamento semântico de ações com TrItemGroup.',
         child: TrCard(
           child: Wrap(
             spacing: ds.spacing.md,
@@ -28,7 +28,7 @@ class PopoverMenuVariantsPage extends StatelessWidget {
                   TrItemGroup(
                     children: <Widget>[
                       TrItem(title: const Text('Perfil'), onPress: () {}),
-                      TrItem(title: const Text('PreferÃªncias'), onPress: () {}),
+                      TrItem(title: const Text('Preferências'), onPress: () {}),
                     ],
                   ),
                   TrItemGroup(

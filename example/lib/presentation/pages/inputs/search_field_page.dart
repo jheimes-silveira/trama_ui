@@ -12,12 +12,12 @@ class SearchFieldPage extends StatelessWidget {
     return DocumentationPage(
       title: 'TrSearchField',
       description:
-          'Campo de busca com icone e suporte a limpa. Use para buscas em listas e filtros.',
+          'Campo de busca com ícone e botão de limpar. Use para buscas em listas e filtros.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ComponentSection(
-            title: 'Uso Basico',
+            title: 'Uso Básico',
             description: 'Campo de busca simples.',
             child: TrSearchField(
               hintText: 'Buscar por nome...',
@@ -26,11 +26,11 @@ class SearchFieldPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Com Callback',
-            description: 'Busca com callback de mudanca.',
+            description: 'Busca com callback de mudança.',
             child: TrSearchField(
               hintText: 'Buscar documentos...',
               onChanged: (value) {
-                // Implementar debounce na pratica
+                // Implementar debounce na prática
               },
             ),
           ),
@@ -115,7 +115,7 @@ class SearchFieldPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Regras de Uso',
-            description: 'Boas praticas para campos de busca.',
+            description: 'Boas práticas para campos de busca.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -125,14 +125,14 @@ class SearchFieldPage extends StatelessWidget {
                       'Implemente debounce (300-500ms) para evitar chamadas excessivas.',
                 ),
                 _UsageRule(
-                  rule: 'Empty State',
+                  rule: 'Estado Vazio',
                   description:
-                      'Mostre TrEmptyState quando busca nao retornar resultados.',
+                      'Mostre TrEmptyState quando a busca não retornar resultados.',
                 ),
                 _UsageRule(
-                  rule: 'Keyboard',
+                  rule: 'Teclado',
                   description:
-                      'Use TextInputAction.search para acionar busca com Enter.',
+                      'Use TextInputAction.search para acionar a busca com Enter.',
                 ),
                 _UsageRule(
                   rule: 'Autofocus',
@@ -142,7 +142,7 @@ class SearchFieldPage extends StatelessWidget {
             ),
           ),
           ComponentSection(
-            title: 'Uso em Codigo',
+            title: 'Uso em Código',
             description: 'Exemplos de uso do TrSearchField.',
             child: Container(
               padding: EdgeInsets.all(ds.spacing.md),
@@ -151,7 +151,7 @@ class SearchFieldPage extends StatelessWidget {
                 borderRadius: ds.borderRadius.sm,
               ),
               child: const SelectableText(
-                '// Basico\n'
+                '// Básico\n'
                 'TrSearchField(\n'
                 '  hintText: "Buscar cliente...",\n'
                 '  onChanged: (value) {\n'

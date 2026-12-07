@@ -230,7 +230,7 @@ class InputAcessibilidadePage extends StatelessWidget {
               _buildKeyboardItem(
                 ds,
                 'Enter',
-                'Ativa ações asociadas ao campo (submit de form).',
+                'Ativa ações associadas ao campo (envio do formulário).',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildKeyboardItem(

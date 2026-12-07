@@ -14,30 +14,30 @@ class ToastVariantsPage extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return DocumentationPage(
-      title: 'TrToast â€” Variantes',
+      title: 'TrToast — Variantes',
       description:
-          'Todas as variantes semÃ¢nticas de TrToast derivadas de TrToastStyle.inherit(TrTheme).',
+          'Todas as variantes semânticas de TrToast derivadas de TrToastStyle.inherit(TrTheme).',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
-            title: 'Variantes SemÃ¢nticas',
+            title: 'Variantes Semânticas',
             description: 'Default, success, warning e destructive em claro e escuro.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 const TrToast(
-                  title: Text('SincronizaÃ§Ã£o concluÃ­da'),
-                  description: Text('Os dados locais estÃ£o atualizados.'),
+                  title: Text('Sincronização concluída'),
+                  description: Text('Os dados locais estão atualizados.'),
                 ),
                 SizedBox(height: ds.spacing.md),
                 const TrToast.success(
                   title: Text('Salvo com sucesso'),
-                  description: Text('As alteraÃ§Ãµes foram publicadas.'),
+                  description: Text('As alterações foram publicadas.'),
                 ),
                 SizedBox(height: ds.spacing.md),
                 const TrToast.warning(
-                  title: Text('ConexÃ£o instÃ¡vel'),
+                  title: Text('Conexão instável'),
                   description: Text('Tentando reconectar em segundo plano.'),
                 ),
                 SizedBox(height: ds.spacing.md),
@@ -51,13 +51,13 @@ class ToastVariantsPage extends StatelessWidget {
             ),
           ),
           const ComponentSection(
-            title: 'CatÃ¡logo de Variantes',
+            title: 'Catálogo de Variantes',
             description: 'Valores de TrToastVariant.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
                   name: 'default_',
-                  description: 'SuperfÃ­cie neutra com Ã­cone primary.',
+                  description: 'Superfície neutra com ícone primary.',
                 ),
                 VariantItem(
                   name: 'success',
@@ -69,7 +69,7 @@ class ToastVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'destructive',
-                  description: 'Container errorContainer para falhas crÃ­ticas.',
+                  description: 'Container errorContainer para falhas críticas.',
                 ),
               ],
             ),

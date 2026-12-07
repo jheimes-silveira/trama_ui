@@ -11,14 +11,14 @@ class ButtonSizesPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrButton - Tamanhos',
-      description: 'Diferentes alturas de botao usando o parametro height.',
+      description: 'Diferentes alturas de botão usando o parâmetro height.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ComponentSection(
-            title: 'Alturas Disponiveis',
+            title: 'Alturas Disponíveis',
             description:
-                'Use o parametro height para controlar a altura do botao. Padrao: 48px.',
+                'Use o parâmetro height para controlar a altura do botão. Padrão: 48px.',
             child: Column(
               children: [
                 Row(
@@ -26,7 +26,7 @@ class ButtonSizesPage extends StatelessWidget {
                   children: [
                     TrButton(label: '36px', height: 36, onPressed: () {}),
                     SizedBox(width: ds.spacing.lg),
-                    TrButton(label: '48px (padrao)', onPressed: () {}),
+                    TrButton(label: '48px (padrão)', onPressed: () {}),
                     SizedBox(width: ds.spacing.lg),
                     TrButton(label: '56px', height: 56, onPressed: () {}),
                   ],
@@ -36,7 +36,7 @@ class ButtonSizesPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Todas as Variantes com Height Customizado',
-            description: 'Height funciona com todas as variantes de botao.',
+            description: 'Height funciona com todas as variantes de botão.',
             child: Column(
               children: [
                 _HeightVariantRow(
@@ -48,7 +48,7 @@ class ButtonSizesPage extends StatelessWidget {
                 _HeightVariantRow(
                   ds: ds,
                   height: 48,
-                  description: 'Height: 48px (padrao)',
+                  description: 'Height: 48px (padrão)',
                 ),
                 SizedBox(height: ds.spacing.md),
                 _HeightVariantRow(
@@ -62,7 +62,7 @@ class ButtonSizesPage extends StatelessWidget {
           ComponentSection(
             title: 'Full Width',
             description:
-                'Use SizedBox com width: double.infinity para botao full width.',
+                'Use SizedBox com width: double.infinity para botão em largura total.',
             child: Column(
               children: [
                 SizedBox(
@@ -98,14 +98,14 @@ class ButtonSizesPage extends StatelessWidget {
                   height: 36,
                   buttonLabel: '36px',
                   descriptionText:
-                      'Chips de acao, inline buttons, areas compactas',
+                      'Chips de ação, botões inline, áreas compactas',
                 ),
                 SizedBox(height: ds.spacing.md),
                 _ContextExample(
                   ds: ds,
                   height: 48,
                   buttonLabel: '48px',
-                  descriptionText: 'Padrao - formularios, cards, dialogs',
+                  descriptionText: 'Padrão — formulários, cards e diálogos',
                 ),
                 SizedBox(height: ds.spacing.md),
                 _ContextExample(
@@ -119,7 +119,7 @@ class ButtonSizesPage extends StatelessWidget {
             ),
           ),
           ComponentSection(
-            title: 'Uso em Codigo',
+            title: 'Uso em Código',
             description: 'Exemplos de tamanhos usando height.',
             child: Container(
               padding: EdgeInsets.all(ds.spacing.md),
@@ -134,9 +134,9 @@ class ButtonSizesPage extends StatelessWidget {
                 '  height: 36,\n'
                 '  onPressed: () {},\n'
                 ')\n\n'
-                '// Height padrao (48px)\n'
+                '// Height padrão (48px)\n'
                 'TrButton(\n'
-                '  label: "Medio",\n'
+                '  label: "Médio",\n'
                 '  onPressed: () {},\n'
                 ')\n\n'
                 '// Height 56px\n'

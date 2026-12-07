@@ -30,7 +30,7 @@ class _PopoverOverviewPageState extends State<PopoverOverviewPage> {
     return DocumentationPage(
       title: 'TrPopover',
       description:
-          'SuperfÃ­cie flutuante ancorada via TrPortal com reposicionamento automÃ¡tico (flip/shift), fechamento por clique fora (TapRegion) e tecla Escape.',
+          'Superfície flutuante ancorada via TrPortal com reposicionamento automático (flip/shift), fechamento por clique fora (TapRegion) e tecla Escape.',
       componentPath: 'lib/src/components/popover/tr_popover.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,7 +38,7 @@ class _PopoverOverviewPageState extends State<PopoverOverviewPage> {
           ComponentSection(
             title: 'Playground Interativo',
             description:
-                'Configure as opÃ§Ãµes de fechamento e abra o popover ancorado ao botÃ£o.',
+                'Configure as opções de fechamento e abra o popover ancorado ao botão.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,7 +71,7 @@ class _PopoverOverviewPageState extends State<PopoverOverviewPage> {
                           ),
                           SizedBox(height: ds.spacing.xs),
                           Text(
-                            'ConteÃºdo contextual ancorado ao gatilho usando TrPortal e TrTheme.',
+                            'Conteúdo contextual ancorado ao gatilho usando TrPortal e TrTheme.',
                             style: ds.typography.bodySmall.copyWith(
                               color: ds.colors.onSurfaceVariant,
                             ),

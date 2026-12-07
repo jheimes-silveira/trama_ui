@@ -14,7 +14,7 @@ class ContextMenuOverviewPage extends StatefulWidget {
 }
 
 class _ContextMenuOverviewPageState extends State<ContextMenuOverviewPage> {
-  String _lastAction = 'Nenhuma aÃ§Ã£o executada';
+  String _lastAction = 'Nenhuma ação executada';
 
   @override
   Widget build(BuildContext context) {
@@ -23,12 +23,12 @@ class _ContextMenuOverviewPageState extends State<ContextMenuOverviewPage> {
     return DocumentationPage(
       title: 'TrContextMenu',
       description:
-          'Menu contextual acionado por clique direito (kSecondaryMouseButton) em Web/Desktop e long-press em mobile, ancorado via TrPortal na posiÃ§Ã£o exata do gesto.',
+          'Menu contextual acionado por clique direito (kSecondaryMouseButton) em Web/Desktop e long-press em mobile, ancorado via TrPortal na posição exata do gesto.',
       componentPath: 'lib/src/components/context_menu/tr_context_menu.dart',
       child: ComponentSection(
         title: 'Playground Interativo',
         description:
-            'Clique com o botÃ£o direito ou pressione e segure na Ã¡rea abaixo.',
+            'Clique com o botão direito ou pressione e segure na área abaixo.',
         child: TrCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,13 +60,13 @@ class _ContextMenuOverviewPageState extends State<ContextMenuOverviewPage> {
                     border: Border.all(color: ds.colors.outlineVariant),
                   ),
                   child: const Text(
-                    'Ãrea Contexto â€” clique com o botÃ£o direito ou segure aqui',
+                    'Área Contexto — clique com o botão direito ou segure aqui',
                   ),
                 ),
               ),
               SizedBox(height: ds.spacing.sm),
               Text(
-                'Ãšltima aÃ§Ã£o: $_lastAction',
+                'Última ação: $_lastAction',
                 style: ds.typography.bodySmall.copyWith(
                   color: ds.colors.onSurfaceVariant,
                 ),

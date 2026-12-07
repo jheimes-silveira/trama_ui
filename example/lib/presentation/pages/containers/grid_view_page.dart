@@ -28,12 +28,12 @@ class _GridViewPageState extends State<GridViewPage>
   int _selectedTabIndex = 0;
 
   final List<_GridViewTab> _tabs = [
-    _GridViewTab(id: 'overview', label: 'Overview', icon: TrIcons.visibility),
-    _GridViewTab(id: 'variations', label: 'Variations', icon: TrIcons.gridFour),
-    _GridViewTab(id: 'code', label: 'Code', icon: TrIcons.fileText),
+    _GridViewTab(id: 'overview', label: 'Visão Geral', icon: TrIcons.visibility),
+    _GridViewTab(id: 'variations', label: 'Variações', icon: TrIcons.gridFour),
+    _GridViewTab(id: 'code', label: 'Código', icon: TrIcons.fileText),
     _GridViewTab(
       id: 'accessibility',
-      label: 'Accessibility',
+      label: 'Acessibilidade',
       icon: TrIcons.accessibility,
     ),
   ];

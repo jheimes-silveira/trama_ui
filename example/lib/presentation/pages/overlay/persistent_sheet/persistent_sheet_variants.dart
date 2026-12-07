@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -30,7 +30,7 @@ class _PersistentSheetVariantsPageState
     final ds = TrTheme.of(context);
 
     return DocumentationPage(
-      title: 'TrPersistentSheet â€” Variantes',
+      title: 'TrPersistentSheet — Variantes',
       description:
           'Uso declarativo via TrScaffold.bottomSheet ou imperativo via showTrPersistentSheet em qualquer borda.',
       child: Column(
@@ -39,7 +39,7 @@ class _PersistentSheetVariantsPageState
           ComponentSection(
             title: 'Abertura Imperativa (showTrPersistentSheet)',
             description:
-                'Permite abrir um painel nÃ£o-modal ancorado em qualquer borda sobre o Overlay sem scrim bloqueante.',
+                'Permite abrir um painel não modal ancorado em qualquer borda sobre o Overlay sem scrim bloqueante.',
             child: Wrap(
               spacing: ds.spacing.sm,
               runSpacing: ds.spacing.sm,
@@ -60,7 +60,7 @@ class _PersistentSheetVariantsPageState
                           ),
                           SizedBox(height: ds.spacing.xs),
                           Text(
-                            'Sem scrim bloqueante: o restante da tela continua acessÃ­vel.',
+                            'Sem scrim bloqueante: o restante da tela continua acessível.',
                             style: ds.typography.bodySmall,
                           ),
                           SizedBox(height: ds.spacing.sm),
@@ -90,7 +90,7 @@ class _PersistentSheetVariantsPageState
                           ),
                           SizedBox(height: ds.spacing.xs),
                           Text(
-                            'Painel lateral direito nÃ£o-modal.',
+                            'Painel lateral direito não modal.',
                             style: ds.typography.bodySmall,
                           ),
                           SizedBox(height: ds.spacing.sm),
@@ -107,8 +107,8 @@ class _PersistentSheetVariantsPageState
             ),
           ),
           const ComponentSection(
-            title: 'Modos de IntegraÃ§Ã£o',
-            description: 'OpÃ§Ãµes de ciclo de vida com TrPersistentSheetController.',
+            title: 'Modos de Integração',
+            description: 'Opções de ciclo de vida com TrPersistentSheetController.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
@@ -121,7 +121,7 @@ class _PersistentSheetVariantsPageState
                 ),
                 VariantItem(
                   name: 'close() Idempotente',
-                  description: 'Chamadas repetidas a close() sÃ£o no-ops seguros.',
+                  description: 'Chamadas repetidas a close() são no-ops seguros.',
                 ),
               ],
             ),

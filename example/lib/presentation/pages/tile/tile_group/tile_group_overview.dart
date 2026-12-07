@@ -13,15 +13,15 @@ class TileGroupOverviewPage extends StatelessWidget {
     return DocumentationPage(
       title: 'TrTileGroup',
       description:
-          'Agrupa mÃºltiplos TrTile em um contÃªiner com borda compartilhada, label/description/error opcionais e inserÃ§Ã£o automÃ¡tica de exatamente N-1 divisores.',
+          'Agrupa múltiplos TrTile em um contêiner com borda compartilhada, label/description/error opcionais e inserção automática de exatamente N-1 divisores.',
       componentPath: 'lib/src/components/tile_group/tr_tile_group.dart',
       child: ComponentSection(
         title: 'Exemplo Agrupado',
         description:
-            'TrÃªs tiles agrupados com 2 divisores internos automÃ¡ticos.',
+            'Três tiles agrupados com 2 divisores internos automáticos.',
         child: TrTileGroup(
-          label: const Text('ConfiguraÃ§Ãµes da Conta'),
-          description: const Text('Gerencie seus dados de acesso e seguranÃ§a.'),
+          label: const Text('Configurações da Conta'),
+          description: const Text('Gerencie seus dados de acesso e segurança.'),
           children: <Widget>[
             TrTile(
               prefix: TrIcon(TrIcons.person),
@@ -31,7 +31,7 @@ class TileGroupOverviewPage extends StatelessWidget {
             ),
             TrTile(
               prefix: TrIcon(TrIcons.palette),
-              title: const Text('SeguranÃ§a'),
+              title: const Text('Segurança'),
               suffix: TrIcon(TrIcons.chevronRight),
               onPress: () {},
             ),

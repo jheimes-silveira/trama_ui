@@ -14,32 +14,32 @@ class CardVariantsPage extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return DocumentationPage(
-      title: 'TrCard â€” Variantes',
+      title: 'TrCard — Variantes',
       description:
           'Modos estruturados (title/subtitle/image), TrCard.raw e compatibilidade com TrLegacyCard.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
-            title: 'ComposiÃ§Ãµes Suportadas',
-            description: 'Adapta-se desde cartÃµes simples atÃ© mÃ­dia + cabeÃ§alho.',
+            title: 'Composições Suportadas',
+            description: 'Adapta-se desde cartões simples até mídia + cabeçalho.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 const TrCard(
                   title: Text('Card Estruturado'),
-                  subtitle: Text('Com tÃ­tulo e subtÃ­tulo estilizados por TrCardStyle.'),
-                  child: Text('ConteÃºdo principal com espaÃ§amento automÃ¡tico.'),
+                  subtitle: Text('Com título e subtítulo estilizados por TrCardStyle.'),
+                  child: Text('Conteúdo principal com espaçamento automático.'),
                 ),
                 SizedBox(height: ds.spacing.md),
                 const TrCard.raw(
-                  child: Text('TrCard.raw â€” corpo livre sem cabeÃ§alho estruturado.'),
+                  child: Text('TrCard.raw — corpo livre sem cabeçalho estruturado.'),
                 ),
                 SizedBox(height: ds.spacing.md),
                 // ignore: deprecated_member_use_from_same_package, deprecated_member_use
                 const TrLegacyCard(
                   child: Text(
-                    'TrLegacyCard (@Deprecated) â€” preservado durante a transiÃ§Ã£o.',
+                    'TrLegacyCard (@Deprecated) — preservado durante a transição.',
                   ),
                 ),
               ],
@@ -47,7 +47,7 @@ class CardVariantsPage extends StatelessWidget {
           ),
           const ComponentSection(
             title: 'Tipos de Card',
-            description: 'Construtores disponÃ­veis.',
+            description: 'Construtores disponíveis.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
@@ -56,11 +56,11 @@ class CardVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'TrCard.raw',
-                  description: 'Container mÃ­nimo apenas com child, estilo e onTap opcionais.',
+                  description: 'Container mínimo apenas com child, estilo e onTap opcionais.',
                 ),
                 VariantItem(
                   name: 'TrLegacyCard',
-                  description: 'ImplementaÃ§Ã£o legada anotada com @Deprecated.',
+                  description: 'Implementação legada anotada com @Deprecated.',
                 ),
               ],
             ),

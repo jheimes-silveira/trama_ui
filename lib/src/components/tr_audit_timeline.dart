@@ -65,7 +65,7 @@ class TrAuditTimeline extends StatelessWidget {
                   ),
                   SizedBox(height: ds.spacing.md),
                   Text(
-                    'Nenhum historico disponivel',
+                    'Nenhum histórico disponível',
                     style: ds.typography.bodyMedium.copyWith(
                       color: ds.colors.onSurfaceVariant,
                     ),
@@ -106,26 +106,26 @@ class TrAuditTimeline extends StatelessWidget {
     final details = <String>[];
 
     if (log.isStatusChange) {
-      title = displayName == 'Voce'
-          ? 'Voce alterou o status'
+      title = (displayName == 'Você' || displayName == 'Voce')
+          ? 'Você alterou o status'
           : displayName == 'Contabilidade'
           ? 'Status alterado'
           : 'Status alterado por $displayName';
     } else if (log.action == TrAuditAction.create) {
-      title = displayName == 'Voce'
-          ? 'Voce criou o registro'
+      title = (displayName == 'Você' || displayName == 'Voce')
+          ? 'Você criou o registro'
           : displayName == 'Contabilidade'
           ? 'Registro criado'
           : '$displayName criou o registro';
     } else if (log.action == TrAuditAction.delete) {
-      title = displayName == 'Voce'
-          ? 'Voce deletou'
+      title = (displayName == 'Você' || displayName == 'Voce')
+          ? 'Você deletou'
           : displayName == 'Contabilidade'
           ? 'Registro deletado'
           : '$displayName deletou';
     } else {
-      title = displayName == 'Voce'
-          ? 'Voce atualizou ${log.formattedFieldName}'
+      title = (displayName == 'Você' || displayName == 'Voce')
+          ? 'Você atualizou ${log.formattedFieldName}'
           : displayName == 'Contabilidade'
           ? 'Campo atualizado'
           : '$displayName atualizou ${log.formattedFieldName}';

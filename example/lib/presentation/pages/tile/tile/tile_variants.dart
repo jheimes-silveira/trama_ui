@@ -14,18 +14,18 @@ class TileVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Variantes de TrTile',
-      description: 'Estados padrÃ£o, selecionado, desabilitado e somente leitura.',
+      description: 'Estados padrão, selecionado, desabilitado e somente leitura.',
       componentPath: 'lib/src/components/tile/tr_tile.dart',
       child: ComponentSection(
         title: 'Estados',
-        description: 'DemonstraÃ§Ã£o dos estados visuais suportados.',
+        description: 'Demonstração dos estados visuais suportados.',
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             TrTile(
               prefix: TrIcon(TrIcons.person),
-              title: const Text('PadrÃ£o interativo'),
-              subtitle: const Text('Com subtÃ­tulo e sufixo'),
+              title: const Text('Padrão interativo'),
+              subtitle: const Text('Com subtítulo e sufixo'),
               suffix: TrIcon(TrIcons.chevronRight),
               onPress: () {},
             ),
@@ -41,7 +41,7 @@ class TileVariantsPage extends StatelessWidget {
             const TrTile(
               prefix: Icon(Icons.lock_outline),
               title: Text('Desabilitado'),
-              subtitle: Text('InteraÃ§Ã£o bloqueada'),
+              subtitle: Text('Interação bloqueada'),
               enabled: false,
             ),
           ],

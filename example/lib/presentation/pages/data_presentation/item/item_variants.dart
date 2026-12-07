@@ -14,21 +14,21 @@ class ItemVariantsPage extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return DocumentationPage(
-      title: 'TrItem â€” Variantes',
-      description: 'Estados visuais e combinaÃ§Ãµes de slots suportados.',
+      title: 'TrItem — Variantes',
+      description: 'Estados visuais e combinações de slots suportados.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Estados & Slots',
-            description: 'PadrÃ£o, selecionado, desabilitado e estÃ¡tico.',
+            description: 'Padrão, selecionado, desabilitado e estático.',
             child: TrCard(
               child: Column(
                 children: <Widget>[
                   TrItem(
                     prefix: TrIcon(TrIcons.user),
-                    title: const Text('Item PadrÃ£o Interativo'),
-                    subtitle: const Text('Com subtÃ­tulo e detalhe Ã  direita'),
+                    title: const Text('Item Padrão Interativo'),
+                    subtitle: const Text('Com subtítulo e detalhe à direita'),
                     details: const Text('Ativo'),
                     suffix: TrIcon(TrIcons.chevronRight),
                     onPress: () {},
@@ -46,7 +46,7 @@ class ItemVariantsPage extends StatelessWidget {
                     enabled: false,
                     prefix: TrIcon(TrIcons.gear),
                     title: const Text('Item Desabilitado'),
-                    subtitle: const Text('InteraÃ§Ã£o bloqueada'),
+                    subtitle: const Text('Interação bloqueada'),
                     onPress: () {},
                   ),
                 ],
@@ -55,7 +55,7 @@ class ItemVariantsPage extends StatelessWidget {
           ),
           const ComponentSection(
             title: 'Estados Resolvidos',
-            description: 'PrecedÃªncia determinÃ­stica de estados.',
+            description: 'Precedência determinística de estados.',
             child: StateList(
               states: <StateItem>[
                 StateItem(
@@ -68,11 +68,11 @@ class ItemVariantsPage extends StatelessWidget {
                 ),
                 StateItem(
                   name: 'selected',
-                  description: 'Fundo primaryContainer e conteÃºdo onPrimaryContainer.',
+                  description: 'Fundo primaryContainer e conteúdo onPrimaryContainer.',
                 ),
                 StateItem(
                   name: 'disabled',
-                  description: 'Texto/Ã­cones em TrColors.disabled com cliques ignorados.',
+                  description: 'Texto/ícones em TrColors.disabled com cliques ignorados.',
                 ),
               ],
             ),

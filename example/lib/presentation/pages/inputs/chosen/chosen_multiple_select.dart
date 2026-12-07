@@ -121,7 +121,7 @@ class _ChosenMultipleSelectPageState extends State<ChosenMultipleSelectPage> {
             onChanged: (values) {
               setState(() => _selectedCountries = values);
             },
-            placeholder: 'Choose countries...',
+            placeholder: 'Escolha os países...',
             width: 400,
           ),
           if (_selectedCountries.isNotEmpty) ...[
@@ -152,7 +152,7 @@ class _ChosenMultipleSelectPageState extends State<ChosenMultipleSelectPage> {
             onChanged: (values) {
               setState(() => _selectedAnimals = values);
             },
-            placeholder: 'Choose up to 3 animals...',
+            placeholder: 'Escolha até 3 animais...',
             maxSelectedOptions: 3,
             width: 350,
           ),
@@ -181,8 +181,8 @@ class _ChosenMultipleSelectPageState extends State<ChosenMultipleSelectPage> {
         onChanged: (values) {
           setState(() => _selectedAnimals = values);
         },
-        placeholder: 'Search for an animal...',
-        noResultsText: 'Oops, nada encontrado!',
+        placeholder: 'Busque um animal...',
+        noResultsText: 'Ops, nada encontrado!',
         width: 350,
       ),
     );

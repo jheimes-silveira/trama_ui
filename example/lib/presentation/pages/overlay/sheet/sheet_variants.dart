@@ -14,7 +14,7 @@ class SheetVariantsPage extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return DocumentationPage(
-      title: 'TrSheet â€” Variantes',
+      title: 'TrSheet — Variantes',
       description:
           'Ancoragens suportadas pelo enum TrSheetSide e exemplos interativos.',
       child: Column(
@@ -22,7 +22,7 @@ class SheetVariantsPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Abrir em Qualquer Borda',
-            description: 'Dispare cada lado diretamente para validar transiÃ§Ã£o e alinhamento.',
+            description: 'Dispare cada lado diretamente para validar transição e alinhamento.',
             child: Wrap(
               spacing: ds.spacing.sm,
               runSpacing: ds.spacing.sm,
@@ -45,7 +45,7 @@ class SheetVariantsPage extends StatelessWidget {
                             ),
                             SizedBox(height: ds.spacing.sm),
                             Text(
-                              'ConteÃºdo ancorado na borda ${side.name}.',
+                              'Conteúdo ancorado na borda ${side.name}.',
                               style: ds.typography.bodyMedium,
                             ),
                             SizedBox(height: ds.spacing.md),
@@ -63,7 +63,7 @@ class SheetVariantsPage extends StatelessWidget {
           ),
           const ComponentSection(
             title: 'Lados Suportados (TrSheetSide)',
-            description: 'Cada lado ajusta direÃ§Ã£o do slide, alÃ§a e bordas arredondadas.',
+            description: 'Cada lado ajusta direção do slide, alça e bordas arredondadas.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
@@ -76,11 +76,11 @@ class SheetVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'left',
-                  description: 'Desliza da esquerda para direita; arraste Ã  esquerda fecha.',
+                  description: 'Desliza da esquerda para direita; arraste à esquerda fecha.',
                 ),
                 VariantItem(
                   name: 'right',
-                  description: 'Desliza da direita para esquerda; arraste Ã  direita fecha.',
+                  description: 'Desliza da direita para esquerda; arraste à direita fecha.',
                 ),
               ],
             ),

@@ -12,13 +12,13 @@ class ButtonVariantsPage extends StatelessWidget {
     return DocumentationPage(
       title: 'TrButton - Variantes',
       description:
-          'Botoes com diferentes variantes visuais. Use primary para acao principal e secondary/outline/text para secundario.',
+          'Botões com diferentes variantes visuais. Use primary para ação principal e secondary/outline/text para ações secundárias.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ComponentSection(
             title: 'Variantes Principais',
-            description: 'As 4 variantes de botao disponiveis.',
+            description: 'As 4 variantes de botão disponíveis.',
             child: Column(
               children: [
                 Row(
@@ -56,8 +56,8 @@ class ButtonVariantsPage extends StatelessWidget {
             ),
           ),
           ComponentSection(
-            title: 'Com Icone',
-            description: 'Botoes com icone a esquerda ou direita.',
+            title: 'Com Ícone',
+            description: 'Botões com ícone à esquerda ou à direita.',
             child: Column(
               children: [
                 Row(
@@ -105,7 +105,7 @@ class ButtonVariantsPage extends StatelessWidget {
                         size: 18,
                         color: ds.colors.primary,
                       ),
-                      label: 'Avancar',
+                      label: 'Avançar',
                       variant: TrButtonVariant.text,
                       onPressed: () {},
                     ),
@@ -115,9 +115,9 @@ class ButtonVariantsPage extends StatelessWidget {
             ),
           ),
           ComponentSection(
-            title: 'Apenas Icone',
+            title: 'Apenas Ícone',
             description:
-                'Botao com apenas icone. Use label para acessibilidade.',
+                'Botão com apenas ícone. Use label para acessibilidade.',
             child: Row(
               children: [
                 TrButton(
@@ -168,7 +168,7 @@ class ButtonVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Apenas Label',
-            description: 'Botao de texto sem icone.',
+            description: 'Botão de texto sem ícone.',
             child: Row(
               children: [
                 TrButton(
@@ -194,25 +194,25 @@ class ButtonVariantsPage extends StatelessWidget {
                 _UsageRule(
                   variant: 'Primary',
                   use:
-                      'Uma acao principal por tela. Use para CTAs mais importantes.',
+                      'Uma ação principal por tela. Use para os CTAs mais importantes.',
                 ),
                 _UsageRule(
                   variant: 'Secondary',
-                  use: 'Acoes de mesma importancia ou menos criticas.',
+                  use: 'Ações de mesma importância ou menos críticas.',
                 ),
                 _UsageRule(
                   variant: 'Outline',
-                  use: 'Acoes alternativas ou menos destacadas.',
+                  use: 'Ações alternativas ou menos destacadas.',
                 ),
                 _UsageRule(
                   variant: 'Text',
-                  use: 'Acoes terciarias, links inline ou botoes em cards.',
+                  use: 'Ações terciárias, links inline ou botões em cards.',
                 ),
               ],
             ),
           ),
           ComponentSection(
-            title: 'Uso em Codigo',
+            title: 'Uso em Código',
             description: 'Exemplos de uso das variantes.',
             child: Container(
               padding: EdgeInsets.all(ds.spacing.md),
@@ -221,7 +221,7 @@ class ButtonVariantsPage extends StatelessWidget {
                 borderRadius: ds.borderRadius.sm,
               ),
               child: const SelectableText(
-                '// Primary (acao principal)\n'
+                '// Primary (ação principal)\n'
                 'TrButton(\n'
                 '  label: "Salvar",\n'
                 '  variant: TrButtonVariant.primary,\n'

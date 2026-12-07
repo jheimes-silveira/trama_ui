@@ -46,7 +46,7 @@ class _AccordionOverviewPageState extends State<AccordionOverviewPage> {
     return DocumentationPage(
       title: 'TrAccordion',
       description:
-          'AcordeÃ£o de seÃ§Ãµes expansÃ­veis composto por TrCollapsible, TrTappable e TrDivider, com suporte a limites min/max e modo radio.',
+          'Acordeão de seções expansíveis composto por TrCollapsible, TrTappable e TrDivider, com suporte a limites min/max e modo radio.',
       componentPath: 'lib/src/components/accordion/tr_accordion.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,7 +54,7 @@ class _AccordionOverviewPageState extends State<AccordionOverviewPage> {
           ComponentSection(
             title: 'Playground Interativo',
             description:
-                'Alterne entre expansÃ£o mÃºltipla livre e modo radio (mÃ¡ximo 1 item aberto simultaneamente).',
+                'Alterne entre expansão múltipla livre e modo radio (máximo 1 item aberto simultaneamente).',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,14 +64,14 @@ class _AccordionOverviewPageState extends State<AccordionOverviewPage> {
                     runSpacing: ds.spacing.sm,
                     children: <Widget>[
                       TrButton(
-                        label: 'MÃºltiplo (livre)',
+                        label: 'Múltiplo (livre)',
                         variant: !_radioMode
                             ? TrButtonVariant.primary
                             : TrButtonVariant.outline,
                         onPressed: () => _toggleMode(false),
                       ),
                       TrButton(
-                        label: 'Ãšnico (max: 1)',
+                        label: 'Único (max: 1)',
                         variant: _radioMode
                             ? TrButtonVariant.primary
                             : TrButtonVariant.outline,
@@ -89,7 +89,7 @@ class _AccordionOverviewPageState extends State<AccordionOverviewPage> {
                     controller: _controller,
                     children: const <TrAccordionItem>[
                       TrAccordionItem(
-                        title: Text('Como funciona a tematizaÃ§Ã£o no Trama UI?'),
+                        title: Text('Como funciona a tematização no Trama UI?'),
                         child: Text(
                           'Cada componente resolve seus tokens via Tr<Comp>Style.inherit(TrTheme.of(context)), reagindo automaticamente a temas claro, escuro e customizados.',
                         ),
@@ -97,13 +97,13 @@ class _AccordionOverviewPageState extends State<AccordionOverviewPage> {
                       TrAccordionItem(
                         title: Text('Como limitar itens abertos simultaneamente?'),
                         child: Text(
-                          'Use TrAccordionController(min: ..., max: ...) ou TrAccordionController.radio() para manter no mÃ¡ximo 1 seÃ§Ã£o expandida.',
+                          'Use TrAccordionController(min: ..., max: ...) ou TrAccordionController.radio() para manter no máximo 1 seção expandida.',
                         ),
                       ),
                       TrAccordionItem(
                         title: Text('Respeita movimento reduzido?'),
                         child: Text(
-                          'Sim. Tanto TrCollapsible quanto a rotaÃ§Ã£o do indicador verificam MediaQuery.disableAnimationsOf(context).',
+                          'Sim. Tanto TrCollapsible quanto a rotação do indicador verificam MediaQuery.disableAnimationsOf(context).',
                         ),
                       ),
                     ],

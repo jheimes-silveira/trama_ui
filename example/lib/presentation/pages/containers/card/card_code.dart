@@ -34,10 +34,10 @@ class CardCodePage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Import'),
+        _buildSectionTitle(ds, 'Importação'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Import the trama_ui package to use TrCard:',
+          'Importe o pacote trama_ui para usar o TrCard:',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -52,10 +52,10 @@ import 'package:trama_ui/trama_ui.dart';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Basic Usage'),
+        _buildSectionTitle(ds, 'Uso Básico'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'The simplest way to use TrCard:',
+          'A forma mais simples de usar o TrCard:',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
@@ -65,12 +65,12 @@ TrCard(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        'Card Title',
+        'Título do Card',
         style: ds.typography.titleMedium,
       ),
       SizedBox(height: ds.spacing.xs),
       Text(
-        'Card content goes here...',
+        'O conteúdo do card vai aqui...',
         style: ds.typography.bodyMedium,
       ),
     ],
@@ -79,7 +79,7 @@ TrCard(
 '''),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Result:',
+          'Resultado:',
           style: ds.typography.bodyMedium.copyWith(fontWeight: FontWeight.bold),
         ),
         SizedBox(height: ds.spacing.sm),
@@ -87,10 +87,10 @@ TrCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Card Title', style: ds.typography.titleMedium),
+              Text('Título do Card', style: ds.typography.titleMedium),
               SizedBox(height: ds.spacing.xs),
               Text(
-                'Card content goes here...',
+                'O conteúdo do card vai aqui...',
                 style: ds.typography.bodyMedium.copyWith(
                   color: ds.colors.onSurfaceVariant,
                 ),
@@ -106,17 +106,17 @@ TrCard(
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'With Tap Interaction'),
+        _buildSectionTitle(ds, 'Com Interação de Toque'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'Add interactivity with the onTap callback:',
+          'Adicione interatividade com o callback onTap:',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
         _buildCodeSnippet(ds, '''
 TrCard(
   onTap: () {
-    // Navigate to details
+    // Navegar para detalhes
     Modular.to.pushNamed('/details');
   },
   child: Row(
@@ -138,8 +138,8 @@ TrCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Interactive Card'),
-            Text('Tap to navigate'),
+            Text('Card Interativo'),
+            Text('Toque para navegar'),
           ],
         ),
       ),
@@ -156,27 +156,27 @@ TrCard(
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Custom Padding'),
+        _buildSectionTitle(ds, 'Padding Personalizado'),
         SizedBox(height: ds.spacing.md),
-        Text('Override the default padding:', style: ds.typography.bodyMedium),
+        Text('Sobrescreva o padding padrão:', style: ds.typography.bodyMedium),
         SizedBox(height: ds.spacing.md),
         _buildCodeSnippet(ds, '''
-// Compact padding
+// Padding compacto
 TrCard(
   padding: EdgeInsets.all(ds.spacing.sm),
-  child: Text('Compact content'),
+  child: Text('Conteúdo compacto'),
 )
 
-// Large padding
+// Padding amplo
 TrCard(
   padding: EdgeInsets.all(ds.spacing.lg),
-  child: Text('Spacious content'),
+  child: Text('Conteúdo espaçoso'),
 )
 
-// Horizontal padding only
+// Apenas padding horizontal
 TrCard(
   padding: EdgeInsets.symmetric(horizontal: ds.spacing.lg),
-  child: Text('Horizontal padding'),
+  child: Text('Padding horizontal'),
 )
 '''),
       ],
@@ -187,7 +187,7 @@ TrCard(
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Properties'),
+        _buildSectionTitle(ds, 'Propriedades'),
         SizedBox(height: ds.spacing.md),
         TrCard(
           child: Column(
@@ -197,32 +197,32 @@ TrCard(
                 ds,
                 'child',
                 'Widget',
-                'Required',
-                'The content of the card',
+                'Obrigatório',
+                'O conteúdo do card',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildPropertyRow(
                 ds,
                 'onTap',
                 'VoidCallback?',
-                'Optional',
-                'Callback when card is tapped',
+                'Opcional',
+                'Callback acionado ao tocar no card',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildPropertyRow(
                 ds,
                 'padding',
                 'EdgeInsetsGeometry?',
-                'Optional',
-                'Internal padding (default: EdgeInsets.all(ds.spacing.md))',
+                'Opcional',
+                'Espaçamento interno (padrão: EdgeInsets.all(ds.spacing.md))',
               ),
               Divider(color: ds.colors.outlineVariant),
               _buildPropertyRow(
                 ds,
                 'elevation',
                 'double?',
-                'Optional',
-                'Custom elevation (not typically used)',
+                'Opcional',
+                'Elevação personalizada (raramente utilizada)',
               ),
             ],
           ),
@@ -275,7 +275,7 @@ TrCard(
               vertical: 2,
             ),
             decoration: BoxDecoration(
-              color: required == 'Required'
+              color: required == 'Obrigatório'
                   ? ds.colors.errorContainer
                   : ds.colors.surfaceContainerHighest,
               borderRadius: ds.borderRadius.xs,
@@ -283,7 +283,7 @@ TrCard(
             child: Text(
               required,
               style: ds.typography.labelSmall.copyWith(
-                color: required == 'Required'
+                color: required == 'Obrigatório'
                     ? ds.colors.onErrorContainer
                     : ds.colors.onSurfaceVariant,
               ),
@@ -307,15 +307,15 @@ TrCard(
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(ds, 'Full Example'),
+        _buildSectionTitle(ds, 'Exemplo Completo'),
         SizedBox(height: ds.spacing.md),
         Text(
-          'A complete example showing a list of cards:',
+          'Um exemplo completo exibindo uma lista de cards:',
           style: ds.typography.bodyMedium,
         ),
         SizedBox(height: ds.spacing.md),
         _buildCodeSnippet(ds, '''
-// List of cards example
+// Exemplo de lista de cards
 class DocumentList extends StatelessWidget {
   final List<Document> documents;
 

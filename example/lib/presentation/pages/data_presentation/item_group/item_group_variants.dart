@@ -14,22 +14,22 @@ class ItemGroupVariantsPage extends StatelessWidget {
     final ds = TrTheme.of(context);
 
     return DocumentationPage(
-      title: 'TrItemGroup â€” Variantes',
+      title: 'TrItemGroup — Variantes',
       description:
           'Grupos com scroll lazy (maxHeight), sem divisores e estado vazio seguro.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
-            title: 'Grupo ScrollÃ¡vel (maxHeight: 160)',
+            title: 'Grupo Scrollável (maxHeight: 160)',
             description:
-                'Quando maxHeight Ã© definido, utiliza ListView.separated internamente.',
+                'Quando maxHeight é definido, utiliza ListView.separated internamente.',
             child: TrItemGroup(
               maxHeight: 160,
               children: <Widget>[
                 for (var i = 1; i <= 6; i++)
                   TrItem(
-                    title: Text('OpÃ§Ã£o $i'),
+                    title: Text('Opção $i'),
                     onPress: () {},
                   ),
               ],
@@ -38,7 +38,7 @@ class ItemGroupVariantsPage extends StatelessWidget {
           ComponentSection(
             title: 'Grupo Vazio (0 divisores)',
             description:
-                'TrItemGroup(children: const []) renderiza sem divisores Ã³rfÃ£os nem erros de layout.',
+                'TrItemGroup(children: const []) renderiza sem divisores órfãos nem erros de layout.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[

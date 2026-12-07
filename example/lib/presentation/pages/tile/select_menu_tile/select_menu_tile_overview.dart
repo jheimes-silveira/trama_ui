@@ -15,7 +15,7 @@ class SelectMenuTileOverviewPage extends StatefulWidget {
 
 class _SelectMenuTileOverviewPageState
     extends State<SelectMenuTileOverviewPage> {
-  String _language = 'PortuguÃªs';
+  String _language = 'Português';
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,7 @@ class _SelectMenuTileOverviewPageState
     return DocumentationPage(
       title: 'TrSelectMenuTile',
       description:
-          'Tile interativo que compÃµe TrTile e TrPopoverMenu para abrir uma lista ancorada de opÃ§Ãµes e refletir a escolha atual em details.',
+          'Tile interativo que compõe TrTile e TrPopoverMenu para abrir uma lista ancorada de opções e refletir a escolha atual em details.',
       componentPath:
           'lib/src/components/select_menu_tile/tr_select_menu_tile.dart',
       child: ComponentSection(
@@ -41,12 +41,12 @@ class _SelectMenuTileOverviewPageState
               onChange: (value) => setState(() => _language = value),
               options: const <TrSelectMenuTileOption<String>>[
                 TrSelectMenuTileOption<String>(
-                  value: 'PortuguÃªs',
-                  title: Text('PortuguÃªs'),
+                  value: 'Português',
+                  title: Text('Português'),
                 ),
                 TrSelectMenuTileOption<String>(
-                  value: 'InglÃªs',
-                  title: Text('InglÃªs'),
+                  value: 'Inglês',
+                  title: Text('Inglês'),
                 ),
                 TrSelectMenuTileOption<String>(
                   value: 'Espanhol',

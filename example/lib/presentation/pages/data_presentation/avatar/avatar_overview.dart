@@ -23,7 +23,7 @@ class _AvatarOverviewPageState extends State<AvatarOverviewPage> {
     return DocumentationPage(
       title: 'TrAvatar',
       description:
-          'RepresentaÃ§Ã£o circular de usuÃ¡rio ou entidade com suporte a ImageProvider, fallback de iniciais/widget e placeholder seguro quando ambos estiverem ausentes.',
+          'Representação circular de usuário ou entidade com suporte a ImageProvider, fallback de iniciais/widget e placeholder seguro quando ambos estiverem ausentes.',
       componentPath: 'lib/src/components/avatar/tr_avatar.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,7 +31,7 @@ class _AvatarOverviewPageState extends State<AvatarOverviewPage> {
           ComponentSection(
             title: 'Playground Interativo',
             description:
-                'Ajuste o diÃ¢metro e alterne entre iniciais de fallback e placeholder padrÃ£o.',
+                'Ajuste o diâmetro e alterne entre iniciais de fallback e placeholder padrão.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +64,7 @@ class _AvatarOverviewPageState extends State<AvatarOverviewPage> {
                       TrAvatar(
                         size: _size,
                         fallback: _withInitials ? const Text('JD') : null,
-                        semanticsLabel: 'Avatar de JoÃ£o Duarte',
+                        semanticsLabel: 'Avatar de João Duarte',
                       ),
                       SizedBox(width: ds.spacing.md),
                       Expanded(

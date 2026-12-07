@@ -32,7 +32,7 @@ class _ItemOverviewPageState extends State<ItemOverviewPage> {
           ComponentSection(
             title: 'Playground Interativo',
             description:
-                'Alterne seleÃ§Ã£o e habilitaÃ§Ã£o ou clique no item para inspecionar feedback tÃ¡til.',
+                'Alterne seleção e habilitação ou clique no item para inspecionar feedback tátil.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,7 +54,7 @@ class _ItemOverviewPageState extends State<ItemOverviewPage> {
                     enabled: _enabled,
                     selected: _selected,
                     prefix: TrIcon(TrIcons.notifications),
-                    title: const Text('NotificaÃ§Ãµes do sistema'),
+                    title: const Text('Notificações do sistema'),
                     subtitle: const Text('Alertas de pedidos e faturamento'),
                     details: Text('$_clicks cliques'),
                     suffix: TrIcon(TrIcons.chevronRight),

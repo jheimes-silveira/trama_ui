@@ -27,7 +27,7 @@ class _ToastOverviewPageState extends State<ToastOverviewPage> {
           return DocumentationPage(
             title: 'TrToast / TrToaster',
             description:
-                'Sistema de notificaÃ§Ãµes empilhÃ¡veis estilo Sonner substituindo o legado TrTopSnackbar, com alinhamento configurÃ¡vel, auto-dismiss seguro, swipe-to-dismiss e Semantics(liveRegion: true).',
+                'Sistema de notificações empilháveis estilo Sonner substituindo o legado TrTopSnackbar, com alinhamento configurável, auto-dismiss seguro, swipe-to-dismiss e Semantics(liveRegion: true).',
             componentPath: 'lib/src/components/toast/tr_toaster.dart',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,7 +35,7 @@ class _ToastOverviewPageState extends State<ToastOverviewPage> {
                 ComponentSection(
                   title: 'Playground Interativo',
                   description:
-                      'Dispare mÃºltiplos toasts empilhados e altere o alinhamento na viewport.',
+                      'Dispare múltiplos toasts empilhados e altere o alinhamento na viewport.',
                   child: TrCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,7 +86,7 @@ class _ToastOverviewPageState extends State<ToastOverviewPage> {
                                 final number = _counter++;
                                 showTrToast(
                                   context: toasterContext,
-                                  title: Text('AtualizaÃ§Ã£o #$number'),
+                                  title: Text('Atualização #$number'),
                                   description: const Text(
                                     'Arraste para o lado para dispensar.',
                                   ),
@@ -103,7 +103,7 @@ class _ToastOverviewPageState extends State<ToastOverviewPage> {
                                   variant: TrToastVariant.success,
                                   title: const Text('Pedido confirmado'),
                                   description: const Text(
-                                    'Comprovante disponÃ­vel no painel.',
+                                    'Comprovante disponível no painel.',
                                   ),
                                 );
                               },
