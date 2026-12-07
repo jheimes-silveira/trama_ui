@@ -23,9 +23,9 @@ dependencies:
 
   # UI Components
   cupertino_icons: ^1.0.8
-  font_awesome_flutter: ^10.8.0
+  font_awesome_flutter: ^11.0.0
   google_fonts: ^6.2.1
-  phosphor_flutter: ^2.1.0
+  phosphoricons_flutter: ^1.1.1
 
   # Image handling
   cached_network_image: ^3.4.1

@@ -1,9 +1,9 @@
-﻿import 'dart:typed_data';
+import 'dart:typed_data';
 
 import 'package:trama_ui/src/components/document_viewer/tr_image_viewer.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 /// Visualizador de documento fullscreen.
@@ -167,7 +167,7 @@ class TrDocumentViewer extends StatelessWidget {
         foregroundColor: ds.colors.onSurface,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(PhosphorIcons.x()),
+          icon: const Icon(PhosphorIcons.x),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
@@ -180,7 +180,7 @@ class TrDocumentViewer extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              PhosphorIcons.fileDoc(),
+              PhosphorIcons.fileDoc,
               size: 80,
               color: ds.colors.onSurfaceVariant,
             ),

@@ -1,11 +1,11 @@
-﻿import 'dart:typed_data';
+import 'dart:typed_data';
 
 import 'package:trama_ui/src/iconography/tr_icon_button.dart';
 import 'package:trama_ui/src/iconography/tr_icons.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:super_drag_and_drop/super_drag_and_drop.dart';
 
 class TrFilePicker extends StatefulWidget {
@@ -263,7 +263,7 @@ class _DSFilePickerState extends State<TrFilePicker> {
         errorBuilder: (context, error, stackTrace) => Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(PhosphorIcons.warningCircle(), color: ds.colors.error),
+            Icon(PhosphorIcons.warningCircle, color: ds.colors.error),
             Text('Erro ao carregar imagem', style: ds.typography.bodySmall),
           ],
         ),
@@ -274,7 +274,7 @@ class _DSFilePickerState extends State<TrFilePicker> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Icon(
-          PhosphorIcons.cloudArrowUp(),
+          PhosphorIcons.cloudArrowUp,
           size: 48,
           color: ds.colors.onSurfaceVariant,
         ),
@@ -302,14 +302,14 @@ class _DSFilePickerState extends State<TrFilePicker> {
 
     switch (ext) {
       case 'pdf':
-        icon = PhosphorIcons.filePdf();
+        icon = PhosphorIcons.filePdf;
         color = Colors.red;
       case 'doc':
       case 'docx':
-        icon = PhosphorIcons.fileDoc();
+        icon = PhosphorIcons.fileDoc;
         color = Colors.blue;
       default:
-        icon = PhosphorIcons.file();
+        icon = PhosphorIcons.file;
         color = ds.colors.onSurfaceVariant;
     }
 

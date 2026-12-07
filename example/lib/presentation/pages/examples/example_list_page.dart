@@ -648,8 +648,8 @@ class _ExampleListPageState extends State<ExampleListPage> {
                     onPressed: () {
                       TrTopSnackbar.showInfo(context, 'Excluir ${user.name}');
                     },
-                    icon: TrIconData(
-                      PhosphorIcons.trash(),
+                    icon: const TrIconData(
+                      PhosphorIcons.trash,
                       semanticLabel: 'Excluir',
                     ),
                     backgroundColor: ds.colors.error,
@@ -949,8 +949,8 @@ class _UserCard extends StatelessWidget {
                     onPressed: () {
                       TrTopSnackbar.showInfo(context, 'Excluir ${user.name}');
                     },
-                    icon: TrIconData(
-                      PhosphorIcons.trash(),
+                    icon: const TrIconData(
+                      PhosphorIcons.trash,
                       semanticLabel: 'Excluir',
                     ),
                     backgroundColor: ds.colors.error,

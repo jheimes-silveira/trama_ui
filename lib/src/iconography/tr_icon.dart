@@ -1,7 +1,7 @@
-﻿import 'package:trama_ui/src/iconography/tr_icon_data.dart';
+import 'package:trama_ui/src/iconography/tr_icon_data.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// Ícone do DS a partir de um [TrIconData] (Phosphor Icons).
 class TrIcon extends StatelessWidget {

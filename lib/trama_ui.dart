@@ -11,7 +11,7 @@ export 'package:flutter_svg/flutter_svg.dart';
 export 'package:font_awesome_flutter/font_awesome_flutter.dart';
 export 'package:google_fonts/google_fonts.dart';
 export 'package:lottie/lottie.dart' hide Marker;
-export 'package:phosphor_flutter/phosphor_flutter.dart';
+export 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 export 'package:photo_view/photo_view.dart';
 export 'package:shimmer/shimmer.dart';
 export 'package:skeletonizer/skeletonizer.dart' hide ShimmerEffect;
