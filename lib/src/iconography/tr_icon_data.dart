@@ -1,6 +1,6 @@
 ﻿import 'package:flutter/widgets.dart';
 
-/// DS icon reference (PhosphorIconData + optional accessibility label).
+/// Referência de ícone do DS (`PhosphorIconData` + rótulo de acessibilidade opcional).
 @immutable
 class TrIconData {
   const TrIconData(this.icon, {this.semanticLabel});

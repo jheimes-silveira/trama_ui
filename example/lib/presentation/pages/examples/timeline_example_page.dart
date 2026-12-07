@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
 
+import '../../../app_router.dart';
+
 class TimelineExamplePage extends StatefulWidget {
   const TimelineExamplePage({super.key});
 
@@ -118,7 +120,13 @@ class _TimelineExamplePageState extends State<TimelineExamplePage> {
           ),
           TrIconButton(
             icon: TrIcons.arrowBack,
-            onPressed: () => context.pop(),
+            onPressed: () {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go('/${AppRoutes.home}');
+              }
+            },
             tooltip: 'Voltar',
             size: 20,
           ),

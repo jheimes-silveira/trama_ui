@@ -1,0 +1,43 @@
+# Arquivos e diretórios excluídos da publicação no pub.dev
+
+# Pastas de runner/app template mantidas apenas no repositório local
+/android/
+/ios/
+/linux/
+/macos/
+/web/
+/windows/
+/lib/main.dart
+
+# Artefatos de exemplo desnecessários no pacote publicado
+/example/android/
+/example/ios/
+/example/linux/
+/example/macos/
+/example/web/
+/example/windows/
+/example/build/
+/example/.dart_tool/
+
+# Configurações de agentes, IDE, CI e repositório
+/.agents/
+/.github/
+/.idea/
+/.vscode/
+/AGENTS.md
+/CODE_OF_CONDUCT.md
+/CONTRIBUTING.md
+/*.iml
+/.metadata
+/.flutter-plugins-dependencies
+/firebase.json
+/.firebaserc
+/.firebase/
+
+# Build e cobertura
+/build/
+/coverage/
+/doc/api/
+
+# Assets não utilizados pelo pacote (ex.: modelos OCR pesados)
+/assets/tessdata/

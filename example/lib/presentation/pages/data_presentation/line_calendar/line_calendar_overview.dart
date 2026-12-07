@@ -1,0 +1,72 @@
+﻿import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
+
+import '../../../widgets/documentation_widgets.dart';
+
+/// Overview and interactive playground for [TrLineCalendar].
+class LineCalendarOverviewPage extends StatefulWidget {
+  /// Creates a [LineCalendarOverviewPage].
+  const LineCalendarOverviewPage({super.key});
+
+  @override
+  State<LineCalendarOverviewPage> createState() =>
+      _LineCalendarOverviewPageState();
+}
+
+class _LineCalendarOverviewPageState extends State<LineCalendarOverviewPage> {
+  static final TrLocalDate _anchorDate = TrLocalDate(2026, 6, 10);
+
+  late final TrLineCalendarController _controller = TrLineCalendarController(
+    initialDate: TrLocalDate(2026, 6, 15),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ds = TrTheme.of(context);
+
+    return DocumentationPage(
+      title: 'TrLineCalendar',
+      description:
+          'Faixa horizontal lazy (ListView.builder) para seleÃ§Ã£o rÃ¡pida de datas TrLocalDate com rÃ³tulos localizados e suporte a bloqueio por predicado.',
+      componentPath: 'lib/src/components/line_calendar/tr_line_calendar.dart',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          ComponentSection(
+            title: 'Playground Interativo',
+            description:
+                'Role horizontalmente e toque em um dia para atualizar o controller.',
+            child: TrCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  TrLineCalendar(
+                    controller: _controller,
+                    initialScroll: _anchorDate,
+                    today: _anchorDate,
+                  ),
+                  SizedBox(height: ds.spacing.md),
+                  ListenableBuilder(
+                    listenable: _controller,
+                    builder: (context, _) {
+                      return Text(
+                        'Data selecionada: ${_controller.value?.toIso8601String() ?? 'Nenhuma'}',
+                        style: ds.typography.bodyMedium,
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

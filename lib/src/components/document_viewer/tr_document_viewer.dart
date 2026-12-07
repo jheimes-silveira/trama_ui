@@ -65,9 +65,9 @@ class TrDocumentViewer extends StatelessWidget {
   ///
   /// [mimeType] - MIME type do documento
   /// [fileName] - Nome do arquivo
-  /// [heroTag] - Tag para animacao Hero (opcional)
+  /// [heroTag] - Tag para animação Hero (opcional)
   ///
-  /// Retorna um Future que completa quando o viewer e fechado.
+  /// Retorna um Future que completa quando o visualizador é fechado.
   static Future<void> open({
     required BuildContext context,
     required String mimeType,
@@ -286,7 +286,7 @@ class _PdfViewerContentState extends State<_PdfViewerContent> {
       enableDoubleTapZooming: true,
       canShowScrollStatus: false,
       onPageChanged: (PdfPageChangedDetails details) {
-        // Page changed - could update UI if needed
+        // Página alterada — pode atualizar a UI se necessário
       },
       onDocumentLoaded: (PdfDocumentLoadedDetails details) {
         setState(() {
@@ -303,7 +303,7 @@ class _PdfViewerContentState extends State<_PdfViewerContent> {
   }
 
   Future<Uint8List> _downloadPdf() async {
-    // Simple implementation - in production, use http package
+    // Implementação simples — em produção, use o pacote http
     throw UnimplementedError('Download PDF not implemented');
   }
 

@@ -1,4 +1,4 @@
-﻿import 'dart:typed_data';
+import 'dart:typed_data';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -10,10 +10,10 @@ import 'package:photo_view/photo_view.dart';
 /// - Pinch para zoom (1x a 5x)
 /// - Pan/arrastar quando ampliado
 /// - Duplo toque para zoom rápido
-/// - Loading indicator
+/// - Indicador de carregamento
 /// - Tratamento de erros
 ///
-/// uso:
+/// Uso:
 /// ```dart
 /// Navigator.of(context).push(
 ///   MaterialPageRoute(
@@ -69,7 +69,7 @@ class TrImageViewer extends StatefulWidget {
 class _DSImageViewerState extends State<TrImageViewer> {
   late PhotoViewController _controller;
   late double _currentScale;
-  bool _isLoading = true;
+  final bool _isLoading = true;
 
   @override
   void initState() {

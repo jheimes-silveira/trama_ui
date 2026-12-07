@@ -48,7 +48,7 @@ class _DSStepIndicatorState extends State<TrStepIndicator>
   void _animateStepTransition(int from, int to) {
     _controller.reset();
 
-    // Scale up animation for the new step
+    // Animação de aumento de escala para a nova etapa
     _scaleAnimation = TweenSequence<double>([
       TweenSequenceItem(
         tween: Tween<double>(

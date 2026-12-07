@@ -7,6 +7,9 @@ class TrSelectionItem<T> {
   final String label;
 }
 
+@Deprecated(
+  'Use TrSelectGroup instead. Will be removed in a future major version.',
+)
 class TrSelectionGroup<T> extends StatelessWidget {
   const TrSelectionGroup({
     required this.items,

@@ -57,7 +57,7 @@ String trHtmlResolveMarkupSource(String raw) {
 }
 
 /// Remove todas as tags HTML de uma string, retornando apenas o texto puro.
-/// Útil para pre-processar descrições para exibição em grades.
+/// Útil para pré-processar descrições para exibição em grades.
 String trHtmlStripTags(String raw) {
   final src = trHtmlResolveMarkupSource(raw);
   return src
@@ -118,8 +118,8 @@ const Set<String> _kStyledTags = {
 
 /// Exibe texto que pode conter HTML (ex.: campos Nuvemshop).
 ///
-/// Usa a library flutter_html. Texto sem tags e escapado e renderizado
-/// como conteudo seguro.
+/// Usa a biblioteca flutter_html. Texto sem tags é escapado e renderizado
+/// como conteúdo seguro.
 class TrHtmlText extends StatelessWidget {
   const TrHtmlText({
     required this.data,
@@ -143,7 +143,7 @@ class TrHtmlText extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    // Fast-path for non-HTML content
+    // Caminho rápido para conteúdo que não é HTML
     if (!trHtmlLooksLikeHtml(trimmed)) {
       return Text(
         trimmed,

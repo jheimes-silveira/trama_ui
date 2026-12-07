@@ -52,7 +52,7 @@ typedef TrAdminShellSidebarCallback = void Function({
   required bool isCollapsed,
 });
 
-/// Callback para quando um item do menu e selecionado.
+/// Callback para quando um item do menu é selecionado.
 typedef TrAdminShellMenuCallback = void Function({
   required String menuId,
 });

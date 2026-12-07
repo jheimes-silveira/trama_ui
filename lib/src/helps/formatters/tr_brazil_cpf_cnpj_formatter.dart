@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:trama_ui/src/helps/extensions/tr_string_extensions.dart';
 
-/// Formatter dinâmico para CPF (até 11 dígitos) ou CNPJ (12 a 14 dígitos).
+/// Formatador dinâmico para CPF (até 11 dígitos) ou CNPJ (12 a 14 dígitos).
 class TrBrazilCpfCnpjTextInputFormatter extends TextInputFormatter {
   const TrBrazilCpfCnpjTextInputFormatter();
 

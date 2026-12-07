@@ -1,10 +1,13 @@
 ﻿import 'package:trama_ui/trama_ui.dart';
 import 'package:flutter/material.dart';
 
-/// A expandable/collapsible side menu for Contix DS.
+/// Menu lateral expansível/recolhível do Trama UI.
 ///
-/// This component provides a menu with collapsible categories,
-/// similar to the government design system pattern.
+/// Este componente fornece um menu com categorias recolhíveis,
+/// semelhante ao padrão de design system governamental.
+@Deprecated(
+  'Use TrSidebar instead. Will be removed in a future major version.',
+)
 class TrExpandableSideMenu extends StatefulWidget {
   const TrExpandableSideMenu({
     required this.sections,
@@ -17,25 +20,25 @@ class TrExpandableSideMenu extends StatefulWidget {
     this.header,
   });
 
-  /// List of menu sections with expandable items.
+  /// Lista de seções do menu com itens expansíveis.
   final List<TrMenuSection> sections;
 
-  /// Currently selected item ID.
+  /// ID do item atualmente selecionado.
   final String selectedId;
 
-  /// Callback when an item is selected.
+  /// Callback invocado quando um item é selecionado.
   final ValueChanged<String> onItemSelected;
 
-  /// If true, all sections are collapsed by default.
+  /// Se `true`, todas as seções iniciam recolhidas por padrão.
   final bool collapsedByDefault;
 
-  /// Optional title widget shown at the top of the menu.
+  /// Widget de título opcional exibido no topo do menu.
   final Widget? title;
 
-  /// Optional footer widget shown at the bottom of the menu.
+  /// Widget de rodapé opcional exibido na base do menu.
   final Widget? footer;
 
-  /// Optional header widget (shown below title).
+  /// Widget de cabeçalho opcional (exibido abaixo do título).
   final Widget? header;
 
   @override
@@ -112,41 +115,41 @@ class _DSExpandableSideMenuState extends State<TrExpandableSideMenu> {
   }
 }
 
-/// Helper class to manage menu colors with proper contrast for both themes.
+/// Classe auxiliar para gerenciar as cores do menu com contraste adequado em ambos os temas.
 class _MenuColors {
   _MenuColors({required this.ds, required this.isDark});
   final TrTheme ds;
   final bool isDark;
 
-  // Background colors
+  // Cores de fundo
   Color get background => ds.colors.surface;
   Color get backgroundVariant => ds.colors.surfaceVariant;
 
-  // Text colors
+  // Cores de texto
   Color get textPrimary => ds.colors.onSurface;
   Color get textSecondary => ds.colors.onSurfaceVariant;
   Color get textDisabled => ds.colors.disabled;
 
-  // Accent colors
+  // Cores de destaque
   Color get accent => ds.colors.primary;
   Color get accentLight => ds.colors.primaryContainer;
 
-  // Selection colors
+  // Cores de seleção
   Color get selectedBackground => isDark
       ? ds.colors.primary.withValues(alpha: 0.15)
       : ds.colors.primaryContainer;
   Color get selectedText => ds.colors.primary;
   Color get selectedIcon => ds.colors.primary;
 
-  // Hover/focus colors
+  // Cores de hover/foco
   Color get hoverBackground => ds.colors.onSurface.withValues(alpha: 0.08);
   Color get hoverText => ds.colors.primary;
 
-  // Section header colors
+  // Cores do cabeçalho de seção
   Color get sectionText => ds.colors.onSurfaceVariant;
   Color get sectionIcon => ds.colors.onSurfaceVariant;
 
-  // Divider/border colors
+  // Cores de divisor/borda
   Color get divider => ds.colors.outlineVariant;
 }
 
@@ -373,7 +376,7 @@ class _MenuItemWidgetState extends State<_MenuItemWidget> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final colors = _MenuColors(ds: widget.ds, isDark: isDark);
 
-    // Determine background color based on state
+    // Determina a cor de fundo com base no estado
     Color backgroundColor;
     final showAsSelected =
         _isSelected || (widget.isMenuCollapsed && _hasSelectedChild);
@@ -387,7 +390,7 @@ class _MenuItemWidgetState extends State<_MenuItemWidget> {
       backgroundColor = Colors.transparent;
     }
 
-    // Determine text and icon colors based on state
+    // Determina as cores de texto e ícone com base no estado
     Color textColor;
     Color iconColor;
     if (showAsSelected) {
@@ -532,7 +535,7 @@ class _MenuItemWidgetState extends State<_MenuItemWidget> {
   }
 }
 
-/// Represents a menu section with an ID for expand/collapse state management.
+/// Representa uma seção de menu com um ID para gerenciamento de estado de expansão/recolhimento.
 class TrMenuSection {
   const TrMenuSection({
     required this.id,
@@ -546,7 +549,7 @@ class TrMenuSection {
   final List<TrMenuItem> items;
 }
 
-/// Represents a menu item with optional children for nested menus.
+/// Representa um item de menu com filhos opcionais para menus aninhados.
 class TrMenuItem {
   const TrMenuItem({
     required this.id,

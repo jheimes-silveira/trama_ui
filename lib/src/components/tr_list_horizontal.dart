@@ -1,4 +1,4 @@
-﻿import 'package:trama_ui/src/components/tr_card.dart';
+﻿import 'package:trama_ui/src/components/card/card.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/material.dart';
 

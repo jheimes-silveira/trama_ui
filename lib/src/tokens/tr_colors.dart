@@ -47,18 +47,18 @@ class TrColors extends ThemeExtension<TrColors> {
   /// Factory para tema claro
   factory TrColors.light() {
     return const TrColors(
-      primary: Color(0xFF6366F1), // Valex Primary - Indigo 500
+      primary: Color(0xFF6366F1), // Primária - Indigo 500
       primaryContainer: Color(0xFFE0E7FF), // Indigo 100
       onPrimaryContainer: Color(0xFF1E1B4B), // Indigo 950
-      secondary: Color(0xFF8B5CF6), // Valex Secondary - Violet 500
+      secondary: Color(0xFF8B5CF6), // Secundária - Violet 500
       secondaryContainer: Color(0xFFEDE9FE), // Violet 100
       onSecondaryContainer: Color(0xFF3B0764), // Violet 950
       tertiary: Color(0xFFEC4899), // Pink 500
       onTertiary: Color(0xFFFFFFFF),
       tertiaryContainer: Color(0xFFFCE7F3), // Pink 100
       onTertiaryContainer: Color(0xFF4A044E), // Pink 950
-      background: Color(0xFFF8FAFC), // Valex Background - Slate 50
-      surface: Color(0xFFFFFFFF), // White
+      background: Color(0xFFF8FAFC), // Fundo - Slate 50
+      surface: Color(0xFFFFFFFF), // Branco
       surfaceVariant: Color(0xFFF1F5F9), // Slate 100
       surfaceContainerHighest: Color(0xFFE2E8F0), // Slate 200
       backgroundColor: Color(0xFFFFFFFF),
@@ -66,10 +66,10 @@ class TrColors extends ThemeExtension<TrColors> {
       inverseSurface: Color(0xFF1E293B), // Slate 800
       onInverseSurface: Color(0xFFF8FAFC), // Slate 50
       inversePrimary: Color(0xFF818CF8), // Indigo 400
-      error: Color(0xFFEF4444), // Valex Error - Red 500
+      error: Color(0xFFEF4444), // Erro - Red 500
       errorContainer: Color(0xFFFEE2E2), // Red 100
       onErrorContainer: Color(0xFF7F1D1D), // Red 900
-      success: Color(0xFF22C55E), // Valex Success - Green 500
+      success: Color(0xFF22C55E), // Sucesso - Green 500
       successContainer: Color(0xFFDCFCE7), // Green 100
       onSuccessContainer: Color(0xFF14532D), // Green 900
       onPrimary: Color(0xFFFFFFFF),
@@ -83,7 +83,7 @@ class TrColors extends ThemeExtension<TrColors> {
       disabled: Color(0xFF94A3B8), // Slate 400
       splashColor: Color(0x336366F1),
       highlightColor: Color(0x1F6366F1),
-      warning: Color(0xFFF59E0B), // Valex Warning - Amber 500
+      warning: Color(0xFFF59E0B), // Aviso - Amber 500
       warningContainer: Color(0xFFFEF3C7), // Amber 100
       onWarningContainer: Color(0xFF78350F), // Amber 900
       onWarning: Color(0xFF78350F), // Amber 900
@@ -93,17 +93,17 @@ class TrColors extends ThemeExtension<TrColors> {
   /// Factory para tema escuro
   factory TrColors.dark() {
     return const TrColors(
-      primary: Color(0xFF818CF8), // Valex Primary Dark - Indigo 400
+      primary: Color(0xFF818CF8), // Primária (escuro) - Indigo 400
       primaryContainer: Color(0xFF312E81), // Indigo 900
       onPrimaryContainer: Color(0xFFE0E7FF), // Indigo 100
-      secondary: Color(0xFFA78BFA), // Valex Secondary Dark - Violet 400
+      secondary: Color(0xFFA78BFA), // Secundária (escuro) - Violet 400
       secondaryContainer: Color(0xFF4C1D95), // Violet 950
       onSecondaryContainer: Color(0xFFEDE9FE), // Violet 100
       tertiary: Color(0xFFF472B6), // Pink 400
       onTertiary: Color(0xFF4A044E), // Pink 950
       tertiaryContainer: Color(0xFF831843), // Pink 900
       onTertiaryContainer: Color(0xFFFCE7F3), // Pink 100
-      background: Color(0xFF0F172A), // Valex Background Dark - Slate 900
+      background: Color(0xFF0F172A), // Fundo (escuro) - Slate 900
       surface: Color(0xFF1E293B), // Slate 800
       surfaceVariant: Color(0xFF334155), // Slate 700
       surfaceContainerHighest: Color(0xFF475569), // Slate 600
@@ -112,10 +112,10 @@ class TrColors extends ThemeExtension<TrColors> {
       inverseSurface: Color(0xFFF8FAFC), // Slate 50
       onInverseSurface: Color(0xFF0F172A), // Slate 900
       inversePrimary: Color(0xFF6366F1), // Indigo 500
-      error: Color(0xFFF87171), // Valex Error Dark - Red 400
+      error: Color(0xFFF87171), // Erro (escuro) - Red 400
       errorContainer: Color(0xFF7F1D1D), // Red 900
       onErrorContainer: Color(0xFFFEE2E2), // Red 100
-      success: Color(0xFF4ADE80), // Valex Success Dark - Green 400
+      success: Color(0xFF4ADE80), // Sucesso (escuro) - Green 400
       successContainer: Color(0xFF14532D), // Green 900
       onSuccessContainer: Color(0xFFDCFCE7), // Green 100
       onPrimary: Color(0xFF0F172A), // Slate 900
@@ -129,7 +129,7 @@ class TrColors extends ThemeExtension<TrColors> {
       disabled: Color(0xFF64748B), // Slate 500
       splashColor: Color(0x33818CF8),
       highlightColor: Color(0x1F818CF8),
-      warning: Color(0xFFFBBF24), // Valex Warning Dark - Amber 400
+      warning: Color(0xFFFBBF24), // Aviso (escuro) - Amber 400
       warningContainer: Color(0xFF78350F), // Amber 900
       onWarningContainer: Color(0xFFFEF3C7), // Amber 100
       onWarning: Color(0xFF0F172A), // Slate 900

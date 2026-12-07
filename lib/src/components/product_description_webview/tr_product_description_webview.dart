@@ -59,11 +59,11 @@ $bodyInnerHtml
 ''';
 }
 
-/// Exibe a descricao do produto (HTML da API ou texto simples) em um WebView.
+/// Exibe a descrição do produto (HTML da API ou texto simples) em um WebView.
 ///
 /// Usa webview_flutter (https://pub.dev/packages/webview_flutter).
-/// A altura do quadro e fixa para funcionar dentro de listas/scroll;
-/// o conteudo rola dentro do WebView.
+/// A altura do quadro é fixa para funcionar dentro de listas/scroll;
+/// o conteúdo rola dentro do WebView.
 class TrProductDescriptionWebView extends StatefulWidget {
   const TrProductDescriptionWebView({
     required this.description,

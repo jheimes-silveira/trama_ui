@@ -46,5 +46,111 @@ void main() {
       await tester.pump();
       expect(pressed, isTrue);
     });
+
+    testWidgets(
+      'CT-006: TrTheme.of(context) e Tr<Comp>Style.inherit fazem fallback determinístico sem extensão TrTheme em light e dark',
+      (tester) async {
+        late TrTheme lightResolvedTheme;
+        late ThemeExtension<TrTheme>? lightRegisteredExtension;
+        late TrAlertStyle lightAlertStyle;
+        late TrScaffoldStyle lightScaffoldStyle;
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData.light(),
+            home: Builder(
+              builder: (context) {
+                lightRegisteredExtension = Theme.of(context).extension<TrTheme>();
+                lightResolvedTheme = TrTheme.of(context);
+                lightAlertStyle = TrAlertStyle.inherit(lightResolvedTheme);
+                lightScaffoldStyle = TrScaffoldStyle.inherit(lightResolvedTheme);
+
+                return TrScaffold(
+                  body: SingleChildScrollView(
+                    child: Column(
+                      children: <Widget>[
+                        const TrAlert(
+                          title: Text('Alerta Light'),
+                          subtitle: Text('Sem extensão TrTheme'),
+                        ),
+                        TrCard(
+                          child: TrButton(
+                            label: 'Ação Light',
+                            onPressed: () {},
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(lightRegisteredExtension, isNull);
+        expect(lightResolvedTheme.colors.surface, TrColors.light().surface);
+        expect(lightAlertStyle.backgroundColor, TrColors.light().surface);
+        expect(lightScaffoldStyle.backgroundColor, TrColors.light().background);
+        expect(find.byType(TrScaffold), findsOneWidget);
+        expect(find.byType(TrAlert), findsOneWidget);
+        expect(find.byType(TrCard), findsOneWidget);
+        expect(find.byType(TrButton), findsOneWidget);
+
+        late TrTheme darkResolvedTheme;
+        late ThemeExtension<TrTheme>? darkRegisteredExtension;
+        late TrAlertStyle darkAlertStyle;
+        late TrScaffoldStyle darkScaffoldStyle;
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData.dark(),
+            home: Builder(
+              builder: (context) {
+                darkRegisteredExtension = Theme.of(context).extension<TrTheme>();
+                darkResolvedTheme = TrTheme.of(context);
+                darkAlertStyle = TrAlertStyle.inherit(darkResolvedTheme);
+                darkScaffoldStyle = TrScaffoldStyle.inherit(darkResolvedTheme);
+
+                return TrScaffold(
+                  body: SingleChildScrollView(
+                    child: Column(
+                      children: <Widget>[
+                        const TrAlert.destructive(
+                          title: Text('Alerta Dark'),
+                          subtitle: Text('Sem extensão TrTheme'),
+                        ),
+                        TrCard(
+                          child: TrButton(
+                            label: 'Ação Dark',
+                            onPressed: () {},
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(darkRegisteredExtension, isNull);
+        expect(darkResolvedTheme.colors.surface, TrColors.dark().surface);
+        expect(darkScaffoldStyle.backgroundColor, TrColors.dark().background);
+        expect(
+          darkAlertStyle.backgroundColor,
+          isNot(equals(lightAlertStyle.backgroundColor)),
+        );
+        expect(find.byType(TrScaffold), findsOneWidget);
+        expect(find.byType(TrAlert), findsOneWidget);
+        expect(find.byType(TrCard), findsOneWidget);
+        expect(find.byType(TrButton), findsOneWidget);
+      },
+    );
   });
 }

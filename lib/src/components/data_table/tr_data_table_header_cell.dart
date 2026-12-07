@@ -1,10 +1,10 @@
 ﻿import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/material.dart';
 
-/// Celula de cabeçalho para tabelas de dados.
+/// Célula de cabeçalho para tabelas de dados.
 ///
-/// Usada em tabelas que exibem listas de dados, providing
-/// consistent styling and alignment options.
+/// Usada em tabelas que exibem listas de dados, fornecendo
+/// estilização consistente e opções de alinhamento.
 class TrDataTableHeaderCell extends StatelessWidget {
   const TrDataTableHeaderCell({
     required this.title,

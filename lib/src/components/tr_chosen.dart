@@ -4,22 +4,22 @@ import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Size variants for TrChosen component
+/// Variantes de tamanho para o componente [TrChosen].
 enum TrChosenSize {
-  /// Small size - compact layout for tables and inline usage
+  /// Tamanho pequeno — layout compacto para tabelas e uso inline.
   small,
 
-  /// Medium size - default size for most use cases
+  /// Tamanho médio — tamanho padrão para a maioria dos casos de uso.
   medium,
 
-  /// Large size - expanded layout for detailed forms
+  /// Tamanho grande — layout expandido para formulários detalhados.
   large,
 }
 
-/// Option for TrChosen component
+/// Opção para o componente [TrChosen].
 ///
-/// Represents a single option in the dropdown list with support for
-/// grouping via the [children] property.
+/// Representa uma única opção na lista suspensa com suporte a agrupamento
+/// por meio da propriedade [children].
 class TrChosenOption<T> {
   const TrChosenOption({
     required this.value,
@@ -32,35 +32,38 @@ class TrChosenOption<T> {
   final bool disabled;
   final List<TrChosenOption<T>>? children;
 
-  /// Whether this option is a group header with child options
+  /// Indica se esta opção é um cabeçalho de grupo com opções filhas.
   bool get isGroup => children != null && children!.isNotEmpty;
 }
 
-/// Advanced select component with search, multiple selections, and groups.
+/// Componente de seleção avançado com busca, seleção múltipla e grupos.
 ///
-/// TrChosen is an accessible dropdown select component that supports:
-/// - Single and multiple selection
-/// - Search/filter functionality
-/// - Option groups with headers
-/// - Keyboard navigation (WCAG 2.1 AA compliant)
-/// - Screen reader support
+/// [TrChosen] é um componente de seleção suspensa acessível que oferece suporte a:
+/// - Seleção única e múltipla
+/// - Funcionalidade de busca/filtro
+/// - Grupos de opções com cabeçalhos
+/// - Navegação por teclado (em conformidade com WCAG 2.1 AA)
+/// - Suporte a leitores de tela
 ///
-/// ## Accessibility Features
-/// - Full keyboard navigation (Arrow keys, Enter, Escape, Home, End)
-/// - Type-ahead search (typing to filter options)
-/// - ARIA attributes for screen readers
-/// - Live announcements for state changes
-/// - Minimum touch target size of 44x44px
+/// ## Recursos de acessibilidade
+/// - Navegação completa por teclado (setas, Enter, Escape, Home, End)
+/// - Busca por digitação direta (type-ahead para filtrar opções)
+/// - Atributos ARIA para leitores de tela
+/// - Anúncios em tempo real para mudanças de estado
+/// - Tamanho mínimo de alvo de toque de 44x44px
 ///
-/// Example:
+/// Exemplo:
 /// ```dart
 /// TrChosenSingle<String>(
 ///   options: countries,
 ///   value: _selectedCountry,
 ///   onChanged: (value) => setState(() => _selectedCountry = value),
-///   placeholder: 'Select a country...',
+///   placeholder: 'Selecione um país...',
 /// )
 /// ```
+@Deprecated(
+  'Use TrSelect / TrMultiSelect instead. Will be removed in a future major version.',
+)
 class TrChosen<T> extends StatefulWidget {
   const TrChosen({
     required this.options,
@@ -82,55 +85,55 @@ class TrChosen<T> extends StatefulWidget {
     this.onMultipleChanged,
   });
 
-  /// List of available options
+  /// Lista de opções disponíveis.
   final List<TrChosenOption<T>> options;
 
-  /// Selected value for single select mode
+  /// Valor selecionado no modo de seleção única.
   final T? value;
 
-  /// Selected values for multiple select mode
+  /// Valores selecionados no modo de seleção múltipla.
   final List<T>? values;
 
-  /// Callback when single selection changes
+  /// Callback disparado quando a seleção única muda.
   final ValueChanged<T?> onChanged;
 
-  /// Callback when multiple selection changes
+  /// Callback disparado quando a seleção múltipla muda.
   final void Function(List<T>)? onMultipleChanged;
 
-  /// Placeholder text when no value is selected
+  /// Texto de placeholder exibido quando nenhum valor está selecionado.
   final String placeholder;
 
-  /// Enable multiple selection mode
+  /// Habilita o modo de seleção múltipla.
   final bool multiple;
 
-  /// Show clear button when value is selected
+  /// Exibe o botão de limpar quando há um valor selecionado.
   final bool allowClear;
 
-  /// Enable search field
+  /// Habilita o campo de busca.
   final bool allowSearch;
 
-  /// Hide search when options count is below this threshold
+  /// Oculta a busca quando a quantidade de opções está abaixo deste limite.
   final int disableSearchThreshold;
 
-  /// Maximum number of selections in multiple mode
+  /// Número máximo de seleções no modo múltiplo.
   final int? maxSelectedOptions;
 
-  /// Text displayed when search returns no results
+  /// Texto exibido quando a busca não retorna resultados.
   final String noResultsText;
 
-  /// Disable the entire component
+  /// Desabilita todo o componente.
   final bool disabled;
 
-  /// Fixed width of the component
+  /// Largura fixa do componente.
   final double? width;
 
-  /// Callback when search query changes
+  /// Callback disparado quando o termo de busca muda.
   final ValueChanged<String>? onSearchChanged;
 
-  /// Size variant for the component
+  /// Variante de tamanho do componente.
   final TrChosenSize size;
 
-  /// Get list of all selected values
+  /// Retorna a lista de todos os valores selecionados.
   List<T> get selectedValues {
     if (multiple && values != null) return values!;
     if (value != null) return [value as T];
@@ -461,7 +464,7 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
 
   TrTheme get ds => TrTheme.of(context);
 
-  // Keyboard navigation handlers
+  // Manipuladores de navegação por teclado
 
   void _handleKeyDown(KeyEvent event) {
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) return;
@@ -514,7 +517,7 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
       return;
     }
 
-    // Type-ahead: find first option starting with typed character
+    // Type-ahead: encontra a primeira opção que começa com o caractere digitado
     if (event is KeyDownEvent || event is KeyRepeatEvent) {
       final character = event.character;
       if (character != null && character.isNotEmpty) {
@@ -524,7 +527,7 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
   }
 
   void _handleTypeAhead(String character) {
-    // Find first option starting with the typed character
+    // Encontra a primeira opção que começa com o caractere digitado
     final lowerChar = character.toLowerCase();
     for (var i = 0; i < _flatOptions.length; i++) {
       final option = _flatOptions[i];
@@ -542,7 +545,7 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
 
     var newIndex = _activeIndex + delta;
 
-    // Skip disabled options
+    // Ignora opções desabilitadas
     while (newIndex >= 0 && newIndex < _flatOptions.length) {
       if (!_flatOptions[newIndex].disabled) {
         setState(() => _activeIndex = newIndex);
@@ -1096,11 +1099,11 @@ class _SelectedChip<T> extends StatelessWidget {
   }
 }
 
-/// Single select variant of TrChosen
+/// Variante de seleção única do [TrChosen].
 ///
-/// Use this for selecting a single option from a list.
+/// Use para selecionar uma única opção de uma lista.
 ///
-/// Example:
+/// Exemplo:
 /// ```dart
 /// TrChosenSingle<String>(
 ///   options: countries,
@@ -1124,37 +1127,37 @@ class TrChosenSingle<T> extends StatelessWidget {
     this.size = TrChosenSize.medium,
   });
 
-  /// List of available options
+  /// Lista de opções disponíveis.
   final List<TrChosenOption<T>> options;
 
-  /// Currently selected value
+  /// Valor selecionado atualmente.
   final T? value;
 
-  /// Callback when selection changes
+  /// Callback disparado quando a seleção muda.
   final ValueChanged<T?> onChanged;
 
-  /// Placeholder text when no value is selected
+  /// Texto de placeholder exibido quando nenhum valor está selecionado.
   final String placeholder;
 
-  /// Show clear button when value is selected
+  /// Exibe o botão de limpar quando há um valor selecionado.
   final bool allowClear;
 
-  /// Enable search field
+  /// Habilita o campo de busca.
   final bool allowSearch;
 
-  /// Hide search when options count is below this threshold
+  /// Oculta a busca quando a quantidade de opções está abaixo deste limite.
   final int disableSearchThreshold;
 
-  /// Text displayed when search returns no results
+  /// Texto exibido quando a busca não retorna resultados.
   final String noResultsText;
 
-  /// Disable the component
+  /// Desabilita o componente.
   final bool disabled;
 
-  /// Fixed width of the component
+  /// Largura fixa do componente.
   final double? width;
 
-  /// Size variant for the component
+  /// Variante de tamanho do componente.
   final TrChosenSize size;
 
   @override
@@ -1175,11 +1178,11 @@ class TrChosenSingle<T> extends StatelessWidget {
   }
 }
 
-/// Multiple select variant of TrChosen
+/// Variante de seleção múltipla do [TrChosen].
 ///
-/// Use this for selecting multiple options from a list.
+/// Use para selecionar múltiplas opções de uma lista.
 ///
-/// Example:
+/// Exemplo:
 /// ```dart
 /// TrChosenMultiple<String>(
 ///   options: categories,
@@ -1204,37 +1207,37 @@ class TrChosenMultiple<T> extends StatelessWidget {
     this.size = TrChosenSize.medium,
   });
 
-  /// List of available options
+  /// Lista de opções disponíveis.
   final List<TrChosenOption<T>> options;
 
-  /// Currently selected values
+  /// Valores selecionados atualmente.
   final List<T> values;
 
-  /// Callback when selections change
+  /// Callback disparado quando as seleções mudam.
   final ValueChanged<List<T>> onChanged;
 
-  /// Placeholder text when no values are selected
+  /// Texto de placeholder exibido quando nenhum valor está selecionado.
   final String placeholder;
 
-  /// Enable search field
+  /// Habilita o campo de busca.
   final bool allowSearch;
 
-  /// Hide search when options count is below this threshold
+  /// Oculta a busca quando a quantidade de opções está abaixo deste limite.
   final int disableSearchThreshold;
 
-  /// Maximum number of selections allowed
+  /// Número máximo de seleções permitidas.
   final int? maxSelectedOptions;
 
-  /// Text displayed when search returns no results
+  /// Texto exibido quando a busca não retorna resultados.
   final String noResultsText;
 
-  /// Disable the component
+  /// Desabilita o componente.
   final bool disabled;
 
-  /// Fixed width of the component
+  /// Largura fixa do componente.
   final double? width;
 
-  /// Size variant for the component
+  /// Variante de tamanho do componente.
   final TrChosenSize size;
 
   @override

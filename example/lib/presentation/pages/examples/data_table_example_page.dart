@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
 
+import '../../../app_router.dart';
+
 class DataTableExamplePage extends StatefulWidget {
   const DataTableExamplePage({super.key});
 
@@ -155,7 +157,13 @@ class _DataTableExamplePageState extends State<DataTableExamplePage> {
           ),
           TrIconButton(
             icon: TrIcons.arrowBack,
-            onPressed: () => context.pop(),
+            onPressed: () {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go('/${AppRoutes.home}');
+              }
+            },
             tooltip: 'Voltar',
             size: 20,
           ),
@@ -267,30 +275,33 @@ class _DataTableExamplePageState extends State<DataTableExamplePage> {
             ),
           ),
           SizedBox(height: ds.spacing.md),
-          TrDataTable<_CustomerData>(
-            columns: const [
-              TrDataTableColumn(field: 'name', title: 'Nome', flex: 2),
-              TrDataTableColumn(field: 'document', title: 'CPF', width: 140),
-              TrDataTableColumn(field: 'email', title: 'E-mail', flex: 2),
-              TrDataTableColumn(
-                field: 'status',
-                title: 'Status',
-                width: 100,
-                cellBuilder: _statusCellBuilder,
-              ),
-              TrDataTableColumn(
-                field: 'createdAt',
-                title: 'Criado em',
-                width: 120,
-              ),
-            ],
-            rows: _customers,
-            rowTap: (customer) {
-              TrTopSnackbar.showInfo(
-                context,
-                'Navegando para: ${customer.name}',
-              );
-            },
+          SizedBox(
+            height: 360,
+            child: TrDataTable<_CustomerData>(
+              columns: const [
+                TrDataTableColumn(field: 'name', title: 'Nome', flex: 2),
+                TrDataTableColumn(field: 'document', title: 'CPF', width: 140),
+                TrDataTableColumn(field: 'email', title: 'E-mail', flex: 2),
+                TrDataTableColumn(
+                  field: 'status',
+                  title: 'Status',
+                  width: 100,
+                  cellBuilder: _statusCellBuilder,
+                ),
+                TrDataTableColumn(
+                  field: 'createdAt',
+                  title: 'Criado em',
+                  width: 120,
+                ),
+              ],
+              rows: _customers,
+              rowTap: (customer) {
+                TrTopSnackbar.showInfo(
+                  context,
+                  'Navegando para: ${customer.name}',
+                );
+              },
+            ),
           ),
         ],
       ),
@@ -344,38 +355,41 @@ class _DataTableExamplePageState extends State<DataTableExamplePage> {
             ),
           ),
           SizedBox(height: ds.spacing.md),
-          TrDataTable<_ProductData>(
-            columns: const [
-              TrDataTableColumn(field: 'sku', title: 'SKU', width: 120),
-              TrDataTableColumn(
-                field: 'name',
-                title: 'Nome do Produto',
-                flex: 3,
-              ),
-              TrDataTableColumn(
-                field: 'category',
-                title: 'Categoria',
-                width: 120,
-              ),
-              TrDataTableColumn(
-                field: 'price',
-                title: 'Preço',
-                width: 120,
-                textAlign: TextAlign.right,
-                cellBuilder: _priceCellBuilder,
-              ),
-              TrDataTableColumn(
-                field: 'stock',
-                title: 'Estoque',
-                width: 100,
-                textAlign: TextAlign.center,
-                cellBuilder: _stockCellBuilder,
-              ),
-            ],
-            rows: _products,
-            rowTap: (product) {
-              TrTopSnackbar.showInfo(context, 'Produto: ${product.name}');
-            },
+          SizedBox(
+            height: 360,
+            child: TrDataTable<_ProductData>(
+              columns: const [
+                TrDataTableColumn(field: 'sku', title: 'SKU', width: 120),
+                TrDataTableColumn(
+                  field: 'name',
+                  title: 'Nome do Produto',
+                  flex: 3,
+                ),
+                TrDataTableColumn(
+                  field: 'category',
+                  title: 'Categoria',
+                  width: 120,
+                ),
+                TrDataTableColumn(
+                  field: 'price',
+                  title: 'Preço',
+                  width: 120,
+                  textAlign: TextAlign.right,
+                  cellBuilder: _priceCellBuilder,
+                ),
+                TrDataTableColumn(
+                  field: 'stock',
+                  title: 'Estoque',
+                  width: 100,
+                  textAlign: TextAlign.center,
+                  cellBuilder: _stockCellBuilder,
+                ),
+              ],
+              rows: _products,
+              rowTap: (product) {
+                TrTopSnackbar.showInfo(context, 'Produto: ${product.name}');
+              },
+            ),
           ),
         ],
       ),
@@ -408,42 +422,45 @@ class _DataTableExamplePageState extends State<DataTableExamplePage> {
             ),
           ),
           SizedBox(height: ds.spacing.md),
-          TrDataTable<_CustomerData>(
-            columns: const [
-              TrDataTableColumn(field: 'name', title: 'Nome', flex: 2),
-              TrDataTableColumn(field: 'document', title: 'CPF', width: 140),
-              TrDataTableColumn(field: 'email', title: 'E-mail', flex: 2),
-              TrDataTableColumn(
-                field: 'status',
-                title: 'Status',
-                width: 100,
-                cellBuilder: _statusCellBuilder,
-              ),
-            ],
-            rows: _customers,
-            actionsColumn: const TrDataTableActionColumn(
-              actions: [
-                TrDataTableAction(
-                  key: 'view',
-                  icon: Icons.visibility_outlined,
-                  tooltip: 'Visualizar',
-                ),
-                TrDataTableAction(
-                  key: 'edit',
-                  icon: Icons.edit_outlined,
-                  tooltip: 'Editar',
-                ),
-                TrDataTableAction(
-                  key: 'delete',
-                  icon: Icons.delete_outline,
-                  tooltip: 'Excluir',
-                  isDestructive: true,
+          SizedBox(
+            height: 360,
+            child: TrDataTable<_CustomerData>(
+              columns: const [
+                TrDataTableColumn(field: 'name', title: 'Nome', flex: 2),
+                TrDataTableColumn(field: 'document', title: 'CPF', width: 140),
+                TrDataTableColumn(field: 'email', title: 'E-mail', flex: 2),
+                TrDataTableColumn(
+                  field: 'status',
+                  title: 'Status',
+                  width: 100,
+                  cellBuilder: _statusCellBuilder,
                 ),
               ],
+              rows: _customers,
+              actionsColumn: const TrDataTableActionColumn(
+                actions: [
+                  TrDataTableAction(
+                    key: 'view',
+                    icon: Icons.visibility_outlined,
+                    tooltip: 'Visualizar',
+                  ),
+                  TrDataTableAction(
+                    key: 'edit',
+                    icon: Icons.edit_outlined,
+                    tooltip: 'Editar',
+                  ),
+                  TrDataTableAction(
+                    key: 'delete',
+                    icon: Icons.delete_outline,
+                    tooltip: 'Excluir',
+                    isDestructive: true,
+                  ),
+                ],
+              ),
+              rowTap: (customer) {
+                TrTopSnackbar.showInfo(context, 'Ação em: ${customer.name}');
+              },
             ),
-            rowTap: (customer) {
-              TrTopSnackbar.showInfo(context, 'Ação em: ${customer.name}');
-            },
           ),
         ],
       ),
@@ -501,26 +518,29 @@ class _DataTableExamplePageState extends State<DataTableExamplePage> {
             ),
           ),
           SizedBox(height: ds.spacing.md),
-          TrDataTable<_CustomerData>(
-            columns: const [
-              TrDataTableColumn(field: 'name', title: 'Nome', flex: 2),
-              TrDataTableColumn(field: 'document', title: 'CPF', width: 140),
-              TrDataTableColumn(field: 'email', title: 'E-mail', flex: 2),
-              TrDataTableColumn(
-                field: 'status',
-                title: 'Status',
-                width: 100,
-                cellBuilder: _statusCellBuilder,
-              ),
-            ],
-            rows: _customers,
-            selectionMode: TrDataTableSelectionMode.multiple,
-            onSelectionChanged: (selectedRows) {
-              selectedIds = selectedRows.map((c) => c.id).toSet();
-            },
-            rowTap: (customer) {
-              TrTopSnackbar.showInfo(context, 'Registro: ${customer.name}');
-            },
+          SizedBox(
+            height: 360,
+            child: TrDataTable<_CustomerData>(
+              columns: const [
+                TrDataTableColumn(field: 'name', title: 'Nome', flex: 2),
+                TrDataTableColumn(field: 'document', title: 'CPF', width: 140),
+                TrDataTableColumn(field: 'email', title: 'E-mail', flex: 2),
+                TrDataTableColumn(
+                  field: 'status',
+                  title: 'Status',
+                  width: 100,
+                  cellBuilder: _statusCellBuilder,
+                ),
+              ],
+              rows: _customers,
+              selectionMode: TrDataTableSelectionMode.multiple,
+              onSelectionChanged: (selectedRows) {
+                selectedIds = selectedRows.map((c) => c.id).toSet();
+              },
+              rowTap: (customer) {
+                TrTopSnackbar.showInfo(context, 'Registro: ${customer.name}');
+              },
+            ),
           ),
         ],
       ),
@@ -658,6 +678,18 @@ class _CustomerData {
   final String email;
   final String status;
   final String createdAt;
+
+  Object? operator [](String field) {
+    return switch (field) {
+      'id' => id,
+      'name' => name,
+      'document' => document,
+      'email' => email,
+      'status' => status,
+      'createdAt' => createdAt,
+      _ => '',
+    };
+  }
 }
 
 class _ProductData {
@@ -676,4 +708,16 @@ class _ProductData {
   final double price;
   final int stock;
   final String category;
+
+  Object? operator [](String field) {
+    return switch (field) {
+      'id' => id,
+      'name' => name,
+      'sku' => sku,
+      'price' => price,
+      'stock' => stock,
+      'category' => category,
+      _ => '',
+    };
+  }
 }

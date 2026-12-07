@@ -1,379 +1,295 @@
-﻿import 'package:trama_ui/src/components/pagination/pagination_state.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:trama_ui/src/components/pagination/tr_pagination_controller.dart';
+import 'package:trama_ui/src/components/pagination/tr_pagination_style.dart';
+import 'package:trama_ui/src/components/tappable/tappable.dart';
+import 'package:trama_ui/src/iconography/tr_icon.dart';
+import 'package:trama_ui/src/iconography/tr_icon_data.dart';
 import 'package:trama_ui/src/iconography/tr_icons.dart';
+import 'package:trama_ui/src/localization/tr_localizations.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
 
-enum TrPaginationVariant {
-  /// Barra completa com todos os controles.
-  paginationDefault,
-
-  /// Minimalista para uso em cards/mobile.
-  compact,
-
-  /// Apenas números de página (sem first/last).
-  simple,
-}
-
-/// Widget de paginação visual para navegação por páginas.
-///
-/// Usa [CSPaginationState] para controle de estado e suporta navegação
-/// por página com botões « ‹ 1 2 3 ... › ».
-///
-/// Exemplo de uso:
-/// ```dart
-/// TrPagination(
-///   state: store.paginationState,
-///   onPageChanged: store.setPage,
-///   onPageSizeChanged: store.setPageSize,
-///   showPageSizeSelector: true,
-///   pageSizeOptions: const [10, 25, 50, 100],
-///   showResultsInfo: true,
-///   variant: TrPaginationVariant.default,
-/// )
-/// ```
-class TrPagination extends StatelessWidget {
+/// Barra de navegação por páginas baseada em [TrPaginationController],
+/// [TrPaginationStyle] e [TrLocalizations], impondo limites estritos de
+/// `1..totalPages`.
+class TrPagination extends StatefulWidget {
+  /// Cria um [TrPagination].
   const TrPagination({
-    required this.state,
-    required this.onPageChanged,
+    this.controller,
+    this.totalPages = 1,
+    this.initialPage = 1,
+    this.onPageChanged,
+    this.style,
+    this.showEdges = true,
     super.key,
-    this.onPageSizeChanged,
-    this.showPageSizeSelector = true,
-    this.pageSizeOptions = const [10, 25, 50, 100],
-    this.showResultsInfo = true,
-    this.variant = TrPaginationVariant.paginationDefault,
-  });
+  }) : assert(
+         controller != null || totalPages >= 1,
+         'totalPages must be at least 1 when controller is not provided.',
+       ),
+       assert(
+         controller != null || (initialPage >= 1 && initialPage <= totalPages),
+         'initialPage must be between 1 and totalPages.',
+       );
 
-  /// Estado atual de paginação.
-  final CSPaginationState state;
+  /// Controlador externo opcional. Se omitido, um controlador interno é utilizado.
+  final TrPaginationController? controller;
 
-  /// Callback quando o usuário muda de página.
-  final ValueChanged<int> onPageChanged;
+  /// Total de páginas quando nenhum [controller] externo é fornecido.
+  final int totalPages;
 
-  /// Callback quando o usuário muda o page size.
-  final ValueChanged<int>? onPageSizeChanged;
+  /// Página inicial (base 1) quando nenhum [controller] externo é fornecido.
+  final int initialPage;
 
-  /// Mostra seletor de quantidade por página.
-  final bool showPageSizeSelector;
+  /// Chamado sempre que a página ativa muda para uma nova página válida.
+  final ValueChanged<int>? onPageChanged;
 
-  /// Opções de page size.
-  final List<int> pageSizeOptions;
+  /// Sobrescrita opcional de estilo. O padrão é [TrPaginationStyle.inherit].
+  final TrPaginationStyle? style;
 
-  /// Mostra info de resultados.
-  final bool showResultsInfo;
-
-  /// Variante visual.
-  final TrPaginationVariant variant;
+  /// Indica se os controles de anterior/próxima são exibidos.
+  final bool showEdges;
 
   @override
-  Widget build(BuildContext context) {
-    final ds = TrTheme.of(context);
+  State<TrPagination> createState() => _TrPaginationState();
+}
 
-    switch (variant) {
-      case TrPaginationVariant.paginationDefault:
-        return _buildDefaultLayout(ds);
-      case TrPaginationVariant.compact:
-        return _buildCompactLayout(ds);
-      case TrPaginationVariant.simple:
-        return _buildSimpleLayout(ds);
+class _TrPaginationState extends State<TrPagination> {
+  TrPaginationController? _internalController;
+
+  TrPaginationController get _effectiveController =>
+      widget.controller ??
+      (_internalController ??= TrPaginationController(
+        totalPages: widget.totalPages,
+        initialPage: widget.initialPage,
+      ));
+
+  @override
+  void initState() {
+    super.initState();
+    _effectiveController.addListener(_onControllerChanged);
+  }
+
+  @override
+  void didUpdateWidget(covariant TrPagination oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.controller != oldWidget.controller) {
+      final previous = oldWidget.controller ?? _internalController;
+      previous?.removeListener(_onControllerChanged);
+      if (widget.controller != null) {
+        _internalController?.dispose();
+        _internalController = null;
+      }
+      _effectiveController.addListener(_onControllerChanged);
+    } else if (widget.controller == null &&
+        widget.totalPages != oldWidget.totalPages) {
+      _effectiveController.updateTotalPages(widget.totalPages);
     }
   }
 
-  Widget _buildDefaultLayout(TrTheme ds) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: ds.spacing.md,
-        vertical: ds.spacing.sm,
-      ),
-      decoration: BoxDecoration(
-        color: ds.colors.surface,
-        border: Border(top: BorderSide(color: ds.colors.outline)),
-      ),
-      child: Row(
+  @override
+  void dispose() {
+    _effectiveController.removeListener(_onControllerChanged);
+    _internalController?.dispose();
+    super.dispose();
+  }
+
+  void _onControllerChanged() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  void _handlePageTap(int targetPage) {
+    if (_effectiveController.goTo(targetPage)) {
+      widget.onPageChanged?.call(_effectiveController.page);
+    }
+  }
+
+  void _handlePrevious() {
+    if (_effectiveController.previous()) {
+      widget.onPageChanged?.call(_effectiveController.page);
+    }
+  }
+
+  void _handleNext() {
+    if (_effectiveController.next()) {
+      widget.onPageChanged?.call(_effectiveController.page);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = TrTheme.of(context);
+    final effectiveStyle = widget.style ?? TrPaginationStyle.inherit(theme);
+    final l10n = TrLocalizations.of(context);
+    final controller = _effectiveController;
+    final pages = controller.visiblePages;
+
+    return Semantics(
+      container: true,
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: effectiveStyle.itemSpacing,
+        runSpacing: effectiveStyle.itemSpacing,
         children: [
-          if (showResultsInfo) ...[
-            Expanded(
-              child: Text(
-                state.rangeDescription,
-                style: ds.typography.bodySmall.copyWith(
-                  color: ds.colors.onSurfaceVariant,
-                ),
-              ),
+          if (widget.showEdges)
+            _PaginationEdgeButton(
+              label: l10n.paginationPrevious,
+              icon: TrIcons.chevronLeft,
+              iconLeading: true,
+              enabled: controller.hasPrevious,
+              onPress: controller.hasPrevious ? _handlePrevious : null,
+              style: effectiveStyle,
             ),
-          ] else
-            const Spacer(),
-          if (showPageSizeSelector && onPageSizeChanged != null) ...[
-            _buildPageSizeSelector(ds),
-            SizedBox(width: ds.spacing.lg),
-          ],
-          _buildNavigationBar(ds),
+          for (final entry in pages)
+            if (entry == null)
+              _PaginationEllipsis(style: effectiveStyle)
+            else
+              _PaginationPageButton(
+                page: entry,
+                selected: entry == controller.page,
+                semanticsLabel: '${l10n.paginationPagePrefix} $entry',
+                onPress: () => _handlePageTap(entry),
+                style: effectiveStyle,
+              ),
+          if (widget.showEdges)
+            _PaginationEdgeButton(
+              label: l10n.paginationNext,
+              icon: TrIcons.chevronRight,
+              iconLeading: false,
+              enabled: controller.hasNext,
+              onPress: controller.hasNext ? _handleNext : null,
+              style: effectiveStyle,
+            ),
         ],
       ),
-    );
-  }
-
-  Widget _buildCompactLayout(TrTheme ds) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: ds.spacing.sm,
-        vertical: ds.spacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: ds.colors.surface,
-        border: Border(top: BorderSide(color: ds.colors.outline)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            state.rangeDescription,
-            style: ds.typography.labelSmall.copyWith(
-              color: ds.colors.onSurfaceVariant,
-            ),
-          ),
-          if (showPageSizeSelector && onPageSizeChanged != null) ...[
-            SizedBox(width: ds.spacing.sm),
-            _buildPageSizeSelector(ds),
-          ],
-          SizedBox(width: ds.spacing.sm),
-          _buildCompactNavigation(ds),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSimpleLayout(TrTheme ds) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: ds.spacing.md,
-        vertical: ds.spacing.sm,
-      ),
-      child: _buildPageNumbers(ds),
-    );
-  }
-
-  Widget _buildPageSizeSelector(TrTheme ds) {
-    final options = pageSizeOptions.contains(state.pageSize)
-        ? pageSizeOptions
-        : (List<int>.from(pageSizeOptions)
-            ..add(state.pageSize)
-            ..sort());
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          'Por página:',
-          style: ds.typography.labelSmall.copyWith(
-            color: ds.colors.onSurfaceVariant,
-          ),
-        ),
-        SizedBox(width: ds.spacing.xs),
-        SizedBox(
-          width: 60,
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<int>(
-              value: state.pageSize,
-              isDense: true,
-              items: options.map((size) {
-                return DropdownMenuItem<int>(
-                  value: size,
-                  child: Text(
-                    size.toString(),
-                    style: ds.typography.bodySmall,
-                  ),
-                );
-              }).toList(),
-              onChanged: (value) {
-                if (value != null && onPageSizeChanged != null) {
-                  onPageSizeChanged!(value);
-                }
-              },
-              style: ds.typography.bodySmall,
-              dropdownColor: ds.colors.surface,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildNavigationBar(TrTheme ds) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _PageNavButton(
-          icon: TrIcons.firstPage.icon,
-          onPressed: state.hasPrevious ? () => onPageChanged(1) : null,
-          tooltip: 'Primeira página',
-          ds: ds,
-        ),
-        _PageNavButton(
-          icon: TrIcons.chevronLeft.icon,
-          onPressed: state.hasPrevious
-              ? () => onPageChanged(state.page - 1)
-              : null,
-          tooltip: 'Página anterior',
-          ds: ds,
-        ),
-        SizedBox(width: ds.spacing.xs),
-        _buildPageNumbers(ds),
-        SizedBox(width: ds.spacing.xs),
-        _PageNavButton(
-          icon: TrIcons.chevronRight.icon,
-          onPressed: state.hasNext ? () => onPageChanged(state.page + 1) : null,
-          tooltip: 'Próxima página',
-          ds: ds,
-        ),
-        _PageNavButton(
-          icon: TrIcons.lastPage.icon,
-          onPressed: state.hasNext && state.totalPages != null
-              ? () => onPageChanged(state.totalPages!)
-              : null,
-          tooltip: 'Última página',
-          ds: ds,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCompactNavigation(TrTheme ds) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _PageNavButton(
-          icon: TrIcons.firstPage.icon,
-          onPressed: state.hasPrevious ? () => onPageChanged(1) : null,
-          tooltip: 'Primeira página',
-          ds: ds,
-          compact: true,
-        ),
-        _buildPageNumbers(ds, compact: true),
-        _PageNavButton(
-          icon: TrIcons.lastPage.icon,
-          onPressed: state.hasNext && state.totalPages != null
-              ? () => onPageChanged(state.totalPages!)
-              : null,
-          tooltip: 'Última página',
-          ds: ds,
-          compact: true,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildPageNumbers(TrTheme ds, {bool compact = false}) {
-    final pages = state.visiblePages;
-    final buttonSize = compact ? 28.0 : 32.0;
-    final fontSize = compact
-        ? ds.typography.labelSmall
-        : ds.typography.bodySmall;
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: pages.map((page) {
-        if (page < 0) {
-          return SizedBox(
-            width: buttonSize,
-            child: Center(
-              child: Text(
-                '...',
-                style: fontSize.copyWith(color: ds.colors.onSurfaceVariant),
-              ),
-            ),
-          );
-        }
-
-        final isCurrentPage = page == state.page;
-
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 1),
-          child: Material(
-            color: isCurrentPage ? ds.colors.primary : Colors.transparent,
-            borderRadius: ds.borderRadius.sm,
-            child: InkWell(
-              onTap: () => onPageChanged(page),
-              borderRadius: ds.borderRadius.sm,
-              child: Container(
-                width: buttonSize,
-                height: buttonSize,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: ds.borderRadius.sm,
-                  border: Border.all(
-                    color: isCurrentPage
-                        ? ds.colors.primary
-                        : ds.colors.outline,
-                  ),
-                ),
-                child: Text(
-                  page.toString(),
-                  style: fontSize.copyWith(
-                    color: isCurrentPage
-                        ? ds.colors.onPrimary
-                        : ds.colors.onSurface,
-                    fontWeight: isCurrentPage
-                        ? FontWeight.w600
-                        : FontWeight.normal,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-      }).toList(),
     );
   }
 }
 
-class _PageNavButton extends StatelessWidget {
-  const _PageNavButton({
+class _PaginationEdgeButton extends StatelessWidget {
+  const _PaginationEdgeButton({
+    required this.label,
     required this.icon,
-    required this.onPressed,
-    required this.tooltip,
-    required this.ds,
-    this.compact = false,
+    required this.iconLeading,
+    required this.enabled,
+    required this.onPress,
+    required this.style,
   });
 
-  final IconData icon;
-  final VoidCallback? onPressed;
-  final String tooltip;
-  final TrTheme ds;
-  final bool compact;
+  final String label;
+  final TrIconData icon;
+  final bool iconLeading;
+  final bool enabled;
+  final VoidCallback? onPress;
+  final TrPaginationStyle style;
 
   @override
   Widget build(BuildContext context) {
-    final isDisabled = onPressed == null;
-    final buttonSize = compact ? 28.0 : 32.0;
+    final textStyle = enabled
+        ? style.inactiveTextStyle
+        : style.disabledTextStyle;
 
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onPressed,
-          borderRadius: ds.borderRadius.sm,
-          child: Container(
-            width: buttonSize,
-            height: buttonSize,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: ds.borderRadius.sm,
-              border: Border.all(
-                color: isDisabled
-                    ? ds.colors.surfaceVariant
-                    : ds.colors.outline,
-              ),
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: label,
+      child: TrTappable(
+        onPress: enabled ? onPress : null,
+        child: Container(
+          constraints: BoxConstraints(minHeight: style.minItemSize),
+          padding: style.itemPadding,
+          decoration: BoxDecoration(
+            color: style.inactiveBackgroundColor,
+            borderRadius: style.borderRadius,
+            border: Border.all(
+              color: enabled
+                  ? style.borderColor
+                  : style.borderColor.withValues(alpha: 0.4),
             ),
-            child: Icon(
-              icon,
-              size: compact ? 14 : 18,
-              color: isDisabled
-                  ? ds.colors.onSurfaceVariant
-                  : ds.colors.onSurface,
-            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (iconLeading) ...[
+                TrIcon(icon, size: 16, color: textStyle.color),
+                const SizedBox(width: 4),
+              ],
+              Text(label, style: textStyle),
+              if (!iconLeading) ...[
+                const SizedBox(width: 4),
+                TrIcon(icon, size: 16, color: textStyle.color),
+              ],
+            ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class _PaginationPageButton extends StatelessWidget {
+  const _PaginationPageButton({
+    required this.page,
+    required this.selected,
+    required this.semanticsLabel,
+    required this.onPress,
+    required this.style,
+  });
+
+  final int page;
+  final bool selected;
+  final String semanticsLabel;
+  final VoidCallback onPress;
+  final TrPaginationStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: semanticsLabel,
+      child: TrTappable(
+        onPress: onPress,
+        child: Container(
+          constraints: BoxConstraints(
+            minWidth: style.minItemSize,
+            minHeight: style.minItemSize,
+          ),
+          padding: style.itemPadding,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: selected
+                ? style.activeBackgroundColor
+                : style.inactiveBackgroundColor,
+            borderRadius: style.borderRadius,
+            border: Border.all(
+              color: selected ? style.activeBorderColor : style.borderColor,
+            ),
+          ),
+          child: Text(
+            '$page',
+            style: selected ? style.activeTextStyle : style.inactiveTextStyle,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PaginationEllipsis extends StatelessWidget {
+  const _PaginationEllipsis({required this.style});
+
+  final TrPaginationStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: BoxConstraints(
+        minWidth: style.minItemSize,
+        minHeight: style.minItemSize,
+      ),
+      alignment: Alignment.center,
+      child: Text('...', style: style.inactiveTextStyle),
     );
   }
 }

@@ -47,3 +47,6 @@ app.*.map.json
 # AgentSpec ephemeral temp memory
 **/_run/tmp/
 
+# Firebase CLI cache
+.firebase/
+

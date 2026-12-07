@@ -1,18 +1,18 @@
-﻿import 'package:trama_ui/src/components/tr_card.dart';
+﻿import 'package:trama_ui/src/components/card/card.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 
-/// Callback type for when a row is tapped.
+/// Tipo de callback para quando uma linha é tocada.
 typedef TrDataTableRowTapCallback<T extends Object> = void Function(T row);
 
-/// Callback type for when selection changes.
+/// Tipo de callback para quando a seleção muda.
 typedef TrDataTableSelectionCallback<T extends Object> =
     void Function(
       List<T> selectedRows,
     );
 
-/// Column definition for [TrDataTable].
+/// Definição de coluna para [TrDataTable].
 class TrDataTableColumn<T extends Object> {
   const TrDataTableColumn({
     required this.field,
@@ -24,25 +24,25 @@ class TrDataTableColumn<T extends Object> {
     this.cellBuilder,
   });
 
-  /// Unique field identifier for this column.
+  /// Identificador único de campo para esta coluna.
   final String field;
 
-  /// Display title for the column header.
+  /// Título de exibição para o cabeçalho da coluna.
   final String title;
 
-  /// Fixed width in pixels.
+  /// Largura fixa em pixels.
   final double? width;
 
-  /// Flex ratio for proportional sizing.
+  /// Proporção flex para dimensionamento proporcional.
   final int flex;
 
-  /// Text alignment for cells in this column.
+  /// Alinhamento do texto para células nesta coluna.
   final TextAlign textAlign;
 
-  /// Whether this column supports sorting.
+  /// Indica se esta coluna suporta ordenação.
   final bool enableSorting;
 
-  /// Optional custom cell builder.
+  /// Construtor de célula personalizado opcional.
   final Widget Function(
     BuildContext context,
     T row,
@@ -51,7 +51,7 @@ class TrDataTableColumn<T extends Object> {
   cellBuilder;
 }
 
-/// Action button configuration for cell actions.
+/// Configuração de botão de ação para ações de célula.
 class TrDataTableAction {
   const TrDataTableAction({
     required this.key,
@@ -66,7 +66,7 @@ class TrDataTableAction {
   final bool isDestructive;
 }
 
-/// Configuration for action column.
+/// Configuração para a coluna de ações.
 class TrDataTableActionColumn<T extends Object> {
   const TrDataTableActionColumn({
     required this.actions,
@@ -79,10 +79,10 @@ class TrDataTableActionColumn<T extends Object> {
   final String title;
 }
 
-/// Sort state for the data table.
+/// Estado de ordenação para a tabela de dados.
 enum TrDataTableSortState { none, ascending, descending }
 
-/// State holder for sorting configuration.
+/// Armazenador de estado para configuração de ordenação.
 class TrDataTableSortConfig {
   const TrDataTableSortConfig({
     this.field,
@@ -93,13 +93,13 @@ class TrDataTableSortConfig {
   final TrDataTableSortState state;
 }
 
-/// Selection mode for the data table.
+/// Modo de seleção para a tabela de dados.
 enum TrDataTableSelectionMode { none, single, multiple }
 
-/// A data table component with sorting, filtering, selection, and actions.
+/// Componente de tabela de dados com ordenação, filtragem, seleção e ações.
 ///
-/// Wraps [PlutoGrid] with Design System theming and provides a consistent
-/// API for administrative tables in web/desktop contexts.
+/// Envolve [PlutoGrid] com estilização do Design System e fornece uma API
+/// consistente para tabelas administrativas em contextos web/desktop.
 class TrDataTable<T extends Object> extends StatefulWidget {
   const TrDataTable({
     required this.columns,
@@ -120,49 +120,49 @@ class TrDataTable<T extends Object> extends StatefulWidget {
     this.onScroll,
   });
 
-  /// Column definitions.
+  /// Definições das colunas.
   final List<TrDataTableColumn<T>> columns;
 
-  /// Row data.
+  /// Dados das linhas.
   final List<T> rows;
 
-  /// Optional action column configuration.
+  /// Configuração opcional da coluna de ações.
   final TrDataTableActionColumn<T>? actionsColumn;
 
-  /// Callback when a row is tapped.
+  /// Callback chamado quando uma linha é tocada.
   final TrDataTableRowTapCallback<T>? rowTap;
 
-  /// Callback when selection changes.
+  /// Callback chamado quando a seleção muda.
   final TrDataTableSelectionCallback<T>? onSelectionChanged;
 
-  /// Selection mode.
+  /// Modo de seleção.
   final TrDataTableSelectionMode selectionMode;
 
-  /// Initially selected rows.
+  /// Linhas selecionadas inicialmente.
   final List<T> initialSelectedRows;
 
-  /// Initial sort configuration.
+  /// Configuração inicial de ordenação.
   final TrDataTableSortConfig? sortConfig;
 
-  /// Callback when sort changes.
+  /// Callback chamado quando a ordenação muda.
   final void Function(TrDataTableSortConfig)? onSortChanged;
 
-  /// Whether data is currently loading.
+  /// Indica se os dados estão sendo carregados atualmente.
   final bool isLoading;
 
-  /// Widget to show when there's no data.
+  /// Widget exibido quando não há dados.
   final Widget? emptyState;
 
-  /// Custom loading builder.
+  /// Construtor de carregamento personalizado.
   final Widget Function()? loadingBuilder;
 
-  /// Row height in pixels.
+  /// Altura da linha em pixels.
   final double rowHeight;
 
-  /// Whether to show the header row.
+  /// Indica se a linha de cabeçalho deve ser exibida.
   final bool showHeader;
 
-  /// Callback when table is scrolled.
+  /// Callback chamado quando a tabela é rolada.
   final void Function(PlutoGridScrollController)? onScroll;
 
   @override
@@ -175,12 +175,21 @@ class _DSDataTableState<T extends Object> extends State<TrDataTable<T>> {
 
   TrDataTableSortConfig _sortConfig = const TrDataTableSortConfig();
   List<T> _processedRows = [];
+  bool _isGridInitialized = false;
 
   @override
   void initState() {
     super.initState();
     _sortConfig = widget.sortConfig ?? _sortConfig;
-    _initializePlutoGrid();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_isGridInitialized) {
+      _isGridInitialized = true;
+      _initializePlutoGrid();
+    }
   }
 
   @override
@@ -319,11 +328,11 @@ class _DSDataTableState<T extends Object> extends State<TrDataTable<T>> {
         columns: _plutoColumns,
         rows: _plutoRows,
         onLoaded: (PlutoGridOnLoadedEvent event) {
-          // Grid loaded
+          // Grade carregada
         },
         onRowDoubleTap: _handleRowDoubleTap,
         onChanged: (PlutoGridOnChangedEvent event) {
-          // Cell changed
+          // Célula alterada
         },
         configuration: _buildConfiguration(ds),
       ),

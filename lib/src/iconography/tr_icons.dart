@@ -1,14 +1,14 @@
 ﻿import 'package:trama_ui/src/iconography/tr_icon_data.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-/// DS icon registry using Phosphor Icons with flat structure.
+/// Registro de ícones do DS usando Phosphor Icons com estrutura plana.
 ///
-/// Usage: `TrIcon(TrIcons.arrowBack)`,
+/// Uso: `TrIcon(TrIcons.arrowBack)`,
 /// `TrIconButton(onPressed: fn, icon: TrIcons.search)`.
 abstract final class TrIcons {
   TrIcons._();
 
-  // Navigation& Ecommerce Core
+  // Navegação e núcleo de e-commerce
   static final home = TrIconData(
     PhosphorIcons.house(),
     semanticLabel: 'Início',
@@ -63,7 +63,7 @@ abstract final class TrIcons {
   );
   static final tag = TrIconData(PhosphorIcons.tag(), semanticLabel: 'Etiqueta');
 
-  // UI Components & Actions
+  // Componentes de interface e ações
   static final arrowBack = TrIconData(
     PhosphorIcons.arrowLeft(),
     semanticLabel: 'Voltar',
@@ -300,7 +300,7 @@ abstract final class TrIcons {
     semanticLabel: 'Expandir',
   );
 
-  // Brands& Integrations
+  // Marcas e integrações
   static final nuvemshop = TrIconData(
     PhosphorIcons.shoppingBag(),
     semanticLabel: 'Nuvemshop',
@@ -328,7 +328,7 @@ abstract final class TrIcons {
     semanticLabel: 'Recolher',
   );
 
-  // Business& Enterprise
+  // Negócios e corporativo
   static final business = TrIconData(
     PhosphorIcons.buildings(),
     semanticLabel: 'Empresa',
@@ -342,7 +342,7 @@ abstract final class TrIcons {
     semanticLabel: 'Grupo',
   );
 
-  // Pagination
+  // Paginação
   static final firstPage = TrIconData(
     PhosphorIcons.caretLineLeft(),
     semanticLabel: 'Primeira página',
@@ -356,7 +356,7 @@ abstract final class TrIcons {
     semanticLabel: 'Anterior',
   );
 
-  // Images & Media
+  // Imagens e mídia
   static final image = TrIconData(
     PhosphorIcons.image(),
     semanticLabel: 'Imagem',
@@ -398,7 +398,7 @@ abstract final class TrIcons {
     semanticLabel: 'Configuração',
   );
 
-  // Business & Work
+  // Negócios e trabalho
   static final user = TrIconData(
     PhosphorIcons.user(),
     semanticLabel: 'Usuário',
@@ -416,7 +416,7 @@ abstract final class TrIcons {
     semanticLabel: 'Perfil',
   );
 
-  // Category & Commerce
+  // Categorias e comércio
   static final deviceMobile = TrIconData(
     PhosphorIcons.deviceMobile(),
     semanticLabel: 'Celular',
@@ -450,7 +450,7 @@ abstract final class TrIcons {
     semanticLabel: 'Fábrica',
   );
 
-  // UI Elements
+  // Elementos de interface
   static final circle = TrIconData(
     PhosphorIcons.circle(),
     semanticLabel: 'Círculo',
@@ -472,7 +472,7 @@ abstract final class TrIcons {
     semanticLabel: 'Avançar',
   );
 
-  // Pagination & Navigation
+  // Paginação e navegação
   static final pagination = TrIconData(
     PhosphorIcons.rows(),
     semanticLabel: 'Paginação',
@@ -537,7 +537,7 @@ abstract final class TrIcons {
   // Alias
   static final TrIconData squaresFour = categories;
 
-  // Documentation & Guides
+  // Documentação e guias
   static final diamond = TrIconData(
     PhosphorIcons.diamond(),
     semanticLabel: 'Design System',
@@ -607,7 +607,7 @@ abstract final class TrIcons {
     semanticLabel: 'Recolher',
   );
 
-  // Component Icons
+  // Ícones de componentes
   static final button = TrIconData(
     PhosphorIcons.cursor(),
     semanticLabel: 'Botão',

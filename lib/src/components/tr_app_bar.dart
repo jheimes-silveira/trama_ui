@@ -1,8 +1,6 @@
 ﻿import 'dart:ui';
 
-import 'package:trama_ui/trama_ui.dart' show TrScaffold;
-import 'package:trama_ui/src/components/components.dart' show TrScaffold;
-import 'package:trama_ui/src/components/tr_scaffold.dart' show TrScaffold;
+import 'package:trama_ui/src/components/scaffold/scaffold.dart' show TrScaffold;
 import 'package:trama_ui/src/tokens/tr_breakpoints.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +17,9 @@ enum TrAppBarBehavior {
   pinned,
 }
 
+@Deprecated(
+  'Use TrHeader instead. Will be removed in a future major version.',
+)
 class TrAppBar extends StatelessWidget implements PreferredSizeWidget {
   const TrAppBar({
     super.key,
@@ -196,13 +197,13 @@ class _AppBarContent extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Leading slot
+          // Slot esquerdo (leading)
           _buildLeading(context),
-          // Title + Subtitle ou Breadcrumbs
+          // Título + subtítulo ou breadcrumbs
           Expanded(
             child: _buildTitleSection(),
           ),
-          // Actions
+          // Ações
           if (actions != null && actions!.isNotEmpty) _buildActions(ds),
         ],
       ),
@@ -334,7 +335,7 @@ class _BreadcrumbsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (!isMobile) ...[
-          // Breadcrumbs row
+          // Linha de breadcrumbs
           Wrap(
             spacing: ds.spacing.xxs,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -406,7 +407,7 @@ class _BreadcrumbsSection extends StatelessWidget {
   }
 }
 
-/// Breadcrumb item para navegação hierárquica na AppBar.
+/// Item de breadcrumb para navegação hierárquica na AppBar.
 class TrAppBarBreadcrumb {
   const TrAppBarBreadcrumb({
     required this.label,

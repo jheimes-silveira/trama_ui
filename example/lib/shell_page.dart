@@ -1,44 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import 'app_router.dart';
 import 'data/models/menu_model.dart';
-import 'presentation/pages/theme/colors_page.dart';
-import 'presentation/pages/theme/typography_page.dart';
-import 'presentation/pages/theme/spacing_page.dart';
-import 'presentation/pages/theme/border_radius_page.dart';
-import 'presentation/pages/theme/shadows_page.dart';
-import 'presentation/pages/iconography/icons_catalog_page.dart';
-import 'presentation/pages/iconography/icon_button_page.dart';
-import 'presentation/pages/buttons/button_variants_page.dart';
-import 'presentation/pages/buttons/button_states_page.dart';
-import 'presentation/pages/buttons/button_sizes_page.dart';
-import 'presentation/pages/inputs/input_page.dart';
-import 'presentation/pages/inputs/search_field_page.dart';
-import 'presentation/pages/inputs/selection_group_page.dart';
-import 'presentation/pages/inputs/chosen_page.dart';
-import 'presentation/pages/containers/card_page.dart';
-import 'presentation/pages/containers/layout_grid_page.dart';
-import 'presentation/pages/containers/grid_view_page.dart';
-import 'presentation/pages/navigation/scaffold_page.dart';
-import 'presentation/pages/navigation/app_bar_page.dart';
-import 'presentation/pages/navigation/bottom_nav_page.dart';
-import 'presentation/pages/navigation/fixed_bottom_bar_page.dart';
-import 'presentation/pages/navigation/step_indicator_page.dart';
-import 'presentation/pages/feedback/top_snackbar_page.dart';
-import 'presentation/pages/feedback/skeleton_page.dart';
-import 'presentation/pages/feedback/empty_state_page.dart';
-import 'presentation/pages/lists/carousel_page.dart';
-import 'presentation/pages/lists/list_horizontal_page.dart';
-import 'presentation/pages/lists/pagination_page.dart';
-import 'presentation/pages/lists/refresh_indicator_page.dart';
-import 'presentation/pages/lists/category_chip_page.dart';
-import 'presentation/pages/examples/examples_page.dart';
-import 'pages/placeholder_pages.dart';
+import 'presentation/widgets/documentation_sidebar.dart';
 
-/// Shell page that wraps the documentation layout with sidebar and header.
-/// Uses Valex-style dark sidebar with collapse toggle.
+/// Shell page that wraps the documentation layout with sidebar/drawer and header.
 class DocumentationShellPage extends StatefulWidget {
   const DocumentationShellPage({
     super.key,
@@ -56,7 +25,33 @@ class DocumentationShellPage extends StatefulWidget {
 }
 
 class _DocumentationShellPageState extends State<DocumentationShellPage> {
-  bool _isSidebarCollapsed = false;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  late final TrSidebarController _sidebarController;
+  late final TextEditingController _searchController;
+  late final FocusNode _searchFocusNode;
+
+  bool _isSidebarVisible = true;
+  Set<String>? _savedExpandedGroups;
+
+  @override
+  void initState() {
+    super.initState();
+    final initialGroups = getMenuSections().map((s) => s.id).toSet();
+    _sidebarController = TrSidebarController(
+      initiallyExpanded: true,
+      expandedGroups: initialGroups,
+    );
+    _searchController = TextEditingController();
+    _searchFocusNode = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    _sidebarController.dispose();
+    _searchController.dispose();
+    _searchFocusNode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,27 +59,104 @@ class _DocumentationShellPageState extends State<DocumentationShellPage> {
     final screenWidth = MediaQuery.sizeOf(context).width;
     final isCompact = screenWidth < 900;
 
-    final currentLocation = GoRouterState.of(context).uri.path;
+    final currentLocation = _resolveCurrentPath(context);
     final currentItemId = RouteMapping.getId(currentLocation) ?? 'home';
+    final menuSections = getMenuSections();
+    final pageContext = _resolvePageContext(menuSections, currentItemId);
 
-    return Scaffold(
-      body: Row(
-        children: [
-          if (!isCompact) _buildSidebar(context, ds, currentItemId),
-          Expanded(
-            child: Column(
-              children: [
-                _buildHeader(context, ds, isCompact),
-                Expanded(child: widget.child),
-              ],
-            ),
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        const SingleActivator(LogicalKeyboardKey.keyK, control: true): () =>
+            _focusSearch(isCompact),
+        const SingleActivator(LogicalKeyboardKey.keyK, meta: true): () =>
+            _focusSearch(isCompact),
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          key: _scaffoldKey,
+          drawer: isCompact
+              ? Drawer(
+                  width: 280,
+                  backgroundColor: ds.colors.surface,
+                  child: SafeArea(
+                    child: DocumentationSidebar(
+                      sections: menuSections,
+                      selectedId: currentItemId,
+                      controller: _sidebarController,
+                      searchController: _searchController,
+                      searchFocusNode: _searchFocusNode,
+                      onSearchChanged: _handleSearchChanged,
+                      onItemSelected: (id) =>
+                          _onItemSelected(context, id, closeDrawer: true),
+                    ),
+                  ),
+                )
+              : null,
+          body: Row(
+            children: [
+              if (!isCompact && _isSidebarVisible)
+                DocumentationSidebar(
+                  sections: menuSections,
+                  selectedId: currentItemId,
+                  controller: _sidebarController,
+                  searchController: _searchController,
+                  searchFocusNode: _searchFocusNode,
+                  onSearchChanged: _handleSearchChanged,
+                  onItemSelected: (id) => _onItemSelected(context, id),
+                ),
+              Expanded(
+                child: Column(
+                  children: [
+                    _buildHeader(
+                      context,
+                      ds,
+                      isCompact: isCompact,
+                      pageContext: pageContext,
+                    ),
+                    Expanded(child: widget.child),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 
-  void _onItemSelected(BuildContext context, String itemId) {
+  String _resolveCurrentPath(BuildContext context) {
+    try {
+      return GoRouterState.of(context).uri.path;
+    } on GoError {
+      final router = GoRouter.maybeOf(context);
+      return router?.routeInformationProvider.value.uri.path ??
+          '/${AppRoutes.home}';
+    }
+  }
+
+  String? _resolvePageContext(
+    List<MenuSectionModel> sections,
+    String currentItemId,
+  ) {
+    for (final section in sections) {
+      for (final item in section.items) {
+        if (item.id == currentItemId) {
+          return '${section.title} · ${item.title}';
+        }
+      }
+    }
+    return null;
+  }
+
+  void _onItemSelected(
+    BuildContext context,
+    String itemId, {
+    bool closeDrawer = false,
+  }) {
+    if (closeDrawer && (_scaffoldKey.currentState?.isDrawerOpen ?? false)) {
+      Navigator.of(context).pop();
+    }
     final path = RouteMapping.getPath(itemId);
     if (path != null) {
       context.go('/$path');
@@ -93,14 +165,74 @@ class _DocumentationShellPageState extends State<DocumentationShellPage> {
 
   void _toggleSidebar() {
     setState(() {
-      _isSidebarCollapsed = !_isSidebarCollapsed;
+      _isSidebarVisible = !_isSidebarVisible;
     });
   }
 
-  Widget _buildHeader(BuildContext context, TrTheme ds, bool isCompact) {
+  void _focusSearch(bool isCompact) {
+    if (isCompact) {
+      _scaffoldKey.currentState?.openDrawer();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _searchFocusNode.requestFocus();
+        }
+      });
+      return;
+    }
+
+    if (!_isSidebarVisible) {
+      setState(() {
+        _isSidebarVisible = true;
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _searchFocusNode.requestFocus();
+        }
+      });
+      return;
+    }
+
+    _searchFocusNode.requestFocus();
+  }
+
+  void _handleSearchChanged(String query) {
+    final trimmed = query.trim();
+    final menuSections = getMenuSections();
+
+    if (trimmed.isNotEmpty) {
+      _savedExpandedGroups ??= {
+        for (final section in menuSections)
+          if (_sidebarController.isGroupExpanded(section.id)) section.id,
+      };
+
+      final matchingSections = filterMenuSections(menuSections, trimmed);
+      for (final section in matchingSections) {
+        _sidebarController.setGroupExpanded(section.id, true);
+      }
+      return;
+    }
+
+    final saved = _savedExpandedGroups;
+    if (saved != null) {
+      _savedExpandedGroups = null;
+      for (final section in menuSections) {
+        _sidebarController.setGroupExpanded(
+          section.id,
+          saved.contains(section.id),
+        );
+      }
+    }
+  }
+
+  Widget _buildHeader(
+    BuildContext context,
+    TrTheme ds, {
+    required bool isCompact,
+    required String? pageContext,
+  }) {
     return Container(
-      height: 64,
-      padding: EdgeInsets.symmetric(horizontal: ds.spacing.lg),
+      height: 52,
+      padding: EdgeInsets.symmetric(horizontal: ds.spacing.md),
       decoration: BoxDecoration(
         color: ds.colors.surface,
         border: Border(
@@ -111,182 +243,81 @@ class _DocumentationShellPageState extends State<DocumentationShellPage> {
       ),
       child: Row(
         children: [
-          if (!isCompact) ...[
+          if (isCompact)
             TrIconButton(
-              icon: _isSidebarCollapsed
-                  ? TrIcons.arrowsOutCardinal
-                  : TrIcons.arrowsInCardinal,
+              icon: TrIcons.menu,
+              onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+              tooltip: 'Abrir menu',
+            )
+          else
+            TrIconButton(
+              icon: TrIcons.menu,
               onPressed: _toggleSidebar,
-              tooltip: _isSidebarCollapsed ? 'Expandir menu' : 'Recolher menu',
+              tooltip: _isSidebarVisible ? 'Ocultar menu' : 'Mostrar menu',
             ),
-            SizedBox(width: ds.spacing.md),
-          ],
-          Text(
-            'Trama UI',
-            style: ds.typography.titleLarge.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const Spacer(),
+          SizedBox(width: ds.spacing.xs),
           TrIconButton(
-            icon: _getThemeIcon(),
+            icon: _getThemeIcon(context),
             onPressed: widget.onThemeModeChanged,
-            tooltip: _getThemeTooltip(),
+            tooltip: _getThemeTooltip(context),
           ),
-        ],
-      ),
-    );
-  }
-
-  TrIconData _getThemeIcon() {
-    switch (widget.themeMode) {
-      case ThemeMode.light:
-        return TrIcons.sun;
-      case ThemeMode.dark:
-        return TrIcons.moon;
-      case ThemeMode.system:
-        return TrIcons.brightnessAuto;
-    }
-  }
-
-  String _getThemeTooltip() {
-    switch (widget.themeMode) {
-      case ThemeMode.light:
-        return 'Tema claro - Clique para escuro';
-      case ThemeMode.dark:
-        return 'Tema escuro - Clique para claro';
-      case ThemeMode.system:
-        return 'Tema automático - Clique para claro';
-    }
-  }
-
-  Widget _buildSidebar(BuildContext context, TrTheme ds, String currentItemId) {
-    final menuSections = getMenuSections(
-      homePage: () => const HomePage(),
-      colorsPage: () => const ColorsPage(),
-      typographyPage: () => const TypographyPage(),
-      spacingPage: () => const SpacingPage(),
-      borderRadiusPage: () => const BorderRadiusPage(),
-      shadowsPage: () => const ShadowsPage(),
-      iconsCatalogPage: () => const IconsCatalogPage(),
-      iconButtonPage: () => const IconButtonPage(),
-      buttonVariantsPage: () => const ButtonVariantsPage(),
-      buttonStatesPage: () => const ButtonStatesPage(),
-      buttonSizesPage: () => const ButtonSizesPage(),
-      inputPage: () => const InputPage(),
-      searchFieldPage: () => const SearchFieldPage(),
-      selectionGroupPage: () => const SelectionGroupPage(),
-      chosenPage: () => const ChosenPage(),
-      cardPage: () => const CardPage(),
-      layoutGridPage: () => const LayoutGridPage(),
-      gridViewPage: () => const GridViewPage(),
-      scaffoldPage: () => const ScaffoldPage(),
-      appBarPage: () => const AppBarPage(),
-      bottomNavPage: () => const BottomNavPage(),
-      fixedBottomBarPage: () => const FixedBottomBarPage(),
-      stepIndicatorPage: () => const StepIndicatorPage(),
-      topSnackbarPage: () => const TopSnackbarPage(),
-      skeletonPage: () => const SkeletonPage(),
-      emptyStatePage: () => const EmptyStatePage(),
-      carouselPage: () => const CarouselPage(),
-      listHorizontalPage: () => const ListHorizontalPage(),
-      paginationPage: () => const PaginationPage(),
-      refreshIndicatorPage: () => const RefreshIndicatorPage(),
-      categoryChipPage: () => const CategoryChipPage(),
-      examplesPage: () => const ExamplesPage(),
-    );
-
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      width: _isSidebarCollapsed ? 72 : 260,
-      decoration: BoxDecoration(
-        color: ds.colors.surface,
-        border: Border(
-          right: BorderSide(
-            color: ds.colors.outlineVariant.withValues(alpha: 0.5),
-          ),
-        ),
-      ),
-      child: Column(
-        children: [
-          _buildSidebarHeader(ds),
+          SizedBox(width: ds.spacing.sm),
           Expanded(
-            child: TrExpandableSideMenu(
-              sections: menuSections.map((s) => s.toTrMenuSection()).toList(),
-              selectedId: currentItemId,
-              onItemSelected: (id) => _onItemSelected(context, id),
-              collapsedByDefault: _isSidebarCollapsed,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSidebarHeader(TrTheme ds) {
-    final isCollapsed = _isSidebarCollapsed;
-
-    return Container(
-      height: 64,
-      padding: EdgeInsets.symmetric(
-        horizontal: isCollapsed ? ds.spacing.sm : ds.spacing.md,
-      ),
-      decoration: BoxDecoration(
-        color: ds.colors.surface,
-        border: Border(
-          bottom: BorderSide(
-            color: ds.colors.outlineVariant.withValues(alpha: 0.5),
-          ),
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: isCollapsed
-            ? MainAxisAlignment.center
-            : MainAxisAlignment.start,
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: ds.colors.primary,
-              borderRadius: ds.borderRadius.sm,
-            ),
-            child: Center(
-              child: Text(
-                'DS',
-                style: ds.typography.labelLarge.copyWith(
-                  color: ds.colors.onPrimary,
-                  fontWeight: FontWeight.bold,
+            child: Row(
+              children: [
+                Text(
+                  'Trama UI',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: ds.typography.labelLarge.copyWith(
+                    color: ds.colors.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-              ),
-            ),
-          ),
-          if (!isCollapsed) ...[
-            SizedBox(width: ds.spacing.sm),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Design System',
-                    style: ds.typography.titleSmall.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: ds.colors.onSurface,
+                if (pageContext != null) ...[
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: ds.spacing.xs),
+                    child: Text(
+                      '/',
+                      style: ds.typography.bodySmall.copyWith(
+                        color: ds.colors.onSurfaceVariant,
+                      ),
                     ),
                   ),
-                  Text(
-                    'Trama UI',
-                    style: ds.typography.bodySmall.copyWith(
-                      color: ds.colors.onSurfaceVariant,
+                  Expanded(
+                    child: Text(
+                      pageContext,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: ds.typography.bodySmall.copyWith(
+                        color: ds.colors.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ],
-              ),
+              ],
             ),
-          ],
+          ),
         ],
       ),
     );
+  }
+
+  TrIconData _getThemeIcon(BuildContext context) {
+    if (widget.themeMode == ThemeMode.system) {
+      return TrIcons.brightnessAuto;
+    }
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return isDark ? TrIcons.moon : TrIcons.sun;
+  }
+
+  String _getThemeTooltip(BuildContext context) {
+    if (widget.themeMode == ThemeMode.system) {
+      return 'Tema automático - Clique para claro';
+    }
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return isDark
+        ? 'Tema escuro - Clique para claro'
+        : 'Tema claro - Clique para escuro';
   }
 }

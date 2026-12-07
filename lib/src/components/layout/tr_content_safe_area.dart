@@ -165,7 +165,7 @@ class _DSAutoContentSafeAreaState extends State<TrAutoContentSafeArea> {
   }
 }
 
-/// Widget quewrappa o conteúdo em um Stack para que
+/// Widget que envolve o conteúdo em um Stack para que
 /// toolbars e overlays apareçam sobre o conteúdo mas
 /// dentro dos limites seguros do shell.
 class TrSafeOverlayStack extends StatelessWidget {

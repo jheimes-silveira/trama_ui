@@ -9,6 +9,9 @@ enum _SnackKind { success, info, error }
 /// Feedback no topo da tela usando [top_snackbar_flutter](https://pub.dev/packages/top_snackbar_flutter).
 ///
 /// Cores e tipografia seguem o [Theme] atual ([ColorScheme] + [TrTypography]).
+@Deprecated(
+  'Use TrToast / showTrToast instead. Will be removed in a future major version.',
+)
 abstract final class TrTopSnackbar {
   TrTopSnackbar._();
 

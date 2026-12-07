@@ -25,15 +25,23 @@ export 'package:webview_flutter/webview_flutter.dart';
 // Tokens
 export 'src/tokens/tokens.dart';
 
-// Theme
+// Tema
 export 'src/theme/theme.dart';
 
-// Helps (masks, formatters, extensions)
+// Auxiliares (máscaras, formatadores, extensões)
 export 'src/helps/helps.dart';
 
-// Iconography
+// Iconografia
 export 'src/iconography/iconography.dart';
 
-// Components
+// Localização
+export 'src/localization/localization.dart';
+
+// Tipos de valor para data e hora
+export 'src/components/_internal/tr_date_range.dart';
+export 'src/components/_internal/tr_local_date.dart';
+export 'src/components/_internal/tr_local_time.dart';
+
+// Componentes
 export 'src/components/components.dart';
 export 'src/components/paged_grid_view/paged_grid_view.dart';

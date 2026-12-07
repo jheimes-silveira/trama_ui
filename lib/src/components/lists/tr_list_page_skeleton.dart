@@ -1,4 +1,4 @@
-﻿import 'package:trama_ui/src/components/tr_card.dart';
+﻿import 'package:trama_ui/src/components/card/card.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -52,19 +52,19 @@ class _SkeletonContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header skeleton
+          // Skeleton do cabeçalho
           _SkeletonHeader(ds: ds),
           SizedBox(height: ds.spacing.lg),
 
-          // KPIs skeleton
+          // Skeleton dos KPIs
           _SkeletonKpis(ds: ds),
           SizedBox(height: ds.spacing.lg),
 
-          // Filters skeleton
+          // Skeleton dos filtros
           _SkeletonFilters(ds: ds),
           SizedBox(height: ds.spacing.lg),
 
-          // List items skeleton
+          // Skeleton dos itens da lista
           _SkeletonListItems(ds: ds),
         ],
       ),

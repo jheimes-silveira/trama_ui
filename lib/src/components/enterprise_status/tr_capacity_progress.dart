@@ -22,8 +22,8 @@ class TrCapacityProgressBar extends StatelessWidget {
     this.isCustomLimit = false,
   });
 
-  // Named constructor kept for potential future use cases
-  // ignore: unused_element - kept for potential future use
+  // Construtor nomeado mantido para possíveis casos de uso futuros
+  // ignore: unused_element - mantido para possível uso futuro
   const TrCapacityProgressBar._({
     required this.title,
     required this.current,

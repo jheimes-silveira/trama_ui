@@ -32,7 +32,7 @@ class TrTokens {
   static final TrShadows shadows = TrShadows.regular();
 
   // ---------------------------------------------------------------------------
-  // Cores (Light default)
+  // Cores (padrão claro)
   // ---------------------------------------------------------------------------
   static const Color colorPrimary = Color(0xFF6366F1);
   static const Color colorPrimaryContainer = Color(0xFFE0E7FF);

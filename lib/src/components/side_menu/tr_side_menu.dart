@@ -1,7 +1,10 @@
 ﻿import 'package:trama_ui/trama_ui.dart';
 import 'package:flutter/material.dart';
 
-/// A wrapper around easy_sidemenu's SideMenu with Contix DS theming.
+/// Wrapper em torno do SideMenu do easy_sidemenu com tematização do Trama UI.
+@Deprecated(
+  'Use TrSidebar instead. Will be removed in a future major version.',
+)
 class TrSideMenu extends StatefulWidget {
   const TrSideMenu({
     required this.controller,
@@ -86,7 +89,7 @@ class _DSSideMenuState extends State<TrSideMenu> {
   }
 }
 
-/// A section header item for the side menu.
+/// Item de cabeçalho de seção para o menu lateral.
 class TrSideMenuSectionItem extends SideMenuItem {
   TrSideMenuSectionItem({
     required String label,
@@ -141,7 +144,7 @@ class _SectionItemContent extends StatelessWidget {
   }
 }
 
-/// A spacer item for the side menu.
+/// Item espaçador para o menu lateral.
 class TrSideMenuSpacerItem extends SideMenuItem {
   TrSideMenuSpacerItem({super.key})
       : super(
@@ -151,7 +154,7 @@ class TrSideMenuSpacerItem extends SideMenuItem {
         );
 }
 
-/// A menu item with icon, label, and optional badge.
+/// Item de menu com ícone, rótulo e badge opcional.
 class TrSideMenuMenuItem extends SideMenuItem {
   TrSideMenuMenuItem({
     required TrIconData icon,

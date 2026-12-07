@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
 
+import '../../../app_router.dart';
+
 class SideMenuExamplePage extends StatefulWidget {
   const SideMenuExamplePage({super.key});
 
@@ -115,7 +117,13 @@ class _SideMenuExamplePageState extends State<SideMenuExamplePage> {
           ),
           TrIconButton(
             icon: TrIcons.arrowBack,
-            onPressed: () => context.pop(),
+            onPressed: () {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go('/${AppRoutes.home}');
+              }
+            },
             tooltip: 'Voltar',
             size: 20,
           ),

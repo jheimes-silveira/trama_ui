@@ -228,7 +228,7 @@ class TrShellContentBounds extends StatelessWidget {
   }
 }
 
-/// Widget quewrappa o conteúdo e permite overlays (snackbars, banners)
+/// Widget que envolve o conteúdo e permite overlays (snackbars, banners)
 /// que ficam dentro dos limites do shell.
 class TrShellOverlayWrapper extends StatelessWidget {
   const TrShellOverlayWrapper({

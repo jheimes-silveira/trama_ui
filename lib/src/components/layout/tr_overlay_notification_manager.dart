@@ -1,4 +1,4 @@
-﻿import 'package:trama_ui/src/theme/tr_theme.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
@@ -307,26 +307,22 @@ class TrGlobalNotificationState {
   static final TrGlobalNotificationState instance =
       TrGlobalNotificationState._();
 
-  TrOverlayNotificationManagerState? _manager;
-
-  TrOverlayNotificationManagerState? get manager => _manager;
-
-  set manager(TrOverlayNotificationManagerState? manager) =>
-      _manager = manager;
+  /// Instância ativa do gerenciador de notificações em sobreposição.
+  TrOverlayNotificationManagerState? manager;
 
   void showSuccess(String message, {String? title, Duration? duration}) {
-    _manager?.showSuccess(message, title: title, duration: duration);
+    manager?.showSuccess(message, title: title, duration: duration);
   }
 
   void showError(String message, {String? title, Duration? duration}) {
-    _manager?.showError(message, title: title, duration: duration);
+    manager?.showError(message, title: title, duration: duration);
   }
 
   void showWarning(String message, {String? title, Duration? duration}) {
-    _manager?.showWarning(message, title: title, duration: duration);
+    manager?.showWarning(message, title: title, duration: duration);
   }
 
   void showInfo(String message, {String? title, Duration? duration}) {
-    _manager?.showInfo(message, title: title, duration: duration);
+    manager?.showInfo(message, title: title, duration: duration);
   }
 }

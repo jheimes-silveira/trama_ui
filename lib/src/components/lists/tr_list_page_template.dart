@@ -1,11 +1,11 @@
 ﻿import 'package:trama_ui/src/components/data_table/tr_kpi_card.dart';
 import 'package:trama_ui/src/components/tr_app_bar.dart';
-import 'package:trama_ui/src/components/tr_button.dart';
-import 'package:trama_ui/src/components/tr_card.dart';
+import 'package:trama_ui/src/components/button/button.dart';
+import 'package:trama_ui/src/components/card/card.dart';
 import 'package:trama_ui/src/components/tr_empty_state.dart';
 import 'package:trama_ui/src/components/tr_layout_grid.dart';
 import 'package:trama_ui/src/components/tr_refresh_indicator.dart';
-import 'package:trama_ui/src/components/tr_scaffold.dart';
+import 'package:trama_ui/src/components/scaffold/scaffold.dart';
 import 'package:trama_ui/src/iconography/tr_icon_data.dart';
 import 'package:trama_ui/src/iconography/tr_icons.dart';
 import 'package:trama_ui/src/tokens/tr_breakpoints.dart';
@@ -122,10 +122,10 @@ class TrListPageTemplate<T> extends StatefulWidget {
   /// Callback quando a página muda.
   final ValueChanged<int>? onPageChanged;
 
-  /// Se está carregando (alternative ao fetchData).
+  /// Se está carregando (alternativa ao fetchData).
   final bool? isLoading;
 
-  /// Itens carregados (alternative ao fetchData).
+  /// Itens carregados (alternativa ao fetchData).
   final List<T>? items;
 
   /// Contador total de itens.

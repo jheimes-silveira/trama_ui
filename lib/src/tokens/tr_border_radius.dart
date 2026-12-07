@@ -1,14 +1,14 @@
 ﻿import 'package:flutter/material.dart';
 
-/// Extension to add missing border radius properties to TrBorderRadius.
+/// Extensão para adicionar propriedades de raio de borda complementares a [TrBorderRadius].
 extension TrBorderRadiusExtensions on TrBorderRadius {
-  /// Creates a BorderRadius with only top corners rounded.
+  /// Cria um [BorderRadius] com apenas os cantos superiores arredondados.
   BorderRadius get onlyTop => BorderRadius.only(
     topLeft: md.topLeft,
     topRight: md.topRight,
   );
 
-  /// Creates a BorderRadius with only bottom corners rounded.
+  /// Cria um [BorderRadius] com apenas os cantos inferiores arredondados.
   BorderRadius get onlyBottom => BorderRadius.only(
     bottomLeft: md.bottomLeft,
     bottomRight: md.bottomRight,

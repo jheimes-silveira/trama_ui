@@ -1,5 +1,5 @@
-﻿import 'package:trama_ui/src/components/tr_button.dart';
-import 'package:trama_ui/src/components/tr_card.dart';
+﻿import 'package:trama_ui/src/components/button/button.dart';
+import 'package:trama_ui/src/components/card/card.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/material.dart';
 
@@ -57,7 +57,7 @@ class TrListItemCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header: title + badge
+          // Cabeçalho: título + badge
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +114,7 @@ class TrListItemCard extends StatelessWidget {
             ],
           ),
 
-          // Metadata rows
+          // Linhas de metadados
           if (metadata != null && metadata!.isNotEmpty) ...[
             SizedBox(height: ds.spacing.sm),
             Divider(color: ds.colors.outlineVariant),
@@ -145,7 +145,7 @@ class TrListItemCard extends StatelessWidget {
             ),
           ],
 
-          // Trailing action
+          // Ação secundária
           if (trailingAction != null) ...[
             SizedBox(height: ds.spacing.sm),
             Align(
@@ -158,7 +158,7 @@ class TrListItemCard extends StatelessWidget {
             ),
           ],
 
-          // Custom actions
+          // Ações customizadas
           if (actions != null && actions!.isNotEmpty) ...[
             SizedBox(height: ds.spacing.sm),
             Row(

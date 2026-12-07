@@ -1,0 +1,26 @@
+name: Sugestão de Recurso
+description: Sugira um novo componente, token ou melhoria para o trama_ui
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema ou necessidade
+      description: Descreva o caso de uso que motivou a sugestão.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solução proposta
+      description: Descreva a API ou comportamento desejado.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Outras abordagens ou soluções alternativas avaliadas.
+    validations:
+      required: false

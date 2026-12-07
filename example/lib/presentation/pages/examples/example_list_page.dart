@@ -704,7 +704,8 @@ class _ExampleListPageState extends State<ExampleListPage> {
       totalCount: _filteredUsers.length,
     );
 
-    return TrPagination(
+    // ignore: deprecated_member_use
+    return TrLegacyPagination(
       state: paginationState,
       onPageChanged: _onPageChanged,
       onPageSizeChanged: (pageSize) {
@@ -712,7 +713,8 @@ class _ExampleListPageState extends State<ExampleListPage> {
       },
       showPageSizeSelector: false,
       showResultsInfo: true,
-      variant: TrPaginationVariant.compact,
+      // ignore: deprecated_member_use
+      variant: TrLegacyPaginationVariant.compact,
     );
   }
 
