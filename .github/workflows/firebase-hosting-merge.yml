@@ -14,6 +14,8 @@ permissions:
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TRAMA_UI_DEMO }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,10 +34,22 @@ jobs:
         working-directory: example
         run: flutter build web --release
 
+      - name: Upload web build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: example/build/web
+          retention-days: 7
+
       - name: Deploy to Firebase Hosting
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_TRAMA_UI_DEMO }}'
           channelId: live
           projectId: trama-ui-demo
+
+      - name: Skip Firebase Hosting deploy notice
+        if: env.FIREBASE_SERVICE_ACCOUNT == ''
+        run: echo "::warning::Secret FIREBASE_SERVICE_ACCOUNT_TRAMA_UI_DEMO não configurado. Build web gerado com sucesso; deploy no Firebase Hosting ignorado."
