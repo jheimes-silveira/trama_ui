@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'divider/divider_accessibility.dart';
 import 'divider/divider_code.dart';
 import 'divider/divider_overview.dart';
+import 'divider/divider_storybook.dart';
 import 'divider/divider_variants.dart';
 
 /// Documentation page for [TrDivider].
@@ -44,6 +45,12 @@ class DividerPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const DividerAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const DividerStorybookPage(),
         ),
       ],
     );

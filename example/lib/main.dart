@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import 'app_router.dart';
+import 'theme/storybook_theme_config.dart';
 
 void main() {
   runApp(const TramaUIExampleApp());
@@ -85,8 +87,8 @@ class _TramaUIExampleAppState extends State<TramaUIExampleApp> {
     return MaterialApp.router(
       title: 'Trama UI - Documentação Visual',
       debugShowCheckedModeBanner: false,
-      theme: TrTheme.light(),
-      darkTheme: TrTheme.dark(),
+      theme: TrStorybookThemeConfig.applyTo(TrTheme.light()),
+      darkTheme: TrStorybookThemeConfig.applyTo(TrTheme.dark()),
       themeMode: _themeMode,
       locale: const Locale('pt', 'BR'),
       supportedLocales: TrLocalizations.supportedLocales,
@@ -96,6 +98,10 @@ class _TramaUIExampleAppState extends State<TramaUIExampleApp> {
         _ExampleCupertinoLocalizationsDelegate(),
         DefaultWidgetsLocalizations.delegate,
       ],
+      builder: (context, child) => StorybookThemeScope(
+        theme: TrStorybookThemeConfig.storybookThemeOf(context),
+        child: child ?? const SizedBox.shrink(),
+      ),
       routerConfig: _router,
     );
   }

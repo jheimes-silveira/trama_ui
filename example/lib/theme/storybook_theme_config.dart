@@ -1,0 +1,192 @@
+import 'package:flutter/material.dart';
+import 'package:storybook_ds/storybook_ds.dart';
+import 'package:trama_ui/trama_ui.dart';
+
+/// Extensão de [ThemeData] que transporta os temas de shell e de painéis do
+/// `storybook_ds` alinhados aos tokens de [TrTheme].
+@immutable
+class TrStorybookThemeExtension
+    extends ThemeExtension<TrStorybookThemeExtension> {
+  /// Cria uma [TrStorybookThemeExtension].
+  const TrStorybookThemeExtension({
+    required this.storybookTheme,
+    required this.toolPanelTheme,
+  });
+
+  /// Tema principal do shell do `storybook_ds` (chips, bordas, expansion tiles,
+  /// cores da toolbar e indicadores).
+  final StorybookTheme storybookTheme;
+
+  /// Tema dedicado aos painéis laterais do `DevicePreview` (atributos e
+  /// ferramentas).
+  final StorybookToolPanelTheme toolPanelTheme;
+
+  @override
+  TrStorybookThemeExtension copyWith({
+    StorybookTheme? storybookTheme,
+    StorybookToolPanelTheme? toolPanelTheme,
+  }) {
+    return TrStorybookThemeExtension(
+      storybookTheme: storybookTheme ?? this.storybookTheme,
+      toolPanelTheme: toolPanelTheme ?? this.toolPanelTheme,
+    );
+  }
+
+  @override
+  TrStorybookThemeExtension lerp(
+    ThemeExtension<TrStorybookThemeExtension>? other,
+    double t,
+  ) {
+    if (other is! TrStorybookThemeExtension) return this;
+    return TrStorybookThemeExtension(
+      storybookTheme: storybookTheme.lerp(other.storybookTheme, t),
+      toolPanelTheme: t < 0.5 ? toolPanelTheme : other.toolPanelTheme,
+    );
+  }
+}
+
+/// Configurações de tema do `storybook_ds` em conformidade com o [TrTheme].
+///
+/// Usa as mesmas cores, raios de borda e tipografia do projeto para que o
+/// Storybook se integre visualmente ao shell de documentação como uma única
+/// tela (tanto no tema claro quanto no tema escuro).
+abstract final class TrStorybookThemeConfig {
+  /// Cores de toolbar do Storybook derivadas de [TrColors.light].
+  static StorybookToolbarColors toolbarLightColors() {
+    final light = TrColors.light();
+    return StorybookToolbarColors(
+      color: light.primary,
+      onColor: light.onPrimary,
+      surface: light.surface,
+      onSurface: light.onSurface,
+    );
+  }
+
+  /// Cores de toolbar do Storybook derivadas de [TrColors.dark].
+  static StorybookToolbarColors toolbarDarkColors() {
+    final dark = TrColors.dark();
+    return StorybookToolbarColors(
+      color: dark.primary,
+      onColor: dark.onPrimary,
+      surface: dark.surface,
+      onSurface: dark.onSurface,
+    );
+  }
+
+  /// Constrói o [StorybookTheme] a partir dos tokens de [trTheme].
+  static StorybookTheme storybookThemeFrom(TrTheme trTheme) {
+    final colors = trTheme.colors;
+    final typography = trTheme.typography;
+    final radii = trTheme.borderRadius;
+
+    return StorybookTheme(
+      panelBorderColor: colors.outlineVariant,
+      panelBorderWidth: 1.0,
+      panelBorderRadius: radii.sm,
+      chipBorderColor: colors.outlineVariant,
+      chipBorderWidth: 1.0,
+      chipBorderRadius: radii.full,
+      chipSelectedBackgroundColor: colors.primaryContainer,
+      chipUnselectedBackgroundColor: colors.surface,
+      chipSelectedTextColor: colors.onPrimaryContainer,
+      chipUnselectedTextColor: colors.onSurfaceVariant,
+      checkColor: colors.onPrimary,
+      checkBackgroundColor: colors.primary,
+      toolbarLightColors: toolbarLightColors(),
+      toolbarDarkColors: toolbarDarkColors(),
+      appBarTitle: 'Storybook',
+      appBarTitleStyle: typography.titleSmall.copyWith(
+        color: colors.onSurface,
+        fontWeight: FontWeight.w600,
+      ),
+      expansionTileIconColor: colors.onSurfaceVariant,
+      expansionTileTextColor: colors.onSurface,
+      expansionTileBackgroundColor: colors.surface,
+      requiredAsteriskColor: colors.error,
+      collapsiblePanelWidth: 64.0,
+    );
+  }
+
+  /// Constrói o [StorybookToolPanelTheme] alinhado ao [trTheme] para integrar
+  /// os painéis laterais ao fundo e bordas da tela principal.
+  static StorybookToolPanelTheme toolPanelThemeFrom(TrTheme trTheme) {
+    final colors = trTheme.colors;
+    final typography = trTheme.typography;
+
+    return StorybookToolPanelTheme(
+      backgroundColor: colors.background,
+      textColor: colors.onSurface,
+      iconColor: colors.onSurfaceVariant,
+      borderColor: colors.outlineVariant,
+      borderWidth: 1.0,
+      borderRadius: BorderRadius.zero,
+      textStyle: typography.bodyMedium.copyWith(color: colors.onSurface),
+      titleStyle: typography.titleSmall.copyWith(
+        color: colors.onSurface,
+        fontWeight: FontWeight.w600,
+      ),
+      appBarTitle: 'Propriedades',
+      showDivider: true,
+      dividerColor: colors.outlineVariant,
+      dividerThickness: 1.0,
+    );
+  }
+
+  /// Anexa [StorybookTheme] e [TrStorybookThemeExtension] ao [ThemeData] base
+  /// (tipicamente [TrTheme.light] ou [TrTheme.dark]) carregado no `main.dart`.
+  static ThemeData applyTo(ThemeData base) {
+    final trTheme =
+        base.extension<TrTheme>() ??
+        TrTheme(
+          colors: base.brightness == Brightness.dark
+              ? TrColors.dark()
+              : TrColors.light(),
+          typography: TrTypography.regular(),
+          spacing: TrSpacing.regular(),
+          borderRadius: TrBorderRadius.regular(),
+          shadows: TrShadows.regular(),
+        );
+
+    final storybookTheme = storybookThemeFrom(trTheme);
+    final toolPanelTheme = toolPanelThemeFrom(trTheme);
+
+    final mergedExtensions = Map<Object, ThemeExtension<dynamic>>.of(
+      base.extensions,
+    )
+      ..[StorybookTheme] = storybookTheme
+      ..[TrStorybookThemeExtension] = TrStorybookThemeExtension(
+        storybookTheme: storybookTheme,
+        toolPanelTheme: toolPanelTheme,
+      );
+
+    return base.copyWith(extensions: mergedExtensions.values);
+  }
+
+  /// Obtém o [StorybookTheme] ativo do [context], fazendo fallback automático
+  /// a partir de [TrTheme.of] quando a página é montada fora do `main.dart`.
+  static StorybookTheme storybookThemeOf(BuildContext context) {
+    return Theme.of(context).extension<StorybookTheme>() ??
+        storybookThemeFrom(TrTheme.of(context));
+  }
+
+  /// Obtém o [StorybookToolPanelTheme] ativo do [context], fazendo fallback
+  /// automático a partir de [TrTheme.of].
+  static StorybookToolPanelTheme toolPanelThemeOf(BuildContext context) {
+    return Theme.of(context)
+            .extension<TrStorybookThemeExtension>()
+            ?.toolPanelTheme ??
+        toolPanelThemeFrom(TrTheme.of(context));
+  }
+}
+
+/// Mixin para conectar automaticamente qualquer [Storybook] ao tema configurado
+/// em [TrStorybookThemeConfig] (carregado em `main.dart`).
+mixin TrStorybookThemeMixin<T extends StatefulWidget> on Storybook<T> {
+  @override
+  StorybookTheme? get storybookTheme =>
+      TrStorybookThemeConfig.storybookThemeOf(context);
+
+  @override
+  StorybookToolPanelTheme? get toolPanelTheme =>
+      TrStorybookThemeConfig.toolPanelThemeOf(context);
+}

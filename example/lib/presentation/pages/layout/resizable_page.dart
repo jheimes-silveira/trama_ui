@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'resizable/resizable_accessibility.dart';
 import 'resizable/resizable_code.dart';
 import 'resizable/resizable_overview.dart';
+import 'resizable/resizable_storybook.dart';
 import 'resizable/resizable_variants.dart';
 
 /// Documentation page for [TrResizable].
@@ -44,6 +45,12 @@ class ResizablePage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const ResizableAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const ResizableStorybookPage(),
         ),
       ],
     );
