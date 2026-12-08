@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - master
-      - main
   workflow_dispatch:
 
 permissions:
@@ -41,15 +40,16 @@ jobs:
           path: example/build/web
           retention-days: 7
 
+      - name: Verify Firebase service account secret
+        if: env.FIREBASE_SERVICE_ACCOUNT == ''
+        run: |
+          echo "::error::Secret FIREBASE_SERVICE_ACCOUNT_TRAMA_UI_DEMO não configurado no repositório GitHub. Configure-o em Settings -> Secrets and variables -> Actions (ou rode 'firebase init hosting:github')."
+          exit 1
+
       - name: Deploy to Firebase Hosting
-        if: env.FIREBASE_SERVICE_ACCOUNT != ''
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_TRAMA_UI_DEMO }}'
           channelId: live
           projectId: trama-ui-demo
-
-      - name: Skip Firebase Hosting deploy notice
-        if: env.FIREBASE_SERVICE_ACCOUNT == ''
-        run: echo "::warning::Secret FIREBASE_SERVICE_ACCOUNT_TRAMA_UI_DEMO não configurado. Build web gerado com sucesso; deploy no Firebase Hosting ignorado."
