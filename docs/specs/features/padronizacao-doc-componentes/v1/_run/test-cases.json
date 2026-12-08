@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "framework": "minispec",
+  "feature": "padronizacao-doc-componentes",
+  "version": "v1",
+  "atualizado_em": "2026-12-08",
+  "stack_discovery": {
+    "linguagem": "Dart ^3.11.4",
+    "framework": "Flutter / trama_ui_example",
+    "test_runner": "flutter test (flutter_test)",
+    "router": "go_router ^14.8.1",
+    "storybook": "storybook_ds ^1.4.1"
+  },
+  "tasks": {
+    "T1": [
+      {
+        "id": "T1-CT-001",
+        "task_id": "T1",
+        "titulo": "Renderização parametrizada das 5 abas padrão nos componentes da Onda 1 em tema claro e escuro",
+        "tipo": "COMPONENTE",
+        "categoria": "caminho_feliz",
+        "invariant": "Toda página de documentação da Onda 1 renderiza exatamente 1 ComponentDocTabsScaffold com as 5 abas padrão (overview, variants, code, accessibility, storybook) e 0 FlutterError em Brightness.light e Brightness.dark.",
+        "owning_layer": "service-integration",
+        "existing_suite": "example/test/waves/wave1_doc_pages_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "T1-CT-002",
+          "input_invalido": "Query parameter ?tab=aba_inexistente em rota da Onda 1",
+          "assertion_esperada": "TabController.index == 0, aba 'Visão Geral' selecionada e tester.takeException() == null"
+        }
+      },
+      {
+        "id": "T1-CT-002",
+        "task_id": "T1",
+        "titulo": "Fallback determinístico para índice 0 quando query ?tab= é desconhecida em página da Onda 1",
+        "tipo": "COMPONENTE",
+        "categoria": "tratamento_erro",
+        "invariant": "Quando uma página da Onda 1 recebe ?tab= desconhecido ou vazio, ComponentDocTabsScaffold seleciona índice 0 sem lançar RangeError ou FlutterError.",
+        "owning_layer": "service-integration",
+        "existing_suite": "example/test/waves/wave1_doc_pages_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "self",
+          "input_invalido": "este é o caso negativo",
+          "assertion_esperada": "TabBar.controller.index == 0 e tester.takeException() == null"
+        }
+      }
+    ],
+    "T2": [
+      {
+        "id": "T2-CT-001",
+        "task_id": "T2",
+        "titulo": "Renderização das 5 abas (incluindo Storybook com Scaffold interno) nos 7 componentes de data_presentation",
+        "tipo": "COMPONENTE",
+        "categoria": "caminho_feliz",
+        "invariant": "Cada uma das 7 páginas de data_presentation renderiza ComponentDocTabsScaffold com as 5 abas padrão e a aba storybook contém um Scaffold interno sem lançar FlutterError.",
+        "owning_layer": "service-integration",
+        "existing_suite": "example/test/waves/wave2_data_presentation_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "T2-CT-002",
+          "input_invalido": "Registro duplicado de 'card' em data_presentation e containers",
+          "assertion_esperada": "Contagem de entradas 'card' == 1; injeção de duplicata retorna conflito 'card'"
+        }
+      },
+      {
+        "id": "T2-CT-002",
+        "task_id": "T2",
+        "titulo": "Rejeição de duplicata de página/rota do componente card entre data_presentation e containers",
+        "tipo": "UNITARIO",
+        "categoria": "tratamento_erro",
+        "invariant": "O catálogo contém exatamente 1 registro canônico para o componente card.",
+        "owning_layer": "unit",
+        "existing_suite": "example/test/waves/wave2_data_presentation_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "self",
+          "input_invalido": "este é o caso negativo",
+          "assertion_esperada": "cardEntries.length == 1 na lista real; validador retorna conflito 'card' com length == 1 na lista duplicada"
+        }
+      }
+    ],
+    "T3": [
+      {
+        "id": "T3-CT-001",
+        "task_id": "T3",
+        "titulo": "Renderização parametrizada das 5 abas nos 12 componentes de overlay e tile em tema claro e escuro",
+        "tipo": "COMPONENTE",
+        "categoria": "caminho_feliz",
+        "invariant": "Cada um dos 12 componentes de overlay e tile renderiza 5 abas em Brightness.light e Brightness.dark sem FlutterError.",
+        "owning_layer": "service-integration",
+        "existing_suite": "example/test/waves/wave3_overlay_tile_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "T3-CT-002",
+          "input_invalido": "Desmontagem abrupta (dispose) de página overlay/tile",
+          "assertion_esperada": "tester.takeException() == null e nenhum Ticker ativo ou OverlayEntry órfão"
+        }
+      },
+      {
+        "id": "T3-CT-002",
+        "task_id": "T3",
+        "titulo": "Desmontagem segura de páginas de overlay e tile sem vazamento de Ticker ou OverlayEntry",
+        "tipo": "COMPONENTE",
+        "categoria": "fronteira",
+        "invariant": "Substituir página de overlay/tile por SizedBox.shrink() nunca lança FlutterError por Ticker ativo ou setState após dispose.",
+        "owning_layer": "service-integration",
+        "existing_suite": "example/test/waves/wave3_overlay_tile_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "self",
+          "input_invalido": "este é o caso negativo",
+          "assertion_esperada": "tester.takeException() == null sem 'A Ticker was active' nem 'setState() called after dispose()'"
+        }
+      }
+    ],
+    "T4": [
+      {
+        "id": "T4-CT-001",
+        "task_id": "T4",
+        "titulo": "Renderização sem overflow das 5 abas nos componentes de form e inputs em viewport padrão",
+        "tipo": "COMPONENTE",
+        "categoria": "caminho_feliz",
+        "invariant": "Todas as páginas de form e inputs renderizam 5 abas em viewport 1280x800 sem FlutterError nem RenderFlex overflow.",
+        "owning_layer": "service-integration",
+        "existing_suite": "example/test/waves/wave4_form_inputs_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "T4-CT-002",
+          "input_invalido": "Viewport compacto 360x640 e verificação de rota duplicada /buttons/",
+          "assertion_esperada": "Zero erros 'A RenderFlex overflowed' e contagem de prefixo 'buttons/' == 0"
+        }
+      },
+      {
+        "id": "T4-CT-002",
+        "task_id": "T4",
+        "titulo": "Ausência de overflow em viewport compacto (360x640) e inexistência de duplicata buttons/ vs form/button",
+        "tipo": "COMPONENTE",
+        "categoria": "fronteira",
+        "invariant": "Em viewport 360x640 não há RenderFlex overflow e o catálogo não expõe entrada duplicada buttons/ separada de form/button.",
+        "owning_layer": "service-integration",
+        "existing_suite": "example/test/waves/wave4_form_inputs_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "self",
+          "input_invalido": "este é o caso negativo",
+          "assertion_esperada": "Zero erros de overflow; entradas 'buttons/' == 0; entradas 'form/button' == 1"
+        }
+      }
+    ],
+    "T5": [
+      {
+        "id": "T5-CT-001",
+        "task_id": "T5",
+        "titulo": "Renderização das 5 abas na Onda 5 (navigation, lists, foundation/collapsible, specialized) sem falha de plataforma",
+        "tipo": "COMPONENTE",
+        "categoria": "caminho_feliz",
+        "invariant": "Todas as páginas da Onda 5 renderizam 5 abas em flutter_test headless sem MissingPluginException ou erro HTTP.",
+        "owning_layer": "service-integration",
+        "existing_suite": "example/test/waves/wave5_navigation_specialized_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "T5-CT-002",
+          "input_invalido": "Ambiente headless sem platform channel de WebView/PDF e sem rede",
+          "assertion_esperada": "Páginas specialized exibem fallback visual e tester.takeException() == null"
+        }
+      },
+      {
+        "id": "T5-CT-002",
+        "task_id": "T5",
+        "titulo": "Fallback seguro em páginas specialized sob indisponibilidade de WebView, PDF e rede externa",
+        "tipo": "COMPONENTE",
+        "categoria": "tratamento_erro",
+        "invariant": "Sob indisponibilidade de PlatformView/WebView/PDF e rede, páginas specialized nunca lançam MissingPluginException, UnimplementedError ou HttpException não tratada.",
+        "owning_layer": "service-integration",
+        "existing_suite": "example/test/waves/wave5_navigation_specialized_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "self",
+          "input_invalido": "este é o caso negativo",
+          "assertion_esperada": "tester.takeException() == null em overview e storybook de specialized"
+        }
+      }
+    ],
+    "T6": [
+      {
+        "id": "T6-CT-001",
+        "task_id": "T6",
+        "titulo": "Unicidade de IDs/rotas do menu e resolução real de todas as entradas no GoRouter",
+        "tipo": "INTEGRACAO",
+        "categoria": "caminho_feliz",
+        "invariant": "100% das entradas do menu possuem IDs/rotas únicos, resolvem no GoRouter real sem erro e excluem _internal, _legacy, focused_outline, portal e tappable.",
+        "owning_layer": "route-integration",
+        "existing_suite": "example/test/catalog_integrity_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "T6-CT-002",
+          "input_invalido": "Rota inexistente '/categoria/rota-inexistente-qa' e itens proibidos",
+          "assertion_esperada": "find.byType(ComponentDocTabsScaffold) == 0 para rota inexistente e lista de violações length == 2 para itens proibidos"
+        }
+      },
+      {
+        "id": "T6-CT-002",
+        "task_id": "T6",
+        "titulo": "Detecção de rota quebrada no GoRouter e bloqueio de itens excluídos (_internal/_legacy/utilitários)",
+        "tipo": "INTEGRACAO",
+        "categoria": "tratamento_erro",
+        "invariant": "Rota inexistente no GoRouter nunca renderiza ComponentDocTabsScaffold e auditor rejeita termos excluídos.",
+        "owning_layer": "route-integration",
+        "existing_suite": "example/test/catalog_integrity_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "self",
+          "input_invalido": "este é o caso negativo",
+          "assertion_esperada": "0 ComponentDocTabsScaffold na rota quebrada e 2 violações para ['/_internal/foo', '/utils/portal']"
+        }
+      }
+    ],
+    "T7": [
+      {
+        "id": "T7-CT-001",
+        "task_id": "T7",
+        "titulo": "Integridade ponta-a-ponta do catálogo real em example/test/catalog_integrity_test.dart",
+        "tipo": "INTEGRACAO",
+        "categoria": "caminho_feliz",
+        "invariant": "A suíte catalog_integrity_test.dart valida sobre menu_model.dart + app_router.dart + filesystem que 100% das rotas são únicas, abrem sem exceção e renderizam 5 abas padrão.",
+        "owning_layer": "e2e",
+        "existing_suite": "example/test/catalog_integrity_test.dart",
+        "real_execution_boundary": "filesystem",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "T7-CT-002",
+          "input_invalido": "Injeção de rota duplicada e rota quebrada no validador de integridade",
+          "assertion_esperada": "duplicatas.length == 1 contendo '/layout/divider' e quebradas.length == 1 contendo '/layout/nao-existe'"
+        }
+      },
+      {
+        "id": "T7-CT-002",
+        "task_id": "T7",
+        "titulo": "Prova de sensibilidade (negative companion): injeção de rota duplicada ou quebrada faz a verificação de integridade falhar",
+        "tipo": "UNITARIO",
+        "categoria": "tratamento_erro",
+        "invariant": "O validador de catalog_integrity_test.dart falha explicitamente ao receber rota duplicada ou rota inexistente no GoRouter.",
+        "owning_layer": "unit",
+        "existing_suite": "example/test/catalog_integrity_test.dart",
+        "real_execution_boundary": "none",
+        "negative_companion": {
+          "presente": true,
+          "ct_id": "self",
+          "input_invalido": "este é o caso negativo",
+          "assertion_esperada": "duplicatas.length == 1 ('/layout/divider') e quebradas.length == 1 ('/layout/nao-existe')"
+        }
+      }
+    ]
+  }
+}
