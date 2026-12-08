@@ -92,6 +92,7 @@ import 'presentation/pages/tile/select_tile_group_page.dart';
 import 'presentation/pages/tile/tile_group_page.dart';
 import 'presentation/pages/tile/tile_page.dart';
 import 'shell_page.dart';
+import 'theme/catalog_theme_preset.dart';
 
 /// Route paths (mnemonics) for URL navigation.
 /// Each path represents a unique screen in the documentation.
@@ -451,9 +452,13 @@ class RouteMapping {
 GoRouter createAppRouter({
   required ValueGetter<ThemeMode> themeModeBuilder,
   required VoidCallback onThemeModeChanged,
+  ValueGetter<CatalogThemeId>? themeIdBuilder,
+  ValueChanged<CatalogThemeId>? onThemeSelected,
+  Listenable? refreshListenable,
 }) {
   return GoRouter(
     initialLocation: '/${AppRoutes.home}',
+    refreshListenable: refreshListenable,
     routes: [
       // Shell route for documentation pages (with sidebar)
       ShellRoute(
@@ -461,6 +466,9 @@ GoRouter createAppRouter({
           return DocumentationShellPage(
             themeMode: themeModeBuilder(),
             onThemeModeChanged: onThemeModeChanged,
+            selectedTheme:
+                themeIdBuilder?.call() ?? CatalogThemeId.tramaDefault,
+            onThemeSelected: onThemeSelected,
             child: child,
           );
         },

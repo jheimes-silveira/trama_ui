@@ -6,6 +6,8 @@ import 'package:trama_ui/trama_ui.dart';
 import 'app_router.dart';
 import 'data/models/menu_model.dart';
 import 'presentation/widgets/documentation_sidebar.dart';
+import 'presentation/widgets/theme_selector_button.dart';
+import 'theme/catalog_theme_preset.dart';
 
 /// Shell page that wraps the documentation layout with sidebar/drawer and header.
 class DocumentationShellPage extends StatefulWidget {
@@ -13,11 +15,15 @@ class DocumentationShellPage extends StatefulWidget {
     super.key,
     required this.themeMode,
     required this.onThemeModeChanged,
+    this.selectedTheme = CatalogThemeId.tramaDefault,
+    this.onThemeSelected,
     required this.child,
   });
 
   final ThemeMode themeMode;
   final VoidCallback onThemeModeChanged;
+  final CatalogThemeId selectedTheme;
+  final ValueChanged<CatalogThemeId>? onThemeSelected;
   final Widget child;
 
   @override
@@ -232,7 +238,9 @@ class _DocumentationShellPageState extends State<DocumentationShellPage> {
   }) {
     return Container(
       height: 52,
-      padding: EdgeInsets.symmetric(horizontal: ds.spacing.md),
+      padding: EdgeInsets.symmetric(
+        horizontal: isCompact ? ds.spacing.sm : ds.spacing.md,
+      ),
       decoration: BoxDecoration(
         color: ds.colors.surface,
         border: Border(
@@ -261,17 +269,25 @@ class _DocumentationShellPageState extends State<DocumentationShellPage> {
             onPressed: widget.onThemeModeChanged,
             tooltip: _getThemeTooltip(context),
           ),
+          SizedBox(width: ds.spacing.xs),
+          ThemeSelectorButton(
+            selectedTheme: widget.selectedTheme,
+            onThemeSelected: widget.onThemeSelected ?? (_) {},
+            compact: isCompact,
+          ),
           SizedBox(width: ds.spacing.sm),
           Expanded(
             child: Row(
               children: [
-                Text(
-                  'Trama UI',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: ds.typography.labelLarge.copyWith(
-                    color: ds.colors.onSurface,
-                    fontWeight: FontWeight.w600,
+                Flexible(
+                  child: Text(
+                    'Trama UI',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: ds.typography.labelLarge.copyWith(
+                      color: ds.colors.onSurface,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 if (pageContext != null) ...[
@@ -285,6 +301,7 @@ class _DocumentationShellPageState extends State<DocumentationShellPage> {
                     ),
                   ),
                   Expanded(
+                    flex: 2,
                     child: Text(
                       pageContext,
                       maxLines: 1,

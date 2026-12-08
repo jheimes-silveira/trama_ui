@@ -1,4 +1,4 @@
-﻿import 'dart:ui' show lerpDouble;
+import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 import 'package:trama_ui/src/tokens/tr_border_radius.dart';
@@ -90,34 +90,7 @@ class TrTheme extends ThemeExtension<TrTheme> {
     final trRadii = borderRadius ?? TrBorderRadius.regular();
     final trShadows = shadows ?? TrShadows.regular();
 
-    final scheme = ColorScheme.fromSeed(
-      seedColor: trColors.primary,
-      primary: trColors.primary,
-      primaryContainer: trColors.primaryContainer,
-      onPrimaryContainer: trColors.onPrimaryContainer,
-      secondary: trColors.secondary,
-      secondaryContainer: trColors.secondaryContainer,
-      onSecondaryContainer: trColors.onSecondaryContainer,
-      tertiary: trColors.tertiary,
-      onTertiary: trColors.onTertiary,
-      tertiaryContainer: trColors.tertiaryContainer,
-      onTertiaryContainer: trColors.onTertiaryContainer,
-      surface: trColors.surface,
-      surfaceContainerHighest: trColors.surfaceContainerHighest,
-      inverseSurface: trColors.inverseSurface,
-      onInverseSurface: trColors.onInverseSurface,
-      inversePrimary: trColors.inversePrimary,
-      error: trColors.error,
-      errorContainer: trColors.errorContainer,
-      onErrorContainer: trColors.onErrorContainer,
-      onPrimary: trColors.onPrimary,
-      onSecondary: trColors.onSecondary,
-      onSurface: trColors.onSurface,
-      onError: trColors.onError,
-      outline: trColors.outline,
-      outlineVariant: trColors.outlineVariant,
-      scrim: trColors.scrim,
-    );
+    final scheme = _buildColorScheme(trColors, Brightness.light);
 
     return _buildThemeData(
       scheme,
@@ -149,9 +122,28 @@ class TrTheme extends ThemeExtension<TrTheme> {
     final trRadii = borderRadius ?? TrBorderRadius.regular();
     final trShadows = shadows ?? TrShadows.regular();
 
-    final scheme = ColorScheme.fromSeed(
+    final scheme = _buildColorScheme(trColors, Brightness.dark);
+
+    return _buildThemeData(
+      scheme,
+      trColors,
+      trTypography,
+      trSpacing,
+      trRadii,
+      trShadows,
+      borderWidth: borderWidth,
+      fontFamily: fontFamily,
+      extensions: extensions,
+    );
+  }
+
+  static ColorScheme _buildColorScheme(
+    TrColors trColors,
+    Brightness brightness,
+  ) {
+    return ColorScheme.fromSeed(
       seedColor: trColors.primary,
-      brightness: Brightness.dark,
+      brightness: brightness,
       primary: trColors.primary,
       primaryContainer: trColors.primaryContainer,
       onPrimaryContainer: trColors.onPrimaryContainer,
@@ -178,18 +170,6 @@ class TrTheme extends ThemeExtension<TrTheme> {
       outlineVariant: trColors.outlineVariant,
       scrim: trColors.scrim,
     );
-
-    return _buildThemeData(
-      scheme,
-      trColors,
-      trTypography,
-      trSpacing,
-      trRadii,
-      trShadows,
-      borderWidth: borderWidth,
-      fontFamily: fontFamily,
-      extensions: extensions,
-    );
   }
 
   static ThemeData _buildThemeData(
@@ -204,6 +184,9 @@ class TrTheme extends ThemeExtension<TrTheme> {
     Iterable<ThemeExtension<dynamic>>? extensions,
   }) {
     final resolvedFontFamily = fontFamily ?? 'Outfit';
+    final borderStyle = borderWidth == 0.0
+        ? BorderStyle.none
+        : BorderStyle.solid;
     final focusedBorderWidth = borderWidth > 0 ? borderWidth * 2 : 2.0;
     final trThemeExtension = TrTheme(
       colors: trColors,
@@ -237,6 +220,7 @@ class TrTheme extends ThemeExtension<TrTheme> {
           bottom: BorderSide(
             color: trColors.outlineVariant,
             width: borderWidth,
+            style: borderStyle,
           ),
         ),
       ),
@@ -277,13 +261,18 @@ class TrTheme extends ThemeExtension<TrTheme> {
         fillColor: trColors.surface,
         border: OutlineInputBorder(
           borderRadius: trRadii.md,
-          borderSide: BorderSide(color: trColors.outline, width: borderWidth),
+          borderSide: BorderSide(
+            color: trColors.outline,
+            width: borderWidth,
+            style: borderStyle,
+          ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: trRadii.md,
           borderSide: BorderSide(
             color: trColors.outlineVariant,
             width: borderWidth,
+            style: borderStyle,
           ),
         ),
         focusedBorder: OutlineInputBorder(

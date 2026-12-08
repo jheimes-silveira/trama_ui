@@ -6,7 +6,7 @@
 - **Scope**: `docs/specs/features/seletor-multi-temas/v1/scope.md`
 - **Responsável**: flutter-developer
 - **Data**: 2026-12-08
-- **Status**: Rascunho
+- **Status**: Concluído
 
 ---
 
@@ -36,7 +36,7 @@ Evoluir `TrTheme` na biblioteca `trama_ui` para suportar customização completa
 | T2 | Propagar `borderWidth` e eliminar raios/cores hardcoded nos componentes ativos | [T2](tasks/T2.md) | Fase 2 | T1 | Sim | Concluído |
 | T3 | Criar os 4 temas contrastantes da vitrine e sincronizar `TrStorybookThemeConfig` | [T3](tasks/T3.md) | Fase 2 | T1 | Sim | Concluído |
 | T4 | Implementar `CatalogThemeStorage` e `CatalogThemeController` com persistência | [T4](tasks/T4.md) | Fase 3 | T3 | Não | Concluído |
-| T5 | Criar `ThemeSelectorButton` e integrar seletor multi-temas no AppBar e `main.dart` | [T5](tasks/T5.md) | Fase 3 | T2, T3, T4 | Não | Em Progresso |
+| T5 | Criar `ThemeSelectorButton` e integrar seletor multi-temas no AppBar e `main.dart` | [T5](tasks/T5.md) | Fase 3 | T2, T3, T4 | Não | Concluído |
 
 ---
 
@@ -54,7 +54,7 @@ T1 -> T2 (paralelo com T3) -----------------------------\
 | T2 | T1 | Concluído |
 | T3 | T1 | Concluído |
 | T4 | T3 | Concluído |
-| T5 | T2, T3, T4 | Em Progresso |
+| T5 | T2, T3, T4 | Concluído |
 
 ---
 

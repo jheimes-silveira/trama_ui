@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="trama_ui — Design System completo para Flutter">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="0.55" stop-color="#1E1B4B"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="glowPrimary" cx="0.18" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#6366F1" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTertiary" cx="0.9" cy="0.85" r="0.55">
+      <stop offset="0" stop-color="#EC4899" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="0.5" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glowPrimary)"/>
+  <rect width="1200" height="630" fill="url(#glowTertiary)"/>
+
+  <!-- Brand mark -->
+  <g filter="url(#soft)">
+    <rect x="92" y="118" width="104" height="104" rx="28" fill="url(#mark)"/>
+  </g>
+  <path d="M120 148h48a10 10 0 0 0 10-10v-2" fill="none" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="9" stroke-linecap="round"/>
+  <path d="M120 172h40" fill="none" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="9" stroke-linecap="round"/>
+  <path d="M120 196h48" fill="none" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="170" cy="171" r="8" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="224" y="176" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="72" font-weight="800" fill="#FFFFFF" letter-spacing="-2">trama_ui</text>
+  <text x="226" y="218" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#A5B4FC" letter-spacing="6">DESIGN SYSTEM FOR FLUTTER</text>
+
+  <!-- Tagline -->
+  <text x="92" y="316" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#F8FAFC">Tokens unificados, temas claro/escuro e</text>
+  <text x="92" y="368" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#F8FAFC">componentes acessíveis, prontos para <tspan fill="#A5B4FC">mobile,</tspan></text>
+  <text x="92" y="420" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#A5B4FC">web e desktop.</text>
+
+  <!-- Accent line -->
+  <rect x="92" y="452" width="220" height="6" rx="3" fill="url(#accent)"/>
+
+  <!-- Chips -->
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600">
+    <g>
+      <rect x="92" y="494" width="196" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <text x="122" y="527" fill="#E0E7FF">50+ componentes</text>
+    </g>
+    <g>
+      <rect x="304" y="494" width="182" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <text x="334" y="527" fill="#E0E7FF">Claro / Escuro</text>
+    </g>
+    <g>
+      <rect x="502" y="494" width="204" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <text x="532" y="527" fill="#E0E7FF">WCAG AA a11y</text>
+    </g>
+    <g>
+      <rect x="722" y="494" width="150" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <text x="752" y="527" fill="#E0E7FF">pt_BR &amp; en</text>
+    </g>
+  </g>
+
+  <!-- Accent dots top-right -->
+  <g opacity="0.9">
+    <circle cx="1042" cy="150" r="10" fill="#6366F1"/>
+    <circle cx="1078" cy="150" r="10" fill="#8B5CF6"/>
+    <circle cx="1114" cy="150" r="10" fill="#EC4899"/>
+  </g>
+
+  <!-- Footer -->
+  <text x="1108" y="596" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#94A3B8">pub.dev/packages/trama_ui</text>
+</svg>

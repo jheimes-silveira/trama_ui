@@ -1,3 +1,5 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -5,6 +7,8 @@ import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import 'app_router.dart';
+import 'theme/catalog_theme_controller.dart';
+import 'theme/catalog_theme_storage.dart';
 import 'theme/storybook_theme_config.dart';
 
 void main() {
@@ -54,55 +58,59 @@ class TramaUIExampleApp extends StatefulWidget {
 }
 
 class _TramaUIExampleAppState extends State<TramaUIExampleApp> {
-  ThemeMode _themeMode = ThemeMode.light;
+  late final CatalogThemeController _themeController;
   late final GoRouter _router;
 
   @override
   void initState() {
     super.initState();
+    _themeController = CatalogThemeController(
+      storage: const SharedPreferencesCatalogThemeStorage(),
+    );
+    unawaited(_themeController.load());
     _router = createAppRouter(
-      themeModeBuilder: () => _themeMode,
-      onThemeModeChanged: _toggleTheme,
+      themeModeBuilder: () => _themeController.themeMode,
+      onThemeModeChanged: () => _themeController.toggleThemeMode(),
+      themeIdBuilder: () => _themeController.themeId,
+      onThemeSelected: (id) => _themeController.selectTheme(id),
+      refreshListenable: _themeController,
     );
   }
 
   @override
   void dispose() {
     _router.dispose();
+    _themeController.dispose();
     super.dispose();
-  }
-
-  void _toggleTheme() {
-    setState(() {
-      if (_themeMode == ThemeMode.light) {
-        _themeMode = ThemeMode.dark;
-      } else if (_themeMode == ThemeMode.dark) {
-        _themeMode = ThemeMode.light;
-      }
-    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Trama UI - Documentação Visual',
-      debugShowCheckedModeBanner: false,
-      theme: TrStorybookThemeConfig.applyTo(TrTheme.light()),
-      darkTheme: TrStorybookThemeConfig.applyTo(TrTheme.dark()),
-      themeMode: _themeMode,
-      locale: const Locale('pt', 'BR'),
-      supportedLocales: TrLocalizations.supportedLocales,
-      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-        TrLocalizations.delegate,
-        _ExampleMaterialLocalizationsDelegate(),
-        _ExampleCupertinoLocalizationsDelegate(),
-        DefaultWidgetsLocalizations.delegate,
-      ],
-      builder: (context, child) => StorybookThemeScope(
-        theme: TrStorybookThemeConfig.storybookThemeOf(context),
-        child: child ?? const SizedBox.shrink(),
-      ),
-      routerConfig: _router,
+    return ListenableBuilder(
+      listenable: _themeController,
+      builder: (context, _) {
+        final activePreset = _themeController.activePreset;
+        return MaterialApp.router(
+          title: 'Trama UI - Documentação Visual',
+          debugShowCheckedModeBanner: false,
+          theme: TrStorybookThemeConfig.applyTo(activePreset.lightTheme()),
+          darkTheme: TrStorybookThemeConfig.applyTo(activePreset.darkTheme()),
+          themeMode: _themeController.themeMode,
+          locale: const Locale('pt', 'BR'),
+          supportedLocales: TrLocalizations.supportedLocales,
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            TrLocalizations.delegate,
+            _ExampleMaterialLocalizationsDelegate(),
+            _ExampleCupertinoLocalizationsDelegate(),
+            DefaultWidgetsLocalizations.delegate,
+          ],
+          builder: (context, child) => StorybookThemeScope(
+            theme: TrStorybookThemeConfig.storybookThemeOf(context),
+            child: child ?? const SizedBox.shrink(),
+          ),
+          routerConfig: _router,
+        );
+      },
     );
   }
 }

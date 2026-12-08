@@ -1,20 +1,26 @@
+<p align="center">
+  <img src="doc/img/trama_ui_banner.svg" alt="trama_ui — Design System completo para Flutter com tokens unificados, temas claro/escuro e mais de 50 componentes acessíveis" width="100%" />
+</p>
+
 # trama_ui
 
 **Design System completo para Flutter** — tokens unificados, temas claro/escuro via `ThemeExtension` e mais de 50 componentes acessíveis prontos para mobile, web e desktop.
 
-[![pub package](https://img.shields.io/pub/v/trama_ui.svg)](https://pub.dev/packages/trama_ui)
-[![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-Testar%20agora-6366F1?style=flat&logo=flutter&logoColor=white)](https://trama-ui-demo.web.app)
-[![CI](https://github.com/jheimes-silveira/trama_ui/actions/workflows/ci.yml/badge.svg)](https://github.com/jheimes-silveira/trama_ui/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+<p align="center">
+  <a href="https://pub.dev/packages/trama_ui"><img src="https://img.shields.io/pub/v/trama_ui.svg" alt="pub package" /></a>
+  <a href="https://trama-ui-demo.web.app"><img src="https://img.shields.io/badge/Demo%20ao%20Vivo-Testar%20agora-6366F1?style=flat&logo=flutter&logoColor=white" alt="Demo ao Vivo" /></a>
+  <a href="https://github.com/jheimes-silveira/trama_ui/actions/workflows/ci.yml"><img src="https://github.com/jheimes-silveira/trama_ui/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+</p>
 
-> 🚀 **Explore todos os componentes no navegador:** acesse a **[Demo Interativa do trama_ui](https://trama-ui-demo.web.app)** para testar variantes, estados, acessibilidade e alternância entre tema claro e escuro em tempo real.
+> 🚀 **Explore todos os componentes no navegador:** acesse a **[Demo Interativa do trama_ui](https://trama-ui-demo.web.app)** para testar variantes, estados, acessibilidade e alternar ao vivo entre **4 temas completos (claro e escuro)** direto no AppBar.
 
 ---
 
 ## Por que usar o trama_ui?
 
 - **Tokens duplos sem fricção (`TrTokens` + `TrTheme`):** use constantes estáticas (`TrTokens.spaceMd`, `TrTokens.radiusMd`) ou valores reativos ao tema via `ThemeExtension` (`TrTheme.of(context)`), com fallback seguro que nunca retorna `null`.
-- **Customização previsível por herança:** `TrTheme.light()` e `TrTheme.dark()` configuram o app inteiro em 2 linhas, e cada componente expõe seu próprio `Tr<Componente>Style.inherit(theme)` para sobrescritas cirúrgicas.
+- **Customização total a partir do tema:** `TrTheme.light(...)` e `TrTheme.dark(...)` configuram o app em 2 linhas e permitem redefinir **cores, tipografia (`fontFamily` + escala), densidade (`spacing`), geometria (`borderRadius`), elevação (`shadows`) e espessura de bordas (`borderWidth`)** — transformando todos os componentes ativos sem reescrever telas, além de sobrescritas cirúrgicas via `Tr<Componente>Style.inherit(theme)`.
 - **Pronto para apps brasileiros e globais:** `TrTextField` já traz factories com máscaras de domínio (`.cpf()`, `.phone()`, `.cpfOrCnpj()`, `.email()`, `.password()`), e `TrLocalizations` oferece `pt_BR` (padrão) e `en` sem geradores externos.
 - **Acessibilidade e teclado de primeira classe:** foco confinado em modais (`FocusScope` + `Escape`), navegação por setas em abas (`TrTabs`), anúncios em `Semantics(liveRegion: true)` em alertas/toasts e suíte automatizada de contraste WCAG AA.
 - **Catálogo completo com prefixo único `Tr`:** mais de 50 componentes cobrindo desde fundação (`TrTappable`, `TrPortal`) e formulários até overlays, calendários com `TrLocalDate`/`TrDateRange`, toasts empilháveis estilo Sonner e tabelas de dados (`TrDataTable`).
@@ -33,7 +39,7 @@ Ou adicione manualmente ao seu `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  trama_ui: ^0.1.0
+  trama_ui: ^0.1.1
 ```
 
 > Requer Dart SDK `^3.11.4` e Flutter.
@@ -125,9 +131,50 @@ class HomePage extends StatelessWidget {
 }
 ```
 
+### 3. Personalize completamente o tema da sua marca
+
+Todo componente público ativo do `trama_ui` herda seus estilos diretamente de `TrTheme.of(context)`. Você pode transformar a identidade inteira do app — de um visual corporativo compacto a um estilo orgânico arredondado ou editorial de alto contraste — passando apenas os tokens desejados em `TrTheme.light(...)` e `TrTheme.dark(...)`:
+
+```dart
+final brandTheme = TrTheme.light(
+  colors: TrColors.light().copyWith(
+    primary: const Color(0xFFB91C1C),
+    secondary: const Color(0xFF111111),
+    surface: const Color(0xFFFFFFFF),
+  ),
+  borderRadius: const TrBorderRadius(
+    zero: BorderRadius.zero,
+    xs: BorderRadius.zero,
+    sm: BorderRadius.zero,
+    md: BorderRadius.zero,
+    lg: BorderRadius.zero,
+    xl: BorderRadius.zero,
+    full: BorderRadius.zero,
+  ),
+  spacing: TrSpacing.regular().copyWith(md: 18, lg: 26),
+  shadows: const TrShadows(
+    none: BoxShadow(color: Colors.transparent),
+    sm: BoxShadow(color: Color(0xFF111111), blurRadius: 0, offset: Offset(2, 2)),
+    md: BoxShadow(color: Color(0xFF111111), blurRadius: 0, offset: Offset(4, 4)),
+    lg: BoxShadow(color: Color(0xFF111111), blurRadius: 0, offset: Offset(6, 6)),
+  ),
+  borderWidth: 2.0,
+  fontFamily: 'Space Grotesk',
+);
+```
+
+| Dimensão do tema | O que transforma nos componentes |
+| :--- | :--- |
+| **`colors`** | Paleta semântica completa (`primary`, `secondary`, `surface`, `outline`, `error`, `success`, `warning` e pares `on*`) |
+| **`borderRadius`** | Curvatura de botões, cards, inputs, badges, alertas, diálogos, sheets, menus e tabelas (de cantos retos `0px` a pílulas suaves) |
+| **`spacing`** | Densidade e respiro interno/externo dos componentes (de dashboards compactos a layouts arejados) |
+| **`typography` + `fontFamily`** | Escala tipográfica, pesos e família de fonte propagados para todo o `ThemeData` e widgets `Tr*` |
+| **`shadows`** | Elevação de cards, popovers, modais e menus (suave, difusa, dura ou plana) |
+| **`borderWidth`** | Espessura global de bordas (`0.0` sem hairline até contornos marcantes como `2.0`) herdada automaticamente pelos `Tr*Style.inherit(theme)` |
+
 ### Aplicativo de Exemplo (`example/`)
 
-O repositório inclui um catálogo visual completo na pasta [`example/`](https://github.com/jheimes-silveira/trama_ui/tree/main/example) com exemplos interativos, variações, código e alternância de tema claro/escuro:
+O repositório inclui um catálogo visual completo na pasta [`example/`](https://github.com/jheimes-silveira/trama_ui/tree/main/example) com exemplos interativos, variações, código, alternância claro/escuro e um **seletor multi-temas no AppBar** com 4 arquétipos contrastantes (*Trama Padrão*, *Corporativo*, *Orgânico* e *Editorial* — 8 combinações validadas em WCAG 2.1 AA):
 
 ```bash
 cd example
@@ -145,7 +192,7 @@ Todas as classes públicas seguem o prefixo **`Tr`** e são exportadas a partir 
 
 | Classe / Função | Papel | Principais parâmetros / recursos |
 | :--- | :--- | :--- |
-| **`TrTheme`** | `ThemeExtension` central do Design System | `TrTheme.light()`, `TrTheme.dark()`, `TrTheme.of(context)` (`colors`, `typography`, `spacing`, `borderRadius`, `shadows`) |
+| **`TrTheme`** | `ThemeExtension` central do Design System | `TrTheme.light(...)`, `TrTheme.dark(...)`, `TrTheme.of(context)` (`colors`, `typography`, `spacing`, `borderRadius`, `shadows`, `borderWidth`, `fontFamily`, `extensions`) |
 | **`TrTokens`** | Tokens estáticos de design | `colorPrimary`, `spaceXxs`..`spaceXxxxl`, `radiusXs`..`radiusFull`, tipografia, sombras e breakpoints |
 | **`TrLocalizations`** | Localização nativa (`pt_BR` e `en`) | `TrLocalizations.delegate`, `supportedLocales`, `TrLocalizations.of(context)` |
 | **`TrButton`** | Botão canônico e modo ícone (`TrButton.icon`) | `label`, `child`, `variant` (`primary`, `secondary`, `destructive`, `outline`, `ghost`, `text`), `prefix`, `suffix`, `isLoading`, `enabled`, `style` |

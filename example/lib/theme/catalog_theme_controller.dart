@@ -16,6 +16,7 @@ class CatalogThemeController extends ChangeNotifier {
 
   CatalogThemeId _themeId = CatalogThemeId.tramaDefault;
   ThemeMode _themeMode = ThemeMode.light;
+  bool _disposed = false;
 
   /// Identificador do preset de tema atualmente ativo.
   CatalogThemeId get themeId => _themeId;
@@ -31,6 +32,9 @@ class CatalogThemeController extends ChangeNotifier {
   Future<void> load() async {
     final savedThemeId = await _storage.loadThemeId();
     final savedThemeMode = await _storage.loadThemeMode();
+    if (_disposed) {
+      return;
+    }
 
     final nextThemeId = savedThemeId ?? CatalogThemeId.tramaDefault;
     final nextThemeMode = savedThemeMode ?? ThemeMode.light;
@@ -77,5 +81,11 @@ class CatalogThemeController extends ChangeNotifier {
         ? ThemeMode.light
         : ThemeMode.dark;
     await setThemeMode(nextMode);
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }

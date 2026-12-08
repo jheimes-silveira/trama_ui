@@ -20,6 +20,6 @@ steps:
     status: completed
     summary: "5 tasks, 3 fases, 2 paralelizáveis (T2, T3)"
   execution:
-    status: in_progress
+    status: completed
     tasks_total: 5
-    tasks_completed: 4
+    tasks_completed: 5

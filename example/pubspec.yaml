@@ -1,7 +1,7 @@
 name: trama_ui_example
 description: "Trama UI - Documentação Visual dos Componentes"
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.11.4

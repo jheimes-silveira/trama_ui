@@ -68,12 +68,12 @@ final List<CatalogThemePreset> catalogThemePresets =
         id: CatalogThemeId.tramaDefault,
         name: 'Trama Padrão',
         description: 'Índigo e violeta equilibrados',
-        previewColors: const <Color>[
-          Color(0xFF4F46E5),
-          Color(0xFF7C3AED),
-          Color(0xFFFFFFFF),
+        previewColors: <Color>[
+          _tramaDefaultLightColors.primary,
+          _tramaDefaultLightColors.secondary,
+          _tramaDefaultLightColors.surface,
         ],
-        previewBorderRadius: BorderRadius.circular(12),
+        previewBorderRadius: TrBorderRadius.regular().md,
         lightBuilder: _buildTramaDefaultLight,
         darkBuilder: _buildTramaDefaultDark,
       ),
@@ -81,12 +81,12 @@ final List<CatalogThemePreset> catalogThemePresets =
         id: CatalogThemeId.corporate,
         name: 'Corporativo',
         description: 'Azul petróleo compacto e sóbrio',
-        previewColors: const <Color>[
-          Color(0xFF0F5C73),
-          Color(0xFF334E68),
-          Color(0xFFFFFFFF),
+        previewColors: <Color>[
+          _corporateLightColors.primary,
+          _corporateLightColors.secondary,
+          _corporateLightColors.surface,
         ],
-        previewBorderRadius: BorderRadius.circular(6),
+        previewBorderRadius: _corporateRadii.md,
         lightBuilder: _buildCorporateLight,
         darkBuilder: _buildCorporateDark,
       ),
@@ -94,12 +94,12 @@ final List<CatalogThemePreset> catalogThemePresets =
         id: CatalogThemeId.organic,
         name: 'Orgânico',
         description: 'Sálvia e terracota suaves e amplos',
-        previewColors: const <Color>[
-          Color(0xFF2F6B4F),
-          Color(0xFFA84C2C),
-          Color(0xFFFFFDF9),
+        previewColors: <Color>[
+          _organicLightColors.primary,
+          _organicLightColors.secondary,
+          _organicLightColors.surface,
         ],
-        previewBorderRadius: BorderRadius.circular(20),
+        previewBorderRadius: _organicRadii.md,
         lightBuilder: _buildOrganicLight,
         darkBuilder: _buildOrganicDark,
       ),
@@ -107,12 +107,12 @@ final List<CatalogThemePreset> catalogThemePresets =
         id: CatalogThemeId.editorial,
         name: 'Editorial',
         description: 'Alto contraste, cantos retos e bordas fortes',
-        previewColors: const <Color>[
-          Color(0xFFB91C1C),
-          Color(0xFF111111),
-          Color(0xFFFFFFFF),
+        previewColors: <Color>[
+          _editorialLightColors.primary,
+          _editorialLightColors.secondary,
+          _editorialLightColors.surface,
         ],
-        previewBorderRadius: BorderRadius.zero,
+        previewBorderRadius: _editorialRadii.md,
         previewBorderWidth: 2.0,
         lightBuilder: _buildEditorialLight,
         darkBuilder: _buildEditorialDark,
@@ -161,21 +161,22 @@ TrTypography _typographyWithFontFamily(TrTypography base, String fontFamily) {
 // 1. Trama Padrão (Índigo / Violeta equilibrados, fonte Outfit)
 // ---------------------------------------------------------------------------
 
+final TrColors _tramaDefaultLightColors = TrColors.light().copyWith(
+  // Ajuste fino para garantir WCAG 2.1 AA mantendo a identidade Índigo/Violeta
+  primary: const Color(0xFF4F46E5), // Indigo 600 (>= 6.2:1 sobre branco)
+  secondary: const Color(0xFF7C3AED), // Violet 600
+  error: const Color(0xFFDC2626), // Red 600 (>= 4.8:1 sobre branco)
+  onSurfaceVariant: const Color(0xFF475569), // Slate 600 (>= 7.5:1)
+  outline: const Color(0xFF64748B), // Slate 500 (>= 4.7:1)
+  splashColor: const Color(0x334F46E5),
+  highlightColor: const Color(0x1F4F46E5),
+);
+
 ThemeData _buildTramaDefaultLight() {
   final fontFamily = _safeGoogleFontFamily('Outfit', GoogleFonts.outfit);
-  final colors = TrColors.light().copyWith(
-    // Ajuste fino para garantir WCAG 2.1 AA mantendo a identidade Índigo/Violeta
-    primary: const Color(0xFF4F46E5), // Indigo 600 (>= 6.2:1 sobre branco)
-    secondary: const Color(0xFF7C3AED), // Violet 600
-    error: const Color(0xFFDC2626), // Red 600 (>= 4.8:1 sobre branco)
-    onSurfaceVariant: const Color(0xFF475569), // Slate 600 (>= 7.5:1)
-    outline: const Color(0xFF64748B), // Slate 500 (>= 4.7:1)
-    splashColor: const Color(0x334F46E5),
-    highlightColor: const Color(0x1F4F46E5),
-  );
 
   return TrTheme.light(
-    colors: colors,
+    colors: _tramaDefaultLightColors,
     typography: _typographyWithFontFamily(TrTypography.regular(), fontFamily),
     spacing: TrSpacing.regular(),
     borderRadius: TrBorderRadius.regular(),
@@ -237,10 +238,8 @@ const TrShadows _corporateShadows = TrShadows(
   lg: BoxShadow(color: Color(0x1A000000), blurRadius: 14, offset: Offset(0, 4)),
 );
 
-ThemeData _buildCorporateLight() {
-  final fontFamily = _safeGoogleFontFamily('Inter', GoogleFonts.inter);
-  const colors = TrColors(
-    primary: Color(0xFF0F5C73),
+const TrColors _corporateLightColors = TrColors(
+  primary: Color(0xFF0F5C73),
     primaryContainer: Color(0xFFD6EEF5),
     onPrimaryContainer: Color(0xFF062C38),
     secondary: Color(0xFF334E68),
@@ -277,13 +276,15 @@ ThemeData _buildCorporateLight() {
     splashColor: Color(0x330F5C73),
     highlightColor: Color(0x1F0F5C73),
     warning: Color(0xFFB45309),
-    warningContainer: Color(0xFFFEF3C7),
-    onWarningContainer: Color(0xFF78350F),
-    onWarning: Color(0xFFFFFFFF),
-  );
+  warningContainer: Color(0xFFFEF3C7),
+  onWarningContainer: Color(0xFF78350F),
+  onWarning: Color(0xFFFFFFFF),
+);
 
+ThemeData _buildCorporateLight() {
+  final fontFamily = _safeGoogleFontFamily('Inter', GoogleFonts.inter);
   return TrTheme.light(
-    colors: colors,
+    colors: _corporateLightColors,
     typography: _typographyWithFontFamily(TrTypography.regular(), fontFamily),
     spacing: _corporateSpacing,
     borderRadius: _corporateRadii,
@@ -386,13 +387,8 @@ const TrShadows _organicShadows = TrShadows(
   ),
 );
 
-ThemeData _buildOrganicLight() {
-  final fontFamily = _safeGoogleFontFamily(
-    'Plus Jakarta Sans',
-    GoogleFonts.plusJakartaSans,
-  );
-  const colors = TrColors(
-    primary: Color(0xFF2F6B4F),
+const TrColors _organicLightColors = TrColors(
+  primary: Color(0xFF2F6B4F),
     primaryContainer: Color(0xFFDCEEE4),
     onPrimaryContainer: Color(0xFF123524),
     secondary: Color(0xFFA84C2C),
@@ -429,13 +425,18 @@ ThemeData _buildOrganicLight() {
     splashColor: Color(0x332F6B4F),
     highlightColor: Color(0x1F2F6B4F),
     warning: Color(0xFFA16207),
-    warningContainer: Color(0xFFFEF3C7),
-    onWarningContainer: Color(0xFF663B04),
-    onWarning: Color(0xFFFFFFFF),
-  );
+  warningContainer: Color(0xFFFEF3C7),
+  onWarningContainer: Color(0xFF663B04),
+  onWarning: Color(0xFFFFFFFF),
+);
 
+ThemeData _buildOrganicLight() {
+  final fontFamily = _safeGoogleFontFamily(
+    'Plus Jakarta Sans',
+    GoogleFonts.plusJakartaSans,
+  );
   return TrTheme.light(
-    colors: colors,
+    colors: _organicLightColors,
     typography: _typographyWithFontFamily(TrTypography.regular(), fontFamily),
     spacing: _organicSpacing,
     borderRadius: _organicRadii,
@@ -537,13 +538,8 @@ const TrShadows _editorialShadows = TrShadows(
   lg: BoxShadow(color: Color(0xFF111111), blurRadius: 0, offset: Offset(6, 6)),
 );
 
-ThemeData _buildEditorialLight() {
-  final fontFamily = _safeGoogleFontFamily(
-    'Space Grotesk',
-    GoogleFonts.spaceGrotesk,
-  );
-  const colors = TrColors(
-    primary: Color(0xFFB91C1C),
+const TrColors _editorialLightColors = TrColors(
+  primary: Color(0xFFB91C1C),
     primaryContainer: Color(0xFFFCE8E8),
     onPrimaryContainer: Color(0xFF450A0A),
     secondary: Color(0xFF111111),
@@ -580,13 +576,18 @@ ThemeData _buildEditorialLight() {
     splashColor: Color(0x33B91C1C),
     highlightColor: Color(0x1FB91C1C),
     warning: Color(0xFF92400E),
-    warningContainer: Color(0xFFFEF3C7),
-    onWarningContainer: Color(0xFF451A03),
-    onWarning: Color(0xFFFFFFFF),
-  );
+  warningContainer: Color(0xFFFEF3C7),
+  onWarningContainer: Color(0xFF451A03),
+  onWarning: Color(0xFFFFFFFF),
+);
 
+ThemeData _buildEditorialLight() {
+  final fontFamily = _safeGoogleFontFamily(
+    'Space Grotesk',
+    GoogleFonts.spaceGrotesk,
+  );
   return TrTheme.light(
-    colors: colors,
+    colors: _editorialLightColors,
     typography: _typographyWithFontFamily(TrTypography.regular(), fontFamily),
     spacing: _editorialSpacing,
     borderRadius: _editorialRadii,
