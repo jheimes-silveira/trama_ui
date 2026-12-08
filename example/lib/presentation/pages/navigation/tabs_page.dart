@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'tabs/tabs_accessibility.dart';
 import 'tabs/tabs_code.dart';
 import 'tabs/tabs_overview.dart';
+import 'tabs/tabs_storybook.dart';
 import 'tabs/tabs_variants.dart';
 
 /// Documentation page for `TrTabs`.
@@ -44,6 +45,12 @@ class TabsPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const TabsAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const TabsStorybookPage(),
         ),
       ],
     );

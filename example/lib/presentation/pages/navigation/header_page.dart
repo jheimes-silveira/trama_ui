@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'header/header_accessibility.dart';
 import 'header/header_code.dart';
 import 'header/header_overview.dart';
+import 'header/header_storybook.dart';
 import 'header/header_variants.dart';
 
 /// Documentation page for `TrHeader`.
@@ -44,6 +45,12 @@ class HeaderPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const HeaderAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const HeaderStorybookPage(),
         ),
       ],
     );

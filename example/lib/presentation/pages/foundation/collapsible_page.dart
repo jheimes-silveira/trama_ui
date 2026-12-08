@@ -5,6 +5,8 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'collapsible/collapsible_accessibility.dart';
 import 'collapsible/collapsible_code.dart';
 import 'collapsible/collapsible_overview.dart';
+import 'collapsible/collapsible_storybook.dart';
+import 'collapsible/collapsible_variants.dart';
 
 /// Documentation page for [TrCollapsible].
 class CollapsiblePage extends StatelessWidget {
@@ -27,6 +29,12 @@ class CollapsiblePage extends StatelessWidget {
           child: const CollapsibleOverviewPage(),
         ),
         ComponentDocTab(
+          id: 'variants',
+          label: 'Variantes',
+          icon: TrIcons.palette,
+          child: const CollapsibleVariantsPage(),
+        ),
+        ComponentDocTab(
           id: 'code',
           label: 'Código',
           icon: TrIcons.fileText,
@@ -37,6 +45,12 @@ class CollapsiblePage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const CollapsibleAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const CollapsibleStorybookPage(),
         ),
       ],
     );

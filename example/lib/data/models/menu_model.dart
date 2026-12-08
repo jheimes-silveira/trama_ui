@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../pages/placeholder_pages.dart';
-import '../../presentation/pages/buttons/button_sizes_page.dart';
-import '../../presentation/pages/buttons/button_states_page.dart';
-import '../../presentation/pages/buttons/button_variants_page.dart';
 import '../../presentation/pages/containers/card_page.dart';
 import '../../presentation/pages/containers/grid_view_page.dart';
 import '../../presentation/pages/containers/layout_grid_page.dart';
@@ -39,9 +36,6 @@ import '../../presentation/pages/form/text_form_field_page.dart';
 import '../../presentation/pages/form/time_field_page.dart';
 import '../../presentation/pages/form/time_picker_page.dart';
 import '../../presentation/pages/foundation/collapsible_page.dart';
-import '../../presentation/pages/foundation/focused_outline_page.dart';
-import '../../presentation/pages/foundation/portal_page.dart';
-import '../../presentation/pages/foundation/tappable_page.dart';
 import '../../presentation/pages/iconography/icon_button_page.dart';
 import '../../presentation/pages/iconography/icons_catalog_page.dart';
 import '../../presentation/pages/inputs/chosen_page.dart';
@@ -72,7 +66,17 @@ import '../../presentation/pages/overlay/popover_page.dart';
 import '../../presentation/pages/overlay/sheet_page.dart';
 import '../../presentation/pages/overlay/toast_page.dart';
 import '../../presentation/pages/overlay/tooltip_page.dart';
-import '../../presentation/pages/specialized/specialized_pages.dart';
+import '../../presentation/pages/specialized/data_table_page.dart';
+import '../../presentation/pages/specialized/document_viewer_page.dart';
+import '../../presentation/pages/specialized/enterprise_status_page.dart';
+import '../../presentation/pages/specialized/fading_network_product_image_page.dart';
+import '../../presentation/pages/specialized/html_text_page.dart';
+import '../../presentation/pages/specialized/paged_grid_view_page.dart';
+import '../../presentation/pages/specialized/pdf_viewer_page.dart';
+import '../../presentation/pages/specialized/product_description_webview_page.dart';
+import '../../presentation/pages/specialized/product_image_empty_page.dart';
+import '../../presentation/pages/specialized/side_menu_page.dart';
+import '../../presentation/pages/specialized/timeline_page.dart';
 import '../../presentation/pages/theme/border_radius_page.dart';
 import '../../presentation/pages/theme/colors_page.dart';
 import '../../presentation/pages/theme/shadows_page.dart';
@@ -147,8 +151,11 @@ class MenuItemModel {
 }
 
 /// Generates the menu sections for the Trama UI documentation app,
-/// organized into the 8 canonical categories plus `Especializados`,
-/// preserving `Introdução`, `Fundamentos`, `Iconografia`, and `Exemplos`.
+/// organized into the 9 thematic categories (including `Containers`)
+/// plus `Especializados`, preserving `Introdução`, `Fundamentos`,
+/// `Iconografia`, and `Exemplos`.
+/// Internal helpers (`focused_outline`, `portal`, `tappable`) and the
+/// loose `buttons/*` pages are intentionally excluded from the menu.
 List<MenuSectionModel> getMenuSections({
   Widget Function()? homePage,
   Widget Function()? colorsPage,
@@ -159,9 +166,6 @@ List<MenuSectionModel> getMenuSections({
   Widget Function()? iconsCatalogPage,
   Widget Function()? iconButtonPage,
   Widget Function()? collapsiblePage,
-  Widget Function()? focusedOutlinePage,
-  Widget Function()? portalPage,
-  Widget Function()? tappablePage,
   Widget Function()? dividerPage,
   Widget Function()? resizablePage,
   Widget Function()? scaffoldPage,
@@ -214,9 +218,6 @@ List<MenuSectionModel> getMenuSections({
   Widget Function()? textFormFieldPage,
   Widget Function()? timeFieldPage,
   Widget Function()? timePickerPage,
-  Widget Function()? buttonVariantsPage,
-  Widget Function()? buttonStatesPage,
-  Widget Function()? buttonSizesPage,
   Widget Function()? inputPage,
   Widget Function()? searchFieldPage,
   Widget Function()? selectionGroupPage,
@@ -345,27 +346,6 @@ List<MenuSectionModel> getMenuSections({
           icon: TrIcons.caretDown,
           selectedIcon: TrIcons.caretDown,
           pageBuilder: collapsiblePage ?? () => const CollapsiblePage(),
-        ),
-        MenuItemModel(
-          id: 'focused-outline',
-          title: 'FocusedOutline',
-          icon: TrIcons.square,
-          selectedIcon: TrIcons.square,
-          pageBuilder: focusedOutlinePage ?? () => const FocusedOutlinePage(),
-        ),
-        MenuItemModel(
-          id: 'portal',
-          title: 'Portal',
-          icon: TrIcons.appWindow,
-          selectedIcon: TrIcons.appWindow,
-          pageBuilder: portalPage ?? () => const PortalPage(),
-        ),
-        MenuItemModel(
-          id: 'tappable',
-          title: 'Tappable',
-          icon: TrIcons.play,
-          selectedIcon: TrIcons.play,
-          pageBuilder: tappablePage ?? () => const TappablePage(),
         ),
       ],
     ),
@@ -782,27 +762,6 @@ List<MenuSectionModel> getMenuSections({
           pageBuilder: timePickerPage ?? () => const TimePickerPage(),
         ),
         MenuItemModel(
-          id: 'button-variants',
-          title: 'Button — Variantes',
-          icon: TrIcons.add,
-          selectedIcon: TrIcons.add,
-          pageBuilder: buttonVariantsPage ?? () => const ButtonVariantsPage(),
-        ),
-        MenuItemModel(
-          id: 'button-states',
-          title: 'Button — Estados',
-          icon: TrIcons.checkCircle,
-          selectedIcon: TrIcons.checkCircle,
-          pageBuilder: buttonStatesPage ?? () => const ButtonStatesPage(),
-        ),
-        MenuItemModel(
-          id: 'button-sizes',
-          title: 'Button — Tamanhos',
-          icon: TrIcons.chartBar,
-          selectedIcon: TrIcons.chartBar,
-          pageBuilder: buttonSizesPage ?? () => const ButtonSizesPage(),
-        ),
-        MenuItemModel(
           id: 'input',
           title: 'Input',
           icon: TrIcons.textField,
@@ -906,28 +865,77 @@ List<MenuSectionModel> getMenuSections({
           title: 'DataTable',
           icon: TrIcons.table,
           selectedIcon: TrIcons.table,
-          pageBuilder: dataTablePage ?? () => const DataTableExamplePage(),
+          pageBuilder: dataTablePage ?? () => const DataTablePage(),
         ),
         MenuItemModel(
           id: 'timeline',
           title: 'Timeline',
           icon: TrIcons.schedule,
           selectedIcon: TrIcons.schedule,
-          pageBuilder: timelinePage ?? () => const TimelineExamplePage(),
+          pageBuilder: timelinePage ?? () => const TimelinePage(),
         ),
         MenuItemModel(
           id: 'pdf-viewer',
           title: 'PDF Viewer',
           icon: TrIcons.fileText,
           selectedIcon: TrIcons.fileText,
-          pageBuilder: pdfViewerPage ?? () => const PdfViewerSpecializedPage(),
+          pageBuilder: pdfViewerPage ?? () => const PdfViewerPage(),
         ),
         MenuItemModel(
           id: 'side-menu',
           title: 'SideMenu',
           icon: TrIcons.navigation,
           selectedIcon: TrIcons.navigation,
-          pageBuilder: sideMenuPage ?? () => const SideMenuExamplePage(),
+          pageBuilder: sideMenuPage ?? () => const SideMenuPage(),
+        ),
+        MenuItemModel(
+          id: 'document-viewer',
+          title: 'DocumentViewer',
+          icon: TrIcons.fileText,
+          selectedIcon: TrIcons.fileText,
+          pageBuilder: () => const DocumentViewerPage(),
+        ),
+        MenuItemModel(
+          id: 'enterprise-status',
+          title: 'EnterpriseStatus',
+          icon: TrIcons.checkCircle,
+          selectedIcon: TrIcons.checkCircle,
+          pageBuilder: () => const EnterpriseStatusPage(),
+        ),
+        MenuItemModel(
+          id: 'fading-network-product-image',
+          title: 'FadingNetworkProductImage',
+          icon: TrIcons.images,
+          selectedIcon: TrIcons.images,
+          pageBuilder: () => const FadingNetworkProductImagePage(),
+        ),
+        MenuItemModel(
+          id: 'html-text',
+          title: 'HtmlText',
+          icon: TrIcons.fileText,
+          selectedIcon: TrIcons.fileText,
+          pageBuilder: () => const HtmlTextPage(),
+        ),
+        MenuItemModel(
+          id: 'paged-grid-view',
+          title: 'PagedGridView',
+          icon: TrIcons.gridFour,
+          selectedIcon: TrIcons.gridFour,
+          pageBuilder: () => const PagedGridViewPage(),
+        ),
+        MenuItemModel(
+          id: 'product-description-webview',
+          title: 'ProductDescriptionWebView',
+          icon: TrIcons.fileText,
+          selectedIcon: TrIcons.fileText,
+          pageBuilder: () => const ProductDescriptionWebViewPage(),
+        ),
+        MenuItemModel(
+          id: 'product-image-empty',
+          title: 'ProductImageEmpty',
+          icon: TrIcons.images,
+          selectedIcon: TrIcons.images,
+          pageBuilder: () => const ProductImageEmptyPage(),
         ),
       ],
     ),

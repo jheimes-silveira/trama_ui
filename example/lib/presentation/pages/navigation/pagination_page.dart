@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'pagination/pagination_accessibility.dart';
 import 'pagination/pagination_code.dart';
 import 'pagination/pagination_overview.dart';
+import 'pagination/pagination_storybook.dart';
 import 'pagination/pagination_variants.dart';
 
 /// Documentation page for `TrPagination`.
@@ -44,6 +45,12 @@ class PaginationPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const PaginationAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const PaginationStorybookPage(),
         ),
       ],
     );

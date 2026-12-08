@@ -6,6 +6,7 @@ import 'package:trama_ui_example/app_router.dart';
 import 'package:trama_ui_example/data/models/menu_model.dart';
 import 'package:trama_ui_example/main.dart';
 import 'package:trama_ui_example/pages/placeholder_pages.dart';
+import 'package:trama_ui_example/presentation/widgets/component_doc_tabs_scaffold.dart';
 import 'package:trama_ui_example/shell_page.dart';
 
 const List<String> _requiredCategories = <String>[
@@ -205,7 +206,11 @@ void main() {
           final appRouter = GoRouter.of(shellContext);
           for (final route in _wave1Routes) {
             appRouter.go(route);
-            await tester.pumpAndSettle();
+            // Usa frames limitados em vez de `pumpAndSettle`: páginas com
+            // animações contínuas intencionais (ex.: TrProgress indeterminado
+            // na Onda 1) nunca "settlam" e estourariam o timeout.
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 300));
 
             expect(
               tester.takeException(),
@@ -302,7 +307,7 @@ void main() {
       );
 
       testWidgets(
-        'Rotas de Especializados no ShellRoute retornam com segurança para HomePage ao acionar Voltar sem pilha para pop',
+        'Rotas de Especializados renderizam a página padronizada de 5 abas sem exceção',
         (tester) async {
           tester.view.physicalSize = const Size(1440, 900);
           tester.view.devicePixelRatio = 1.0;
@@ -316,43 +321,37 @@ void main() {
             tester.element(find.byType(DocumentationShellPage)),
           );
 
-          const specializedRoutesWithBackButton = <String>[
+          const specializedRoutes = <String>[
             '/${AppRoutes.dataTable}',
             '/${AppRoutes.timeline}',
             '/${AppRoutes.sideMenu}',
+            '/${AppRoutes.pdfViewer}',
+            '/${AppRoutes.documentViewer}',
+            '/${AppRoutes.enterpriseStatus}',
+            '/${AppRoutes.fadingNetworkProductImage}',
+            '/${AppRoutes.htmlText}',
+            '/${AppRoutes.pagedGridView}',
+            '/${AppRoutes.productDescriptionWebview}',
+            '/${AppRoutes.productImageEmpty}',
           ];
 
-          for (final route in specializedRoutesWithBackButton) {
+          for (final route in specializedRoutes) {
             appRouter.go(route);
-            await tester.pumpAndSettle();
+            // Frames limitados: algumas páginas especializadas têm animações
+            // contínuas e não "settlam" com pumpAndSettle.
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 300));
 
             expect(
               tester.takeException(),
               isNull,
               reason: 'Rota "$route" deve renderizar sem exceção',
             );
-
-            final backButton = find.byTooltip('Voltar');
             expect(
-              backButton,
-              findsOneWidget,
-              reason: 'Rota "$route" deve exibir botão Voltar',
-            );
-
-            await tester.tap(backButton);
-            await tester.pumpAndSettle();
-
-            expect(
-              tester.takeException(),
-              isNull,
-              reason:
-                  'Acionar Voltar em "$route" não deve lançar GoError',
-            );
-            expect(
-              find.byType(HomePage),
+              find.byType(ComponentDocTabsScaffold),
               findsOneWidget,
               reason:
-                  'Acionar Voltar em "$route" sem pilha deve retornar para HomePage',
+                  'Rota "$route" deve exibir a página padronizada de 5 abas',
             );
           }
         },

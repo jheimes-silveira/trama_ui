@@ -1,6 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:trama_ui/trama_ui.dart';
 
+import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
 
 /// Overview and interactive playground for [TrCalendar].
@@ -20,6 +21,24 @@ class _CalendarOverviewPageState extends State<CalendarOverviewPage> {
   _CalendarMode _mode = _CalendarMode.single;
   late TrCalendarController<dynamic> _controller;
 
+  late final TrCalendarController<dynamic> _rangeExampleController =
+      TrCalendarController.range(
+        initialMonth: _anchorDate,
+        initialRange: TrDateRange(
+          TrLocalDate(2026, 6, 10),
+          TrLocalDate(2026, 6, 16),
+        ),
+      );
+
+  late final TrCalendarController<dynamic> _multipleExampleController =
+      TrCalendarController.dates(
+        initialMonth: _anchorDate,
+        initialDates: <TrLocalDate>{
+          TrLocalDate(2026, 6, 12),
+          TrLocalDate(2026, 6, 18),
+        },
+      );
+
   @override
   void initState() {
     super.initState();
@@ -29,6 +48,8 @@ class _CalendarOverviewPageState extends State<CalendarOverviewPage> {
   @override
   void dispose() {
     _controller.dispose();
+    _rangeExampleController.dispose();
+    _multipleExampleController.dispose();
     super.dispose();
   }
 
@@ -142,6 +163,148 @@ class _CalendarOverviewPageState extends State<CalendarOverviewPage> {
                   ),
                 ],
               ),
+            ),
+          ),
+          ComponentSection(
+            title: 'Onde usar e onde não usar',
+            description:
+                'Diretrizes para seleção de datas únicas, múltiplas e por intervalo.',
+            child: DoAndDontList(
+              items: <DoAndDontItem>[
+                DoAndDontItem(
+                  type: DoAndDontType.do_,
+                  title: 'Use modo intervalo para filtros de período',
+                  description:
+                      'Relatórios e filtros de data se beneficiam de TrCalendarController.range para selecionar início e fim.',
+                  example: const Text(
+                    'TrCalendarController.range(initialRange: TrDateRange(inicio, fim))',
+                    style: TextStyle(fontFamily: 'monospace'),
+                  ),
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.do_,
+                  title: 'Forneça today para testes determinísticos',
+                  description:
+                      'Passe a data de referência para evitar dependência do relógio do dispositivo em testes e demonstrações.',
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.do_,
+                  title: 'Bloqueie datas indisponíveis com predicado',
+                  description:
+                      'selectableDayPredicate atualiza a semântica para enabled == false e impede a seleção.',
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.dont_,
+                  title: 'Não esqueça de liberar o controller externo',
+                  description:
+                      'Sempre chame controller.dispose() no State pai quando instanciar TrCalendarController manualmente.',
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.dont_,
+                  title: 'Não use o calendário como entrada de texto de data',
+                  description:
+                      'Para digitação de data única, prefira TrDateField; o calendário é para exploração visual.',
+                ),
+              ],
+            ),
+          ),
+          ComponentSection(
+            title: 'Exemplos em Situações Reais',
+            description:
+                'Cenários comuns de produção mostrando o TrCalendar em contexto.',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                TrCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'Agendamento de serviço',
+                        style: ds.typography.titleSmall.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.xxs),
+                      Text(
+                        'Seleção de uma data única para agendar.',
+                        style: ds.typography.bodySmall.copyWith(
+                          color: ds.colors.onSurfaceVariant,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.sm),
+                      Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 320),
+                          child: TrCalendar(today: _anchorDate),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: ds.spacing.md),
+                TrCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'Período do relatório',
+                        style: ds.typography.titleSmall.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.xxs),
+                      Text(
+                        'Seleção de intervalo para filtros de período.',
+                        style: ds.typography.bodySmall.copyWith(
+                          color: ds.colors.onSurfaceVariant,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.sm),
+                      Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 320),
+                          child: TrCalendar(
+                            controller: _rangeExampleController,
+                            today: _anchorDate,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: ds.spacing.md),
+                TrCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'Dias de folga',
+                        style: ds.typography.titleSmall.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.xxs),
+                      Text(
+                        'Seleção de múltiplas datas avulsas.',
+                        style: ds.typography.bodySmall.copyWith(
+                          color: ds.colors.onSurfaceVariant,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.sm),
+                      Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 320),
+                          child: TrCalendar(
+                            controller: _multipleExampleController,
+                            today: _anchorDate,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ],

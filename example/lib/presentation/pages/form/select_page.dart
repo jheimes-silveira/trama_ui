@@ -4,8 +4,9 @@ import 'package:trama_ui/trama_ui.dart';
 import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'select/select_accessibility.dart';
 import 'select/select_code.dart';
-import 'select/select_groups.dart';
 import 'select/select_overview.dart';
+import 'select/select_storybook.dart';
+import 'select/select_variants.dart';
 
 /// Documentation page for `TrSelect`.
 class SelectPage extends StatelessWidget {
@@ -28,10 +29,10 @@ class SelectPage extends StatelessWidget {
           child: const SelectOverviewPage(),
         ),
         ComponentDocTab(
-          id: 'groups',
-          label: 'Busca e Grupos',
-          icon: TrIcons.search,
-          child: const SelectGroupsPage(),
+          id: 'variants',
+          label: 'Variantes',
+          icon: TrIcons.palette,
+          child: const SelectVariantsPage(),
         ),
         ComponentDocTab(
           id: 'code',
@@ -44,6 +45,12 @@ class SelectPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const SelectAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const SelectStorybookPage(),
         ),
       ],
     );

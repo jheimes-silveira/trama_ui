@@ -479,11 +479,13 @@ class InputVisaoGeralPage extends StatelessWidget {
                 children: [
                   TrIcon(TrIcons.checkCircle, color: ds.colors.success),
                   SizedBox(width: ds.spacing.sm),
-                  Text(
-                    'Práticas Recomendadas',
-                    style: ds.typography.titleSmall.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: ds.colors.success,
+                  Expanded(
+                    child: Text(
+                      'Práticas Recomendadas',
+                      style: ds.typography.titleSmall.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: ds.colors.success,
+                      ),
                     ),
                   ),
                 ],

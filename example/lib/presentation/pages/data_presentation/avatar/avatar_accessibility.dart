@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -36,18 +37,23 @@ class AvatarAccessibilityPage extends StatelessWidget {
               ],
             ),
           ),
-          const ComponentSection(
+          ComponentSection(
             title: 'Boas Práticas (Do & Don\'t)',
             description: 'Recomendações de uso em listas e perfis.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
-                DoAndDontItem(
+                const DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Sempre defina um fallback legível junto de imagens remotas',
                   description:
                       'Garante identidade visual mesmo offline ou durante falha de carregamento.',
+                  example: TrAvatar(
+                    size: 40,
+                    fallback: Text('JD'),
+                    semanticsLabel: 'Avatar de João Duarte',
+                  ),
                 ),
-                DoAndDontItem(
+                const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não coloque textos longos como fallback',
                   description:

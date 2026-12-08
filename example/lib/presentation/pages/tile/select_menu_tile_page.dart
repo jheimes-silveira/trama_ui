@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'select_menu_tile/select_menu_tile_accessibility.dart';
 import 'select_menu_tile/select_menu_tile_code.dart';
 import 'select_menu_tile/select_menu_tile_overview.dart';
+import 'select_menu_tile/select_menu_tile_storybook.dart';
 import 'select_menu_tile/select_menu_tile_variants.dart';
 
 /// Documentation page for `TrSelectMenuTile`.
@@ -44,6 +45,12 @@ class SelectMenuTilePage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const SelectMenuTileAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const SelectMenuTileStorybookPage(),
         ),
       ],
     );

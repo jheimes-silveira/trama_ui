@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'bottom_navigation_bar/bottom_navigation_bar_accessibility.dart';
 import 'bottom_navigation_bar/bottom_navigation_bar_code.dart';
 import 'bottom_navigation_bar/bottom_navigation_bar_overview.dart';
+import 'bottom_navigation_bar/bottom_navigation_bar_storybook.dart';
 import 'bottom_navigation_bar/bottom_navigation_bar_variants.dart';
 
 /// Documentation page for `TrBottomNavigationBar`.
@@ -44,6 +45,12 @@ class BottomNavigationBarPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const BottomNavigationBarAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const BottomNavigationBarStorybookPage(),
         ),
       ],
     );

@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'sheet/sheet_accessibility.dart';
 import 'sheet/sheet_code.dart';
 import 'sheet/sheet_overview.dart';
+import 'sheet/sheet_storybook.dart';
 import 'sheet/sheet_variants.dart';
 
 /// Documentation page for `TrSheet` and `showTrSheet`.
@@ -44,6 +45,12 @@ class SheetPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const SheetAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const SheetStorybookPage(),
         ),
       ],
     );

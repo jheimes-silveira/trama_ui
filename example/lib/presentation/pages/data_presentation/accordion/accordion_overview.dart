@@ -1,6 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:trama_ui/trama_ui.dart';
 
+import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
 
 /// Overview and interactive playground for [TrAccordion].
@@ -112,8 +113,205 @@ class _AccordionOverviewPageState extends State<AccordionOverviewPage> {
               ),
             ),
           ),
+          ComponentSection(
+            title: 'Onde usar e onde não usar',
+            description:
+                'Diretrizes para agrupar conteúdo secundário sem esconder informações essenciais.',
+            child: DoAndDontList(
+              items: <DoAndDontItem>[
+                DoAndDontItem(
+                  type: DoAndDontType.do_,
+                  title: 'Use para revelar conteúdo secundário sob demanda',
+                  description:
+                      'FAQ, especificações técnicas e seções de configuração avançada são bons candidatos: o usuário decide quando expandir.',
+                  example: _ExampleAccordion(
+                    items: const <(String, String)>[
+                      ('Como faço upgrade de plano?', 'Acesse Faturamento e escolha o novo plano.'),
+                      ('Posso cancelar a qualquer momento?', 'Sim, o cancelamento é imediato.'),
+                    ],
+                  ),
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.do_,
+                  title: 'Mantenha os títulos descritivos e curtos',
+                  description:
+                      'O cabeçalho é a única pista de conteúdo quando recolhido. Um título claro evita que o usuário precise abrir todas as seções.',
+                  example: _ExampleAccordion(
+                    items: const <(String, String)>[
+                      ('Dados de cobrança', 'Cartão final 4821, validade 09/28.'),
+                      ('Endereço de entrega', 'Rua Augusta, 1000 — São Paulo/SP.'),
+                    ],
+                  ),
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.do_,
+                  title: 'Use modo radio quando só uma seção deve ficar aberta',
+                  description:
+                      'Em formulários longos ou passos de configuração, TrAccordionController.radio() mantém o foco em uma seção por vez.',
+                  example: _ExampleAccordion(
+                    items: const <(String, String)>[
+                      ('Etapa 1 — Identificação', 'Dados básicos do titular.'),
+                      ('Etapa 2 — Pagamento', 'Forma de pagamento e nota fiscal.'),
+                    ],
+                  ),
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.dont_,
+                  title: 'Não esconda informação crítica no painel recolhido',
+                  description:
+                      'Alertas de erro, totais de pagamento ou ações destrutivas devem ficar visíveis, não atrás de uma expansão.',
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.dont_,
+                  title: 'Não aninhe botões interativos dentro do título',
+                  description:
+                      'O cabeçalho inteiro já atua como botão de alternância via TrTappable; controles internos competem pelo toque.',
+                ),
+              ],
+            ),
+          ),
+          ComponentSection(
+            title: 'Exemplos em Situações Reais',
+            description:
+                'Cenários comuns de produção mostrando o TrAccordion organizando conteúdo secundário.',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                TrCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'Central de Ajuda',
+                        style: ds.typography.titleSmall.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.xxs),
+                      Text(
+                        'Perguntas frequentes com respostas reveladas sob demanda.',
+                        style: ds.typography.bodySmall.copyWith(
+                          color: ds.colors.onSurfaceVariant,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.sm),
+                      const TrAccordion(
+                        children: <TrAccordionItem>[
+                          TrAccordionItem(
+                            initiallyExpanded: true,
+                            title: Text('Como redefinir minha senha?'),
+                            child: Text(
+                              'Em Perfil → Segurança, toque em "Alterar senha" e siga as instruções enviadas por e-mail.',
+                            ),
+                          ),
+                          TrAccordionItem(
+                            title: Text('Quais formas de pagamento são aceitas?'),
+                            child: Text(
+                              'Cartões de crédito, boleto e Pix para planos anuais.',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: ds.spacing.md),
+                TrCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'Configurações da Conta',
+                        style: ds.typography.titleSmall.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.xxs),
+                      Text(
+                        'Seções de preferências agrupadas em um único bloco.',
+                        style: ds.typography.bodySmall.copyWith(
+                          color: ds.colors.onSurfaceVariant,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.sm),
+                      const TrAccordion(
+                        children: <TrAccordionItem>[
+                          TrAccordionItem(
+                            title: Text('Notificações'),
+                            child: Text(
+                              'Resumo semanal por e-mail, alertas de segurança e novidades.',
+                            ),
+                          ),
+                          TrAccordionItem(
+                            title: Text('Privacidade'),
+                            child: Text(
+                              'Visibilidade do perfil e compartilhamento de dados de uso.',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: ds.spacing.md),
+                TrCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'Ficha do Produto',
+                        style: ds.typography.titleSmall.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.xxs),
+                      Text(
+                        'Especificações e políticas sob demanda em uma página de produto.',
+                        style: ds.typography.bodySmall.copyWith(
+                          color: ds.colors.onSurfaceVariant,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.sm),
+                      const TrAccordion(
+                        children: <TrAccordionItem>[
+                          TrAccordionItem(
+                            title: Text('Especificações técnicas'),
+                            child: Text(
+                              'Conexão USB-C, bateria de 18h e garantia de 24 meses.',
+                            ),
+                          ),
+                          TrAccordionItem(
+                            title: Text('Política de troca'),
+                            child: Text(
+                              'Devolução gratuita em até 30 dias corridos.',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
+    );
+  }
+}
+
+class _ExampleAccordion extends StatelessWidget {
+  const _ExampleAccordion({required this.items});
+
+  final List<(String, String)> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return TrAccordion(
+      children: <TrAccordionItem>[
+        for (final (title, body) in items)
+          TrAccordionItem(title: Text(title), child: Text(body)),
+      ],
     );
   }
 }

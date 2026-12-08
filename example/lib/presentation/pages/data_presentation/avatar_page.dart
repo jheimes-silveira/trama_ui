@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'avatar/avatar_accessibility.dart';
 import 'avatar/avatar_code.dart';
 import 'avatar/avatar_overview.dart';
+import 'avatar/avatar_storybook.dart';
 import 'avatar/avatar_variants.dart';
 
 /// Documentation page for [TrAvatar].
@@ -44,6 +45,12 @@ class AvatarPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const AvatarAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const AvatarStorybookPage(),
         ),
       ],
     );

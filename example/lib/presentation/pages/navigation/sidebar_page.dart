@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'sidebar/sidebar_accessibility.dart';
 import 'sidebar/sidebar_code.dart';
 import 'sidebar/sidebar_overview.dart';
+import 'sidebar/sidebar_storybook.dart';
 import 'sidebar/sidebar_variants.dart';
 
 /// Documentation page for `TrSidebar`.
@@ -44,6 +45,12 @@ class SidebarPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const SidebarAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const SidebarStorybookPage(),
         ),
       ],
     );

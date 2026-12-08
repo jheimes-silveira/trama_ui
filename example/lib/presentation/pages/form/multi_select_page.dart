@@ -4,8 +4,9 @@ import 'package:trama_ui/trama_ui.dart';
 import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'multi_select/multi_select_accessibility.dart';
 import 'multi_select/multi_select_code.dart';
-import 'multi_select/multi_select_groups.dart';
 import 'multi_select/multi_select_overview.dart';
+import 'multi_select/multi_select_storybook.dart';
+import 'multi_select/multi_select_variants.dart';
 
 /// Documentation page for `TrMultiSelect`.
 class MultiSelectPage extends StatelessWidget {
@@ -28,10 +29,10 @@ class MultiSelectPage extends StatelessWidget {
           child: const MultiSelectOverviewPage(),
         ),
         ComponentDocTab(
-          id: 'groups',
-          label: 'Busca e Grupos',
-          icon: TrIcons.search,
-          child: const MultiSelectGroupsPage(),
+          id: 'variants',
+          label: 'Variantes',
+          icon: TrIcons.palette,
+          child: const MultiSelectVariantsPage(),
         ),
         ComponentDocTab(
           id: 'code',
@@ -44,6 +45,12 @@ class MultiSelectPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const MultiSelectAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const MultiSelectStorybookPage(),
         ),
       ],
     );

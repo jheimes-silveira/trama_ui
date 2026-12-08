@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'calendar/calendar_accessibility.dart';
 import 'calendar/calendar_code.dart';
 import 'calendar/calendar_overview.dart';
+import 'calendar/calendar_storybook.dart';
 import 'calendar/calendar_variants.dart';
 
 /// Documentation page for [TrCalendar].
@@ -44,6 +45,12 @@ class CalendarPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const CalendarAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const CalendarStorybookPage(),
         ),
       ],
     );

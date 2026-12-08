@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'tooltip/tooltip_accessibility.dart';
 import 'tooltip/tooltip_code.dart';
 import 'tooltip/tooltip_overview.dart';
+import 'tooltip/tooltip_storybook.dart';
 import 'tooltip/tooltip_variants.dart';
 
 /// Documentation page for `TrTooltip`.
@@ -44,6 +45,12 @@ class TooltipPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const TooltipAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const TooltipStorybookPage(),
         ),
       ],
     );

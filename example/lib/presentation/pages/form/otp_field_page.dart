@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'otp_field/otp_field_accessibility.dart';
 import 'otp_field/otp_field_code.dart';
 import 'otp_field/otp_field_overview.dart';
+import 'otp_field/otp_field_storybook.dart';
 import 'otp_field/otp_field_variants.dart';
 
 /// Documentation page for [TrOtpField].
@@ -44,6 +45,12 @@ class OtpFieldPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const OtpFieldAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const OtpFieldStorybookPage(),
         ),
       ],
     );

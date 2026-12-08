@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'label/label_accessibility.dart';
 import 'label/label_code.dart';
 import 'label/label_overview.dart';
+import 'label/label_storybook.dart';
 import 'label/label_variants.dart';
 
 /// Documentation page for [TrLabel].
@@ -29,7 +30,7 @@ class LabelPage extends StatelessWidget {
         ),
         ComponentDocTab(
           id: 'variants',
-          label: 'Estados',
+          label: 'Variantes',
           icon: TrIcons.palette,
           child: const LabelVariantsPage(),
         ),
@@ -44,6 +45,12 @@ class LabelPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const LabelAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const LabelStorybookPage(),
         ),
       ],
     );

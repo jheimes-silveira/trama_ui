@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -40,7 +41,7 @@ class ItemAccessibilityPage extends StatelessWidget {
               ],
             ),
           ),
-          const ComponentSection(
+          ComponentSection(
             title: 'Boas Práticas (Do & Don\'t)',
             description: 'Recomendações para listas e menus.',
             child: DoAndDontList(
@@ -50,12 +51,23 @@ class ItemAccessibilityPage extends StatelessWidget {
                   title: 'Use TrItem como unidade de TrItemGroup e menus',
                   description:
                       'Padroniza altura, foco por teclado e contraste claro/escuro.',
+                  example: TrItem(
+                    prefix: TrIcon(TrIcons.notifications),
+                    title: const Text('Notificações'),
+                    subtitle: const Text('Alertas e resumos por e-mail'),
+                    onPress: () {},
+                  ),
                 ),
-                DoAndDontItem(
+                const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não omita feedback ao usar enabled: false',
                   description:
                       'Sempre sinalize visualmente itens indisponíveis mantendo o contraste adequado do estado disabled.',
+                  example: TrItem(
+                    enabled: false,
+                    title: Text('Modo avançado'),
+                    subtitle: Text('Disponível no plano Enterprise'),
+                  ),
                 ),
               ],
             ),

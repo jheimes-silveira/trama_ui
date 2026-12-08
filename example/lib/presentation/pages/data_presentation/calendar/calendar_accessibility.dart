@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -40,7 +41,7 @@ class CalendarAccessibilityPage extends StatelessWidget {
               ],
             ),
           ),
-          const ComponentSection(
+          ComponentSection(
             title: 'Boas Práticas (Do & Don\'t)',
             description: 'Recomendações para seletores de data.',
             child: DoAndDontList(
@@ -50,12 +51,19 @@ class CalendarAccessibilityPage extends StatelessWidget {
                   title: 'Use selectableDayPredicate para bloquear datas indisponíveis',
                   description:
                       'O componente atualiza automaticamente a semântica para enabled == false e impede seleção.',
+                  example: TrCalendar(
+                    today: TrLocalDate(2026, 6, 10),
+                    selectableDayPredicate: (date) =>
+                        date.weekday != DateTime.saturday &&
+                        date.weekday != DateTime.sunday,
+                  ),
                 ),
-                DoAndDontItem(
+                const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não ignore a limpeza do controller externo',
                   description:
                       'Sempre chame controller.dispose() no State pai quando instanciar TrCalendarController manualmente.',
+                  code: '@override\nvoid dispose() {\n  controller.dispose();\n  super.dispose();\n}',
                 ),
               ],
             ),

@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'popover/popover_accessibility.dart';
 import 'popover/popover_code.dart';
 import 'popover/popover_overview.dart';
+import 'popover/popover_storybook.dart';
 import 'popover/popover_variants.dart';
 
 /// Documentation page for `TrPopover`.
@@ -44,6 +45,12 @@ class PopoverPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const PopoverAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const PopoverStorybookPage(),
         ),
       ],
     );

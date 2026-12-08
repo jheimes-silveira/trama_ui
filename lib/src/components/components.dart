@@ -73,6 +73,7 @@ export 'tr_search_field.dart';
 export 'tr_selection_group.dart';
 export 'tr_skeleton.dart';
 export 'tr_step_indicator.dart';
+export 'enterprise_status/tr_capacity_progress.dart';
 export 'enterprise_status/tr_enterprise_status_badge.dart';
 export 'fading_network_product_image/tr_fading_network_product_image.dart';
 export 'html_text/tr_html_text.dart';

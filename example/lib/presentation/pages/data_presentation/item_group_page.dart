@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'item_group/item_group_accessibility.dart';
 import 'item_group/item_group_code.dart';
 import 'item_group/item_group_overview.dart';
+import 'item_group/item_group_storybook.dart';
 import 'item_group/item_group_variants.dart';
 
 /// Documentation page for [TrItemGroup].
@@ -44,6 +45,12 @@ class ItemGroupPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const ItemGroupAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const ItemGroupStorybookPage(),
         ),
       ],
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -36,22 +37,30 @@ class BadgeAccessibilityPage extends StatelessWidget {
               ],
             ),
           ),
-          const ComponentSection(
+          ComponentSection(
             title: 'Boas Práticas (Do & Don\'t)',
             description: 'Recomendações de uso em status e contadores.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
-                DoAndDontItem(
+                const DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use texto curto e objetivo na badge',
                   description:
                       'Se a badge exibe apenas um número, forneça semanticsLabel contextual (ex.: "3 notificações").',
+                  example: TrBadge(
+                    semanticsLabel: '3 notificações não lidas',
+                    child: Text('3'),
+                  ),
                 ),
-                DoAndDontItem(
+                const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não confie apenas na cor para indicar erro crítico',
                   description:
                       'Combine variante destructive com texto claro ou ícone descritivo.',
+                  example: TrBadge.destructive(
+                    leading: Icon(Icons.error),
+                    child: Text('Crítico'),
+                  ),
                 ),
               ],
             ),

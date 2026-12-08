@@ -10,7 +10,7 @@ import 'package:trama_ui_example/presentation/widgets/documentation_sidebar.dart
 void main() {
   group('filterMenuSections', () {
     test(
-      'CT-001 — preserva 13 seções e seus itens com query vazia ou espaços',
+      'CT-001 — preserva 14 seções e seus itens com query vazia ou espaços',
       () {
         final sections = getMenuSections();
         const queries = <String>['', '   ', '\t\n '];
@@ -18,7 +18,7 @@ void main() {
         for (final query in queries) {
           final result = filterMenuSections(sections, query);
 
-          expect(result.length, 13);
+          expect(result.length, 14);
           expect(
             result.map((section) => section.id).toList(),
             sections.map((section) => section.id).toList(),
@@ -132,7 +132,7 @@ void main() {
     }
 
     testWidgets(
-      'CT-004 — renderiza TrSidebar com cabeçalho Trama UI, 13 grupos, seleção ativa e onItemSelected',
+      'CT-004 — renderiza TrSidebar com cabeçalho Trama UI, 14 grupos, seleção ativa e onItemSelected',
       (tester) async {
         setDesktopViewport(tester);
         final controller = TrSidebarController();
@@ -154,7 +154,7 @@ void main() {
         expect(find.text('Trama UI'), findsOneWidget);
 
         final sidebar = tester.widget<TrSidebar>(find.byType(TrSidebar));
-        expect(sidebar.groups.length, 13);
+        expect(sidebar.groups.length, 14);
 
         final selectedItems = sidebar.groups
             .expand((group) => group.children)
@@ -177,7 +177,7 @@ void main() {
     );
 
     testWidgets(
-      'CT-005 — selectedId inexistente renderiza 13 grupos sem nenhum item selecionado e sem exceção',
+      'CT-005 — selectedId inexistente renderiza 14 grupos sem nenhum item selecionado e sem exceção',
       (tester) async {
         setDesktopViewport(tester);
 
@@ -193,7 +193,7 @@ void main() {
         expect(tester.takeException(), isNull);
 
         final sidebar = tester.widget<TrSidebar>(find.byType(TrSidebar));
-        expect(sidebar.groups.length, 13);
+        expect(sidebar.groups.length, 14);
 
         final selectedCount = sidebar.groups
             .expand((group) => group.children)
@@ -244,7 +244,7 @@ void main() {
         final restoredSidebar = tester.widget<TrSidebar>(
           find.byType(TrSidebar),
         );
-        expect(restoredSidebar.groups.length, 13);
+        expect(restoredSidebar.groups.length, 14);
         expect(tester.takeException(), isNull);
       },
     );
@@ -282,7 +282,7 @@ void main() {
         final restoredSidebar = tester.widget<TrSidebar>(
           find.byType(TrSidebar),
         );
-        expect(restoredSidebar.groups.length, 13);
+        expect(restoredSidebar.groups.length, 14);
         expect(tester.takeException(), isNull);
       },
     );
@@ -478,7 +478,7 @@ void main() {
         final restoredSidebar = tester.widget<TrSidebar>(
           find.byType(TrSidebar),
         );
-        expect(restoredSidebar.groups.length, 13);
+        expect(restoredSidebar.groups.length, 14);
         expect(sidebarController.isGroupExpanded('intro'), isFalse);
         expect(tester.takeException(), isNull);
       },

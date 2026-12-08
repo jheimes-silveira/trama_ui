@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -35,7 +36,7 @@ class LineCalendarAccessibilityPage extends StatelessWidget {
               ],
             ),
           ),
-          const ComponentSection(
+          ComponentSection(
             title: 'Boas Práticas (Do & Don\'t)',
             description: 'Recomendações para seletores horizontais.',
             child: DoAndDontList(
@@ -45,12 +46,18 @@ class LineCalendarAccessibilityPage extends StatelessWidget {
                   title: 'Use dimensões mínimas >= 48dp em largura e altura',
                   description:
                       'Mantém legibilidade mesmo sob TextScaler aumentado.',
+                  example: TrLineCalendar(
+                    today: TrLocalDate(2026, 6, 10),
+                    initialScroll: TrLocalDate(2026, 6, 10),
+                    semanticsLabel: 'Datas disponíveis',
+                  ),
                 ),
-                DoAndDontItem(
+                const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não gere listas gigantes sem builder lazy',
                   description:
                       'O TrLineCalendar já utiliza ListView.builder com itemExtent fixo para manter 60/120fps.',
+                  code: 'TrLineCalendar(\n  // ListView.builder interno com itemExtent\n  initialScroll: today,\n)',
                 ),
               ],
             ),

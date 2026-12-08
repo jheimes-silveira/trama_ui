@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../widgets/component_doc_tabs_scaffold.dart';
+import 'picker/picker_accessibility.dart';
 import 'picker/picker_code.dart';
 import 'picker/picker_overview.dart';
+import 'picker/picker_storybook.dart';
+import 'picker/picker_variants.dart';
 
 /// Documentation page for [TrPicker].
 class PickerPage extends StatelessWidget {
@@ -26,6 +29,12 @@ class PickerPage extends StatelessWidget {
           child: const PickerOverviewPage(),
         ),
         ComponentDocTab(
+          id: 'variants',
+          label: 'Variantes',
+          icon: TrIcons.palette,
+          child: const PickerVariantsPage(),
+        ),
+        ComponentDocTab(
           id: 'code',
           label: 'Código',
           icon: TrIcons.fileText,
@@ -35,17 +44,13 @@ class PickerPage extends StatelessWidget {
           id: 'accessibility',
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
-          child: const SingleChildScrollView(
-            padding: EdgeInsets.all(24),
-            child: TrCard(
-              title: Text('Acessibilidade — TrPicker'),
-              subtitle: Text('Conformidade WCAG 2.1 AA'),
-              child: Text(
-                '• Rodas de seleção expõem rótulos semânticos por coluna.\n'
-                '• Suporte a incremento/decremento assistivo e contraste AA.',
-              ),
-            ),
-          ),
+          child: const PickerAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const PickerStorybookPage(),
         ),
       ],
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -41,18 +42,26 @@ class AccordionAccessibilityPage extends StatelessWidget {
               ],
             ),
           ),
-          const ComponentSection(
+          ComponentSection(
             title: 'Boas Práticas (Do & Don\'t)',
             description: 'Recomendações para textos e controles dentro de acordeões.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
-                DoAndDontItem(
+                const DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use títulos concisos e descritivos',
                   description:
                       'Permita que o leitor de tela identifique rapidamente o assunto antes de expandir o painel.',
+                  example: TrAccordion(
+                    children: <TrAccordionItem>[
+                      TrAccordionItem(
+                        title: Text('Notificações por e-mail'),
+                        child: Text('Resumo semanal de atividade.'),
+                      ),
+                    ],
+                  ),
                 ),
-                DoAndDontItem(
+                const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não aninhe botões interativos dentro do próprio título',
                   description:

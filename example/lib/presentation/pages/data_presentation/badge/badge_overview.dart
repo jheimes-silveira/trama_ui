@@ -1,6 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:trama_ui/trama_ui.dart';
 
+import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
 
 /// Overview and interactive playground for [TrBadge].
@@ -73,6 +74,143 @@ class _BadgeOverviewPageState extends State<BadgeOverviewPage> {
               ),
             ),
           ),
+          ComponentSection(
+            title: 'Onde usar e onde não usar',
+            description:
+                'Diretrizes para comunicar status e categorias de forma objetiva.',
+            child: DoAndDontList(
+              items: <DoAndDontItem>[
+                DoAndDontItem(
+                  type: DoAndDontType.do_,
+                  title: 'Use a variante semântica adequada ao estado',
+                  description:
+                      'secondary para estados neutros/em andamento, destructive para erros e outline para itens discretos.',
+                  example: const Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      TrBadge.secondary(child: Text('Em análise')),
+                      TrBadge.destructive(child: Text('Recusado')),
+                      TrBadge.outline(child: Text('Rascunho')),
+                    ],
+                  ),
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.do_,
+                  title: 'Combine cor com texto ou ícone explícito',
+                  description:
+                      'Nunca dependa apenas da cor para indicar um estado crítico; o rótulo reforça o significado.',
+                  example: const TrBadge.destructive(
+                    leading: Icon(Icons.error),
+                    child: Text('Crítico'),
+                  ),
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.do_,
+                  title: 'Adicione semanticsLabel em contadores',
+                  description:
+                      'Quando o badge exibe apenas um número, descreva o significado no rótulo acessível.',
+                  example: const TrBadge(
+                    semanticsLabel: '3 notificações não lidas',
+                    child: Text('3'),
+                  ),
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.dont_,
+                  title: 'Não use badges para textos longos',
+                  description:
+                      'Pílulas são compactas; frases inteiras quebram o layout e reduzem a escaneabilidade.',
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.dont_,
+                  title: 'Não sobrecarregue com múltiplas badges concorrentes',
+                  description:
+                      'Em uma mesma linha, priorize o status principal; vários badges competem pela atenção.',
+                ),
+              ],
+            ),
+          ),
+          ComponentSection(
+            title: 'Exemplos em Situações Reais',
+            description:
+                'Cenários comuns de produção mostrando o TrBadge em contexto.',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                TrCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'Pedidos recentes',
+                        style: ds.typography.titleSmall.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.sm),
+                      const _OrderRow(
+                        order: 'Pedido #4821',
+                        status: 'Pago',
+                        variant: TrBadgeVariant.secondary,
+                      ),
+                      SizedBox(height: ds.spacing.xs),
+                      const _OrderRow(
+                        order: 'Pedido #4822',
+                        status: 'Em análise',
+                        variant: TrBadgeVariant.primary,
+                      ),
+                      SizedBox(height: ds.spacing.xs),
+                      const _OrderRow(
+                        order: 'Pedido #4823',
+                        status: 'Recusado',
+                        variant: TrBadgeVariant.destructive,
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: ds.spacing.md),
+                TrCard(
+                  child: Wrap(
+                    spacing: ds.spacing.xs,
+                    runSpacing: ds.spacing.xs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: <Widget>[
+                      Text(
+                        'Fone Bluetooth X2',
+                        style: ds.typography.bodyMedium.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const TrBadge(child: Text('Novo')),
+                      const TrBadge.outline(child: Text('Frete grátis')),
+                    ],
+                  ),
+                ),
+                SizedBox(height: ds.spacing.md),
+                TrCard(
+                  child: Row(
+                    children: <Widget>[
+                      TrIcon(
+                        TrIcons.notifications,
+                        color: ds.colors.onSurfaceVariant,
+                      ),
+                      SizedBox(width: ds.spacing.xs),
+                      Expanded(
+                        child: Text(
+                          'Notificações não lidas',
+                          style: ds.typography.bodyMedium,
+                        ),
+                      ),
+                      const TrBadge(
+                        semanticsLabel: '3 notificações não lidas',
+                        child: Text('3'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -85,5 +223,35 @@ class _BadgeOverviewPageState extends State<BadgeOverviewPage> {
       TrBadgeVariant.destructive => 'Crítico',
       TrBadgeVariant.outline => 'Rascunho',
     };
+  }
+}
+
+class _OrderRow extends StatelessWidget {
+  const _OrderRow({
+    required this.order,
+    required this.status,
+    required this.variant,
+  });
+
+  final String order;
+  final String status;
+  final TrBadgeVariant variant;
+
+  @override
+  Widget build(BuildContext context) {
+    final ds = TrTheme.of(context);
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: Text(
+            order,
+            style: ds.typography.bodyMedium.copyWith(
+              color: ds.colors.onSurface,
+            ),
+          ),
+        ),
+        TrBadge(variant: variant, child: Text(status)),
+      ],
+    );
   }
 }

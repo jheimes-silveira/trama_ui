@@ -7,10 +7,10 @@ import 'package:trama_ui_example/pages/placeholder_pages.dart';
 
 void main() {
   group(
-    'CT-019 — Taxonomia do menu lateral do catálogo example/: 8 categorias, 52 componentes e exclusivos',
+    'CT-019 — Taxonomia do menu lateral do catálogo example/: 8 categorias, 49 componentes e exclusivos',
     () {
       test(
-        'getMenuSections() expõe as 8 categorias temáticas + 5 seções complementares com os 52 componentes e exclusivos',
+        'getMenuSections() expõe as 8 categorias temáticas + 5 seções complementares com os 49 componentes e exclusivos',
         () {
           final sections = getMenuSections();
           final byId = <String, MenuSectionModel>{
@@ -44,13 +44,12 @@ void main() {
             ]),
           );
 
-          // 52 componentes novos nas 8 categorias (4, 3, 2, 8, 4, 8, 17, 6)
+          // 49 componentes novos nas categorias (1, 3, 2, 8, 4, 1, 7, 17, 6).
+          // Utilitários internos (focused-outline, portal, tappable) são
+          // excluídos do menu por não serem componentes de consumidor final.
           const expectedNewByCategory = <String, List<String>>{
             'foundation': [
               'collapsible',
-              'focused-outline',
-              'portal',
-              'tappable',
             ],
             'layout': ['divider', 'resizable', 'scaffold'],
             'feedback': ['alert', 'progress'],
@@ -125,7 +124,7 @@ void main() {
               totalNew++;
             }
           }
-          expect(totalNew, equals(52));
+          expect(totalNew, equals(49));
 
           // Alocação de exclusivos pré-existentes
           expect(

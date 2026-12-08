@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'popover_menu/popover_menu_accessibility.dart';
 import 'popover_menu/popover_menu_code.dart';
 import 'popover_menu/popover_menu_overview.dart';
+import 'popover_menu/popover_menu_storybook.dart';
 import 'popover_menu/popover_menu_variants.dart';
 
 /// Documentation page for `TrPopoverMenu`.
@@ -44,6 +45,12 @@ class PopoverMenuPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const PopoverMenuAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const PopoverMenuStorybookPage(),
         ),
       ],
     );

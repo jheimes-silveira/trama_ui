@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -35,7 +36,7 @@ class ItemGroupAccessibilityPage extends StatelessWidget {
               ],
             ),
           ),
-          const ComponentSection(
+          ComponentSection(
             title: 'Boas Práticas (Do & Don\'t)',
             description: 'Recomendações para menus e listas agrupadas.',
             child: DoAndDontList(
@@ -45,12 +46,21 @@ class ItemGroupAccessibilityPage extends StatelessWidget {
                   title: 'Use maxHeight em menus extensos',
                   description:
                       'Mantém a altura sob controle e ativa virtualização via ListView.separated.',
+                  example: TrItemGroup(
+                    maxHeight: 120,
+                    children: <Widget>[
+                      TrItem(title: const Text('Opção 1'), onPress: () {}),
+                      TrItem(title: const Text('Opção 2'), onPress: () {}),
+                      TrItem(title: const Text('Opção 3'), onPress: () {}),
+                    ],
+                  ),
                 ),
-                DoAndDontItem(
+                const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não adicione TrDivider manualmente dentro de children',
                   description:
                       'Deixe o TrItemGroup gerenciar os N-1 divisores automaticamente.',
+                  code: 'TrItemGroup(\n  children: [\n    itemA,\n    itemB,\n  ], // sem TrDivider manual\n)',
                 ),
               ],
             ),

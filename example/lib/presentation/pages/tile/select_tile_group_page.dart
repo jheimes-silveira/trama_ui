@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'select_tile_group/select_tile_group_accessibility.dart';
 import 'select_tile_group/select_tile_group_code.dart';
 import 'select_tile_group/select_tile_group_overview.dart';
+import 'select_tile_group/select_tile_group_storybook.dart';
 import 'select_tile_group/select_tile_group_variants.dart';
 
 /// Documentation page for `TrSelectTileGroup`.
@@ -44,6 +45,12 @@ class SelectTileGroupPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const SelectTileGroupAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const SelectTileGroupStorybookPage(),
         ),
       ],
     );

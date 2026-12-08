@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'switch/switch_accessibility.dart';
 import 'switch/switch_code.dart';
 import 'switch/switch_overview.dart';
+import 'switch/switch_storybook.dart';
 import 'switch/switch_variants.dart';
 
 /// Documentation page for [TrSwitch].
@@ -29,7 +30,7 @@ class SwitchPage extends StatelessWidget {
         ),
         ComponentDocTab(
           id: 'variants',
-          label: 'Estados',
+          label: 'Variantes',
           icon: TrIcons.palette,
           child: const SwitchVariantsPage(),
         ),
@@ -44,6 +45,12 @@ class SwitchPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const SwitchAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const SwitchStorybookPage(),
         ),
       ],
     );

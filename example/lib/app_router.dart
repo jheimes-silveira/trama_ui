@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'pages/placeholder_pages.dart';
-import 'presentation/pages/buttons/button_sizes_page.dart';
-import 'presentation/pages/buttons/button_states_page.dart';
-import 'presentation/pages/buttons/button_variants_page.dart';
 import 'presentation/pages/containers/card_page.dart';
 import 'presentation/pages/containers/grid_view_page.dart';
 import 'presentation/pages/containers/layout_grid_page.dart';
@@ -74,7 +71,17 @@ import 'presentation/pages/overlay/popover_page.dart';
 import 'presentation/pages/overlay/sheet_page.dart';
 import 'presentation/pages/overlay/toast_page.dart';
 import 'presentation/pages/overlay/tooltip_page.dart';
-import 'presentation/pages/specialized/specialized_pages.dart';
+import 'presentation/pages/specialized/data_table_page.dart';
+import 'presentation/pages/specialized/document_viewer_page.dart';
+import 'presentation/pages/specialized/enterprise_status_page.dart';
+import 'presentation/pages/specialized/fading_network_product_image_page.dart';
+import 'presentation/pages/specialized/html_text_page.dart';
+import 'presentation/pages/specialized/paged_grid_view_page.dart';
+import 'presentation/pages/specialized/pdf_viewer_page.dart';
+import 'presentation/pages/specialized/product_description_webview_page.dart';
+import 'presentation/pages/specialized/product_image_empty_page.dart';
+import 'presentation/pages/specialized/side_menu_page.dart';
+import 'presentation/pages/specialized/timeline_page.dart';
 import 'presentation/pages/theme/border_radius_page.dart';
 import 'presentation/pages/theme/colors_page.dart';
 import 'presentation/pages/theme/shadows_page.dart';
@@ -178,9 +185,6 @@ class AppRoutes {
   static const String textFormField = 'components/form/text-form-field';
   static const String timeField = 'components/form/time-field';
   static const String timePicker = 'components/form/time-picker';
-  static const String buttonVariants = 'variantes-botao';
-  static const String buttonStates = 'estados-botao';
-  static const String buttonSizes = 'tamanhos-botao';
   static const String input = 'input';
   static const String searchField = 'campo-busca';
   static const String selectionGroup = 'grupo-selecao';
@@ -202,6 +206,15 @@ class AppRoutes {
   static const String timeline = 'especializados/timeline';
   static const String pdfViewer = 'especializados/pdf-viewer';
   static const String sideMenu = 'especializados/side-menu';
+  static const String documentViewer = 'especializados/document-viewer';
+  static const String enterpriseStatus = 'especializados/enterprise-status';
+  static const String fadingNetworkProductImage =
+      'especializados/fading-network-product-image';
+  static const String htmlText = 'especializados/html-text';
+  static const String pagedGridView = 'especializados/paged-grid-view';
+  static const String productDescriptionWebview =
+      'especializados/product-description-webview';
+  static const String productImageEmpty = 'especializados/product-image-empty';
 
   // Examples section
   static const String examples = 'exemplos';
@@ -288,9 +301,6 @@ class RouteMapping {
     AppRoutes.textFormField: 'text-form-field',
     AppRoutes.timeField: 'time-field',
     AppRoutes.timePicker: 'time-picker',
-    AppRoutes.buttonVariants: 'button-variants',
-    AppRoutes.buttonStates: 'button-states',
-    AppRoutes.buttonSizes: 'button-sizes',
     AppRoutes.input: 'input',
     AppRoutes.searchField: 'search-field',
     AppRoutes.selectionGroup: 'selection-group',
@@ -309,6 +319,13 @@ class RouteMapping {
     AppRoutes.timeline: 'timeline',
     AppRoutes.pdfViewer: 'pdf-viewer',
     AppRoutes.sideMenu: 'side-menu',
+    AppRoutes.documentViewer: 'document-viewer',
+    AppRoutes.enterpriseStatus: 'enterprise-status',
+    AppRoutes.fadingNetworkProductImage: 'fading-network-product-image',
+    AppRoutes.htmlText: 'html-text',
+    AppRoutes.pagedGridView: 'paged-grid-view',
+    AppRoutes.productDescriptionWebview: 'product-description-webview',
+    AppRoutes.productImageEmpty: 'product-image-empty',
     // Examples
     AppRoutes.examples: 'examples',
     AppRoutes.exampleList: 'example-list',
@@ -389,9 +406,6 @@ class RouteMapping {
     'text-form-field': AppRoutes.textFormField,
     'time-field': AppRoutes.timeField,
     'time-picker': AppRoutes.timePicker,
-    'button-variants': AppRoutes.buttonVariants,
-    'button-states': AppRoutes.buttonStates,
-    'button-sizes': AppRoutes.buttonSizes,
     'input': AppRoutes.input,
     'search-field': AppRoutes.searchField,
     'selection-group': AppRoutes.selectionGroup,
@@ -410,6 +424,13 @@ class RouteMapping {
     'timeline': AppRoutes.timeline,
     'pdf-viewer': AppRoutes.pdfViewer,
     'side-menu': AppRoutes.sideMenu,
+    'document-viewer': AppRoutes.documentViewer,
+    'enterprise-status': AppRoutes.enterpriseStatus,
+    'fading-network-product-image': AppRoutes.fadingNetworkProductImage,
+    'html-text': AppRoutes.htmlText,
+    'paged-grid-view': AppRoutes.pagedGridView,
+    'product-description-webview': AppRoutes.productDescriptionWebview,
+    'product-image-empty': AppRoutes.productImageEmpty,
     // Examples
     'examples': AppRoutes.examples,
     'example-list': AppRoutes.exampleList,
@@ -912,27 +933,6 @@ GoRouter createAppRouter({
             ),
           ),
           GoRoute(
-            path: '/${AppRoutes.buttonVariants}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const ButtonVariantsPage(),
-            ),
-          ),
-          GoRoute(
-            path: '/${AppRoutes.buttonStates}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const ButtonStatesPage(),
-            ),
-          ),
-          GoRoute(
-            path: '/${AppRoutes.buttonSizes}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const ButtonSizesPage(),
-            ),
-          ),
-          GoRoute(
             path: '/${AppRoutes.input}',
             pageBuilder: (context, state) =>
                 NoTransitionPage(key: state.pageKey, child: const InputPage()),
@@ -1015,7 +1015,7 @@ GoRouter createAppRouter({
             name: AppRoutes.dataTable,
             pageBuilder: (context, state) => NoTransitionPage(
               key: state.pageKey,
-              child: const DataTableExamplePage(),
+              child: const DataTablePage(),
             ),
           ),
           GoRoute(
@@ -1023,7 +1023,7 @@ GoRouter createAppRouter({
             name: AppRoutes.timeline,
             pageBuilder: (context, state) => NoTransitionPage(
               key: state.pageKey,
-              child: const TimelineExamplePage(),
+              child: const TimelinePage(),
             ),
           ),
           GoRoute(
@@ -1031,7 +1031,7 @@ GoRouter createAppRouter({
             name: AppRoutes.pdfViewer,
             pageBuilder: (context, state) => NoTransitionPage(
               key: state.pageKey,
-              child: const PdfViewerSpecializedPage(),
+              child: const PdfViewerPage(),
             ),
           ),
           GoRoute(
@@ -1039,7 +1039,63 @@ GoRouter createAppRouter({
             name: AppRoutes.sideMenu,
             pageBuilder: (context, state) => NoTransitionPage(
               key: state.pageKey,
-              child: const SideMenuExamplePage(),
+              child: const SideMenuPage(),
+            ),
+          ),
+          GoRoute(
+            path: '/${AppRoutes.documentViewer}',
+            name: AppRoutes.documentViewer,
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const DocumentViewerPage(),
+            ),
+          ),
+          GoRoute(
+            path: '/${AppRoutes.enterpriseStatus}',
+            name: AppRoutes.enterpriseStatus,
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const EnterpriseStatusPage(),
+            ),
+          ),
+          GoRoute(
+            path: '/${AppRoutes.fadingNetworkProductImage}',
+            name: AppRoutes.fadingNetworkProductImage,
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const FadingNetworkProductImagePage(),
+            ),
+          ),
+          GoRoute(
+            path: '/${AppRoutes.htmlText}',
+            name: AppRoutes.htmlText,
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const HtmlTextPage(),
+            ),
+          ),
+          GoRoute(
+            path: '/${AppRoutes.pagedGridView}',
+            name: AppRoutes.pagedGridView,
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const PagedGridViewPage(),
+            ),
+          ),
+          GoRoute(
+            path: '/${AppRoutes.productDescriptionWebview}',
+            name: AppRoutes.productDescriptionWebview,
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const ProductDescriptionWebViewPage(),
+            ),
+          ),
+          GoRoute(
+            path: '/${AppRoutes.productImageEmpty}',
+            name: AppRoutes.productImageEmpty,
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const ProductImageEmptyPage(),
             ),
           ),
           // Examples

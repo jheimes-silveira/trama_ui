@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'button/button_accessibility.dart';
 import 'button/button_code.dart';
 import 'button/button_overview.dart';
+import 'button/button_storybook.dart';
 import 'button/button_variants.dart';
 
 /// Documentation page for [TrButton].
@@ -44,6 +45,12 @@ class ButtonPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const ButtonAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const ButtonStorybookPage(),
         ),
       ],
     );

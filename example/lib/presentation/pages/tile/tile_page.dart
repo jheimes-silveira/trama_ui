@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'tile/tile_accessibility.dart';
 import 'tile/tile_code.dart';
 import 'tile/tile_overview.dart';
+import 'tile/tile_storybook.dart';
 import 'tile/tile_variants.dart';
 
 /// Documentation page for `TrTile`.
@@ -44,6 +45,12 @@ class TilePage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const TileAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const TileStorybookPage(),
         ),
       ],
     );

@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../widgets/component_doc_tabs_scaffold.dart';
+import 'text_form_field/text_form_field_accessibility.dart';
 import 'text_form_field/text_form_field_code.dart';
 import 'text_form_field/text_form_field_overview.dart';
+import 'text_form_field/text_form_field_storybook.dart';
+import 'text_form_field/text_form_field_variants.dart';
 
 /// Documentation page for [TrTextFormField].
 class TextFormFieldPage extends StatelessWidget {
@@ -26,6 +29,12 @@ class TextFormFieldPage extends StatelessWidget {
           child: const TextFormFieldOverviewPage(),
         ),
         ComponentDocTab(
+          id: 'variants',
+          label: 'Variantes',
+          icon: TrIcons.palette,
+          child: const TextFormFieldVariantsPage(),
+        ),
+        ComponentDocTab(
           id: 'code',
           label: 'Código',
           icon: TrIcons.fileText,
@@ -35,17 +44,13 @@ class TextFormFieldPage extends StatelessWidget {
           id: 'accessibility',
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
-          child: const SingleChildScrollView(
-            padding: EdgeInsets.all(24),
-            child: TrCard(
-              title: Text('Acessibilidade — TrTextFormField'),
-              subtitle: Text('Conformidade WCAG 2.1 AA'),
-              child: Text(
-                '• Integração nativa com FormField e anúncio de erros de validação.\n'
-                '• Foco por teclado, contraste mínimo 4.5:1 e rótulo persistente.',
-              ),
-            ),
-          ),
+          child: const TextFormFieldAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const TextFormFieldStorybookPage(),
         ),
       ],
     );

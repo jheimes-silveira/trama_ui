@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'line_calendar/line_calendar_accessibility.dart';
 import 'line_calendar/line_calendar_code.dart';
 import 'line_calendar/line_calendar_overview.dart';
+import 'line_calendar/line_calendar_storybook.dart';
 import 'line_calendar/line_calendar_variants.dart';
 
 /// Documentation page for [TrLineCalendar].
@@ -44,6 +45,12 @@ class LineCalendarPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const LineCalendarAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const LineCalendarStorybookPage(),
         ),
       ],
     );

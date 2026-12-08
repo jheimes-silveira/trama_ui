@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'slider/slider_accessibility.dart';
 import 'slider/slider_code.dart';
 import 'slider/slider_overview.dart';
+import 'slider/slider_storybook.dart';
 import 'slider/slider_variants.dart';
 
 /// Documentation page for [TrSlider].
@@ -44,6 +45,12 @@ class SliderPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const SliderAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const SliderStorybookPage(),
         ),
       ],
     );

@@ -130,76 +130,77 @@ class ParamRow extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(vertical: ds.spacing.xs),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (isRequired)
-            Container(
-              margin: EdgeInsets.only(right: ds.spacing.xxs),
-              child: Text(
-                '*',
-                style: TextStyle(
-                  color: ds.colors.error,
-                  fontWeight: FontWeight.bold,
+          Wrap(
+            spacing: ds.spacing.sm,
+            runSpacing: ds.spacing.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (isRequired)
+                Text(
+                  '*',
+                  style: TextStyle(
+                    color: ds.colors.error,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: ds.spacing.sm,
+                  vertical: ds.spacing.xxs,
+                ),
+                decoration: BoxDecoration(
+                  color: ds.colors.primaryContainer,
+                  borderRadius: ds.borderRadius.xs,
+                ),
+                child: Text(
+                  param,
+                  style: ds.typography.labelSmall.copyWith(
+                    fontFamily: 'monospace',
+                    color: ds.colors.onPrimaryContainer,
+                  ),
                 ),
               ),
-            ),
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: ds.spacing.sm,
-              vertical: ds.spacing.xxs,
-            ),
-            decoration: BoxDecoration(
-              color: ds.colors.primaryContainer,
-              borderRadius: ds.borderRadius.xs,
-            ),
-            child: Text(
-              param,
-              style: ds.typography.labelSmall.copyWith(
-                fontFamily: 'monospace',
-                color: ds.colors.onPrimaryContainer,
-              ),
-            ),
-          ),
-          SizedBox(width: ds.spacing.sm),
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: ds.spacing.xs,
-              vertical: ds.spacing.xxs,
-            ),
-            decoration: BoxDecoration(
-              color: ds.colors.secondaryContainer,
-              borderRadius: ds.borderRadius.xs,
-            ),
-            child: Text(
-              type,
-              style: ds.typography.labelSmall.copyWith(
-                fontFamily: 'monospace',
-                color: ds.colors.onSecondaryContainer,
-              ),
-            ),
-          ),
-          if (defaultValue != null) ...[
-            SizedBox(width: ds.spacing.sm),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: ds.spacing.xs,
-                vertical: ds.spacing.xxs,
-              ),
-              decoration: BoxDecoration(
-                color: ds.colors.surfaceContainerHighest,
-                borderRadius: ds.borderRadius.xs,
-              ),
-              child: Text(
-                defaultValue!,
-                style: ds.typography.labelSmall.copyWith(
-                  fontFamily: 'monospace',
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: ds.spacing.xs,
+                  vertical: ds.spacing.xxs,
+                ),
+                decoration: BoxDecoration(
+                  color: ds.colors.secondaryContainer,
+                  borderRadius: ds.borderRadius.xs,
+                ),
+                child: Text(
+                  type,
+                  style: ds.typography.labelSmall.copyWith(
+                    fontFamily: 'monospace',
+                    color: ds.colors.onSecondaryContainer,
+                  ),
                 ),
               ),
-            ),
-          ],
-          SizedBox(width: ds.spacing.md),
-          Expanded(child: Text(description, style: ds.typography.bodySmall)),
+              if (defaultValue != null)
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: ds.spacing.xs,
+                    vertical: ds.spacing.xxs,
+                  ),
+                  decoration: BoxDecoration(
+                    color: ds.colors.surfaceContainerHighest,
+                    borderRadius: ds.borderRadius.xs,
+                  ),
+                  child: Text(
+                    defaultValue!,
+                    style: ds.typography.labelSmall.copyWith(
+                      fontFamily: 'monospace',
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          SizedBox(height: ds.spacing.xs),
+          Text(description, style: ds.typography.bodySmall),
         ],
       ),
     );

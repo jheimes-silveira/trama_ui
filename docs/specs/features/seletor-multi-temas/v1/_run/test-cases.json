@@ -1,0 +1,1623 @@
+﻿{
+    "schema_version":  1,
+    "framework":  "minispec",
+    "feature":  "seletor-multi-temas",
+    "version":  "v1",
+    "atualizado_em":  "2026-12-08T14:55:00-03:00",
+    "stack_discovery":  {
+                            "fonte":  "claude_md",
+                            "stack":  "Flutter / Dart (sdk: ^3.11.4)",
+                            "framework_teste":  "flutter_test",
+                            "comando_teste":  "flutter test",
+                            "discovery_needed":  false,
+                            "lacunas":  [
+
+                                        ]
+                        },
+    "total_casos_teste":  34,
+    "casos_teste":  [
+                        {
+                            "id":  "CT-001",
+                            "titulo":  "Retrocompatibilidade dos valores padrão de TrTheme.light() e TrTheme.dark() sem argumentos",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "caminho_feliz",
+                            "invariant":  "Chamar TrTheme.light() ou TrTheme.dark() sem argumentos deve produzir exatamente os tokens padrão (borderWidth 1.0, fontFamily \u0027Outfit\u0027, TrColors.light()/dark(), TrBorderRadius.regular(), TrSpacing.regular() e TrShadows.regular()).",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-004",
+                                                       "input_invalido":  "borderWidth negativo (-0.1 em TrTheme.light e -1.0 em TrTheme.dark)",
+                                                       "assertion_esperada":  "throwsA(isA\u003cAssertionError\u003e()) ao instanciar TrTheme.light(borderWidth: -0.1) e TrTheme.dark(borderWidth: -1.0)"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "theme",
+                            "pre_condicoes":  [
+                                                  "Package trama_ui importado em teste unitário Dart/Flutter"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Invocação sem parâmetros das factories estáticas light e dark",
+                                                  "valores":  {
+                                                                  "light":  "TrTheme.light()",
+                                                                  "dark":  "TrTheme.dark()"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Instanciar lightData = TrTheme.light() e darkData = TrTheme.dark()",
+                                           "Extrair lightExt = lightData.extension\u003cTrTheme\u003e()! e darkExt = darkData.extension\u003cTrTheme\u003e()!",
+                                           "Comparar borderWidth, brightness, fontFamily e tokens de lightExt e darkExt contra os defaults canônicos"
+                                       ],
+                            "resultado_esperado":  "lightData.brightness == Brightness.light, darkData.brightness == Brightness.dark, lightExt.borderWidth == 1.0, darkExt.borderWidth == 1.0, lightData.textTheme.bodyMedium?.fontFamily == \u0027Outfit\u0027, darkData.textTheme.bodyMedium?.fontFamily == \u0027Outfit\u0027, lightExt.colors.primary == TrColors.light().primary, darkExt.colors.primary == TrColors.dark().primary, lightExt.borderRadius.md == TrBorderRadius.regular().md, lightExt.spacing.md == TrSpacing.regular().md e lightExt.shadows.sm == TrShadows.regular().sm",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T1.1 — TrTheme.light() e TrTheme.dark() sem argumentos mantêm 100% de retrocompatibilidade"
+                                                              ],
+                            "observacoes":  "Criar novo arquivo test/theme/tr_theme_customization_test.dart: a única suíte existente em test/theme/ (test/theme/component_styles_inherit_test.dart) cobre apenas derivação de Tr*Style.inherit e não testa a API de construção/customização do próprio TrTheme. Biblioteca UI pura sem I/O externo (real_execution_boundary: none).",
+                            "task_id":  "T1"
+                        },
+                        {
+                            "id":  "CT-002",
+                            "titulo":  "Aplicação completa de overrides opcionais em TrTheme.light(...) e TrTheme.dark(...)",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "caminho_feliz",
+                            "invariant":  "Passar overrides opcionais (colors, typography, spacing, borderRadius, shadows, borderWidth, fontFamily, extensions) em TrTheme.light(...) ou TrTheme.dark(...) deve propagar exatamente esses valores tanto para a extensão TrTheme quanto para o ThemeData resultante.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-004",
+                                                       "input_invalido":  "borderWidth negativo (-0.5) combinado com overrides de paleta",
+                                                       "assertion_esperada":  "throwsA(isA\u003cAssertionError\u003e()) ao chamar TrTheme.light(borderWidth: -0.5) ou TrTheme.dark(borderWidth: -0.5)"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "theme",
+                            "pre_condicoes":  [
+                                                  "Instâncias customizadas de TrColors, TrTypography, TrSpacing, TrBorderRadius, TrShadows e uma ThemeExtension auxiliar de teste"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Conjunto completo de overrides aplicados tanto em TrTheme.light quanto em TrTheme.dark (teste parametrizado)",
+                                                  "valores":  {
+                                                                  "primary":  "Color(0xFF0EA5E9)",
+                                                                  "background":  "Color(0xFFF8FAFC)",
+                                                                  "borderRadiusMd":  "BorderRadius.zero",
+                                                                  "spacingMd":  20.0,
+                                                                  "borderWidth":  2.5,
+                                                                  "fontFamily":  "Inter",
+                                                                  "extraExtension":  "_CustomMarkerExtension(tag: \u0027editorial\u0027)"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Construir ThemeData via TrTheme.light(...) e TrTheme.dark(...) passando todos os 8 parâmetros opcionais customizados",
+                                           "Extrair trTheme = themeData.extension\u003cTrTheme\u003e()! e marker = themeData.extension\u003c_CustomMarkerExtension\u003e()",
+                                           "Validar cada campo em trTheme e os campos correspondentes propagados no ThemeData (colorScheme, scaffoldBackgroundColor, textTheme, inputDecorationTheme, appBarTheme e extensions)"
+                                       ],
+                            "resultado_esperado":  "trTheme.colors.primary == Color(0xFF0EA5E9), trTheme.borderRadius.md == BorderRadius.zero, trTheme.spacing.md == 20.0, trTheme.borderWidth == 2.5, themeData.colorScheme.primary == Color(0xFF0EA5E9), themeData.scaffoldBackgroundColor == Color(0xFFF8FAFC), themeData.textTheme.bodyMedium?.fontFamily == \u0027Inter\u0027, marker?.tag == \u0027editorial\u0027, (themeData.inputDecorationTheme.enabledBorder as OutlineInputBorder).borderSide.width == 2.5 e ((themeData.appBarTheme.shape as Border).bottom.width) == 2.5",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T1.2 — TrTheme.light(...) e TrTheme.dark(...) aplicam todos os overrides ao ThemeData e à extensão TrTheme"
+                                                              ],
+                            "observacoes":  "Consolidar light e dark no mesmo teste parametrizado em test/theme/tr_theme_customization_test.dart.",
+                            "task_id":  "T1"
+                        },
+                        {
+                            "id":  "CT-003",
+                            "titulo":  "Preservação em TrTheme.copyWith e interpolação linear em TrTheme.lerp para borderWidth e tokens",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "caminho_feliz",
+                            "invariant":  "TrTheme.copyWith deve sobrescrever apenas os campos informados preservando os demais, e TrTheme.lerp(other, t) deve interpolar linearmente borderWidth e todos os tokens para t em [0.0, 1.0].",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-005",
+                                                       "input_invalido":  "TrTheme.lerp(null, 0.5) e TrTheme.lerp(_OutraThemeExtension(), 0.5)",
+                                                       "assertion_esperada":  "identical(resultado, baseTheme) == true e resultado.borderWidth == 2.0 sem lançar exceção"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "theme",
+                            "pre_condicoes":  [
+                                                  "Duas instâncias distintas themeA (borderWidth: 1.0, spacing.md: 12.0, primary: Color(0xFF000000)) e themeB (borderWidth: 3.0, spacing.md: 20.0, primary: Color(0xFFFFFFFF))"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Pontos de interpolação t = 0.0, 0.5, 1.0 e chamada parcial de copyWith(borderWidth: 2.5)",
+                                                  "valores":  {
+                                                                  "themeA.borderWidth":  1.0,
+                                                                  "themeB.borderWidth":  3.0,
+                                                                  "tValues":  [
+                                                                                  0.0,
+                                                                                  0.5,
+                                                                                  1.0
+                                                                              ],
+                                                                  "copyWithBorderWidth":  2.5
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Executar copied = themeA.copyWith(borderWidth: 2.5) e verificar preservação de colors, typography, spacing, borderRadius e shadows",
+                                           "Executar lerp0 = themeA.lerp(themeB, 0.0), lerpHalf = themeA.lerp(themeB, 0.5) e lerp1 = themeA.lerp(themeB, 1.0)",
+                                           "Validar borderWidth, spacing.md e colors.primary em cada ponto de interpolação"
+                                       ],
+                            "resultado_esperado":  "copied.borderWidth == 2.5, copied.colors.primary == themeA.colors.primary, copied.spacing.md == themeA.spacing.md, lerp0.borderWidth == 1.0, lerpHalf.borderWidth == 2.0, lerp1.borderWidth == 3.0, lerpHalf.spacing.md == 16.0 e lerpHalf.colors.primary == Color.lerp(Color(0xFF000000), Color(0xFFFFFFFF), 0.5)",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T1.3 — TrTheme.copyWith e TrTheme.lerp preservam e interpolam borderWidth e todos os tokens"
+                                                              ],
+                            "observacoes":  "Vive em test/theme/tr_theme_customization_test.dart.",
+                            "task_id":  "T1"
+                        },
+                        {
+                            "id":  "CT-004",
+                            "titulo":  "Rejeição de borderWidth negativo via AssertionError no construtor, factories e copyWith",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "teste_negativo",
+                            "invariant":  "Qualquer tentativa de construir ou copiar TrTheme com borderWidth \u003c 0 deve falhar imediatamente lançando AssertionError.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "ver resultado_esperado"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "theme",
+                            "pre_condicoes":  [
+                                                  "Modo debug/assert habilitado (padrão de flutter test)"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Valores negativos de borderWidth em todos os pontos de entrada de TrTheme",
+                                                  "valores":  {
+                                                                  "ctor":  -0.01,
+                                                                  "light":  -0.1,
+                                                                  "dark":  -1.0,
+                                                                  "copyWith":  -0.5
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Invocar const/new TrTheme(..., borderWidth: -0.01) dentro de expect(..., throwsA(isA\u003cAssertionError\u003e()))",
+                                           "Invocar TrTheme.light(borderWidth: -0.1) dentro de expect(..., throwsA(isA\u003cAssertionError\u003e()))",
+                                           "Invocar TrTheme.dark(borderWidth: -1.0) dentro de expect(..., throwsA(isA\u003cAssertionError\u003e()))",
+                                           "Invocar baseTheme.copyWith(borderWidth: -0.5) dentro de expect(..., throwsA(isA\u003cAssertionError\u003e()))"
+                                       ],
+                            "resultado_esperado":  "Todas as 4 invocações lançam AssertionError (throwsA(isA\u003cAssertionError\u003e()))",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T1.4 — TrTheme rejeita borderWidth \u003c 0 via AssertionError"
+                                                              ],
+                            "observacoes":  "Caso negativo emparelhado a CT-001, CT-002 e CT-006 em test/theme/tr_theme_customization_test.dart.",
+                            "task_id":  "T1"
+                        },
+                        {
+                            "id":  "CT-005",
+                            "titulo":  "Fallback seguro de TrTheme.lerp quando other é null ou não é TrTheme",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "tratamento_erro",
+                            "invariant":  "Quando TrTheme.lerp recebe other igual a null ou uma ThemeExtension de tipo diferente, deve retornar a própria instância sem lançar exceção e sem alterar borderWidth ou tokens.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "ver resultado_esperado"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "theme",
+                            "pre_condicoes":  [
+                                                  "Instância baseTheme com borderWidth: 2.0 e uma ThemeExtension distinta de teste"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Chamadas de lerp com other incompatível",
+                                                  "valores":  {
+                                                                  "otherNull":  null,
+                                                                  "otherForeignType":  "_ForeignThemeExtension()",
+                                                                  "t":  0.5
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Executar resNull = baseTheme.lerp(null, 0.5)",
+                                           "Executar resForeign = baseTheme.lerp(_ForeignThemeExtension(), 0.5)",
+                                           "Verificar identidade de referência e preservação de borderWidth"
+                                       ],
+                            "resultado_esperado":  "identical(resNull, baseTheme) == true, identical(resForeign, baseTheme) == true, resNull.borderWidth == 2.0 e resForeign.borderWidth == 2.0",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T1.3 — Fallback de TrTheme.lerp quando other não é TrTheme"
+                                                              ],
+                            "observacoes":  "Caso negativo emparelhado a CT-003 em test/theme/tr_theme_customization_test.dart.",
+                            "task_id":  "T1"
+                        },
+                        {
+                            "id":  "CT-006",
+                            "titulo":  "Fronteira borderWidth == 0.0 aceita sem erro em construtor, factories e copyWith",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "fronteira",
+                            "invariant":  "borderWidth exatamente igual a 0.0 é um valor de fronteira permitido e deve ser aceito e preservado sem lançar AssertionError em TrTheme, TrTheme.light, TrTheme.dark e copyWith.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-004",
+                                                       "input_invalido":  "borderWidth: -0.01 (imediatamente abaixo da fronteira 0.0)",
+                                                       "assertion_esperada":  "throwsA(isA\u003cAssertionError\u003e())"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "theme",
+                            "pre_condicoes":  [
+                                                  "Nenhuma dependência externa"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Valor exato de fronteira 0.0",
+                                                  "valores":  {
+                                                                  "borderWidth":  0.0
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Construir TrTheme.light(borderWidth: 0.0), TrTheme.dark(borderWidth: 0.0) e baseTheme.copyWith(borderWidth: 0.0)",
+                                           "Extrair a extensão TrTheme de cada instância e verificar borderWidth"
+                                       ],
+                            "resultado_esperado":  "TrTheme.light(borderWidth: 0.0).extension\u003cTrTheme\u003e()!.borderWidth == 0.0, TrTheme.dark(borderWidth: 0.0).extension\u003cTrTheme\u003e()!.borderWidth == 0.0 e baseTheme.copyWith(borderWidth: 0.0).borderWidth == 0.0",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T1.4 — Validação da invariante de fronteira borderWidth == 0.0"
+                                                              ],
+                            "observacoes":  "Vive em test/theme/tr_theme_customization_test.dart.",
+                            "task_id":  "T1"
+                        },
+                        {
+                            "id":  "CT-007",
+                            "titulo":  "Resolução e atualização dinâmica de TrTheme.of(context) em árvore de widgets com borderWidth customizado",
+                            "tipo":  "COMPONENTE",
+                            "categoria":  "integracao",
+                            "invariant":  "Um widget montado sob MaterialApp com TrTheme.light(...) ou TrTheme.dark(...) customizados deve resolver via TrTheme.of(context) exatamente o borderWidth e tokens ativos, atualizando-os ao trocar o ThemeData dinamicamente.",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-008",
+                                                       "input_invalido":  "MaterialApp com ThemeData.light() e ThemeData.dark() puros sem extensão TrTheme registrada",
+                                                       "assertion_esperada":  "TrTheme.of(context) não lança exceção e retorna borderWidth == 1.0 com colors.surface == TrColors.light().surface (light) e TrColors.dark().surface (dark)"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "theme",
+                            "pre_condicoes":  [
+                                                  "Widget harness com MaterialApp e ValueNotifier\u003cThemeData\u003e"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Transição dinâmica de tema customizado light (borderWidth 1.5) para dark (borderWidth 2.5)",
+                                                  "valores":  {
+                                                                  "temaInicial":  "TrTheme.light(borderWidth: 1.5, colors: TrColors.light().copyWith(primary: Color(0xFF0EA5E9)))",
+                                                                  "temaAtualizado":  "TrTheme.dark(borderWidth: 2.5, colors: TrColors.dark().copyWith(primary: Color(0xFFE11D48)))"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Montar MaterialApp via tester.pumpWidget com ValueListenableBuilder\u003cThemeData\u003e inicializado com temaInicial",
+                                           "Ler TrTheme.of(context) no Builder filho e verificar borderWidth e primary",
+                                           "Atualizar ValueNotifier para temaAtualizado e executar tester.pumpAndSettle()",
+                                           "Verificar novamente borderWidth e primary resolvidos por TrTheme.of(context)"
+                                       ],
+                            "resultado_esperado":  "Antes da troca: resolved.borderWidth == 1.5 e resolved.colors.primary == Color(0xFF0EA5E9). Após pumpAndSettle(): resolved.borderWidth == 2.5, resolved.colors.primary == Color(0xFFE11D48) e tester.takeException() == null",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T1.2 — Propagação de overrides via ThemeData e TrTheme.of(context)",
+                                                                  "T1.3 — Interpolação de borderWidth durante transição animada de MaterialApp"
+                                                              ],
+                            "observacoes":  "Execução real de árvore de widgets Flutter (testWidgets) sem mocks, validando também a interpolação animada do AnimatedTheme interno do MaterialApp (usa TrTheme.lerp). Vive em test/theme/tr_theme_customization_test.dart.",
+                            "task_id":  "T1"
+                        },
+                        {
+                            "id":  "CT-008",
+                            "titulo":  "Fallback de TrTheme.of(context) quando ThemeData não registra extensão TrTheme",
+                            "tipo":  "COMPONENTE",
+                            "categoria":  "teste_negativo",
+                            "invariant":  "Quando ThemeData não contém a extensão TrTheme, TrTheme.of(context) nunca deve lançar exceção ou retornar null, devolvendo fallback com borderWidth == 1.0 e paleta coerente com o Brightness do ThemeData.",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "ver resultado_esperado"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "theme",
+                            "pre_condicoes":  [
+                                                  "MaterialApp configurado com ThemeData.light() e ThemeData.dark() padrão do Flutter, sem TrTheme em extensions"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Temas Material puros sem extensão TrTheme",
+                                                  "valores":  {
+                                                                  "lightTheme":  "ThemeData.light()",
+                                                                  "darkTheme":  "ThemeData.dark()"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Montar MaterialApp com theme: ThemeData.light() e capturar TrTheme.of(context)",
+                                           "Montar MaterialApp com theme: ThemeData.dark() e capturar TrTheme.of(context)"
+                                       ],
+                            "resultado_esperado":  "Em light: resolved.borderWidth == 1.0 e resolved.colors.surface == TrColors.light().surface. Em dark: resolved.borderWidth == 1.0 e resolved.colors.surface == TrColors.dark().surface. Em ambos: tester.takeException() == null",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T1.1 — Fallback seguro de TrTheme.of(context) com borderWidth padrão 1.0"
+                                                              ],
+                            "observacoes":  "Caso negativo emparelhado a CT-007 em test/theme/tr_theme_customization_test.dart.",
+                            "task_id":  "T1"
+                        },
+                        {
+                            "id":  "CT-001",
+                            "titulo":  "Propagação de borderWidth, borderRadius zerado e paleta customizada nas factories Tr*Style.inherit(TrTheme)",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "caminho_feliz",
+                            "invariant":  "Toda factory Tr*Style.inherit(customTheme) de componente com borda deve derivar exatamente borderWidth == customTheme.borderWidth (2.0), borderRadius == BorderRadius.zero e cores de customTheme.colors sem reter literais hardcoded.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "test/theme/component_styles_inherit_test.dart",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-002",
+                                                       "input_invalido":  "customTheme com borderWidth: 0.0 (fronteira sem borda) e copyWith subsequente com borderWidth: 3.0",
+                                                       "assertion_esperada":  "Todas as factories retornam borderWidth == 0.0 (nunca fallback hardcoded 1.0) e a instância original permanece com 0.0 após copyWith(borderWidth: 3.0)"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "components/styles",
+                            "pre_condicoes":  [
+                                                  "Instância customTheme construída via TrTheme.light(...) com borderWidth: 2.0, TrBorderRadius todos BorderRadius.zero e cores customizadas (primary: Color(0xFF0EA5E9), surface: Color(0xFFF1F5F9), outline: Color(0xFF334155), outlineVariant: Color(0xFF64748B))"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Matriz parametrizada cobrindo TrButtonStyle, TrCardStyle, TrAlertStyle, TrBadgeStyle, TrDialogStyle, TrPopoverStyle, TrPopoverMenuStyle, TrTileStyle, TrTextFieldStyle, TrSelectStyle, TrMultiSelectStyle, TrFocusedOutlineStyle e TrTabsStyle",
+                                                  "valores":  {
+                                                                  "borderWidth":  2.0,
+                                                                  "borderRadius":  "BorderRadius.zero",
+                                                                  "primary":  "Color(0xFF0EA5E9)",
+                                                                  "surface":  "Color(0xFFF1F5F9)",
+                                                                  "outline":  "Color(0xFF334155)",
+                                                                  "outlineVariant":  "Color(0xFF64748B)"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Invocar \u003cStyle\u003e.inherit(customTheme) para cada factory da matriz",
+                                           "Asserir exatamente borderWidth == 2.0 (ou largura do BorderSide/BoxBorder exposto pelo style)",
+                                           "Asserir exatamente borderRadius == BorderRadius.zero em todos os styles que expõem borderRadius",
+                                           "Asserir que as cores de superfície/borda/destaque correspondem exatamente aos tokens de customTheme.colors"
+                                       ],
+                            "resultado_esperado":  "Para 100% das factories da matriz: largura de borda resolvida == 2.0, borderRadius == BorderRadius.zero e cores derivadas iguais às cores correspondentes de customTheme.colors",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T2.1 — Factories Tr*Style.inherit(customTheme) refletem borderWidth == 2.0, borderRadius == BorderRadius.zero e paleta customizada"
+                                                              ],
+                            "observacoes":  "Estende a suíte existente test/theme/component_styles_inherit_test.dart.",
+                            "task_id":  "T2"
+                        },
+                        {
+                            "id":  "CT-002",
+                            "titulo":  "Fronteira borderWidth == 0.0 sem fallback hardcoded e imutabilidade de copyWith em Tr*Style",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "fronteira",
+                            "invariant":  "Quando TrTheme define borderWidth == 0.0, nenhuma factory Tr*Style.inherit deve substituir 0.0 por fallback literal 1.0, e copyWith deve retornar nova instância sem mutar a original.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "test/theme/component_styles_inherit_test.dart",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "ver resultado_esperado"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "components/styles",
+                            "pre_condicoes":  [
+                                                  "Instância zeroBorderTheme construída com borderWidth: 0.0"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Matriz parametrizada das factories Tr*Style.inherit(zeroBorderTheme) com override copyWith(borderWidth: 3.0)",
+                                                  "valores":  {
+                                                                  "themeBorderWidth":  0.0,
+                                                                  "overrideBorderWidth":  3.0
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Invocar style = \u003cStyle\u003e.inherit(zeroBorderTheme) para cada style com borda",
+                                           "Verificar que a largura de borda resultante é exatamente 0.0",
+                                           "Invocar overridden = style.copyWith(borderWidth: 3.0) nos styles que suportam borderWidth no copyWith",
+                                           "Verificar que overridden tem largura 3.0 enquanto style permanece com 0.0"
+                                       ],
+                            "resultado_esperado":  "Para todas as factories: style.borderWidth == 0.0 (nunca 1.0); após copyWith: overridden.borderWidth == 3.0 e style.borderWidth == 0.0",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T2.1 — Ausência de fallback hardcoded para borderWidth nas factories Tr*Style.inherit"
+                                                              ],
+                            "observacoes":  "Estende test/theme/component_styles_inherit_test.dart. Caso negativo/fronteira emparelhado a CT-001.",
+                            "task_id":  "T2"
+                        },
+                        {
+                            "id":  "CT-003",
+                            "titulo":  "Renderização dos 52 componentes do catálogo sob TrTheme.light(...) e TrTheme.dark(...) fortemente customizados",
+                            "tipo":  "COMPONENTE",
+                            "categoria":  "estado_visual",
+                            "invariant":  "Todos os 52 componentes do catálogo devem montar sem lançar exceção sob TrTheme.light(...) e TrTheme.dark(...) com raios retos (BorderRadius.zero), borderWidth 2.0 e espaçamento customizado (compacto e arejado).",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "test/components/catalog_52_theme_matrix_test.dart",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-005",
+                                                       "input_invalido":  "Tema extremo com espaçamento arejado (spacing.md: 24.0), borderWidth: 2.0 e TextScaler.linear(2.0) em viewport estreita 320x568",
+                                                       "assertion_esperada":  "Zero erros contendo \u0027RenderFlex overflowed\u0027 em FlutterError.onError (overflowErrors.isEmpty) e tester.takeException() == null"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "components/catalog",
+                            "pre_condicoes":  [
+                                                  "Helper buildTestApp em test/helpers/test_app.dart e catálogo de 52 componentes em test/components/catalog_52_theme_matrix_test.dart"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Dois temas fortemente customizados (light reto/compacto e dark reto/arejado) com borderWidth: 2.0",
+                                                  "valores":  {
+                                                                  "customLight":  "TrTheme.light(borderWidth: 2.0, borderRadius: zeroRadii, spacing: compactSpacing, colors: customLightColors)",
+                                                                  "customDark":  "TrTheme.dark(borderWidth: 2.0, borderRadius: zeroRadii, spacing: airySpacing, colors: customDarkColors)"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Iterar sobre os 52 componentes de _buildCatalog52() montando cada um em customLight e customDark via buildTestApp",
+                                           "Executar await tester.pump() e asserir tester.takeException() == null para cada combinação",
+                                           "Montar subárvore com ValueNotifier\u003cThemeData\u003e alternando customLight -\u003e customDark e verificar TrTheme.of(context).borderWidth == 2.0 e borderRadius.md == BorderRadius.zero"
+                                       ],
+                            "resultado_esperado":  "Todos os 52 componentes renderizam em customLight e customDark com tester.takeException() == null, e TrTheme.of(context) resolve borderWidth == 2.0 e borderRadius.md == BorderRadius.zero em ambos os temas",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T2.2 — Componentes públicos ativos renderizam sem exceção sob TrTheme.light(...) e TrTheme.dark(...) fortemente customizados"
+                                                              ],
+                            "observacoes":  "Estende a suíte existente test/components/catalog_52_theme_matrix_test.dart executando widgets reais sem mocks.",
+                            "task_id":  "T2"
+                        },
+                        {
+                            "id":  "CT-004",
+                            "titulo":  "Eliminação de BorderRadius e cores literais hardcoded nos componentes ativos refatorados",
+                            "tipo":  "COMPONENTE",
+                            "categoria":  "estado_visual",
+                            "invariant":  "Os componentes ativos refatorados (TrSearchField, TrCarouselSlider, TrChosen, TrSideMenu, TrSheet, TrPersistentSheet e TrOverlayNotificationManager) devem renderizar suas decorações usando exclusivamente BorderRadius, borderWidth e cores provenientes de TrTheme.of(context).",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "test/theme/component_styles_inherit_test.dart",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-006",
+                                                       "input_invalido":  "Alternância dinâmica de tema customizado A (BorderRadius.zero, paletteA, borderWidth 2.0) para tema customizado B (BorderRadius.all(Radius.circular(24)), paletteB, borderWidth 0.0)",
+                                                       "assertion_esperada":  "Após pumpAndSettle(), nenhuma decoração renderizada retém BorderRadius.zero nem cores de paletteA; todas refletem BorderRadius.all(Radius.circular(24)) e cores de paletteB"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "components/ui",
+                            "pre_condicoes":  [
+                                                  "buildTestApp montando cada componente refatorado sob TrTheme.light customizado com valores sentinela distintos dos defaults"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Tema sentinela com raios zerados, borderWidth 2.0 e cores exclusivas",
+                                                  "valores":  {
+                                                                  "borderRadius":  "BorderRadius.zero em todos os tokens (xs, sm, md, lg, xl, full)",
+                                                                  "borderWidth":  2.0,
+                                                                  "surface":  "Color(0xFFFAF5FF)",
+                                                                  "primary":  "Color(0xFF7C3AED)",
+                                                                  "outline":  "Color(0xFF4C1D95)",
+                                                                  "componentes":  [
+                                                                                      "TrSearchField",
+                                                                                      "TrCarouselSlider",
+                                                                                      "TrChosen",
+                                                                                      "TrSideMenu",
+                                                                                      "TrSheet",
+                                                                                      "TrPersistentSheet",
+                                                                                      "TrOverlayNotificationManager"
+                                                                                  ]
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Montar cada componente ativo da lista via buildTestApp sob o tema sentinela",
+                                           "Inspecionar os widgets Container/DecoratedBox/Material/InputDecorator na subárvore do componente via tester.widgetList",
+                                           "Verificar que os BoxDecoration.borderRadius ou RoundedRectangleBorder.borderRadius aplicados correspondem a BorderRadius.zero (não a raios literais como 8.0, 12.0 ou 16.0)",
+                                           "Verificar que as cores de preenchimento/borda das decorações pertencem à paleta sentinela e não a literais como Colors.white, Colors.black ou Colors.grey"
+                                       ],
+                            "resultado_esperado":  "Todos os 7 componentes montam com tester.takeException() == null; as decorações inspecionadas apresentam borderRadius == BorderRadius.zero (ou BorderRadius.only com Radius.zero em sheets) e cores iguais aos tokens da paleta sentinela (Color(0xFFFAF5FF) / Color(0xFF7C3AED) / Color(0xFF4C1D95))",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T2.2 — Componentes públicos ativos refletem BorderRadius e cores do TrTheme ativo sem literais hardcoded"
+                                                              ],
+                            "observacoes":  "Estende test/theme/component_styles_inherit_test.dart (ou agrupa no mesmo arquivo de contrato de tema de componentes). Não usa snapshot/golden (Gate 5).",
+                            "task_id":  "T2"
+                        },
+                        {
+                            "id":  "CT-005",
+                            "titulo":  "Resiliência de layout sem RenderFlex overflow sob tema customizado extremo (borderWidth 2.0 + espaçamento arejado + TextScaler 2.0x em 320px)",
+                            "tipo":  "COMPONENTE",
+                            "categoria":  "caso_extremo",
+                            "invariant":  "Componentes compostos renderizados em viewport estreita (320x568) com borderWidth 2.0, espaçamento arejado e TextScaler 2.0x não devem gerar erros de RenderFlex overflowed nem exceções em light ou dark.",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "test/components/catalog_52_theme_matrix_test.dart",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "ver resultado_esperado"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "components/catalog",
+                            "pre_condicoes":  [
+                                                  "tester.view.physicalSize configurado para Size(320, 568) com devicePixelRatio 1.0 e resetado em addTearDown",
+                                                  "FlutterError.onError interceptado e restaurado em addTearDown"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Temas light e dark com borderWidth 2.0, spacing arejado e TextScaler.linear(2.0)",
+                                                  "valores":  {
+                                                                  "viewport":  "320x568",
+                                                                  "textScaler":  2.0,
+                                                                  "borderWidth":  2.0,
+                                                                  "spacingMd":  24.0
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Montar os componentes compostos (TrHeader, TrCard, TrTile, TrDialog, TrSheet, TrAlert, TrScaffold, TrButton) em light e dark customizados extremos",
+                                           "Executar await tester.pump() para cada combinação",
+                                           "Filtrar erros capturados contendo \u0027RenderFlex overflowed\u0027"
+                                       ],
+                            "resultado_esperado":  "overflowErrors.isEmpty == true e tester.takeException() == null em ambos os modos (light e dark)",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T2.2 — Resiliência de renderização sob temas customizados com borderWidth 2.0 e espaçamento arejado"
+                                                              ],
+                            "observacoes":  "Estende o grupo CT-008 em test/components/catalog_52_theme_matrix_test.dart. Caso extremo/negativo emparelhado a CT-003.",
+                            "task_id":  "T2"
+                        },
+                        {
+                            "id":  "CT-006",
+                            "titulo":  "Detecção de valores hardcoded via troca dinâmica entre dois temas customizados contrastantes",
+                            "tipo":  "COMPONENTE",
+                            "categoria":  "teste_negativo",
+                            "invariant":  "Ao alternar dinamicamente o TrTheme ativo entre dois presets customizados com raios, borderWidth e cores mutuamente exclusivos, os componentes ativos devem atualizar integralmente suas decorações sem reter nenhum valor do tema anterior ou hardcoded.",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "test/theme/component_styles_inherit_test.dart",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "ver resultado_esperado"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "components/ui",
+                            "pre_condicoes":  [
+                                                  "ValueNotifier\u003cThemeData\u003e controlando o tema ativo no buildTestApp"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Transição de temaA para temaB com tokens completamente distintos",
+                                                  "valores":  {
+                                                                  "temaA":  {
+                                                                                "borderRadius":  "BorderRadius.zero",
+                                                                                "borderWidth":  2.0,
+                                                                                "surface":  "Color(0xFFFAF5FF)",
+                                                                                "primary":  "Color(0xFF7C3AED)"
+                                                                            },
+                                                                  "temaB":  {
+                                                                                "borderRadius":  "BorderRadius.all(Radius.circular(24))",
+                                                                                "borderWidth":  0.0,
+                                                                                "surface":  "Color(0xFF0F172A)",
+                                                                                "primary":  "Color(0xFF22C55E)"
+                                                                            }
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Montar amostra representativa de componentes refatorados (TrSheet, TrSearchField, TrSideMenu, TrCard, TrButton) sob temaA e executar pumpAndSettle()",
+                                           "Alterar ValueNotifier para temaB e executar pumpAndSettle()",
+                                           "Inspecionar as decorações renderizadas de cada componente verificando ausência de valores de temaA e presença exata dos tokens de temaB"
+                                       ],
+                            "resultado_esperado":  "Após a transição: decorações com raio exibem BorderRadius.all(Radius.circular(24)) (ou cantos correspondentes de Radius.circular(24)), bordas configuradas por tema exibem width == 0.0, superfícies/botões exibem Color(0xFF0F172A) / Color(0xFF22C55E) (nunca Color(0xFFFAF5FF) / Color(0xFF7C3AED)) e tester.takeException() == null",
+                            "criterios_aceitacao_validados":  [
+                                                                  "T2.2 — Garantia contra regressão de raios, borderWidth ou cores literais hardcoded"
+                                                              ],
+                            "observacoes":  "Caso negativo emparelhado a CT-004 em test/theme/component_styles_inherit_test.dart.",
+                            "task_id":  "T2"
+                        },
+                        {
+                            "id":  "CT-001",
+                            "titulo":  "Catálogo expõe exatamente 4 presets distintos com tokens divergentes em claro e escuro",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "caminho_feliz",
+                            "invariant":  "catalogThemePresets contém exatamente os 4 valores de CatalogThemeId sem duplicatas e cada preset gera ThemeData com Brightness.light e Brightness.dark possuindo tokens visuais distintos entre quaisquer dois presets diferentes.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-002",
+                                                       "input_invalido":  "Comparação cruzada de todos os pares A != B em catalogThemePresets e verificação de inversão de Brightness em lightTheme()/darkTheme()",
+                                                       "assertion_esperada":  "Para todo par A != B, pelo menos 3 famílias entre colors.primary, borderRadius.md, spacing.md, borderWidth e shadows.md diferem; lightTheme().brightness != Brightness.dark e darkTheme().brightness != Brightness.light"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "unit/theme",
+                            "pre_condicoes":  [
+                                                  "catalogThemePresets, CatalogThemeId e CatalogThemePreset exportados em example/lib/theme/catalog_theme_preset.dart"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Lista completa catalogThemePresets e todos os valores de CatalogThemeId.values",
+                                                  "valores":  {
+                                                                  "ids_esperados":  [
+                                                                                        "tramaDefault",
+                                                                                        "corporate",
+                                                                                        "organic",
+                                                                                        "editorial"
+                                                                                    ]
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Verificar catalogThemePresets.length e o conjunto de preset.id",
+                                           "Para cada preset em catalogThemePresets, construir light = preset.lightTheme() e dark = preset.darkTheme()",
+                                           "Extrair light.extension\u003cTrTheme\u003e() e dark.extension\u003cTrTheme\u003e()",
+                                           "Verificar que name.trim().isNotEmpty, description.trim().isNotEmpty e que os conjuntos de cores primárias, borderRadius.md, spacing.md e borderWidth entre os 4 presets têm cardinalidade \u003e 1"
+                                       ],
+                            "resultado_esperado":  "catalogThemePresets.length == 4, catalogThemePresets.map((p) =\u003e p.id).toSet() == CatalogThemeId.values.toSet(), todos os 4 presets retornam light.brightness == Brightness.light e dark.brightness == Brightness.dark com TrTheme != null, e a cardinalidade de colors.primary distintos entre os 4 presets no modo claro é igual a 4.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "Existem exatamente 4 presets distintos em catalogThemePresets, cada um gerando ThemeData claro (Brightness.light) e escuro (Brightness.dark) com tokens realmente distintos entre si (cores, raios, espaçamentos, borderWidth, sombras)"
+                                                              ],
+                            "observacoes":  "Novo arquivo proposto: example/test/theme/catalog_theme_presets_contrast_test.dart. Nenhuma suíte em example/test/ cobre presets de tema (example/test/widget_test.dart cobre apenas boot da home).",
+                            "task_id":  "T3"
+                        },
+                        {
+                            "id":  "CT-002",
+                            "titulo":  "Presets distintos nunca colapsam para tokens idênticos nem invertem Brightness entre claro e escuro",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "teste_negativo",
+                            "invariant":  "Nenhum par de presets distintos A != B compartilha simultaneamente colors.primary, borderRadius.md, spacing.md e borderWidth, e nenhum preset retorna Brightness invertido ou cores surface idênticas entre claro e escuro.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "Para todo A != B em catalogThemePresets, o número de diferenças entre (colors.primary, borderRadius.md, spacing.md, borderWidth, shadows.md) é \u003e= 3; em cada preset, lightTr.colors.surface != darkTr.colors.surface e light.brightness != dark.brightness"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "unit/theme",
+                            "pre_condicoes":  [
+                                                  "catalogThemePresets definido com os 4 presets"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Todos os 6 pares distintos (A, B) com A.id != B.id de catalogThemePresets nos modos claro e escuro",
+                                                  "valores":  {
+                                                                  "pares_distintos":  6
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Iterar sobre todos os pares (i, j) com i \u003c j em catalogThemePresets",
+                                           "Contar quantas famílias de tokens (colors.primary, borderRadius.md, spacing.md, borderWidth, shadows.md) diferem entre preset[i] e preset[j] em lightTheme() e darkTheme()",
+                                           "Para cada preset, comparar light.extension\u003cTrTheme\u003e()!.colors.surface com dark.extension\u003cTrTheme\u003e()!.colors.surface e verificar brightness"
+                                       ],
+                            "resultado_esperado":  "Para todos os 6 pares distintos, a contagem de famílias de tokens diferentes é \u003e= 3 tanto no modo claro quanto no escuro; em cada um dos 4 presets, lightTheme().brightness == Brightness.light, darkTheme().brightness == Brightness.dark e lightTr.colors.surface != darkTr.colors.surface.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "Existem exatamente 4 presets distintos em catalogThemePresets, cada um gerando ThemeData claro (Brightness.light) e escuro (Brightness.dark) com tokens realmente distintos entre si (cores, raios, espaçamentos, borderWidth, sombras)"
+                                                              ],
+                            "observacoes":  "Consolidar em teste parametrizado em example/test/theme/catalog_theme_presets_contrast_test.dart.",
+                            "task_id":  "T3"
+                        },
+                        {
+                            "id":  "CT-003",
+                            "titulo":  "Matriz WCAG 2.1 AA — todas as 8 combinações (4 temas x claro/escuro) atingem razão de contraste \u003e= 4.5:1",
+                            "tipo":  "ACESSIBILIDADE",
+                            "categoria":  "acessibilidade",
+                            "invariant":  "Todas as 8 combinações (4 presets x lightTheme/darkTheme) atingem razão de contraste WCAG 2.1 \u003e= 4.5:1 nos 5 pares texto/fundo críticos e \u003e= 3.0:1 no par de borda de UI outline/surface.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-004",
+                                                       "input_invalido":  "Par de cores de baixo contraste Color(0xFF777777) sobre Color(0xFF888888)",
+                                                       "assertion_esperada":  "Função contrastRatio retorna valor estritamente \u003c 4.5 (entre 1.1 e 1.3), provando que violações WCAG seriam detectadas pela matriz"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "unit/theme",
+                            "pre_condicoes":  [
+                                                  "Os 4 presets em catalogThemePresets implementados com lightTheme() e darkTheme()"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Matriz parametrizada de 4 presets x 2 modos (8 variações) x 5 pares texto/fundo + 1 par UI",
+                                                  "valores":  {
+                                                                  "pares_texto_4_5":  [
+                                                                                          "onSurface / surface",
+                                                                                          "onPrimary / primary",
+                                                                                          "onPrimaryContainer / primaryContainer",
+                                                                                          "onError / error",
+                                                                                          "onSurfaceVariant / surface"
+                                                                                      ],
+                                                                  "pares_ui_3_0":  [
+                                                                                       "outline / surface"
+                                                                                   ],
+                                                                  "minimo_texto_aa":  4.5,
+                                                                  "minimo_ui_aa":  3.0
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Para cada preset em catalogThemePresets e para cada modo (lightTheme, darkTheme), obter TrTheme.colors",
+                                           "Calcular razão de contraste WCAG 2.1 usando luminância relativa sRGB (L1 + 0.05) / (L2 + 0.05) para cada par texto/fundo",
+                                           "Asserir que cada razão de contraste texto/fundo é \u003e= 4.5 com reason contendo preset.id, brightness e nome do par",
+                                           "Asserir que a razão de contraste de outline/surface é \u003e= 3.0"
+                                       ],
+                            "resultado_esperado":  "Todos os 40 pares texto/fundo (8 temas x 5 pares) retornam contrastRatio \u003e= 4.5 e todos os 8 pares outline/surface retornam contrastRatio \u003e= 3.0.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "Todas as 8 combinações (4 temas x claro/escuro) atingem razão de contraste WCAG 2.1 AA (\u003e= 4.5:1 em pares texto/fundo como onSurface/surface, onPrimary/primary, onPrimaryContainer/primaryContainer, onError/error, onSurfaceVariant/surface)"
+                                                              ],
+                            "observacoes":  "Usar teste parametrizado (table-driven) sobre catalogThemePresets em example/test/theme/catalog_theme_presets_contrast_test.dart.",
+                            "task_id":  "T3"
+                        },
+                        {
+                            "id":  "CT-004",
+                            "titulo":  "Verificador de contraste WCAG rejeita par de cores com contraste insuficiente (\u003c 4.5:1)",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "teste_negativo",
+                            "invariant":  "O cálculo de razão de contraste WCAG 2.1 retorna \u003c 4.5 para cinzas próximos (Color(0xFF777777) sobre Color(0xFF888888)) e exatamente 21.0 para preto sobre branco, impedindo falsos positivos na suíte de contraste.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "contrastRatio(Color(0xFF777777), Color(0xFF888888)) \u003c 1.3 e contrastRatio(Color(0xFF000000), Color(0xFFFFFFFF)) == closeTo(21.0, 0.01)"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "unit/theme",
+                            "pre_condicoes":  [
+                                                  "Helper de cálculo de contraste WCAG 2.1 disponível na suíte de testes"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Pares de referência conhecidos de baixíssimo contraste e contraste máximo",
+                                                  "valores":  {
+                                                                  "par_invalido":  [
+                                                                                       "0xFF777777",
+                                                                                       "0xFF888888"
+                                                                                   ],
+                                                                  "par_maximo":  [
+                                                                                     "0xFF000000",
+                                                                                     "0xFFFFFFFF"
+                                                                                 ]
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Calcular contrastRatio(Color(0xFF777777), Color(0xFF888888))",
+                                           "Calcular contrastRatio(Color(0xFF000000), Color(0xFFFFFFFF))"
+                                       ],
+                            "resultado_esperado":  "contrastRatio(Color(0xFF777777), Color(0xFF888888)) está entre 1.1 e 1.3 (estritamente \u003c 4.5) e contrastRatio(Color(0xFF000000), Color(0xFFFFFFFF)) == closeTo(21.0, 0.01).",
+                            "criterios_aceitacao_validados":  [
+                                                                  "Todas as 8 combinações (4 temas x claro/escuro) atingem razão de contraste WCAG 2.1 AA (\u003e= 4.5:1 em pares texto/fundo como onSurface/surface, onPrimary/primary, onPrimaryContainer/primaryContainer, onError/error, onSurfaceVariant/surface)"
+                                                              ],
+                            "observacoes":  "Acompanhar CT-003 no mesmo arquivo example/test/theme/catalog_theme_presets_contrast_test.dart.",
+                            "task_id":  "T3"
+                        },
+                        {
+                            "id":  "CT-005",
+                            "titulo":  "TrStorybookThemeConfig.applyTo sincroniza cores, panelBorderRadius, panelBorderWidth, chipBorderWidth e toolbars com o TrTheme ativo",
+                            "tipo":  "INTEGRACAO",
+                            "categoria":  "integracao",
+                            "invariant":  "Para cada um dos 4 presets em claro e escuro, TrStorybookThemeConfig.applyTo(base) produz StorybookTheme e StorybookToolPanelTheme derivados exclusivamente dos tokens do TrTheme presente em base (incluindo borderWidth, borderRadius, colors e toolbarLightColors/toolbarDarkColors).",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-006",
+                                                       "input_invalido":  "ThemeData.light() e ThemeData.dark() puros sem extensão TrTheme registrada",
+                                                       "assertion_esperada":  "applyTo não lança exceção e produz StorybookTheme com panelBorderWidth == 1.0, chipBorderWidth == 1.0 e checkBackgroundColor == TrColors.light().primary (ou TrColors.dark().primary)"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "integration/theme",
+                            "pre_condicoes":  [
+                                                  "TrStorybookThemeConfig atualizado em example/lib/theme/storybook_theme_config.dart",
+                                                  "catalogThemePresets definido com presets possuindo borderWidth, borderRadius e colors distintos"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Os 4 presets em catalogThemePresets x 2 modos (lightTheme e darkTheme) aplicados via TrStorybookThemeConfig.applyTo",
+                                                  "valores":  {
+                                                                  "total_variacoes":  8
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Para cada preset em catalogThemePresets e ambos os modos (lightTheme, darkTheme), chamar themed = TrStorybookThemeConfig.applyTo(base)",
+                                           "Obter trTheme = base.extension\u003cTrTheme\u003e()!, sbTheme = themed.extension\u003cStorybookTheme\u003e()! e ext = themed.extension\u003cTrStorybookThemeExtension\u003e()!",
+                                           "Comparar panelBorderColor, panelBorderWidth, panelBorderRadius, chipBorderWidth, checkBackgroundColor, chipSelectedBackgroundColor e toolbarLightColors/toolbarDarkColors de sbTheme contra trTheme",
+                                           "Comparar backgroundColor, borderColor, borderWidth e dividerColor de ext.toolPanelTheme contra trTheme"
+                                       ],
+                            "resultado_esperado":  "Para todas as 8 variações: sbTheme.panelBorderColor == trTheme.colors.outlineVariant, sbTheme.panelBorderWidth == trTheme.borderWidth, sbTheme.chipBorderWidth == trTheme.borderWidth, sbTheme.panelBorderRadius == trTheme.borderRadius.sm, sbTheme.checkBackgroundColor == trTheme.colors.primary, ext.toolPanelTheme.borderWidth == trTheme.borderWidth, ext.toolPanelTheme.backgroundColor == trTheme.colors.background; no modo claro sbTheme.toolbarLightColors.color == trTheme.colors.primary e no modo escuro sbTheme.toolbarDarkColors.color == trTheme.colors.primary.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "TrStorybookThemeConfig.applyTo(preset.lightTheme()) e darkTheme() propagam as cores, panelBorderRadius e panelBorderWidth do TrTheme ativo para StorybookTheme (inclusive toolbarLightColors/toolbarDarkColors) e StorybookToolPanelTheme"
+                                                              ],
+                            "observacoes":  "Integra objetos reais de ThemeData, TrTheme e storybook_ds sem mocks. A fronteira real de persistência (filesystem) da feature é exercitada em T4 e T5.",
+                            "task_id":  "T3"
+                        },
+                        {
+                            "id":  "CT-006",
+                            "titulo":  "TrStorybookThemeConfig.applyTo com ThemeData sem extensão TrTheme aplica fallback determinístico sem exceção",
+                            "tipo":  "INTEGRACAO",
+                            "categoria":  "tratamento_erro",
+                            "invariant":  "Aplicar TrStorybookThemeConfig.applyTo a um ThemeData sem TrTheme registrado nunca lança exceção e gera StorybookTheme e StorybookToolPanelTheme coerentes com base.brightness e borderWidth == 1.0.",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "ThemeData.light() gera checkBackgroundColor == TrColors.light().primary e panelBorderWidth == 1.0; ThemeData.dark() gera checkBackgroundColor == TrColors.dark().primary e panelBorderWidth == 1.0"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "integration/theme",
+                            "pre_condicoes":  [
+                                                  "TrStorybookThemeConfig.applyTo disponível"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "ThemeData.light() e ThemeData.dark() sem extensão TrTheme",
+                                                  "valores":  {
+                                                                  "bases":  [
+                                                                                "ThemeData.light()",
+                                                                                "ThemeData.dark()"
+                                                                            ]
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Executar lightResult = TrStorybookThemeConfig.applyTo(ThemeData.light())",
+                                           "Executar darkResult = TrStorybookThemeConfig.applyTo(ThemeData.dark())",
+                                           "Extrair StorybookTheme e TrStorybookThemeExtension de ambos"
+                                       ],
+                            "resultado_esperado":  "lightResult.extension\u003cStorybookTheme\u003e()!.checkBackgroundColor == TrColors.light().primary, lightResult.extension\u003cStorybookTheme\u003e()!.panelBorderWidth == 1.0, darkResult.extension\u003cStorybookTheme\u003e()!.checkBackgroundColor == TrColors.dark().primary e darkResult.extension\u003cStorybookTheme\u003e()!.panelBorderWidth == 1.0, sem exceções.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "TrStorybookThemeConfig.applyTo(preset.lightTheme()) e darkTheme() propagam as cores, panelBorderRadius e panelBorderWidth do TrTheme ativo para StorybookTheme (inclusive toolbarLightColors/toolbarDarkColors) e StorybookToolPanelTheme"
+                                                              ],
+                            "observacoes":  "Protege contra regressão caso alguma tela ou teste invoque TrStorybookThemeConfig.applyTo fora do pipeline de presets.",
+                            "task_id":  "T3"
+                        },
+                        {
+                            "id":  "CT-001",
+                            "titulo":  "CatalogThemeController inicia em tramaDefault + ThemeMode.light e carrega estado salvo via load()",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "caminho_feliz",
+                            "invariant":  "CatalogThemeController inicia sempre em CatalogThemeId.tramaDefault e ThemeMode.light, e ao chamar load() restaura exatamente o CatalogThemeId e ThemeMode armazenados no storage notificando listeners.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-003",
+                                                       "input_invalido":  "Storage vazio (null) ou contendo strings inválidas (\u0027tema_inexistente\u0027, \u0027invalid_mode\u0027)",
+                                                       "assertion_esperada":  "load() conclui sem exceção mantendo themeId == CatalogThemeId.tramaDefault e themeMode == ThemeMode.light"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "unit/theme",
+                            "pre_condicoes":  [
+                                                  "InMemoryCatalogThemeStorage e CatalogThemeController disponíveis"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "InMemoryCatalogThemeStorage pré-populado com CatalogThemeId.editorial e ThemeMode.dark",
+                                                  "valores":  {
+                                                                  "saved_theme_id":  "CatalogThemeId.editorial",
+                                                                  "saved_theme_mode":  "ThemeMode.dark"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Instanciar storage = InMemoryCatalogThemeStorage() e gravar CatalogThemeId.editorial e ThemeMode.dark",
+                                           "Instanciar controller = CatalogThemeController(storage: storage) e registrar contador de listeners",
+                                           "Verificar controller.themeId e controller.themeMode antes de load()",
+                                           "Executar await controller.load()",
+                                           "Verificar controller.themeId, controller.themeMode e listenerCallCount"
+                                       ],
+                            "resultado_esperado":  "Antes de load(): controller.themeId == CatalogThemeId.tramaDefault e controller.themeMode == ThemeMode.light. Após await controller.load(): controller.themeId == CatalogThemeId.editorial, controller.themeMode == ThemeMode.dark e listenerCallCount == 1.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "CatalogThemeController inicia em CatalogThemeId.tramaDefault e ThemeMode.light e carrega valores previamente salvos ao chamar load()"
+                                                              ],
+                            "observacoes":  "Novo arquivo proposto: example/test/theme/catalog_theme_controller_test.dart. Nenhuma suíte existente em example/test/ cobre persistência ou controle de tema.",
+                            "task_id":  "T4"
+                        },
+                        {
+                            "id":  "CT-002",
+                            "titulo":  "selectTheme e toggleThemeMode notificam listeners imediatamente, persistem no storage e restauram em nova instância",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "caminho_feliz",
+                            "invariant":  "selectTheme(id) e toggleThemeMode() atualizam o estado em memória sincronamente, notificam listeners e gravam no storage de modo que uma nova instância de CatalogThemeController com o mesmo storage restaure o último estado salvo.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-004",
+                                                       "input_invalido":  "Chamar selectTheme com o mesmo CatalogThemeId já ativo no controller",
+                                                       "assertion_esperada":  "listenerCallCount permanece 0 e themeId/themeMode permanecem inalterados"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "unit/theme",
+                            "pre_condicoes":  [
+                                                  "InMemoryCatalogThemeStorage vazio"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Sequência selectTheme(organic) -\u003e toggleThemeMode() -\u003e nova instância com load()",
+                                                  "valores":  {
+                                                                  "target_theme_id":  "CatalogThemeId.organic",
+                                                                  "expected_theme_mode":  "ThemeMode.dark"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Instanciar storage = InMemoryCatalogThemeStorage() e controller1 = CatalogThemeController(storage: storage) com listener",
+                                           "Chamar await controller1.selectTheme(CatalogThemeId.organic) e verificar estado e listenerCallCount == 1",
+                                           "Chamar await controller1.toggleThemeMode() e verificar themeMode == ThemeMode.dark e listenerCallCount == 2",
+                                           "Instanciar controller2 = CatalogThemeController(storage: storage) e chamar await controller2.load()",
+                                           "Verificar controller2.themeId e controller2.themeMode"
+                                       ],
+                            "resultado_esperado":  "controller1.themeId == CatalogThemeId.organic, controller1.themeMode == ThemeMode.dark, listenerCallCount == 2; após await controller2.load(), controller2.themeId == CatalogThemeId.organic e controller2.themeMode == ThemeMode.dark.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "selectTheme(id) e toggleThemeMode() notificam listeners imediatamente e persistem no storage; uma nova instância de CatalogThemeController com o mesmo storage restaura o último tema e ThemeMode"
+                                                              ],
+                            "observacoes":  "Também exercitar um segundo toggleThemeMode() retornando de ThemeMode.dark para ThemeMode.light.",
+                            "task_id":  "T4"
+                        },
+                        {
+                            "id":  "CT-003",
+                            "titulo":  "Storage vazio ou com valores inválidos/ausentes aplica fallback seguro sem lançar exceção",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "tratamento_erro",
+                            "invariant":  "Quando o storage retorna null ou valores não reconhecidos ao carregar preferências, CatalogThemeController resolve exatamente para CatalogThemeId.tramaDefault e ThemeMode.light sem lançar exceção.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "controller.themeId == CatalogThemeId.tramaDefault e controller.themeMode == ThemeMode.light sem ArgumentError ou StateError"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "unit/theme",
+                            "pre_condicoes":  [
+                                                  "InMemoryCatalogThemeStorage vazio"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Storage sem dados gravados (null para themeId e themeMode)",
+                                                  "valores":  {
+                                                                  "stored_theme_id":  null,
+                                                                  "stored_theme_mode":  null
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Instanciar controller = CatalogThemeController(storage: InMemoryCatalogThemeStorage())",
+                                           "Executar await controller.load()",
+                                           "Verificar controller.themeId e controller.themeMode"
+                                       ],
+                            "resultado_esperado":  "load() completa sem lançar exceção, controller.themeId == CatalogThemeId.tramaDefault e controller.themeMode == ThemeMode.light.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "Valores inválidos/corrompidos ou ausentes no storage resultam em fallback seguro para CatalogThemeId.tramaDefault e ThemeMode.light sem lançar exceção"
+                                                              ],
+                            "observacoes":  "O cenário de strings corrompidas e tipos incompatíveis na camada de serialização é coberto na fronteira real em CT-006.",
+                            "task_id":  "T4"
+                        },
+                        {
+                            "id":  "CT-004",
+                            "titulo":  "selectTheme com o tema já ativo é idempotente e não dispara notificação redundante",
+                            "tipo":  "UNITARIO",
+                            "categoria":  "fronteira",
+                            "invariant":  "Chamar selectTheme(id) quando controller.themeId já é igual a id mantém o estado inalterado e emite 0 notificações para listeners.",
+                            "owning_layer":  "unit",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "listenerCallCount == 0, controller.themeId == CatalogThemeId.corporate e controller.themeMode == ThemeMode.light"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "unit/theme",
+                            "pre_condicoes":  [
+                                                  "CatalogThemeController já selecionado em CatalogThemeId.corporate"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Chamada repetida selectTheme(CatalogThemeId.corporate)",
+                                                  "valores":  {
+                                                                  "repeated_theme_id":  "CatalogThemeId.corporate"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Instanciar controller e chamar await controller.selectTheme(CatalogThemeId.corporate)",
+                                           "Registrar listener contando chamadas a partir deste ponto",
+                                           "Chamar await controller.selectTheme(CatalogThemeId.corporate) novamente"
+                                       ],
+                            "resultado_esperado":  "listenerCallCount == 0, controller.themeId == CatalogThemeId.corporate e controller.themeMode == ThemeMode.light.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "selectTheme(id) e toggleThemeMode() notificam listeners imediatamente e persistem no storage; uma nova instância de CatalogThemeController com o mesmo storage restaura o último tema e ThemeMode"
+                                                              ],
+                            "observacoes":  "Evita rebuilds desnecessários no MaterialApp.router quando o usuário toca no tema já selecionado.",
+                            "task_id":  "T4"
+                        },
+                        {
+                            "id":  "CT-005",
+                            "titulo":  "SharedPreferencesCatalogThemeStorage persiste e restaura tema e modo pela fronteira real do plugin shared_preferences",
+                            "tipo":  "INTEGRACAO",
+                            "categoria":  "integracao",
+                            "invariant":  "CatalogThemeController acoplado a SharedPreferencesCatalogThemeStorage persiste CatalogThemeId e ThemeMode no store do plugin SharedPreferences e restaura exatamente os mesmos valores em uma nova instância de controller + storage.",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "filesystem",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-006",
+                                                       "input_invalido":  "SharedPreferences inicializado com strings desconhecidas (\u0027tema_corrompido\u0027, \u0027modo_invalido\u0027) e/ou tipo incorreto (int) nas chaves de persistência",
+                                                       "assertion_esperada":  "SharedPreferencesCatalogThemeStorage + load() não lançam exceção e resolvem para CatalogThemeId.tramaDefault e ThemeMode.light"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  true,
+                                                             "descricao":  "Inicialização do canal de plataforma do plugin shared_preferences em ambiente headless flutter test",
+                                                             "caminho_legitimo":  "Chamar SharedPreferences.setMockInitialValues(\u003cString, Object\u003e{}) no setup do teste — API oficial de teste do plugin shared_preferences, sem alterar código de produção",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "integration/storage",
+                            "pre_condicoes":  [
+                                                  "shared_preferences adicionado em example/pubspec.yaml",
+                                                  "SharedPreferences.setMockInitialValues({}) executado no início do teste"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Gravação de CatalogThemeId.corporate e ThemeMode.dark via SharedPreferencesCatalogThemeStorage",
+                                                  "valores":  {
+                                                                  "theme_id":  "CatalogThemeId.corporate",
+                                                                  "theme_mode":  "ThemeMode.dark"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Executar SharedPreferences.setMockInitialValues(\u003cString, Object\u003e{})",
+                                           "Criar controller1 = CatalogThemeController(storage: SharedPreferencesCatalogThemeStorage())",
+                                           "Executar await controller1.selectTheme(CatalogThemeId.corporate) e await controller1.toggleThemeMode()",
+                                           "Criar controller2 = CatalogThemeController(storage: SharedPreferencesCatalogThemeStorage())",
+                                           "Executar await controller2.load()",
+                                           "Verificar controller2.themeId e controller2.themeMode"
+                                       ],
+                            "resultado_esperado":  "controller2.themeId == CatalogThemeId.corporate e controller2.themeMode == ThemeMode.dark.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "SharedPreferencesCatalogThemeStorage persiste e lê corretamente usando SharedPreferences.setMockInitialValues(...) (fronteira real do plugin)",
+                                                                  "selectTheme(id) e toggleThemeMode() notificam listeners imediatamente e persistem no storage; uma nova instância de CatalogThemeController com o mesmo storage restaura o último tema e ThemeMode"
+                                                              ],
+                            "observacoes":  "Exercita a fronteira real de serialização e leitura/escrita do plugin shared_preferences sem mockar CatalogThemeStorage.",
+                            "task_id":  "T4"
+                        },
+                        {
+                            "id":  "CT-006",
+                            "titulo":  "SharedPreferencesCatalogThemeStorage com valores corrompidos ou tipo incompatível aplica fallback seguro",
+                            "tipo":  "INTEGRACAO",
+                            "categoria":  "tratamento_erro",
+                            "invariant":  "Quando as chaves no SharedPreferences contêm strings desconhecidas (ex.: \u0027sepia\u0027, \u0027auto_v0\u0027) ou tipo incompatível (ex.: int 42), SharedPreferencesCatalogThemeStorage.loadThemeId()/loadThemeMode() e CatalogThemeController.load() nunca lançam TypeError/ArgumentError e caem exatamente em CatalogThemeId.tramaDefault e ThemeMode.light.",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "filesystem",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "controller.themeId == CatalogThemeId.tramaDefault e controller.themeMode == ThemeMode.light para tanto strings desconhecidas quanto valores não-String nas chaves do SharedPreferences"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  true,
+                                                             "descricao":  "Prefill de valores corrompidos nas chaves do plugin shared_preferences",
+                                                             "caminho_legitimo":  "Usar SharedPreferences.setMockInitialValues com as chaves exportadas por SharedPreferencesCatalogThemeStorage populadas com strings inválidas e inteiros, sem criar hooks de teste em produção",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "integration/storage",
+                            "pre_condicoes":  [
+                                                  "Chaves de persistência acessíveis como constantes públicas em SharedPreferencesCatalogThemeStorage"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Cenário A: strings inválidas (\u0027sepia\u0027, \u0027invalid_mode\u0027); Cenário B: tipos incompatíveis (int 42, bool true)",
+                                                  "valores":  {
+                                                                  "cenario_a":  {
+                                                                                    "theme_id_raw":  "sepia",
+                                                                                    "theme_mode_raw":  "invalid_mode"
+                                                                                },
+                                                                  "cenario_b":  {
+                                                                                    "theme_id_raw":  42,
+                                                                                    "theme_mode_raw":  true
+                                                                                }
+                                                              }
+                                              },
+                            "passos":  [
+                                           "No Cenário A, inicializar SharedPreferences.setMockInitialValues com as chaves de tema e modo apontando para \u0027sepia\u0027 e \u0027invalid_mode\u0027, criar controller e chamar await controller.load()",
+                                           "No Cenário B, inicializar SharedPreferences.setMockInitialValues com as chaves apontando para 42 e true, criar controller e chamar await controller.load()",
+                                           "Verificar controller.themeId e controller.themeMode em ambos os cenários"
+                                       ],
+                            "resultado_esperado":  "Em ambos os cenários A e B, load() completa sem exceção e resulta em controller.themeId == CatalogThemeId.tramaDefault e controller.themeMode == ThemeMode.light.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "Valores inválidos/corrompidos ou ausentes no storage resultam em fallback seguro para CatalogThemeId.tramaDefault e ThemeMode.light sem lançar exceção",
+                                                                  "SharedPreferencesCatalogThemeStorage persiste e lê corretamente usando SharedPreferences.setMockInitialValues(...) (fronteira real do plugin)"
+                                                              ],
+                            "observacoes":  "Consolidar cenários A e B em teste parametrizado em example/test/theme/catalog_theme_controller_test.dart.",
+                            "task_id":  "T4"
+                        },
+                        {
+                            "id":  "CT-001",
+                            "titulo":  "ThemeSelectorButton abre popover com os 4 temas e selecionar outro tema atualiza o ativo preservando ThemeMode e fecha o popover",
+                            "tipo":  "COMPONENTE",
+                            "categoria":  "interacao_usuario",
+                            "invariant":  "Tocar em ThemeSelectorButton abre um popover listando todos os 4 presets de catalogThemePresets com nome e descrição, e tocar em outro preset dispara onThemeSelected com o novo CatalogThemeId exatamente 1 vez, fecha o popover e preserva o ThemeMode atual.",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-002",
+                                                       "input_invalido":  "Pressionar tecla Escape ou tocar fora do popover aberto",
+                                                       "assertion_esperada":  "Popover fecha (find.text(preset.description) == findsNothing) com onThemeSelectedCallCount == 0 e tema ativo mantido no valor anterior"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "widget/presentation",
+                            "pre_condicoes":  [
+                                                  "ThemeSelectorButton montado dentro de MaterialApp com TrTheme.dark() (ThemeMode.dark) e selectedTheme: CatalogThemeId.tramaDefault"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Toque no ThemeSelectorButton seguido de toque no item CatalogThemeId.editorial",
+                                                  "valores":  {
+                                                                  "tema_inicial":  "CatalogThemeId.tramaDefault",
+                                                                  "tema_alvo":  "CatalogThemeId.editorial",
+                                                                  "theme_mode_inicial":  "ThemeMode.dark"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Montar ThemeSelectorButton em MaterialApp com darkTheme e themeMode: ThemeMode.dark, capturando chamadas em List\u003cCatalogThemeId\u003e selectedCalls",
+                                           "Tocar em find.byType(ThemeSelectorButton) e executar await tester.pumpAndSettle()",
+                                           "Verificar que todos os 4 preset.name e preset.description de catalogThemePresets estão visíveis (findsOneWidget cada)",
+                                           "Tocar no item correspondente a CatalogThemeId.editorial e executar await tester.pumpAndSettle()",
+                                           "Verificar selectedCalls, presença do popover e Theme.of(context).brightness"
+                                       ],
+                            "resultado_esperado":  "Todos os 4 presets aparecem no popover aberto; após o toque em Editorial, selectedCalls == [CatalogThemeId.editorial], o popover é removido da árvore (find.text(editorialPreset.description) == findsNothing) e Theme.of(context).brightness permanece Brightness.dark.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "Tocar no ThemeSelectorButton abre popover listando os 4 temas com nome, descrição e indicador do tema selecionado; tocar em outro tema atualiza o tema ativo imediatamente preservando o ThemeMode atual e fecha o popover"
+                                                              ],
+                            "observacoes":  "Novo arquivo proposto: example/test/widgets/theme_selector_button_test.dart. Nenhuma suíte existente em example/test/widgets/ cobre o seletor de temas.",
+                            "task_id":  "T5"
+                        },
+                        {
+                            "id":  "CT-002",
+                            "titulo":  "Pressionar Escape ou tocar fora do popover fecha o seletor sem alterar o tema selecionado",
+                            "tipo":  "COMPONENTE",
+                            "categoria":  "teste_negativo",
+                            "invariant":  "Descartar o popover do ThemeSelectorButton via tecla Escape ou toque na área externa fecha o overlay e produz exatamente 0 chamadas ao callback onThemeSelected.",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "Em ambos os descartes (Escape e tap fora), find.text(editorialPreset.description) == findsNothing e selectedCalls.isEmpty == true"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "widget/presentation",
+                            "pre_condicoes":  [
+                                                  "ThemeSelectorButton montado com selectedTheme: CatalogThemeId.corporate dentro de Scaffold com área externa tocável"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Cenário A: sendKeyEvent(LogicalKeyboardKey.escape); Cenário B: tapAt(Offset(10, 500)) fora do popover",
+                                                  "valores":  {
+                                                                  "tema_inicial":  "CatalogThemeId.corporate"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Abrir o popover tocando em ThemeSelectorButton e aguardar pumpAndSettle()",
+                                           "Enviar await tester.sendKeyEvent(LogicalKeyboardKey.escape) e aguardar pumpAndSettle(); verificar fechamento e selectedCalls.isEmpty",
+                                           "Reabrir o popover tocando em ThemeSelectorButton e aguardar pumpAndSettle()",
+                                           "Tocar fora do popover (ex.: Offset(10, 500)) e aguardar pumpAndSettle(); verificar fechamento e selectedCalls.isEmpty"
+                                       ],
+                            "resultado_esperado":  "Após Escape e após toque fora, o popover não está mais montado (find.text(editorialPreset.description) == findsNothing) e selectedCalls.length == 0.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "Pressionar Escape ou tocar fora fecha o popover sem alterar o tema selecionado"
+                                                              ],
+                            "observacoes":  "Agrupar os dois mecanismos de descarte no mesmo arquivo example/test/widgets/theme_selector_button_test.dart.",
+                            "task_id":  "T5"
+                        },
+                        {
+                            "id":  "CT-003",
+                            "titulo":  "DocumentationShellPage renderiza ThemeSelectorButton ao lado do toggle claro/escuro sem RenderFlex overflow em 360px e 1440px",
+                            "tipo":  "COMPONENTE",
+                            "categoria":  "estado_visual",
+                            "invariant":  "DocumentationShellPage renderiza simultaneamente o ThemeSelectorButton e o botão de alternância claro/escuro no header sem nenhuma exceção de RenderFlex overflow nas larguras compacta (360px) e desktop (1440px).",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-004",
+                                                       "input_invalido":  "Largura estreita extrema de 320px com rota exibindo breadcrumb extenso no header",
+                                                       "assertion_esperada":  "tester.takeException() == null e find.byType(ThemeSelectorButton) == findsOneWidget sem RenderFlex overflow"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "widget/presentation",
+                            "pre_condicoes":  [
+                                                  "DocumentationShellPage integrado com ThemeSelectorButton em example/lib/shell_page.dart"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Viewports parametrizados de 360x800 (compacto) e 1440x900 (desktop)",
+                                                  "valores":  {
+                                                                  "viewports":  [
+                                                                                    {
+                                                                                        "width":  360,
+                                                                                        "height":  800
+                                                                                    },
+                                                                                    {
+                                                                                        "width":  1440,
+                                                                                        "height":  900
+                                                                                    }
+                                                                                ]
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Para cada viewport (360x800 e 1440x900), configurar tester.view.physicalSize e tester.view.devicePixelRatio = 1.0 (com addTearDown(tester.view.reset))",
+                                           "Montar DocumentationShellPage dentro de MaterialApp com TrTheme.light()",
+                                           "Executar await tester.pumpAndSettle()",
+                                           "Verificar find.byType(ThemeSelectorButton), botão de toggle claro/escuro (find.byTooltip contendo \u0027Tema claro\u0027) e tester.takeException()"
+                                       ],
+                            "resultado_esperado":  "Em 360x800 e em 1440x900: find.byType(ThemeSelectorButton) encontra 1 widget, o toggle claro/escuro encontra 1 widget, ambos estão posicionados horizontalmente dentro da altura do header (\u003c= 52px) e tester.takeException() == null.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "ThemeSelectorButton é renderizado no AppBar do DocumentationShellPage ao lado do toggle claro/escuro sem RenderFlex overflow em larguras compactas (360px) e desktop (1440px)"
+                                                              ],
+                            "observacoes":  "Resetar tester.view via addTearDown para preservar independência entre testes (Padrão #4).",
+                            "task_id":  "T5"
+                        },
+                        {
+                            "id":  "CT-004",
+                            "titulo":  "Header do DocumentationShellPage em largura estreita (320px) com título longo não gera RenderFlex overflow",
+                            "tipo":  "COMPONENTE",
+                            "categoria":  "fronteira",
+                            "invariant":  "Em viewport estreito de 320px com conteúdo de breadcrumb longo no header, DocumentationShellPage trunca o texto sem estourar a linha de ações (zero RenderFlex overflow).",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "tester.takeException() == null e find.byType(ThemeSelectorButton) == findsOneWidget em Size(320, 800)"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "widget/presentation",
+                            "pre_condicoes":  [
+                                                  "DocumentationShellPage montado em MaterialApp com viewport 320x800"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Viewport estreito 320x800 com rota de componente de nome longo",
+                                                  "valores":  {
+                                                                  "width":  320,
+                                                                  "height":  800
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Configurar tester.view.physicalSize = Size(320, 800) e devicePixelRatio = 1.0 com addTearDown(tester.view.reset)",
+                                           "Montar DocumentationShellPage e executar await tester.pumpAndSettle()",
+                                           "Verificar tester.takeException() e presença de ThemeSelectorButton"
+                                       ],
+                            "resultado_esperado":  "tester.takeException() == null e find.byType(ThemeSelectorButton) == findsOneWidget.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "ThemeSelectorButton é renderizado no AppBar do DocumentationShellPage ao lado do toggle claro/escuro sem RenderFlex overflow em larguras compactas (360px) e desktop (1440px)"
+                                                              ],
+                            "observacoes":  "Teste de fronteira estreita para garantir que o botão novo não provoque overflow em smartphones compactos.",
+                            "task_id":  "T5"
+                        },
+                        {
+                            "id":  "CT-005",
+                            "titulo":  "ThemeSelectorButton e opções do popover expõem tooltip e Semantics anunciando tema atual e estado selected",
+                            "tipo":  "ACESSIBILIDADE",
+                            "categoria":  "acessibilidade",
+                            "invariant":  "ThemeSelectorButton expõe Tooltip e Semantics contendo o nome do tema ativo, e ao abrir o popover o item correspondente ao selectedTheme expõe SemanticsFlag.isSelected == true.",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-006",
+                                                       "input_invalido":  "Inspeção dos 3 itens NÃO selecionados no popover aberto",
+                                                       "assertion_esperada":  "Cada um dos 3 presets diferentes de selectedTheme possui SemanticsFlag.isSelected == false (total de selecionados == 1)"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "widget/presentation",
+                            "pre_condicoes":  [
+                                                  "SemanticsHandle habilitado via tester.ensureSemantics()"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "ThemeSelectorButton configurado com selectedTheme: CatalogThemeId.organic",
+                                                  "valores":  {
+                                                                  "selected_theme":  "CatalogThemeId.organic"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Chamar final handle = tester.ensureSemantics(); addTearDown(handle.dispose)",
+                                           "Montar ThemeSelectorButton com selectedTheme: CatalogThemeId.organic",
+                                           "Verificar existência de Tooltip contendo o nome do preset Organic e tester.getSemantics(find.byType(ThemeSelectorButton)).label contendo o nome do preset Organic",
+                                           "Tocar em ThemeSelectorButton e executar await tester.pumpAndSettle()",
+                                           "Inspecionar a árvore de Semantics para o item Organic"
+                                       ],
+                            "resultado_esperado":  "O Tooltip do botão contém o nome do preset Organic, o label semântico do botão contém o nome do preset Organic e o nó Semantics do item Organic no popover possui hasFlag(SemanticsFlag.isSelected) == true.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "ThemeSelectorButton expõe tooltip e Semantics anunciando o tema atual e o estado selected de cada item"
+                                                              ],
+                            "observacoes":  "Sempre descartar SemanticsHandle via addTearDown.",
+                            "task_id":  "T5"
+                        },
+                        {
+                            "id":  "CT-006",
+                            "titulo":  "Opções não selecionadas no popover nunca anunciam SemanticsFlag.isSelected == true",
+                            "tipo":  "ACESSIBILIDADE",
+                            "categoria":  "teste_negativo",
+                            "invariant":  "Com o popover aberto em qualquer CatalogThemeId, exatamente 1 opção possui SemanticsFlag.isSelected == true e todas as outras 3 opções possuem SemanticsFlag.isSelected == false.",
+                            "owning_layer":  "service-integration",
+                            "existing_suite":  "NO_SUITE_FOUND",
+                            "real_execution_boundary":  "none",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "Para tramaDefault, corporate e editorial quando organic está selecionado, cada nó semântico retorna hasFlag(SemanticsFlag.isSelected) == false e o total de itens selecionados == 1"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  false,
+                                                             "descricao":  "",
+                                                             "caminho_legitimo":  "",
+                                                             "teste_analogo":  "NENHUM"
+                                                         },
+                            "camada":  "widget/presentation",
+                            "pre_condicoes":  [
+                                                  "SemanticsHandle habilitado via tester.ensureSemantics()",
+                                                  "Popover do ThemeSelectorButton aberto com selectedTheme: CatalogThemeId.organic"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Os 3 presets não selecionados: tramaDefault, corporate e editorial",
+                                                  "valores":  {
+                                                                  "selected_theme":  "CatalogThemeId.organic",
+                                                                  "unselected_themes":  [
+                                                                                            "CatalogThemeId.tramaDefault",
+                                                                                            "CatalogThemeId.corporate",
+                                                                                            "CatalogThemeId.editorial"
+                                                                                        ]
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Montar ThemeSelectorButton com selectedTheme: CatalogThemeId.organic e abrir o popover",
+                                           "Para cada um dos 4 presets em catalogThemePresets, obter o Semantics do item correspondente pelo nome do preset",
+                                           "Contar quantos possuem SemanticsFlag.isSelected == true e verificar cada item não selecionado individualmente"
+                                       ],
+                            "resultado_esperado":  "A contagem de itens com SemanticsFlag.isSelected == true é exatamente 1 (Organic), e tramaDefault, corporate e editorial retornam SemanticsFlag.isSelected == false.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "ThemeSelectorButton expõe tooltip e Semantics anunciando o tema atual e o estado selected de cada item"
+                                                              ],
+                            "observacoes":  "Previne bug clássico de marcar todos ou nenhum item como selecionado na árvore de acessibilidade.",
+                            "task_id":  "T5"
+                        },
+                        {
+                            "id":  "CT-007",
+                            "titulo":  "Fluxo completo no TramaUIExampleApp atualiza TrTheme e StorybookTheme e persiste entre reinicializações",
+                            "tipo":  "E2E",
+                            "categoria":  "integracao",
+                            "invariant":  "Trocar o tema pelo ThemeSelectorButton e alternar o modo claro/escuro no TramaUIExampleApp atualiza imediatamente TrTheme.of(context) e StorybookTheme, e remontar uma nova instância de TramaUIExampleApp sobre o mesmo SharedPreferences restaura o tema e o ThemeMode salvos.",
+                            "owning_layer":  "e2e",
+                            "existing_suite":  "example/test/widget_test.dart",
+                            "real_execution_boundary":  "filesystem",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "CT-008",
+                                                       "input_invalido":  "SharedPreferences pré-populado com valores corrompidos (\u0027invalid_theme\u0027, \u0027invalid_mode\u0027) no boot do TramaUIExampleApp",
+                                                       "assertion_esperada":  "TramaUIExampleApp inicia sem exceções com TrTheme.of(context).colors.primary == tramaDefault.lightTheme().extension\u003cTrTheme\u003e()!.colors.primary e Theme.of(context).brightness == Brightness.light"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  true,
+                                                             "descricao":  "Store persistente do plugin shared_preferences compartilhado entre duas inicializações de TramaUIExampleApp no mesmo teste",
+                                                             "caminho_legitimo":  "Inicializar SharedPreferences.setMockInitialValues(\u003cString, Object\u003e{}) antes do primeiro pumpWidget(const TramaUIExampleApp()) e remontar com UniqueKey() sem limpar o mock do plugin, exercitando o fluxo real de boot sem criar métodos test-only em produção",
+                                                             "teste_analogo":  "example/test/widget_test.dart"
+                                                         },
+                            "camada":  "e2e/app",
+                            "pre_condicoes":  [
+                                                  "SharedPreferences.setMockInitialValues({}) executado antes do boot",
+                                                  "TramaUIExampleApp conectado ao CatalogThemeController e SharedPreferencesCatalogThemeStorage em example/lib/main.dart"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Interação de usuário: abrir ThemeSelectorButton -\u003e selecionar Editorial -\u003e tocar toggle claro/escuro -\u003e remontar TramaUIExampleApp",
+                                                  "valores":  {
+                                                                  "tema_escolhido":  "CatalogThemeId.editorial",
+                                                                  "modo_escolhido":  "Brightness.dark"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Chamar SharedPreferences.setMockInitialValues(\u003cString, Object\u003e{})",
+                                           "Montar await tester.pumpWidget(const TramaUIExampleApp()) e aguardar pumpAndSettle()",
+                                           "Tocar em ThemeSelectorButton, selecionar o preset Editorial e aguardar pumpAndSettle()",
+                                           "Tocar no botão de alternância claro/escuro no header e aguardar pumpAndSettle()",
+                                           "Capturar BuildContext de DocumentationShellPage e verificar TrTheme.of(context), Theme.of(context).brightness e TrStorybookThemeConfig.storybookThemeOf(context)",
+                                           "Remontar uma nova árvore com await tester.pumpWidget(TramaUIExampleApp(key: UniqueKey())) e aguardar pumpAndSettle()",
+                                           "Verificar novamente TrTheme.of(context), Theme.of(context).brightness e TrStorybookThemeConfig.storybookThemeOf(context)"
+                                       ],
+                            "resultado_esperado":  "Tanto imediatamente após a interação quanto após a reinicialização do TramaUIExampleApp: Theme.of(context).brightness == Brightness.dark, TrTheme.of(context).colors.primary == editorialPreset.darkTheme().extension\u003cTrTheme\u003e()!.colors.primary e TrStorybookThemeConfig.storybookThemeOf(context).panelBorderWidth == editorialPreset.darkTheme().extension\u003cTrTheme\u003e()!.borderWidth.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "Fluxo completo no TramaUIExampleApp: trocar tema e modo claro/escuro atualiza TrTheme.of(context) e StorybookTheme e persiste entre reinicializações do widget com o mesmo storage"
+                                                              ],
+                            "observacoes":  "Estende a cobertura de fluxo de app já iniciada em example/test/widget_test.dart (ou pode ser colocada no bloco de integração de example/test/widgets/theme_selector_button_test.dart caso o orquestrador prefira concentrar a suíte da T5).",
+                            "task_id":  "T5"
+                        },
+                        {
+                            "id":  "CT-008",
+                            "titulo":  "TramaUIExampleApp inicializado com preferências corrompidas no SharedPreferences aplica fallback para tramaDefault + claro",
+                            "tipo":  "E2E",
+                            "categoria":  "tratamento_erro",
+                            "invariant":  "Ao inicializar TramaUIExampleApp com chaves corrompidas no SharedPreferences, o app renderiza a home sem exceções aplicando CatalogThemeId.tramaDefault e Brightness.light.",
+                            "owning_layer":  "e2e",
+                            "existing_suite":  "example/test/widget_test.dart",
+                            "real_execution_boundary":  "filesystem",
+                            "negative_companion":  {
+                                                       "presente":  true,
+                                                       "ct_id":  "self",
+                                                       "input_invalido":  "este é o caso negativo",
+                                                       "assertion_esperada":  "tester.takeException() == null, Theme.of(context).brightness == Brightness.light e TrTheme.of(context).colors.primary == tramaDefaultPreset.lightTheme().extension\u003cTrTheme\u003e()!.colors.primary"
+                                                   },
+                            "precondicao_privilegiada":  {
+                                                             "presente":  true,
+                                                             "descricao":  "Simulação de storage persistido corrompido antes do boot do TramaUIExampleApp",
+                                                             "caminho_legitimo":  "Usar SharedPreferences.setMockInitialValues com as chaves constantes de SharedPreferencesCatalogThemeStorage preenchidas com \u0027invalid_theme\u0027 e \u0027invalid_mode\u0027 antes de pumpWidget(const TramaUIExampleApp())",
+                                                             "teste_analogo":  "example/test/widget_test.dart"
+                                                         },
+                            "camada":  "e2e/app",
+                            "pre_condicoes":  [
+                                                  "SharedPreferences.setMockInitialValues populado com valores inválidos para tema e modo"
+                                              ],
+                            "dados_entrada":  {
+                                                  "descricao":  "Preferências inválidas no boot do app",
+                                                  "valores":  {
+                                                                  "theme_id_raw":  "invalid_theme",
+                                                                  "theme_mode_raw":  "invalid_mode"
+                                                              }
+                                              },
+                            "passos":  [
+                                           "Configurar SharedPreferences.setMockInitialValues com \u0027invalid_theme\u0027 e \u0027invalid_mode\u0027 nas chaves de persistência do catálogo",
+                                           "Montar await tester.pumpWidget(const TramaUIExampleApp()) e aguardar pumpAndSettle()",
+                                           "Inspecionar tester.takeException(), Theme.of(context).brightness e TrTheme.of(context).colors.primary"
+                                       ],
+                            "resultado_esperado":  "tester.takeException() == null, Theme.of(context).brightness == Brightness.light e TrTheme.of(context).colors.primary == tramaDefaultPreset.lightTheme().extension\u003cTrTheme\u003e()!.colors.primary.",
+                            "criterios_aceitacao_validados":  [
+                                                                  "Fluxo completo no TramaUIExampleApp: trocar tema e modo claro/escuro atualiza TrTheme.of(context) e StorybookTheme e persiste entre reinicializações do widget com o mesmo storage"
+                                                              ],
+                            "observacoes":  "Garante resiliência ponta-a-ponta do boot da aplicação quando dados antigos ou corrompidos existem no dispositivo.",
+                            "task_id":  "T5"
+                        }
+                    ]
+}

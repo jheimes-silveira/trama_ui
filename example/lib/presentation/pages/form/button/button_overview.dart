@@ -55,7 +55,10 @@ class _ButtonOverviewPageState extends State<ButtonOverviewPage> {
                 onChanged: (value) => setState(() => _isLoading = value),
               ),
               SizedBox(height: ds.spacing.md),
-              Row(
+              Wrap(
+                spacing: ds.spacing.md,
+                runSpacing: ds.spacing.md,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: <Widget>[
                   TrButton(
                     label: 'Confirmar ($_clicks)',
@@ -63,7 +66,6 @@ class _ButtonOverviewPageState extends State<ButtonOverviewPage> {
                     isLoading: _isLoading,
                     onPressed: () => setState(() => _clicks++),
                   ),
-                  SizedBox(width: ds.spacing.md),
                   TrButton.icon(
                     variant: _variant,
                     isLoading: _isLoading,

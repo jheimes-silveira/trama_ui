@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'autocomplete/autocomplete_accessibility.dart';
 import 'autocomplete/autocomplete_code.dart';
 import 'autocomplete/autocomplete_overview.dart';
+import 'autocomplete/autocomplete_storybook.dart';
 import 'autocomplete/autocomplete_variants.dart';
 
 /// Documentation page for `TrAutocomplete`.
@@ -44,6 +45,12 @@ class AutocompletePage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const AutocompleteAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const AutocompleteStorybookPage(),
         ),
       ],
     );

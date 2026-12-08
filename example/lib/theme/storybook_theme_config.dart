@@ -51,26 +51,26 @@ class TrStorybookThemeExtension
 /// Storybook se integre visualmente ao shell de documentação como uma única
 /// tela (tanto no tema claro quanto no tema escuro).
 abstract final class TrStorybookThemeConfig {
-  /// Cores de toolbar do Storybook derivadas de [TrColors.light].
-  static StorybookToolbarColors toolbarLightColors() {
-    final light = TrColors.light();
+  /// Constrói [StorybookToolbarColors] a partir de [colors].
+  static StorybookToolbarColors toolbarColorsFrom(TrColors colors) {
     return StorybookToolbarColors(
-      color: light.primary,
-      onColor: light.onPrimary,
-      surface: light.surface,
-      onSurface: light.onSurface,
+      color: colors.primary,
+      onColor: colors.onPrimary,
+      surface: colors.surface,
+      onSurface: colors.onSurface,
     );
   }
 
-  /// Cores de toolbar do Storybook derivadas de [TrColors.dark].
-  static StorybookToolbarColors toolbarDarkColors() {
-    final dark = TrColors.dark();
-    return StorybookToolbarColors(
-      color: dark.primary,
-      onColor: dark.onPrimary,
-      surface: dark.surface,
-      onSurface: dark.onSurface,
-    );
+  /// Cores de toolbar clara do Storybook derivadas de [colors] (ou
+  /// [TrColors.light] quando omitido).
+  static StorybookToolbarColors toolbarLightColors({TrColors? colors}) {
+    return toolbarColorsFrom(colors ?? TrColors.light());
+  }
+
+  /// Cores de toolbar escura do Storybook derivadas de [colors] (ou
+  /// [TrColors.dark] quando omitido).
+  static StorybookToolbarColors toolbarDarkColors({TrColors? colors}) {
+    return toolbarColorsFrom(colors ?? TrColors.dark());
   }
 
   /// Constrói o [StorybookTheme] a partir dos tokens de [trTheme].
@@ -78,13 +78,15 @@ abstract final class TrStorybookThemeConfig {
     final colors = trTheme.colors;
     final typography = trTheme.typography;
     final radii = trTheme.borderRadius;
+    final borderWidth = trTheme.borderWidth;
+    final toolbarColors = toolbarColorsFrom(colors);
 
     return StorybookTheme(
       panelBorderColor: colors.outlineVariant,
-      panelBorderWidth: 1.0,
+      panelBorderWidth: borderWidth,
       panelBorderRadius: radii.sm,
       chipBorderColor: colors.outlineVariant,
-      chipBorderWidth: 1.0,
+      chipBorderWidth: borderWidth,
       chipBorderRadius: radii.full,
       chipSelectedBackgroundColor: colors.primaryContainer,
       chipUnselectedBackgroundColor: colors.surface,
@@ -92,8 +94,8 @@ abstract final class TrStorybookThemeConfig {
       chipUnselectedTextColor: colors.onSurfaceVariant,
       checkColor: colors.onPrimary,
       checkBackgroundColor: colors.primary,
-      toolbarLightColors: toolbarLightColors(),
-      toolbarDarkColors: toolbarDarkColors(),
+      toolbarLightColors: toolbarColors,
+      toolbarDarkColors: toolbarColors,
       appBarTitle: 'Storybook',
       appBarTitleStyle: typography.titleSmall.copyWith(
         color: colors.onSurface,
@@ -112,13 +114,14 @@ abstract final class TrStorybookThemeConfig {
   static StorybookToolPanelTheme toolPanelThemeFrom(TrTheme trTheme) {
     final colors = trTheme.colors;
     final typography = trTheme.typography;
+    final borderWidth = trTheme.borderWidth;
 
     return StorybookToolPanelTheme(
       backgroundColor: colors.background,
       textColor: colors.onSurface,
       iconColor: colors.onSurfaceVariant,
       borderColor: colors.outlineVariant,
-      borderWidth: 1.0,
+      borderWidth: borderWidth,
       borderRadius: BorderRadius.zero,
       textStyle: typography.bodyMedium.copyWith(color: colors.onSurface),
       titleStyle: typography.titleSmall.copyWith(
@@ -128,7 +131,7 @@ abstract final class TrStorybookThemeConfig {
       appBarTitle: 'Propriedades',
       showDivider: true,
       dividerColor: colors.outlineVariant,
-      dividerThickness: 1.0,
+      dividerThickness: borderWidth,
     );
   }
 

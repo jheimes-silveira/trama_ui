@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'accordion/accordion_accessibility.dart';
 import 'accordion/accordion_code.dart';
 import 'accordion/accordion_overview.dart';
+import 'accordion/accordion_storybook.dart';
 import 'accordion/accordion_variants.dart';
 
 /// Documentation page for [TrAccordion].
@@ -44,6 +45,12 @@ class AccordionPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const AccordionAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const AccordionStorybookPage(),
         ),
       ],
     );

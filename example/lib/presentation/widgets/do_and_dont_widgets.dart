@@ -170,79 +170,82 @@ class PropDefinition extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(vertical: ds.spacing.sm),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: ds.spacing.sm,
-              vertical: ds.spacing.xxs,
-            ),
-            decoration: BoxDecoration(
-              color: ds.colors.primaryContainer,
-              borderRadius: ds.borderRadius.xs,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  name,
+          Wrap(
+            spacing: ds.spacing.sm,
+            runSpacing: ds.spacing.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: ds.spacing.sm,
+                  vertical: ds.spacing.xxs,
+                ),
+                decoration: BoxDecoration(
+                  color: ds.colors.primaryContainer,
+                  borderRadius: ds.borderRadius.xs,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      name,
+                      style: ds.typography.labelSmall.copyWith(
+                        fontFamily: 'monospace',
+                        color: ds.colors.onPrimaryContainer,
+                      ),
+                    ),
+                    if (required)
+                      Text(
+                        ' *',
+                        style: ds.typography.labelSmall.copyWith(
+                          fontFamily: 'monospace',
+                          color: ds.colors.error,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: ds.spacing.xs,
+                  vertical: ds.spacing.xxs,
+                ),
+                decoration: BoxDecoration(
+                  color: ds.colors.secondaryContainer,
+                  borderRadius: ds.borderRadius.xs,
+                ),
+                child: Text(
+                  type,
                   style: ds.typography.labelSmall.copyWith(
                     fontFamily: 'monospace',
-                    color: ds.colors.onPrimaryContainer,
+                    color: ds.colors.onSecondaryContainer,
                   ),
                 ),
-                if (required) ...[
-                  Text(
-                    ' *',
+              ),
+              if (defaultValue != null)
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: ds.spacing.xs,
+                    vertical: ds.spacing.xxs,
+                  ),
+                  decoration: BoxDecoration(
+                    color: ds.colors.surfaceContainerHighest,
+                    borderRadius: ds.borderRadius.xs,
+                  ),
+                  child: Text(
+                    '= $defaultValue',
                     style: ds.typography.labelSmall.copyWith(
                       fontFamily: 'monospace',
-                      color: ds.colors.error,
                     ),
                   ),
-                ],
-              ],
-            ),
-          ),
-          SizedBox(width: ds.spacing.sm),
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: ds.spacing.xs,
-              vertical: ds.spacing.xxs,
-            ),
-            decoration: BoxDecoration(
-              color: ds.colors.secondaryContainer,
-              borderRadius: ds.borderRadius.xs,
-            ),
-            child: Text(
-              type,
-              style: ds.typography.labelSmall.copyWith(
-                fontFamily: 'monospace',
-                color: ds.colors.onSecondaryContainer,
-              ),
-            ),
-          ),
-          if (defaultValue != null) ...[
-            SizedBox(width: ds.spacing.sm),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: ds.spacing.xs,
-                vertical: ds.spacing.xxs,
-              ),
-              decoration: BoxDecoration(
-                color: ds.colors.surfaceContainerHighest,
-                borderRadius: ds.borderRadius.xs,
-              ),
-              child: Text(
-                '= $defaultValue',
-                style: ds.typography.labelSmall.copyWith(
-                  fontFamily: 'monospace',
                 ),
-              ),
-            ),
-          ],
-          SizedBox(width: ds.spacing.md),
-          Expanded(child: Text(description, style: ds.typography.bodySmall)),
+            ],
+          ),
+          SizedBox(height: ds.spacing.xs),
+          Text(description, style: ds.typography.bodySmall),
         ],
       ),
     );

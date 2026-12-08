@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'badge/badge_accessibility.dart';
 import 'badge/badge_code.dart';
 import 'badge/badge_overview.dart';
+import 'badge/badge_storybook.dart';
 import 'badge/badge_variants.dart';
 
 /// Documentation page for [TrBadge].
@@ -44,6 +45,12 @@ class BadgePage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const BadgeAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const BadgeStorybookPage(),
         ),
       ],
     );

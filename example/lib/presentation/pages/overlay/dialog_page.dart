@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'dialog/dialog_accessibility.dart';
 import 'dialog/dialog_code.dart';
 import 'dialog/dialog_overview.dart';
+import 'dialog/dialog_storybook.dart';
 import 'dialog/dialog_variants.dart';
 
 /// Documentation page for `TrDialog` and `showTrDialog`.
@@ -44,6 +45,12 @@ class DialogPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const DialogAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const DialogStorybookPage(),
         ),
       ],
     );

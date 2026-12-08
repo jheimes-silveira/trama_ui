@@ -4,8 +4,9 @@ import 'package:trama_ui/trama_ui.dart';
 import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'text_field/text_field_accessibility.dart';
 import 'text_field/text_field_code.dart';
-import 'text_field/text_field_masks.dart';
 import 'text_field/text_field_overview.dart';
+import 'text_field/text_field_storybook.dart';
+import 'text_field/text_field_variants.dart';
 
 /// Documentation page for [TrTextField].
 class TextFieldPage extends StatelessWidget {
@@ -28,10 +29,10 @@ class TextFieldPage extends StatelessWidget {
           child: const TextFieldOverviewPage(),
         ),
         ComponentDocTab(
-          id: 'masks',
-          label: 'Máscaras',
+          id: 'variants',
+          label: 'Variantes',
           icon: TrIcons.palette,
-          child: const TextFieldMasksPage(),
+          child: const TextFieldVariantsPage(),
         ),
         ComponentDocTab(
           id: 'code',
@@ -44,6 +45,12 @@ class TextFieldPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const TextFieldAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const TextFieldStorybookPage(),
         ),
       ],
     );

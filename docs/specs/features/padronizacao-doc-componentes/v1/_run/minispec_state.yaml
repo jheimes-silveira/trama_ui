@@ -1,22 +1,7 @@
-feature: "padronizacao-doc-componentes"
-source: "recommended"
-current_step: scope
-variant: mobile
+current_step: execution
 steps:
-  intent:
-    status: completed
-    summary: "Padronizar documentação de 5 abas de todos os componentes públicos ativos, auditar o menu inicial e garantir integridade contínua. Escopo: componentes públicos ativos voltados ao consumidor final (excluindo internos, legado e utilitários), ondas incrementais por categoria, completude de links do menu e teste leve de integridade."
-  tech_alignment:
-    status: skipped
-  design:
-    status: skipped
-  scope:
-    status: completed
-    variant: mobile
-    summary: "Padronização em 5 ondas por categoria (containers/layout/feedback, data_presentation, overlay/tile, form/inputs, navigation/lists/collapsible/specialized), auditoria de app_router.dart/shell_page.dart/menu_model.dart e teste catalog_integrity_test.dart."
-  validation:
-    status: pending
-  task_plan:
-    status: pending
   execution:
-    status: pending
+    status: completed
+    tasks_completed: 7
+    tasks_total: 7
+    summary: "7/7 tasks concluidas. 0 bloqueadas. 1 debito baixo (D1 analyze pre-existente) + 4 baixos anotados."

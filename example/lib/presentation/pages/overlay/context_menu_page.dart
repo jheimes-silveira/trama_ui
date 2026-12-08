@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'context_menu/context_menu_accessibility.dart';
 import 'context_menu/context_menu_code.dart';
 import 'context_menu/context_menu_overview.dart';
+import 'context_menu/context_menu_storybook.dart';
 import 'context_menu/context_menu_variants.dart';
 
 /// Documentation page for `TrContextMenu`.
@@ -44,6 +45,12 @@ class ContextMenuPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const ContextMenuAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const ContextMenuStorybookPage(),
         ),
       ],
     );

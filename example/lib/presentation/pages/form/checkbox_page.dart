@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'checkbox/checkbox_accessibility.dart';
 import 'checkbox/checkbox_code.dart';
 import 'checkbox/checkbox_overview.dart';
+import 'checkbox/checkbox_storybook.dart';
 import 'checkbox/checkbox_variants.dart';
 
 /// Documentation page for [TrCheckbox].
@@ -29,7 +30,7 @@ class CheckboxPage extends StatelessWidget {
         ),
         ComponentDocTab(
           id: 'variants',
-          label: 'Estados',
+          label: 'Variantes',
           icon: TrIcons.palette,
           child: const CheckboxVariantsPage(),
         ),
@@ -44,6 +45,12 @@ class CheckboxPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const CheckboxAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const CheckboxStorybookPage(),
         ),
       ],
     );

@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../widgets/component_doc_tabs_scaffold.dart';
+import 'time_picker/time_picker_accessibility.dart';
 import 'time_picker/time_picker_code.dart';
 import 'time_picker/time_picker_overview.dart';
+import 'time_picker/time_picker_storybook.dart';
+import 'time_picker/time_picker_variants.dart';
 
 /// Documentation page for [TrTimePicker].
 class TimePickerPage extends StatelessWidget {
@@ -26,6 +29,12 @@ class TimePickerPage extends StatelessWidget {
           child: const TimePickerOverviewPage(),
         ),
         ComponentDocTab(
+          id: 'variants',
+          label: 'Variantes',
+          icon: TrIcons.palette,
+          child: const TimePickerVariantsPage(),
+        ),
+        ComponentDocTab(
           id: 'code',
           label: 'Código',
           icon: TrIcons.fileText,
@@ -35,17 +44,13 @@ class TimePickerPage extends StatelessWidget {
           id: 'accessibility',
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
-          child: const SingleChildScrollView(
-            padding: EdgeInsets.all(24),
-            child: TrCard(
-              title: Text('Acessibilidade — TrTimePicker'),
-              subtitle: Text('Conformidade WCAG 2.1 AA'),
-              child: Text(
-                '• Colunas de horas e minutos com rótulos semânticos localizados.\n'
-                '• Contraste mínimo AA em temas claro e escuro.',
-              ),
-            ),
-          ),
+          child: const TimePickerAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const TimePickerStorybookPage(),
         ),
       ],
     );

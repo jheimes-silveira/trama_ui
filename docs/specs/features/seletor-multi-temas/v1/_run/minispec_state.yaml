@@ -1,0 +1,25 @@
+feature: "seletor-multi-temas"
+source: "recommended"
+variant: mobile
+current_step: execution
+steps:
+  intent:
+    status: completed
+    summary: "Evoluir customização completa de tema na biblioteca para todos os componentes públicos ativos e oferecer no catálogo um seletor de 4 temas contrastantes (claro/escuro) com persistência. Escopo: customização completa na biblioteca, aderência dos componentes públicos ativos, 4 arquétipos claro/escuro no catálogo, seletor com prévia no menu principal, aplicação integral com contraste WCAG AA e persistência da preferência."
+  tech_alignment:
+    status: skipped
+  design:
+    status: skipped
+  scope:
+    status: completed
+    variant: mobile
+    summary: "Evolução de TrTheme (borderWidth + parâmetros opcionais) e aderência de componentes na lib; 4 temas contrastantes claro/escuro + CatalogThemeController/Storage (shared_preferences) + ThemeSelectorButton no AppBar + TrStorybookThemeConfig dinâmico + suíte de testes e contraste WCAG AA no example."
+  validation:
+    status: skipped
+  task_plan:
+    status: completed
+    summary: "5 tasks, 3 fases, 2 paralelizáveis (T2, T3)"
+  execution:
+    status: in_progress
+    tasks_total: 5
+    tasks_completed: 1

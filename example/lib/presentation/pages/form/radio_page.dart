@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'radio/radio_accessibility.dart';
 import 'radio/radio_code.dart';
 import 'radio/radio_overview.dart';
+import 'radio/radio_storybook.dart';
 import 'radio/radio_variants.dart';
 
 /// Documentation page for [TrRadio].
@@ -29,7 +30,7 @@ class RadioPage extends StatelessWidget {
         ),
         ComponentDocTab(
           id: 'variants',
-          label: 'Estados',
+          label: 'Variantes',
           icon: TrIcons.palette,
           child: const RadioVariantsPage(),
         ),
@@ -44,6 +45,12 @@ class RadioPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const RadioAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const RadioStorybookPage(),
         ),
       ],
     );

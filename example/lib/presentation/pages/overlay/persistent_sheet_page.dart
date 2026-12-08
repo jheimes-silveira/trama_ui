@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'persistent_sheet/persistent_sheet_accessibility.dart';
 import 'persistent_sheet/persistent_sheet_code.dart';
 import 'persistent_sheet/persistent_sheet_overview.dart';
+import 'persistent_sheet/persistent_sheet_storybook.dart';
 import 'persistent_sheet/persistent_sheet_variants.dart';
 
 /// Documentation page for `TrPersistentSheet` and `TrPersistentSheetController`.
@@ -44,6 +45,12 @@ class PersistentSheetPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const PersistentSheetAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const PersistentSheetStorybookPage(),
         ),
       ],
     );

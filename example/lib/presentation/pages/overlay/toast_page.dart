@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'toast/toast_accessibility.dart';
 import 'toast/toast_code.dart';
 import 'toast/toast_overview.dart';
+import 'toast/toast_storybook.dart';
 import 'toast/toast_variants.dart';
 
 /// Documentation page for `TrToast`, `TrToaster`, and `showTrToast`.
@@ -44,6 +45,12 @@ class ToastPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const ToastAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const ToastStorybookPage(),
         ),
       ],
     );
