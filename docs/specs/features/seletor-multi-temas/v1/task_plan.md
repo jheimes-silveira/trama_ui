@@ -33,10 +33,10 @@ Evoluir `TrTheme` na biblioteca `trama_ui` para suportar customização completa
 | ID | Nome da Task | Arquivo | Fase | Dependências | Pode Rodar em Paralelo? (derivado) | Status |
 |----|-------------|---------|------|-------------|------------------------------------|--------|
 | T1 | Evoluir `TrTheme` para customização completa e `borderWidth` | [T1](tasks/T1.md) | Fase 1 | — | Não | Concluído |
-| T2 | Propagar `borderWidth` e eliminar raios/cores hardcoded nos componentes ativos | [T2](tasks/T2.md) | Fase 2 | T1 | Sim | Em Progresso |
-| T3 | Criar os 4 temas contrastantes da vitrine e sincronizar `TrStorybookThemeConfig` | [T3](tasks/T3.md) | Fase 2 | T1 | Sim | Em Progresso |
-| T4 | Implementar `CatalogThemeStorage` e `CatalogThemeController` com persistência | [T4](tasks/T4.md) | Fase 3 | T3 | Não | A Fazer |
-| T5 | Criar `ThemeSelectorButton` e integrar seletor multi-temas no AppBar e `main.dart` | [T5](tasks/T5.md) | Fase 3 | T2, T3, T4 | Não | A Fazer |
+| T2 | Propagar `borderWidth` e eliminar raios/cores hardcoded nos componentes ativos | [T2](tasks/T2.md) | Fase 2 | T1 | Sim | Concluído |
+| T3 | Criar os 4 temas contrastantes da vitrine e sincronizar `TrStorybookThemeConfig` | [T3](tasks/T3.md) | Fase 2 | T1 | Sim | Concluído |
+| T4 | Implementar `CatalogThemeStorage` e `CatalogThemeController` com persistência | [T4](tasks/T4.md) | Fase 3 | T3 | Não | Concluído |
+| T5 | Criar `ThemeSelectorButton` e integrar seletor multi-temas no AppBar e `main.dart` | [T5](tasks/T5.md) | Fase 3 | T2, T3, T4 | Não | Em Progresso |
 
 ---
 
@@ -51,10 +51,10 @@ T1 -> T2 (paralelo com T3) -----------------------------\
 | Task | Depende de | Status |
 |------|------------|--------|
 | T1 | — | Concluído |
-| T2 | T1 | Em Progresso |
-| T3 | T1 | Em Progresso |
-| T4 | T3 | A Fazer |
-| T5 | T2, T3, T4 | A Fazer |
+| T2 | T1 | Concluído |
+| T3 | T1 | Concluído |
+| T4 | T3 | Concluído |
+| T5 | T2, T3, T4 | Em Progresso |
 
 ---
 

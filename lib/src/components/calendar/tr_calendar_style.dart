@@ -42,6 +42,7 @@ final class TrCalendarStyle {
     return TrCalendarStyle(
       backgroundColor: colors.surface,
       borderColor: colors.outlineVariant,
+      borderWidth: theme.borderWidth,
       borderRadius: theme.borderRadius.md,
       padding: EdgeInsets.all(theme.spacing.md),
       headerTextStyle: theme.typography.titleSmall.copyWith(

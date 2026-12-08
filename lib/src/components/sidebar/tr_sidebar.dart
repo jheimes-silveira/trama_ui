@@ -180,9 +180,14 @@ class _TrSidebarState extends State<TrSidebar> {
         width: targetWidth,
         decoration: BoxDecoration(
           color: effectiveStyle.backgroundColor,
-          border: Border(
-            right: BorderSide(color: effectiveStyle.borderColor),
-          ),
+          border: theme.borderWidth > 0
+              ? Border(
+                  right: BorderSide(
+                    color: effectiveStyle.borderColor,
+                    width: theme.borderWidth,
+                  ),
+                )
+              : null,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

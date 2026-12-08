@@ -38,6 +38,7 @@ final class TrDialogStyle {
       backgroundColor: colors.surface,
       barrierColor: colors.scrim.withValues(alpha: 0.55),
       borderColor: colors.outlineVariant,
+      borderWidth: theme.borderWidth,
       borderRadius: theme.borderRadius.md,
       shadows: <BoxShadow>[theme.shadows.lg],
       insetPadding: EdgeInsets.symmetric(

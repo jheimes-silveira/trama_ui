@@ -78,9 +78,14 @@ class TrBottomNavigationBar extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: effectiveStyle.backgroundColor,
-          border: Border(
-            top: BorderSide(color: effectiveStyle.borderColor),
-          ),
+          border: theme.borderWidth > 0
+              ? Border(
+                  top: BorderSide(
+                    color: effectiveStyle.borderColor,
+                    width: theme.borderWidth,
+                  ),
+                )
+              : null,
         ),
         child: SafeArea(
           top: false,

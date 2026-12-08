@@ -96,6 +96,7 @@ final class TrToastStyle {
     return TrToastStyle(
       backgroundColor: backgroundColor,
       borderColor: borderColor,
+      borderWidth: theme.borderWidth,
       iconColor: iconColor,
       borderRadius: theme.borderRadius.md,
       shadows: <BoxShadow>[theme.shadows.md],

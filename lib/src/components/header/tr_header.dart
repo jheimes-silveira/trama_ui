@@ -110,9 +110,14 @@ class TrHeader extends StatelessWidget implements PreferredSizeWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: effectiveStyle.backgroundColor,
-          border: Border(
-            bottom: BorderSide(color: effectiveStyle.borderColor),
-          ),
+          border: theme.borderWidth > 0
+              ? Border(
+                  bottom: BorderSide(
+                    color: effectiveStyle.borderColor,
+                    width: theme.borderWidth,
+                  ),
+                )
+              : null,
         ),
         child: SafeArea(
           top: safeAreaTop,

@@ -31,7 +31,7 @@ class TrSearchField extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(100),
+        borderRadius: ds.borderRadius.full,
         boxShadow: [
           BoxShadow(
             color: ds.colors.onSurface.withValues(alpha: 0.06),
@@ -60,17 +60,18 @@ class TrSearchField extends StatelessWidget {
           ),
           prefixIconConstraints: const BoxConstraints(minWidth: 40),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: ds.borderRadius.full,
             borderSide: BorderSide.none,
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: ds.borderRadius.full,
             borderSide: BorderSide.none,
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: ds.borderRadius.full,
             borderSide: BorderSide(
               color: ds.colors.primary.withValues(alpha: 0.2),
+              width: ds.borderWidth > 0 ? ds.borderWidth : 1.0,
             ),
           ),
           filled: true,

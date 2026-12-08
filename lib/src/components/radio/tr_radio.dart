@@ -103,10 +103,12 @@ class TrRadio<T> extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         shape: BoxShape.circle,
-        border: Border.all(
-          color: borderColor,
-          width: effectiveStyle.borderWidth,
-        ),
+        border: effectiveStyle.borderWidth > 0
+            ? Border.all(
+                color: borderColor,
+                width: effectiveStyle.borderWidth,
+              )
+            : null,
       ),
       child: Center(
         child: AnimatedScale(

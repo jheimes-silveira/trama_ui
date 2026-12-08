@@ -42,8 +42,9 @@ class TrTextFieldStyle {
       errorBorderColor: colors.error,
       disabledBorderColor: colors.outlineVariant,
       borderRadius: theme.borderRadius.md,
-      borderWidth: 1,
-      focusedBorderWidth: 1.5,
+      borderWidth: theme.borderWidth,
+      focusedBorderWidth:
+          theme.borderWidth > 0 ? theme.borderWidth * 1.5 : 1.5,
       contentPadding: EdgeInsets.symmetric(
         horizontal: theme.spacing.sm,
         vertical: theme.spacing.sm,

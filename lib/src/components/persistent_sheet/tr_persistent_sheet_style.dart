@@ -49,6 +49,7 @@ final class TrPersistentSheetStyle {
     return TrPersistentSheetStyle(
       backgroundColor: colors.surface,
       borderColor: colors.outlineVariant,
+      borderWidth: theme.borderWidth,
       dragHandleColor: colors.outline,
       borderRadius: theme.borderRadius.md,
       shadows: <BoxShadow>[theme.shadows.md],

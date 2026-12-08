@@ -146,11 +146,11 @@ class _AnimatedStepCircle extends StatelessWidget {
     switch (state) {
       case TrStepState.completed:
         bgColor = ds.colors.primary;
-        fgColor = Colors.white;
+        fgColor = ds.colors.onPrimary;
         label = Icon(Icons.check_rounded, size: 14, color: fgColor);
       case TrStepState.active:
         bgColor = ds.colors.primary;
-        fgColor = Colors.white;
+        fgColor = ds.colors.onPrimary;
         label = Text(
           '${index + 1}',
           style: ds.typography.labelSmall.copyWith(

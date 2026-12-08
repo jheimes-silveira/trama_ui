@@ -641,14 +641,18 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
                       ? ds.colors.surfaceContainerHighest
                       : ds.colors.surface,
                   borderRadius: ds.borderRadius.sm,
-                  border: Border.all(
-                    color: _isOpen
-                        ? ds.colors.primary
-                        : _hasSelection
-                        ? ds.colors.outline
-                        : ds.colors.outlineVariant,
-                    width: _isOpen ? 2 : 1,
-                  ),
+                  border: (ds.borderWidth > 0 || _isOpen)
+                      ? Border.all(
+                          color: _isOpen
+                              ? ds.colors.primary
+                              : _hasSelection
+                              ? ds.colors.outline
+                              : ds.colors.outlineVariant,
+                          width: _isOpen
+                              ? (ds.borderWidth > 0 ? ds.borderWidth * 2 : 2.0)
+                              : ds.borderWidth,
+                        )
+                      : null,
                 ),
                 child: Row(
                   children: [
@@ -796,9 +800,14 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
     return Container(
       padding: EdgeInsets.all(ds.spacing.sm),
       decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: ds.colors.outlineVariant),
-        ),
+        border: ds.borderWidth > 0
+            ? Border(
+                bottom: BorderSide(
+                  color: ds.colors.outlineVariant,
+                  width: ds.borderWidth,
+                ),
+              )
+            : null,
       ),
       child: Semantics(
         label: 'Campo de busca',
@@ -826,15 +835,22 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
             ),
             border: OutlineInputBorder(
               borderRadius: ds.borderRadius.sm,
-              borderSide: BorderSide(color: ds.colors.outline),
+              borderSide: ds.borderWidth > 0
+                  ? BorderSide(color: ds.colors.outline, width: ds.borderWidth)
+                  : BorderSide.none,
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: ds.borderRadius.sm,
-              borderSide: BorderSide(color: ds.colors.outline),
+              borderSide: ds.borderWidth > 0
+                  ? BorderSide(color: ds.colors.outline, width: ds.borderWidth)
+                  : BorderSide.none,
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: ds.borderRadius.sm,
-              borderSide: BorderSide(color: ds.colors.primary),
+              borderSide: BorderSide(
+                color: ds.colors.primary,
+                width: ds.borderWidth > 0 ? ds.borderWidth : 1.0,
+              ),
             ),
           ),
         ),
@@ -989,15 +1005,17 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
       width: 20,
       height: 20,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(
-          color: disabled
-              ? ds.colors.onSurface.withValues(alpha: 0.38)
-              : isSelected
-              ? ds.colors.primary
-              : ds.colors.outline,
-          width: 2,
-        ),
+        borderRadius: ds.borderRadius.xs,
+        border: ds.borderWidth > 0
+            ? Border.all(
+                color: disabled
+                    ? ds.colors.onSurface.withValues(alpha: 0.38)
+                    : isSelected
+                    ? ds.colors.primary
+                    : ds.colors.outline,
+                width: ds.borderWidth,
+              )
+            : null,
         color: isSelected ? ds.colors.primary : Colors.transparent,
       ),
       child: isSelected

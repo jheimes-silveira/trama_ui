@@ -32,6 +32,7 @@ final class TrTileGroupStyle {
       backgroundColor: colors.surface,
       borderColor: colors.outlineVariant,
       errorBorderColor: colors.error,
+      borderWidth: theme.borderWidth,
       borderRadius: theme.borderRadius.md,
       padding: EdgeInsets.zero,
       dividerStyle: TrDividerStyle.inherit(

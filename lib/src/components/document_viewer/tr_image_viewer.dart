@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Visualizador de imagem fullscreen com zoom e gestos.
 ///
@@ -117,14 +118,18 @@ class _DSImageViewerState extends State<TrImageViewer> {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = widget.backgroundColor ?? Colors.black;
+    final ds = TrTheme.of(context);
+    final stageForeground = Theme.of(context).brightness == Brightness.dark
+        ? ds.colors.onSurface
+        : ds.colors.onInverseSurface;
+    final backgroundColor = widget.backgroundColor ?? ds.colors.scrim;
 
     return Scaffold(
       backgroundColor: backgroundColor,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: Colors.black54,
-        foregroundColor: Colors.white,
+        backgroundColor: ds.colors.scrim.withValues(alpha: 0.54),
+        foregroundColor: stageForeground,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.close),
@@ -138,9 +143,8 @@ class _DSImageViewerState extends State<TrImageViewer> {
             child: Center(
               child: Text(
                 '${(_currentScale * 100).toInt()}%',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
+                style: ds.typography.bodyMedium.copyWith(
+                  color: stageForeground,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -194,17 +198,22 @@ class _DSImageViewerState extends State<TrImageViewer> {
   }
 
   Widget _buildLoadingOverlay() {
-    return const ColoredBox(
-      color: Colors.black54,
+    final ds = TrTheme.of(context);
+    final stageForeground = Theme.of(context).brightness == Brightness.dark
+        ? ds.colors.onSurface
+        : ds.colors.onInverseSurface;
+
+    return ColoredBox(
+      color: ds.colors.scrim.withValues(alpha: 0.54),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CircularProgressIndicator(color: Colors.white),
-            SizedBox(height: 16),
+            CircularProgressIndicator(color: stageForeground),
+            const SizedBox(height: 16),
             Text(
               'Carregando imagem...',
-              style: TextStyle(color: Colors.white, fontSize: 14),
+              style: ds.typography.bodyMedium.copyWith(color: stageForeground),
             ),
           ],
         ),
@@ -213,26 +222,32 @@ class _DSImageViewerState extends State<TrImageViewer> {
   }
 
   Widget _buildError(String message) {
+    final ds = TrTheme.of(context);
+    final stageForeground = Theme.of(context).brightness == Brightness.dark
+        ? ds.colors.onSurface
+        : ds.colors.onInverseSurface;
+
     return ColoredBox(
-      color: Colors.black87,
+      color: ds.colors.scrim.withValues(alpha: 0.87),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, color: Colors.red, size: 64),
+            Icon(Icons.error_outline, color: ds.colors.error, size: 64),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               'Erro ao carregar imagem',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 16,
+              style: ds.typography.titleMedium.copyWith(
+                color: stageForeground,
                 fontWeight: FontWeight.w500,
               ),
             ),
             const SizedBox(height: 8),
             Text(
               message,
-              style: const TextStyle(color: Colors.white70, fontSize: 12),
+              style: ds.typography.bodySmall.copyWith(
+                color: stageForeground.withValues(alpha: 0.7),
+              ),
               textAlign: TextAlign.center,
             ),
           ],

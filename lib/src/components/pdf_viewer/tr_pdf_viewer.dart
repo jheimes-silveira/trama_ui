@@ -93,7 +93,7 @@ class _DSPdfViewerState extends State<TrPdfViewer> {
         children: [
           TrIcon(
             TrIcons.fileText,
-            color: Colors.red,
+            color: ds.colors.error,
             size: 20,
           ),
           SizedBox(width: ds.spacing.sm),

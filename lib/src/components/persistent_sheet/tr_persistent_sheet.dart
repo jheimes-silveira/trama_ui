@@ -686,7 +686,11 @@ class _TrPersistentSheetSurfaceState extends State<_TrPersistentSheetSurface>
             borderRadius: resolvedRadius,
             child: Material(
               type: MaterialType.transparency,
-              child: _buildContent(effectiveStyle, viewportConstraints),
+              child: _buildContent(
+                effectiveStyle,
+                viewportConstraints,
+                theme.borderRadius.full,
+              ),
             ),
           ),
         );
@@ -735,9 +739,10 @@ class _TrPersistentSheetSurfaceState extends State<_TrPersistentSheetSurface>
   Widget _buildContent(
     TrPersistentSheetStyle effectiveStyle,
     BoxConstraints viewportConstraints,
+    BorderRadius dragHandleRadius,
   ) {
     final handle = widget.showDragHandle
-        ? _buildDragHandle(effectiveStyle)
+        ? _buildDragHandle(effectiveStyle, dragHandleRadius)
         : null;
     final hasBoundedHeight = viewportConstraints.hasBoundedHeight;
 
@@ -801,7 +806,10 @@ class _TrPersistentSheetSurfaceState extends State<_TrPersistentSheetSurface>
     return content;
   }
 
-  Widget _buildDragHandle(TrPersistentSheetStyle effectiveStyle) {
+  Widget _buildDragHandle(
+    TrPersistentSheetStyle effectiveStyle,
+    BorderRadius dragHandleRadius,
+  ) {
     final size = _isVertical
         ? effectiveStyle.dragHandleSize
         : Size(
@@ -812,7 +820,7 @@ class _TrPersistentSheetSurfaceState extends State<_TrPersistentSheetSurface>
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: effectiveStyle.dragHandleColor,
-          borderRadius: BorderRadius.circular(math.max(size.width, size.height)),
+          borderRadius: dragHandleRadius,
         ),
         child: SizedBox(width: size.width, height: size.height),
       ),

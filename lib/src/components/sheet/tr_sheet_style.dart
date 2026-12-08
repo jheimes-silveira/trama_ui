@@ -51,6 +51,7 @@ final class TrSheetStyle {
       backgroundColor: colors.surface,
       barrierColor: colors.scrim.withValues(alpha: 0.55),
       borderColor: colors.outlineVariant,
+      borderWidth: theme.borderWidth,
       dragHandleColor: colors.outline,
       borderRadius: theme.borderRadius.md,
       shadows: <BoxShadow>[theme.shadows.lg],

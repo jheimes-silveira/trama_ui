@@ -720,4 +720,219 @@ void main() {
       );
     },
   );
+
+  group(
+    'CT-003 — Renderização dos 52 componentes do catálogo sob TrTheme.light(...) e TrTheme.dark(...) fortemente customizados',
+    () {
+      const zeroRadii = TrBorderRadius(
+        zero: BorderRadius.zero,
+        xs: BorderRadius.zero,
+        sm: BorderRadius.zero,
+        md: BorderRadius.zero,
+        lg: BorderRadius.zero,
+        xl: BorderRadius.zero,
+        full: BorderRadius.zero,
+      );
+      const compactSpacing = TrSpacing(
+        xxs: 2,
+        xs: 4,
+        sm: 6,
+        md: 8,
+        lg: 12,
+        xl: 16,
+        xxl: 24,
+        xxxl: 28,
+        xxxxl: 32,
+      );
+      const airySpacing = TrSpacing(
+        xxs: 6,
+        xs: 12,
+        sm: 18,
+        md: 24,
+        lg: 36,
+        xl: 48,
+        xxl: 64,
+        xxxl: 72,
+        xxxxl: 84,
+      );
+
+      testWidgets(
+        'Todos os 52 componentes montam sem exceção em customLight (reto/compacto) e customDark (reto/arejado) com borderWidth 2.0',
+        (tester) async {
+          final catalog = _buildCatalog52();
+          expect(catalog, hasLength(52));
+
+          final customLight = TrTheme.light(
+            borderWidth: 2.0,
+            borderRadius: zeroRadii,
+            spacing: compactSpacing,
+          );
+          final customDark = TrTheme.dark(
+            borderWidth: 2.0,
+            borderRadius: zeroRadii,
+            spacing: airySpacing,
+          );
+
+          final configs = <({String label, ThemeData theme})>[
+            (label: 'customLight', theme: customLight),
+            (label: 'customDark', theme: customDark),
+          ];
+
+          for (final entry in catalog) {
+            for (final config in configs) {
+              await tester.pumpWidget(
+                buildTestApp(
+                  theme: config.theme,
+                  child: SingleChildScrollView(
+                    child: Builder(builder: entry.builder),
+                  ),
+                ),
+              );
+              await tester.pump();
+              expect(
+                tester.takeException(),
+                isNull,
+                reason:
+                    'Falha ao montar ${entry.name} (${entry.wave}) em ${config.label}.',
+              );
+            }
+          }
+
+          final themeNotifier = ValueNotifier<ThemeData>(customLight);
+          addTearDown(themeNotifier.dispose);
+
+          late double resolvedBorderWidth;
+          late BorderRadius resolvedRadiusMd;
+          late double resolvedSpacingMd;
+
+          await tester.pumpWidget(
+            ValueListenableBuilder<ThemeData>(
+              valueListenable: themeNotifier,
+              builder: (_, activeTheme, _) => buildTestApp(
+                theme: activeTheme,
+                child: Builder(
+                  builder: (context) {
+                    final tr = TrTheme.of(context);
+                    resolvedBorderWidth = tr.borderWidth;
+                    resolvedRadiusMd = tr.borderRadius.md;
+                    resolvedSpacingMd = tr.spacing.md;
+                    return TrCard(
+                      title: const Text('Card'),
+                      child: TrButton(label: 'Ação', onPressed: () {}),
+                    );
+                  },
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(resolvedBorderWidth, equals(2.0));
+          expect(resolvedRadiusMd, equals(BorderRadius.zero));
+          expect(resolvedSpacingMd, equals(8.0));
+
+          themeNotifier.value = customDark;
+          await tester.pumpAndSettle();
+          expect(resolvedBorderWidth, equals(2.0));
+          expect(resolvedRadiusMd, equals(BorderRadius.zero));
+          expect(resolvedSpacingMd, equals(24.0));
+        },
+      );
+    },
+  );
+
+  group(
+    'CT-005 — Resiliência de layout sem RenderFlex overflow sob tema customizado extremo (borderWidth 2.0 + espaçamento arejado + TextScaler 2.0x em 320px)',
+    () {
+      testWidgets(
+        'TrHeader, TrCard, TrTile, TrDialog, TrSheet, TrAlert, TrScaffold e TrButton não sofrem RenderFlex overflow em 320x568',
+        (tester) async {
+          tester.view.physicalSize = const Size(320, 568);
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(() {
+            tester.view.resetPhysicalSize();
+            tester.view.resetDevicePixelRatio();
+          });
+
+          final errors = <FlutterErrorDetails>[];
+          final originalOnError = FlutterError.onError;
+          FlutterError.onError = errors.add;
+          addTearDown(() => FlutterError.onError = originalOnError);
+
+          final extremeSpacing = TrSpacing.regular().copyWith(md: 24.0);
+          final extremeLight = TrTheme.light(
+            borderWidth: 2.0,
+            spacing: extremeSpacing,
+          );
+          final extremeDark = TrTheme.dark(
+            borderWidth: 2.0,
+            spacing: extremeSpacing,
+          );
+
+          const longTitle =
+              'Configurações Avançadas de Notificações e Permissões';
+
+          final widgets = <Widget>[
+            const TrHeader(title: Text(longTitle)),
+            const TrCard(
+              title: Text(longTitle),
+              subtitle: Text('Descrição detalhada do cartão'),
+              child: Text('Conteúdo principal'),
+            ),
+            TrTile(
+              title: const Text(longTitle),
+              subtitle: const Text('Subtítulo'),
+              onPress: () {},
+            ),
+            TrDialog(
+              title: const Text(longTitle),
+              body: const Text('Corpo do diálogo'),
+              actions: [TrButton(label: 'Confirmar', onPressed: () {})],
+            ),
+            const SizedBox(
+              height: 180,
+              child: TrSheet(child: Text(longTitle)),
+            ),
+            const TrAlert(
+              title: Text(longTitle),
+              subtitle: Text('Mensagem de alerta importante'),
+            ),
+            const SizedBox(
+              height: 240,
+              child: TrScaffold(
+                header: TrHeader(title: Text(longTitle)),
+                child: Text('Corpo'),
+              ),
+            ),
+            TrButton(
+              label: 'Ação Principal Muito Longa em Viewport Estreita',
+              onPressed: () {},
+            ),
+          ];
+
+          for (final theme in <ThemeData>[extremeLight, extremeDark]) {
+            for (final widget in widgets) {
+              await tester.pumpWidget(
+                buildTestApp(
+                  theme: theme,
+                  textScaler: const TextScaler.linear(2.0),
+                  child: SingleChildScrollView(child: widget),
+                ),
+              );
+              await tester.pump();
+            }
+          }
+
+          final overflowErrors = errors.where(
+            (e) => e.exceptionAsString().contains('RenderFlex overflowed'),
+          );
+          expect(
+            overflowErrors,
+            isEmpty,
+            reason: overflowErrors.map((e) => e.exceptionAsString()).join('\n'),
+          );
+          expect(tester.takeException(), isNull);
+        },
+      );
+    },
+  );
 }

@@ -41,6 +41,7 @@ final class TrRadioStyle {
       disabledBorderColor: colors.outlineVariant,
       dotColor: colors.primary,
       disabledDotColor: colors.disabled,
+      borderWidth: theme.borderWidth,
       labelStyle: TrLabelStyle.inherit(theme),
       tappableStyle: TrTappableStyle.inherit(theme).copyWith(
         borderRadius: radius,

@@ -303,11 +303,11 @@ class _DSFilePickerState extends State<TrFilePicker> {
     switch (ext) {
       case 'pdf':
         icon = PhosphorIcons.filePdf;
-        color = Colors.red;
+        color = ds.colors.error;
       case 'doc':
       case 'docx':
         icon = PhosphorIcons.fileDoc;
-        color = Colors.blue;
+        color = ds.colors.primary;
       default:
         icon = PhosphorIcons.file;
         color = ds.colors.onSurfaceVariant;

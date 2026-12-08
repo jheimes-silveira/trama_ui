@@ -55,6 +55,9 @@ final class TrOtpFieldStyle {
       ),
       cursorColor: colors.primary,
       borderRadius: theme.borderRadius.sm,
+      borderWidth: theme.borderWidth,
+      focusedBorderWidth:
+          theme.borderWidth > 0 ? theme.borderWidth * 2.0 : 2.0,
       labelStyle: TrLabelStyle.inherit(theme),
       spacing: theme.spacing.sm,
     );

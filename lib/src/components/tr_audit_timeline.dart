@@ -90,7 +90,7 @@ class TrAuditTimeline extends StatelessWidget {
               )
               .toList();
 
-    final items = displayLogs.map(_mapToTimelineItem).toList();
+    final items = displayLogs.map((log) => _mapToTimelineItem(log, ds)).toList();
 
     return Padding(
       padding: padding,
@@ -98,7 +98,7 @@ class TrAuditTimeline extends StatelessWidget {
     );
   }
 
-  TrTimelineItem _mapToTimelineItem(TrAuditFieldLog log) {
+  TrTimelineItem _mapToTimelineItem(TrAuditFieldLog log, TrTheme ds) {
     final displayName = log.displayName;
     final subtitle = log.changedByRole;
 
@@ -141,11 +141,11 @@ class TrAuditTimeline extends StatelessWidget {
     Color accentColor;
     switch (log.changedByType) {
       case TrAuditActorType.admin:
-        accentColor = const Color(0xFF2196F3);
+        accentColor = ds.colors.primary;
       case TrAuditActorType.client:
-        accentColor = const Color(0xFF4CAF50);
+        accentColor = ds.colors.success;
       case TrAuditActorType.system:
-        accentColor = const Color(0xFF9E9E9E);
+        accentColor = ds.colors.onSurfaceVariant;
     }
 
     return TrTimelineItem(

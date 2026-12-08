@@ -54,8 +54,6 @@ class TrProductCard extends StatelessWidget {
   /// Altura do cache da imagem.
   final int? imageCacheHeight;
 
-  static const Color _starColor = Color(0xFFFF9800);
-
   static String _brandForCard(String raw) {
     final t = raw.trim();
     if (t.isEmpty) {
@@ -196,7 +194,7 @@ class TrProductCard extends StatelessWidget {
                   return TrIcon(
                     TrIcons.star,
                     size: 14,
-                    color: filled ? _starColor : ds.colors.outlineVariant,
+                    color: filled ? ds.colors.warning : ds.colors.outlineVariant,
                   );
                 }),
               ],

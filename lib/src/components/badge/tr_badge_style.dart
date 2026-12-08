@@ -64,13 +64,13 @@ final class TrBadgeStyle {
         colors.errorContainer,
         colors.onErrorContainer,
         colors.error,
-        1.0,
+        theme.borderWidth,
       ),
       TrBadgeVariant.outline => (
         colors.surface,
         colors.onSurface,
         colors.outline,
-        1.0,
+        theme.borderWidth,
       ),
     };
 

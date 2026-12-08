@@ -65,6 +65,7 @@ final class TrLineCalendarStyle {
         color: colors.disabled,
       ),
       borderRadius: theme.borderRadius.md,
+      borderWidth: theme.borderWidth,
       padding: EdgeInsets.symmetric(horizontal: theme.spacing.xxs),
       itemPadding: EdgeInsets.symmetric(
         horizontal: theme.spacing.xs,

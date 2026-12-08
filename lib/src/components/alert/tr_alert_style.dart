@@ -85,6 +85,7 @@ final class TrAlertStyle {
     return TrAlertStyle(
       backgroundColor: backgroundColor,
       borderColor: borderColor,
+      borderWidth: theme.borderWidth,
       borderRadius: theme.borderRadius.md,
       padding: EdgeInsets.all(theme.spacing.md),
       iconColor: iconColor,

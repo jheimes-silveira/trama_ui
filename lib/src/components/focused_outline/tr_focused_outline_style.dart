@@ -20,6 +20,7 @@ final class TrFocusedOutlineStyle {
     return TrFocusedOutlineStyle(
       color: theme.colors.primary,
       borderRadius: theme.borderRadius.sm,
+      width: theme.borderWidth > 0 ? theme.borderWidth * 2 : 2.0,
     );
   }
 

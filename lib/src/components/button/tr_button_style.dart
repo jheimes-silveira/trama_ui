@@ -148,7 +148,7 @@ final class TrButtonStyle {
         disabledForegroundColor: disabledFg,
         borderColor: colors.outline,
         disabledBorderColor: disabledBorder,
-        borderWidth: 1.0,
+        borderWidth: theme.borderWidth,
         borderRadius: radius,
         padding: EdgeInsets.symmetric(
           horizontal: spacing.lg,

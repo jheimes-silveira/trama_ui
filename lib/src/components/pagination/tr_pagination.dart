@@ -139,6 +139,7 @@ class _TrPaginationState extends State<TrPagination> {
               enabled: controller.hasPrevious,
               onPress: controller.hasPrevious ? _handlePrevious : null,
               style: effectiveStyle,
+              borderWidth: theme.borderWidth,
             ),
           for (final entry in pages)
             if (entry == null)
@@ -150,6 +151,7 @@ class _TrPaginationState extends State<TrPagination> {
                 semanticsLabel: '${l10n.paginationPagePrefix} $entry',
                 onPress: () => _handlePageTap(entry),
                 style: effectiveStyle,
+                borderWidth: theme.borderWidth,
               ),
           if (widget.showEdges)
             _PaginationEdgeButton(
@@ -159,6 +161,7 @@ class _TrPaginationState extends State<TrPagination> {
               enabled: controller.hasNext,
               onPress: controller.hasNext ? _handleNext : null,
               style: effectiveStyle,
+              borderWidth: theme.borderWidth,
             ),
         ],
       ),
@@ -174,6 +177,7 @@ class _PaginationEdgeButton extends StatelessWidget {
     required this.enabled,
     required this.onPress,
     required this.style,
+    required this.borderWidth,
   });
 
   final String label;
@@ -182,6 +186,7 @@ class _PaginationEdgeButton extends StatelessWidget {
   final bool enabled;
   final VoidCallback? onPress;
   final TrPaginationStyle style;
+  final double borderWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -201,11 +206,14 @@ class _PaginationEdgeButton extends StatelessWidget {
           decoration: BoxDecoration(
             color: style.inactiveBackgroundColor,
             borderRadius: style.borderRadius,
-            border: Border.all(
-              color: enabled
-                  ? style.borderColor
-                  : style.borderColor.withValues(alpha: 0.4),
-            ),
+            border: borderWidth > 0
+                ? Border.all(
+                    color: enabled
+                        ? style.borderColor
+                        : style.borderColor.withValues(alpha: 0.4),
+                    width: borderWidth,
+                  )
+                : null,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -234,6 +242,7 @@ class _PaginationPageButton extends StatelessWidget {
     required this.semanticsLabel,
     required this.onPress,
     required this.style,
+    required this.borderWidth,
   });
 
   final int page;
@@ -241,6 +250,7 @@ class _PaginationPageButton extends StatelessWidget {
   final String semanticsLabel;
   final VoidCallback onPress;
   final TrPaginationStyle style;
+  final double borderWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -262,9 +272,14 @@ class _PaginationPageButton extends StatelessWidget {
                 ? style.activeBackgroundColor
                 : style.inactiveBackgroundColor,
             borderRadius: style.borderRadius,
-            border: Border.all(
-              color: selected ? style.activeBorderColor : style.borderColor,
-            ),
+            border: borderWidth > 0
+                ? Border.all(
+                    color: selected
+                        ? style.activeBorderColor
+                        : style.borderColor,
+                    width: borderWidth,
+                  )
+                : null,
           ),
           child: Text(
             '$page',

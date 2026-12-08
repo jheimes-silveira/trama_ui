@@ -50,7 +50,6 @@ class _DSSideMenuState extends State<TrSideMenu> {
   @override
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
-    final colors = ds.colors;
 
     return SideMenu(
       controller: widget.controller,
@@ -62,14 +61,15 @@ class _DSSideMenuState extends State<TrSideMenu> {
         _displayModeNotifier.value = mode;
         widget.onDisplayModeChanged?.call(mode);
       },
-      theme: _buildTheme(colors),
+      theme: _buildTheme(ds),
       title: widget.title,
       footer: widget.footer,
       items: widget.items,
     );
   }
 
-  SideMenuThemeData _buildTheme(TrColors colors) {
+  SideMenuThemeData _buildTheme(TrTheme ds) {
+    final colors = ds.colors;
     return SideMenuThemeData(
       displayMode: _isExpanded
           ? SideMenuDisplayMode.open
@@ -78,11 +78,14 @@ class _DSSideMenuState extends State<TrSideMenu> {
       compactWidth: widget.compactWidth,
       menuDecoration: BoxDecoration(
         color: colors.background,
-        border: Border(
-          right: BorderSide(
-            color: colors.outlineVariant.withValues(alpha: 0.5),
-          ),
-        ),
+        border: ds.borderWidth > 0
+            ? Border(
+                right: BorderSide(
+                  color: colors.outlineVariant.withValues(alpha: 0.5),
+                  width: ds.borderWidth,
+                ),
+              )
+            : null,
       ),
       backgroundColor: colors.background,
     );
@@ -204,12 +207,13 @@ class _DSSideMenuItemContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ds = TrTheme.of(context);
     final isSelected = controller.currentIndex == targetIndex;
     final isExpanded = displayMode == SideMenuDisplayMode.open;
-    return _buildContent(isSelected, isExpanded);
+    return _buildContent(ds, isSelected, isExpanded);
   }
 
-  Widget _buildContent(bool isSelected, bool isExpanded) {
+  Widget _buildContent(TrTheme ds, bool isSelected, bool isExpanded) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -217,7 +221,7 @@ class _DSSideMenuItemContent extends StatelessWidget {
           controller.goTo(targetIndex);
           onTap?.call();
         },
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: ds.borderRadius.sm,
         child: Container(
           height: 44,
           padding: EdgeInsets.symmetric(
@@ -227,7 +231,7 @@ class _DSSideMenuItemContent extends StatelessWidget {
             color: isSelected
                 ? colors.primary.withValues(alpha: 0.15)
                 : Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: ds.borderRadius.sm,
           ),
           child: Row(
             mainAxisAlignment: isExpanded
@@ -262,7 +266,7 @@ class _DSSideMenuItemContent extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: colors.error,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: ds.borderRadius.md,
                     ),
                     child: Text(
                       badge!,

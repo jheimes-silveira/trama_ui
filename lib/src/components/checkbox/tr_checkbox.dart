@@ -98,10 +98,12 @@ class TrCheckbox extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: effectiveStyle.borderRadius,
-        border: Border.all(
-          color: borderColor,
-          width: effectiveStyle.borderWidth,
-        ),
+        border: effectiveStyle.borderWidth > 0
+            ? Border.all(
+                color: borderColor,
+                width: effectiveStyle.borderWidth,
+              )
+            : null,
       ),
       child: value
           ? Center(

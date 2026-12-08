@@ -356,6 +356,7 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
                   context,
                   effectiveStyle,
                   viewportConstraints,
+                  theme.borderRadius.full,
                 ),
               ),
             ),
@@ -410,8 +411,11 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
     BuildContext context,
     TrSheetStyle effectiveStyle,
     BoxConstraints viewportConstraints,
+    BorderRadius dragHandleRadius,
   ) {
-    final handle = widget.showDragHandle ? _buildDragHandle(effectiveStyle) : null;
+    final handle = widget.showDragHandle
+        ? _buildDragHandle(effectiveStyle, dragHandleRadius)
+        : null;
     final hasBoundedHeight = viewportConstraints.hasBoundedHeight;
 
     final bodyContent = hasBoundedHeight
@@ -474,7 +478,10 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
     return content;
   }
 
-  Widget _buildDragHandle(TrSheetStyle effectiveStyle) {
+  Widget _buildDragHandle(
+    TrSheetStyle effectiveStyle,
+    BorderRadius dragHandleRadius,
+  ) {
     final size = _isVertical
         ? effectiveStyle.dragHandleSize
         : Size(
@@ -485,7 +492,7 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: effectiveStyle.dragHandleColor,
-          borderRadius: BorderRadius.circular(math.max(size.width, size.height)),
+          borderRadius: dragHandleRadius,
         ),
         child: SizedBox(width: size.width, height: size.height),
       ),

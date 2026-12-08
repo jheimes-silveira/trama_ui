@@ -173,9 +173,14 @@ class TrScaffold extends StatelessWidget {
             DecoratedBox(
               decoration: BoxDecoration(
                 color: effectiveStyle.sidebarBackgroundColor,
-                border: BorderDirectional(
-                  end: BorderSide(color: effectiveStyle.sidebarBorderColor),
-                ),
+                border: ds.borderWidth > 0
+                    ? BorderDirectional(
+                        end: BorderSide(
+                          color: effectiveStyle.sidebarBorderColor,
+                          width: ds.borderWidth,
+                        ),
+                      )
+                    : null,
               ),
               child: sidebar,
             ),

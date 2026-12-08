@@ -69,11 +69,14 @@ class TrFixedBottomBar extends StatelessWidget {
             offset: const Offset(0, -5),
           ),
         ],
-        border: Border(
-          top: BorderSide(
-            color: ds.colors.outlineVariant.withValues(alpha: 0.5),
-          ),
-        ),
+        border: ds.borderWidth > 0
+            ? Border(
+                top: BorderSide(
+                  color: ds.colors.outlineVariant.withValues(alpha: 0.5),
+                  width: ds.borderWidth,
+                ),
+              )
+            : null,
       ),
       child: SafeArea(
         top: false,

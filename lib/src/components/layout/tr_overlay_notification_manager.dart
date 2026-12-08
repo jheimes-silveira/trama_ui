@@ -163,8 +163,8 @@ class TrOverlayNotificationManagerState
       case TrOverlayNotificationType.success:
         return TrOverlayNotificationResult(
           backgroundColor: ds.colors.surface,
-          iconColor: const Color(0xFF2E7D32),
-          borderColor: const Color(0xFF2E7D32),
+          iconColor: ds.colors.success,
+          borderColor: ds.colors.success,
           icon: Icons.check_circle_rounded,
         );
       case TrOverlayNotificationType.error:
@@ -177,8 +177,8 @@ class TrOverlayNotificationManagerState
       case TrOverlayNotificationType.warning:
         return TrOverlayNotificationResult(
           backgroundColor: ds.colors.surface,
-          iconColor: const Color(0xFFED6C02),
-          borderColor: const Color(0xFFED6C02),
+          iconColor: ds.colors.warning,
+          borderColor: ds.colors.warning,
           icon: Icons.warning_rounded,
         );
       case TrOverlayNotificationType.info:
@@ -238,19 +238,22 @@ class _DSOverlayNotificationWidget extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: Material(
         elevation: 6,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: ds.borderRadius.md,
         color: Colors.transparent,
         child: Container(
           constraints: const BoxConstraints(maxWidth: 400),
           decoration: BoxDecoration(
             color: result.backgroundColor,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: result.borderColor.withValues(alpha: 0.3),
-            ),
+            borderRadius: ds.borderRadius.md,
+            border: ds.borderWidth > 0
+                ? Border.all(
+                    color: result.borderColor.withValues(alpha: 0.3),
+                    width: ds.borderWidth,
+                  )
+                : null,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.08),
+                color: ds.colors.scrim.withValues(alpha: 0.08),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),

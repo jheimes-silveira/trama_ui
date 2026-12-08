@@ -76,10 +76,11 @@ class TrDocumentViewer extends StatelessWidget {
     String? fileName,
     String? heroTag,
   }) {
+    final ds = TrTheme.of(context);
     return Navigator.of(context).push(
       PageRouteBuilder(
         opaque: false,
-        barrierColor: Colors.black87,
+        barrierColor: ds.colors.scrim.withValues(alpha: 0.87),
         pageBuilder: (context, animation, secondaryAnimation) {
           return TrDocumentViewer(
             documentUrl: documentUrl,
@@ -127,12 +128,17 @@ class TrDocumentViewer extends StatelessWidget {
   }
 
   Widget _buildPdfViewer(BuildContext context) {
+    final ds = TrTheme.of(context);
+    final stageForeground = Theme.of(context).brightness == Brightness.dark
+        ? ds.colors.onSurface
+        : ds.colors.onInverseSurface;
+
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: ds.colors.scrim,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: Colors.black54,
-        foregroundColor: Colors.white,
+        backgroundColor: ds.colors.scrim.withValues(alpha: 0.54),
+        foregroundColor: stageForeground,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.close),
@@ -308,17 +314,22 @@ class _PdfViewerContentState extends State<_PdfViewerContent> {
   }
 
   Widget _buildLoading() {
-    return const ColoredBox(
-      color: Colors.black54,
+    final ds = TrTheme.of(context);
+    final stageForeground = Theme.of(context).brightness == Brightness.dark
+        ? ds.colors.onSurface
+        : ds.colors.onInverseSurface;
+
+    return ColoredBox(
+      color: ds.colors.scrim.withValues(alpha: 0.54),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CircularProgressIndicator(color: Colors.white),
-            SizedBox(height: 16),
+            CircularProgressIndicator(color: stageForeground),
+            const SizedBox(height: 16),
             Text(
               'Carregando PDF...',
-              style: TextStyle(color: Colors.white),
+              style: ds.typography.bodyMedium.copyWith(color: stageForeground),
             ),
           ],
         ),
@@ -327,22 +338,29 @@ class _PdfViewerContentState extends State<_PdfViewerContent> {
   }
 
   Widget _buildError() {
+    final ds = TrTheme.of(context);
+    final stageForeground = Theme.of(context).brightness == Brightness.dark
+        ? ds.colors.onSurface
+        : ds.colors.onInverseSurface;
+
     return ColoredBox(
-      color: Colors.black87,
+      color: ds.colors.scrim.withValues(alpha: 0.87),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, color: Colors.red, size: 64),
+            Icon(Icons.error_outline, color: ds.colors.error, size: 64),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               'Erro ao carregar PDF',
-              style: TextStyle(color: Colors.white, fontSize: 18),
+              style: ds.typography.titleMedium.copyWith(color: stageForeground),
             ),
             const SizedBox(height: 8),
             Text(
               _errorMessage ?? '',
-              style: const TextStyle(color: Colors.white70, fontSize: 12),
+              style: ds.typography.bodySmall.copyWith(
+                color: stageForeground.withValues(alpha: 0.7),
+              ),
               textAlign: TextAlign.center,
             ),
           ],

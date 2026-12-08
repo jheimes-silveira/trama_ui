@@ -511,12 +511,14 @@ class _TrTextFieldState extends State<TrTextField> {
 
     final OutlineInputBorder restingBorder = OutlineInputBorder(
       borderRadius: effectiveStyle.borderRadius,
-      borderSide: BorderSide(
-        color: hasError
-            ? effectiveStyle.errorBorderColor
-            : effectiveStyle.borderColor,
-        width: effectiveStyle.borderWidth,
-      ),
+      borderSide: effectiveStyle.borderWidth > 0
+          ? BorderSide(
+              color: hasError
+                  ? effectiveStyle.errorBorderColor
+                  : effectiveStyle.borderColor,
+              width: effectiveStyle.borderWidth,
+            )
+          : BorderSide.none,
     );
     final OutlineInputBorder focusedBorder = OutlineInputBorder(
       borderRadius: effectiveStyle.borderRadius,
@@ -529,10 +531,12 @@ class _TrTextFieldState extends State<TrTextField> {
     );
     final OutlineInputBorder disabledBorder = OutlineInputBorder(
       borderRadius: effectiveStyle.borderRadius,
-      borderSide: BorderSide(
-        color: effectiveStyle.disabledBorderColor,
-        width: effectiveStyle.borderWidth,
-      ),
+      borderSide: effectiveStyle.borderWidth > 0
+          ? BorderSide(
+              color: effectiveStyle.disabledBorderColor,
+              width: effectiveStyle.borderWidth,
+            )
+          : BorderSide.none,
     );
 
     final suffixChildren = <Widget>[];

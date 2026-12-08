@@ -115,7 +115,7 @@ class _DotsIndicator extends StatelessWidget {
             color: isActive
                 ? ds.colors.primary
                 : ds.colors.primary.withValues(alpha: 0.2),
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: ds.borderRadius.full,
           ),
         );
       }),
@@ -132,6 +132,9 @@ class _TextOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
+    final overlayForeground = Theme.of(context).brightness == Brightness.dark
+        ? ds.colors.onSurface
+        : ds.colors.onInverseSurface;
 
     return Container(
       decoration: BoxDecoration(
@@ -156,7 +159,7 @@ class _TextOverlay extends StatelessWidget {
               Text(
                 headline!.trim(),
                 style: ds.typography.headlineMedium.copyWith(
-                  color: Colors.white,
+                  color: overlayForeground,
                   fontWeight: FontWeight.w900,
                   letterSpacing: -0.5,
                 ),
@@ -168,7 +171,7 @@ class _TextOverlay extends StatelessWidget {
               Text(
                 subhead!.trim(),
                 style: ds.typography.bodyMedium.copyWith(
-                  color: Colors.white.withValues(alpha: 0.85),
+                  color: overlayForeground.withValues(alpha: 0.85),
                   fontWeight: FontWeight.w500,
                 ),
                 maxLines: 2,

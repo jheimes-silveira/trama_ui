@@ -55,6 +55,7 @@ final class TrTileStyle {
       borderColor: colors.outlineVariant,
       selectedBorderColor: colors.primary,
       disabledBorderColor: colors.outlineVariant,
+      borderWidth: theme.borderWidth,
       titleTextStyle: theme.typography.bodyMedium.copyWith(
         color: colors.onSurface,
         fontWeight: FontWeight.w500,

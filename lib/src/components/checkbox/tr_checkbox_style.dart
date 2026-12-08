@@ -45,6 +45,7 @@ final class TrCheckboxStyle {
       checkColor: colors.onPrimary,
       disabledCheckColor: colors.surface,
       borderRadius: radius,
+      borderWidth: theme.borderWidth,
       labelStyle: TrLabelStyle.inherit(theme),
       tappableStyle: TrTappableStyle.inherit(theme).copyWith(
         borderRadius: radius,

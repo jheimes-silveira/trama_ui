@@ -29,6 +29,7 @@ final class TrItemGroupStyle {
     return TrItemGroupStyle(
       backgroundColor: colors.surface,
       borderColor: colors.outlineVariant,
+      borderWidth: theme.borderWidth,
       borderRadius: theme.borderRadius.md,
       padding: EdgeInsets.zero,
       dividerStyle: TrDividerStyle.inherit(theme).copyWith(

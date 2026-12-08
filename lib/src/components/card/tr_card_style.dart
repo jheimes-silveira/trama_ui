@@ -30,6 +30,7 @@ final class TrCardStyle {
     return TrCardStyle(
       backgroundColor: colors.surface,
       borderColor: colors.outlineVariant,
+      borderWidth: theme.borderWidth,
       borderRadius: theme.borderRadius.md,
       padding: EdgeInsets.all(theme.spacing.md),
       shadows: <BoxShadow>[theme.shadows.sm],

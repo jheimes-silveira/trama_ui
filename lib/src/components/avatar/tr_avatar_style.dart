@@ -25,6 +25,7 @@ final class TrAvatarStyle {
       backgroundColor: colors.surfaceContainerHighest,
       foregroundColor: colors.onSurface,
       borderColor: colors.outlineVariant,
+      borderWidth: theme.borderWidth,
       textStyle: theme.typography.labelLarge.copyWith(
         color: colors.onSurface,
         fontWeight: FontWeight.w600,

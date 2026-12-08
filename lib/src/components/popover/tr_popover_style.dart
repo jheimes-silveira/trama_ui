@@ -31,7 +31,7 @@ final class TrPopoverStyle {
       borderRadius: theme.borderRadius.md,
       padding: EdgeInsets.all(theme.spacing.md),
       shadows: <BoxShadow>[theme.shadows.md],
-      borderWidth: 1.0,
+      borderWidth: theme.borderWidth,
       minWidth: 0.0,
       maxWidth: 320.0,
       offset: const Offset(0, 6),

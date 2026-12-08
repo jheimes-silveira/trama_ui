@@ -518,7 +518,9 @@ class _TrSelectState<T> extends State<TrSelect<T>> {
                   ? effectiveStyle.backgroundColor
                   : effectiveStyle.disabledBackgroundColor,
               borderRadius: effectiveStyle.borderRadius,
-              border: Border.all(color: borderColor, width: borderWidth),
+              border: borderWidth > 0
+                  ? Border.all(color: borderColor, width: borderWidth)
+                  : null,
             ),
             child: Row(
               children: <Widget>[
