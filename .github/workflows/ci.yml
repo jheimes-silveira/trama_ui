@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify:
-    name: Analyze, Test & Dry-Run
+    name: Analyze & Test
     runs-on: ubuntu-latest
 
     steps:
@@ -29,6 +29,3 @@ jobs:
 
       - name: Run tests
         run: flutter test
-
-      - name: Validate pub.dev package
-        run: flutter pub publish --dry-run

@@ -27,6 +27,9 @@
 /AGENTS.md
 /CODE_OF_CONDUCT.md
 /CONTRIBUTING.md
+/docs/
+/post/
+/opencode.json
 /*.iml
 /.metadata
 /.flutter-plugins-dependencies
