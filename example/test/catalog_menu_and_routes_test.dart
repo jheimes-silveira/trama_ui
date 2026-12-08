@@ -70,12 +70,14 @@ void main() {
               'select-tile-group',
               'select-menu-tile',
             ],
+            'containers': [
+              'card',
+            ],
             'data-presentation': [
               'accordion',
               'avatar',
               'badge',
               'calendar',
-              'card',
               'item',
               'item-group',
               'line-calendar',
@@ -156,7 +158,6 @@ void main() {
           for (final forbidden in const <String>[
             'botoes',
             'inputs',
-            'containers',
             'listas',
           ]) {
             expect(sectionIds, isNot(contains(forbidden)));

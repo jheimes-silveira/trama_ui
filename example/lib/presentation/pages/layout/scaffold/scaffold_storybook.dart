@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -264,23 +265,58 @@ class ScaffoldStorybookPayload {
 typedef ScaffoldStorybookPayloadLoader =
     Future<ScaffoldStorybookPayload> Function();
 
-/// Executa o processamento pesado de temas e atributos em uma nova isolate.
-ScaffoldStorybookPayload _prepareScaffoldStorybookPayload(void _) {
-  return ScaffoldStorybookPayload(
-    lightTheme: TrTheme.light(),
-    darkTheme: TrTheme.dark(),
-    attributes: _buildScaffoldAttributes(),
-  );
+/// Cache em memória dos temas pré-construídos na isolate para evitar
+/// recriação e transferência repetida de [ThemeData] entre isolates.
+({ThemeData lightTheme, ThemeData darkTheme})? _cachedThemes;
+
+/// Requisição em voo deduplicada para evitar spawn simultâneo de múltiplas
+/// isolates quando a aba é aberta ou reconstruída rapidamente.
+Future<({ThemeData lightTheme, ThemeData darkTheme})>? _inFlightThemesLoad;
+
+/// Limpa o cache em memória do payload do Storybook (apenas para testes).
+@visibleForTesting
+void resetScaffoldStorybookPayloadCache() {
+  _cachedThemes = null;
+  _inFlightThemesLoad = null;
+}
+
+/// Executa o processamento pesado dos temas [TrTheme] em uma isolate separada.
+({ThemeData lightTheme, ThemeData darkTheme}) _prepareScaffoldThemes(void _) {
+  return (lightTheme: TrTheme.light(), darkTheme: TrTheme.dark());
 }
 
 /// Carrega [ScaffoldStorybookPayload] em uma isolate separada via [compute]
-/// (compatível com VM/desktop/mobile e fallback seguro na Web).
+/// (compatível com VM/desktop/mobile e fallback seguro na Web), reutilizando
+/// os temas já computados em cache e gerando uma lista limpa de atributos.
 @visibleForTesting
-Future<ScaffoldStorybookPayload> loadScaffoldStorybookPayload() {
-  return compute<void, ScaffoldStorybookPayload>(
-    _prepareScaffoldStorybookPayload,
-    null,
-  );
+Future<ScaffoldStorybookPayload> loadScaffoldStorybookPayload() async {
+  final cached = _cachedThemes;
+  if (cached != null) {
+    return ScaffoldStorybookPayload(
+      lightTheme: cached.lightTheme,
+      darkTheme: cached.darkTheme,
+      attributes: _buildScaffoldAttributes(),
+    );
+  }
+
+  final pending = _inFlightThemesLoad ??= compute<
+    void,
+    ({ThemeData lightTheme, ThemeData darkTheme})
+  >(_prepareScaffoldThemes, null);
+
+  try {
+    final themes = await pending;
+    _cachedThemes = themes;
+    return ScaffoldStorybookPayload(
+      lightTheme: themes.lightTheme,
+      darkTheme: themes.darkTheme,
+      attributes: _buildScaffoldAttributes(),
+    );
+  } finally {
+    if (identical(_inFlightThemesLoad, pending)) {
+      _inFlightThemesLoad = null;
+    }
+  }
 }
 
 /// Aba Storybook interativa para o componente [TrScaffold].
@@ -322,6 +358,38 @@ class _ScaffoldStorybookPageState extends State<ScaffoldStorybookPage>
     });
   }
 
+  Future<void> _waitForTransitionsIfNeeded() async {
+    if (!mounted) return;
+
+    // Aguarda o término de eventual animação de rota para não competir com a
+    // montagem inicial pesada do DevicePreview/Storybook na UI thread.
+    final routeAnimation = ModalRoute.of(context)?.animation;
+    if (routeAnimation != null &&
+        routeAnimation.status == AnimationStatus.forward) {
+      final completer = Completer<void>();
+      void listener(AnimationStatus status) {
+        if (status == AnimationStatus.completed ||
+            status == AnimationStatus.dismissed) {
+          routeAnimation.removeStatusListener(listener);
+          if (!completer.isCompleted) {
+            completer.complete();
+          }
+        }
+      }
+
+      routeAnimation.addStatusListener(listener);
+      await completer.future;
+    }
+
+    if (!mounted) return;
+
+    // Garante que o frame atual de loading conclua antes de montar a árvore
+    // pesada do Storybook, evitando engasgo perceptível na abertura da aba.
+    if (SchedulerBinding.instance.schedulerPhase != SchedulerPhase.idle) {
+      await SchedulerBinding.instance.endOfFrame;
+    }
+  }
+
   Future<void> _loadPayload() async {
     if (!_isLoading || _error != null) {
       setState(() {
@@ -333,6 +401,8 @@ class _ScaffoldStorybookPageState extends State<ScaffoldStorybookPage>
     try {
       final loader = widget.payloadLoader ?? loadScaffoldStorybookPayload;
       final payload = await loader();
+      if (!mounted) return;
+      await _waitForTransitionsIfNeeded();
       if (!mounted) return;
       setState(() {
         _payload = payload;
@@ -352,20 +422,34 @@ class _ScaffoldStorybookPageState extends State<ScaffoldStorybookPage>
   Widget build(BuildContext context) {
     super.build(context);
 
+    final Widget child;
     if (_isLoading) {
-      return const _ScaffoldStorybookLoadingView();
+      child = const _ScaffoldStorybookLoadingView(
+        key: ValueKey<String>('scaffold-storybook-loading'),
+      );
+    } else if (_error != null || _payload == null) {
+      child = _ScaffoldStorybookErrorView(
+        key: const ValueKey<String>('scaffold-storybook-error'),
+        onRetry: _loadPayload,
+      );
+    } else {
+      child = RepaintBoundary(
+        key: const ValueKey<String>('scaffold-storybook-content'),
+        child: _ScaffoldStorybookContent(payload: _payload!),
+      );
     }
 
-    if (_error != null || _payload == null) {
-      return _ScaffoldStorybookErrorView(onRetry: _loadPayload);
-    }
-
-    return _ScaffoldStorybookContent(payload: _payload!);
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 180),
+      switchInCurve: Curves.easeOut,
+      switchOutCurve: Curves.easeIn,
+      child: child,
+    );
   }
 }
 
 class _ScaffoldStorybookLoadingView extends StatelessWidget {
-  const _ScaffoldStorybookLoadingView();
+  const _ScaffoldStorybookLoadingView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -396,7 +480,7 @@ class _ScaffoldStorybookLoadingView extends StatelessWidget {
 }
 
 class _ScaffoldStorybookErrorView extends StatelessWidget {
-  const _ScaffoldStorybookErrorView({required this.onRetry});
+  const _ScaffoldStorybookErrorView({super.key, required this.onRetry});
 
   final VoidCallback onRetry;
 

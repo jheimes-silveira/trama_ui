@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -213,23 +214,58 @@ class DividerStorybookPayload {
 typedef DividerStorybookPayloadLoader =
     Future<DividerStorybookPayload> Function();
 
-/// Executa o processamento pesado de temas e atributos em uma nova isolate.
-DividerStorybookPayload _prepareDividerStorybookPayload(void _) {
-  return DividerStorybookPayload(
-    lightTheme: TrTheme.light(),
-    darkTheme: TrTheme.dark(),
-    attributes: _buildDividerAttributes(),
-  );
+/// Cache em memória dos temas pré-construídos na isolate para evitar
+/// recriação e transferência repetida de [ThemeData] entre isolates.
+({ThemeData lightTheme, ThemeData darkTheme})? _cachedThemes;
+
+/// Requisição em voo deduplicada para evitar spawn simultâneo de múltiplas
+/// isolates quando a aba é aberta ou reconstruída rapidamente.
+Future<({ThemeData lightTheme, ThemeData darkTheme})>? _inFlightThemesLoad;
+
+/// Limpa o cache em memória do payload do Storybook (apenas para testes).
+@visibleForTesting
+void resetDividerStorybookPayloadCache() {
+  _cachedThemes = null;
+  _inFlightThemesLoad = null;
+}
+
+/// Executa o processamento pesado dos temas [TrTheme] em uma isolate separada.
+({ThemeData lightTheme, ThemeData darkTheme}) _prepareDividerThemes(void _) {
+  return (lightTheme: TrTheme.light(), darkTheme: TrTheme.dark());
 }
 
 /// Carrega [DividerStorybookPayload] em uma isolate separada via [compute]
-/// (compatível com VM/desktop/mobile e fallback seguro na Web).
+/// (compatível com VM/desktop/mobile e fallback seguro na Web), reutilizando
+/// os temas já computados em cache e gerando uma lista limpa de atributos.
 @visibleForTesting
-Future<DividerStorybookPayload> loadDividerStorybookPayload() {
-  return compute<void, DividerStorybookPayload>(
-    _prepareDividerStorybookPayload,
-    null,
-  );
+Future<DividerStorybookPayload> loadDividerStorybookPayload() async {
+  final cached = _cachedThemes;
+  if (cached != null) {
+    return DividerStorybookPayload(
+      lightTheme: cached.lightTheme,
+      darkTheme: cached.darkTheme,
+      attributes: _buildDividerAttributes(),
+    );
+  }
+
+  final pending = _inFlightThemesLoad ??= compute<
+    void,
+    ({ThemeData lightTheme, ThemeData darkTheme})
+  >(_prepareDividerThemes, null);
+
+  try {
+    final themes = await pending;
+    _cachedThemes = themes;
+    return DividerStorybookPayload(
+      lightTheme: themes.lightTheme,
+      darkTheme: themes.darkTheme,
+      attributes: _buildDividerAttributes(),
+    );
+  } finally {
+    if (identical(_inFlightThemesLoad, pending)) {
+      _inFlightThemesLoad = null;
+    }
+  }
 }
 
 /// Aba Storybook interativa para o componente [TrDivider].
@@ -273,6 +309,38 @@ class _DividerStorybookPageState extends State<DividerStorybookPage>
     });
   }
 
+  Future<void> _waitForTransitionsIfNeeded() async {
+    if (!mounted) return;
+
+    // Aguarda o término de eventual animação de rota para não competir com a
+    // montagem inicial pesada do DevicePreview/Storybook na UI thread.
+    final routeAnimation = ModalRoute.of(context)?.animation;
+    if (routeAnimation != null &&
+        routeAnimation.status == AnimationStatus.forward) {
+      final completer = Completer<void>();
+      void listener(AnimationStatus status) {
+        if (status == AnimationStatus.completed ||
+            status == AnimationStatus.dismissed) {
+          routeAnimation.removeStatusListener(listener);
+          if (!completer.isCompleted) {
+            completer.complete();
+          }
+        }
+      }
+
+      routeAnimation.addStatusListener(listener);
+      await completer.future;
+    }
+
+    if (!mounted) return;
+
+    // Garante que o frame atual de loading conclua antes de montar a árvore
+    // pesada do Storybook, evitando engasgo perceptível na abertura da aba.
+    if (SchedulerBinding.instance.schedulerPhase != SchedulerPhase.idle) {
+      await SchedulerBinding.instance.endOfFrame;
+    }
+  }
+
   Future<void> _loadPayload() async {
     if (!_isLoading || _error != null) {
       setState(() {
@@ -284,6 +352,8 @@ class _DividerStorybookPageState extends State<DividerStorybookPage>
     try {
       final loader = widget.payloadLoader ?? loadDividerStorybookPayload;
       final payload = await loader();
+      if (!mounted) return;
+      await _waitForTransitionsIfNeeded();
       if (!mounted) return;
       setState(() {
         _payload = payload;
@@ -303,20 +373,34 @@ class _DividerStorybookPageState extends State<DividerStorybookPage>
   Widget build(BuildContext context) {
     super.build(context);
 
+    final Widget child;
     if (_isLoading) {
-      return const _DividerStorybookLoadingView();
+      child = const _DividerStorybookLoadingView(
+        key: ValueKey<String>('divider-storybook-loading'),
+      );
+    } else if (_error != null || _payload == null) {
+      child = _DividerStorybookErrorView(
+        key: const ValueKey<String>('divider-storybook-error'),
+        onRetry: _loadPayload,
+      );
+    } else {
+      child = RepaintBoundary(
+        key: const ValueKey<String>('divider-storybook-content'),
+        child: _DividerStorybookContent(payload: _payload!),
+      );
     }
 
-    if (_error != null || _payload == null) {
-      return _DividerStorybookErrorView(onRetry: _loadPayload);
-    }
-
-    return _DividerStorybookContent(payload: _payload!);
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 180),
+      switchInCurve: Curves.easeOut,
+      switchOutCurve: Curves.easeIn,
+      child: child,
+    );
   }
 }
 
 class _DividerStorybookLoadingView extends StatelessWidget {
-  const _DividerStorybookLoadingView();
+  const _DividerStorybookLoadingView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -347,7 +431,7 @@ class _DividerStorybookLoadingView extends StatelessWidget {
 }
 
 class _DividerStorybookErrorView extends StatelessWidget {
-  const _DividerStorybookErrorView({required this.onRetry});
+  const _DividerStorybookErrorView({super.key, required this.onRetry});
 
   final VoidCallback onRetry;
 

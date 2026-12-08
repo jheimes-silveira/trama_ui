@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'progress/progress_accessibility.dart';
 import 'progress/progress_code.dart';
 import 'progress/progress_overview.dart';
+import 'progress/progress_storybook.dart';
 import 'progress/progress_variants.dart';
 
 /// Documentation page for [TrProgress].
@@ -44,6 +45,12 @@ class ProgressPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const ProgressAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const ProgressStorybookPage(),
         ),
       ],
     );

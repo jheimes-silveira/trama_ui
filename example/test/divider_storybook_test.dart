@@ -72,14 +72,20 @@ void main() {
   });
 
   test(
-    'loadDividerStorybookPayload prepara temas e atributos em nova isolate',
+    'loadDividerStorybookPayload prepara temas em isolate, reutiliza cache e isola atributos',
     () async {
-      final payload = await loadDividerStorybookPayload();
+      resetDividerStorybookPayloadCache();
 
-      expect(payload.lightTheme.brightness, equals(Brightness.light));
-      expect(payload.darkTheme.brightness, equals(Brightness.dark));
+      final first = await loadDividerStorybookPayload();
+      final second = await loadDividerStorybookPayload();
+
+      expect(first.lightTheme.brightness, equals(Brightness.light));
+      expect(first.darkTheme.brightness, equals(Brightness.dark));
+      expect(identical(first.lightTheme, second.lightTheme), isTrue);
+      expect(identical(first.darkTheme, second.darkTheme), isTrue);
+      expect(identical(first.attributes, second.attributes), isFalse);
       expect(
-        payload.attributes.map((a) => a.name).toList(),
+        first.attributes.map((a) => a.name).toList(),
         equals(['axis', 'stylePreset', 'thickness', 'semanticsLabel']),
       );
     },

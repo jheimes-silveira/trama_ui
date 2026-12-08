@@ -5,13 +5,13 @@ import 'pages/placeholder_pages.dart';
 import 'presentation/pages/buttons/button_sizes_page.dart';
 import 'presentation/pages/buttons/button_states_page.dart';
 import 'presentation/pages/buttons/button_variants_page.dart';
+import 'presentation/pages/containers/card_page.dart';
 import 'presentation/pages/containers/grid_view_page.dart';
 import 'presentation/pages/containers/layout_grid_page.dart';
 import 'presentation/pages/data_presentation/accordion_page.dart';
 import 'presentation/pages/data_presentation/avatar_page.dart';
 import 'presentation/pages/data_presentation/badge_page.dart';
 import 'presentation/pages/data_presentation/calendar_page.dart';
-import 'presentation/pages/data_presentation/card_page.dart';
 import 'presentation/pages/data_presentation/item_group_page.dart';
 import 'presentation/pages/data_presentation/item_page.dart';
 import 'presentation/pages/data_presentation/line_calendar_page.dart';
@@ -118,8 +118,8 @@ class AppRoutes {
   static const String divider = 'components/layout/divider';
   static const String resizable = 'components/layout/resizable';
   static const String scaffold = 'components/layout/scaffold';
-  static const String layoutGrid = 'grade-layout';
-  static const String gridView = 'grade-visualizacao';
+  static const String layoutGrid = 'components/containers/layout-grid';
+  static const String gridView = 'components/containers/grid-view';
   static const String fixedBottomBar = 'barra-inferior-fixa';
 
   // Feedback (Wave 1 + exclusives)
@@ -150,7 +150,7 @@ class AppRoutes {
   static const String avatar = 'components/data-presentation/avatar';
   static const String badge = 'components/data-presentation/badge';
   static const String calendar = 'components/data-presentation/calendar';
-  static const String card = 'components/data-presentation/card';
+  static const String card = 'components/containers/card';
   static const String item = 'components/data-presentation/item';
   static const String itemGroup = 'components/data-presentation/item-group';
   static const String lineCalendar =

@@ -11,26 +11,37 @@ class DividerCodePage extends StatelessWidget {
 
   static const String _basicSnippet = '''
 Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
   children: const [
-    Text('Item 1'),
-    TrDivider(),
-    Text('Item 2'),
+    Text('Notificações por e-mail'),
+    TrDivider.horizontal(),
+    Text('Verificação em duas etapas'),
   ],
 )''';
 
   static const String _verticalSnippet = '''
-SizedBox(
-  height: 40,
+IntrinsicHeight(
   child: Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const Text('Editar'),
+      const Expanded(child: Text('Pedidos: 128')),
       TrDivider.vertical(
-        style: TrDividerStyle.inherit(TrTheme.of(context)).copyWith(
-          width: 1.5,
-        ),
+        style: TrDividerStyle.inherit(
+          TrTheme.of(context),
+          axis: Axis.vertical,
+        ).copyWith(width: 1.5),
       ),
-      const Text('Excluir'),
+      const Expanded(child: Text('Conversão: 4,2%')),
     ],
+  ),
+)''';
+
+  static const String _semanticSnippet = '''
+TrDivider.horizontal(
+  semanticsLabel: 'Separador do total do pedido',
+  style: TrDividerStyle.inherit(TrTheme.of(context)).copyWith(
+    color: TrTheme.of(context).colors.outline,
+    width: 1.5,
   ),
 )''';
 
@@ -46,17 +57,25 @@ SizedBox(
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico (Horizontal)',
-            description: 'Separador padrão entre itens de uma coluna ou lista.',
+            description:
+                'Separador padrão entre grupos de conteúdo em uma coluna ou card.',
             child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
           ComponentSection(
-            title: 'Vertical e Estilo Customizado',
-            description: 'Use TrDivider.vertical ou axis: Axis.vertical em Rows.',
+            title: 'Vertical com IntrinsicHeight',
+            description:
+                'Use TrDivider.vertical dentro de IntrinsicHeight ou SizedBox com altura definida.',
             child: _CopyableSnippet(code: _verticalSnippet, ds: ds),
           ),
           ComponentSection(
-            title: 'Parâmetros',
-            description: 'Contrato público de TrDivider e TrDividerStyle.',
+            title: 'Destaque e Semântica',
+            description:
+                'Personalize cor/espessura e adicione semanticsLabel apenas em quebras estruturais relevantes.',
+            child: _CopyableSnippet(code: _semanticSnippet, ds: ds),
+          ),
+          ComponentSection(
+            title: 'Parâmetros de TrDivider',
+            description: 'Contrato público de TrDivider.',
             child: Column(
               children: const <Widget>[
                 ParamRow(
@@ -75,7 +94,35 @@ SizedBox(
                   param: 'semanticsLabel',
                   type: 'String?',
                   description:
-                      'Descrição semântica opcional; quando null, é decorativo.',
+                      'Descrição semântica opcional; quando null, aplica ExcludeSemantics.',
+                ),
+              ],
+            ),
+          ),
+          ComponentSection(
+            title: 'Propriedades de TrDividerStyle',
+            description:
+                'Tokens customizáveis via TrDividerStyle.inherit(theme, axis: ...).copyWith(...).',
+            child: Column(
+              children: const <Widget>[
+                ParamRow(
+                  param: 'color',
+                  type: 'Color',
+                  defaultValue: 'colors.outlineVariant',
+                  description: 'Cor da linha divisória adaptada ao tema ativo.',
+                ),
+                ParamRow(
+                  param: 'width',
+                  type: 'double',
+                  defaultValue: '1.0',
+                  description: 'Espessura do traço em pixels lógicos.',
+                ),
+                ParamRow(
+                  param: 'padding',
+                  type: 'EdgeInsetsGeometry',
+                  defaultValue: 'spacing.sm (eixo)',
+                  description:
+                      'Espaçamento externo ao redor da linha (vertical no horizontal e vice-versa).',
                 ),
               ],
             ),

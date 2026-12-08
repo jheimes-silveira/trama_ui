@@ -5,13 +5,13 @@ import '../../pages/placeholder_pages.dart';
 import '../../presentation/pages/buttons/button_sizes_page.dart';
 import '../../presentation/pages/buttons/button_states_page.dart';
 import '../../presentation/pages/buttons/button_variants_page.dart';
+import '../../presentation/pages/containers/card_page.dart';
 import '../../presentation/pages/containers/grid_view_page.dart';
 import '../../presentation/pages/containers/layout_grid_page.dart';
 import '../../presentation/pages/data_presentation/accordion_page.dart';
 import '../../presentation/pages/data_presentation/avatar_page.dart';
 import '../../presentation/pages/data_presentation/badge_page.dart';
 import '../../presentation/pages/data_presentation/calendar_page.dart';
-import '../../presentation/pages/data_presentation/card_page.dart';
 import '../../presentation/pages/data_presentation/item_group_page.dart';
 import '../../presentation/pages/data_presentation/item_page.dart';
 import '../../presentation/pages/data_presentation/line_calendar_page.dart';
@@ -396,11 +396,25 @@ List<MenuSectionModel> getMenuSections({
           pageBuilder: scaffoldPage ?? () => const layout_pages.ScaffoldPage(),
         ),
         MenuItemModel(
-          id: 'layout-grid',
-          title: 'LayoutGrid',
-          icon: TrIcons.gridFour,
-          selectedIcon: TrIcons.gridFour,
-          pageBuilder: layoutGridPage ?? () => const LayoutGridPage(),
+          id: 'fixed-bottom-bar',
+          title: 'FixedBottomBar',
+          icon: TrIcons.chartBar,
+          selectedIcon: TrIcons.chartBar,
+          pageBuilder: fixedBottomBarPage ?? () => const FixedBottomBarPage(),
+        ),
+      ],
+    ),
+    MenuSectionModel(
+      id: 'containers',
+      title: 'Containers',
+      icon: TrIcons.gridFour,
+      items: [
+        MenuItemModel(
+          id: 'card',
+          title: 'Card',
+          icon: TrIcons.rectangle,
+          selectedIcon: TrIcons.rectangle,
+          pageBuilder: cardPage ?? () => const CardPage(),
         ),
         MenuItemModel(
           id: 'grid-view',
@@ -410,11 +424,11 @@ List<MenuSectionModel> getMenuSections({
           pageBuilder: gridViewPage ?? () => const GridViewPage(),
         ),
         MenuItemModel(
-          id: 'fixed-bottom-bar',
-          title: 'FixedBottomBar',
-          icon: TrIcons.chartBar,
-          selectedIcon: TrIcons.chartBar,
-          pageBuilder: fixedBottomBarPage ?? () => const FixedBottomBarPage(),
+          id: 'layout-grid',
+          title: 'LayoutGrid',
+          icon: TrIcons.gridFour,
+          selectedIcon: TrIcons.gridFour,
+          pageBuilder: layoutGridPage ?? () => const LayoutGridPage(),
         ),
       ],
     ),
@@ -590,13 +604,6 @@ List<MenuSectionModel> getMenuSections({
           icon: TrIcons.calendar,
           selectedIcon: TrIcons.calendar,
           pageBuilder: calendarPage ?? () => const CalendarPage(),
-        ),
-        MenuItemModel(
-          id: 'card',
-          title: 'Card',
-          icon: TrIcons.rectangle,
-          selectedIcon: TrIcons.rectangle,
-          pageBuilder: cardPage ?? () => const CardPage(),
         ),
         MenuItemModel(
           id: 'item',

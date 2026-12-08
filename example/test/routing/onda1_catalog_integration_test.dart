@@ -23,7 +23,6 @@ const List<String> _requiredCategories = <String>[
 const List<String> _forbiddenLegacyGroups = <String>[
   'botoes',
   'inputs',
-  'containers',
   'listas',
 ];
 
@@ -161,8 +160,14 @@ void main() {
               'divider',
               'resizable',
               'scaffold',
-              'layout-grid',
+            ]),
+          );
+          expect(
+            itemsBySectionId['containers'],
+            containsAll(<String>[
+              'card',
               'grid-view',
+              'layout-grid',
             ]),
           );
           expect(

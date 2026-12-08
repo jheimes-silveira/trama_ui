@@ -1,411 +1,269 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
-/// Code documentation page for the TrCard component.
+import '../../../widgets/documentation_widgets.dart';
+
+/// Code examples and API parameters for [TrCard].
 class CardCodePage extends StatelessWidget {
+  /// Creates a [CardCodePage].
   const CardCodePage({super.key});
 
+  static const String _basicSnippet = '''
+TrCard(
+  title: const Text('Resumo da Conta'),
+  subtitle: const Text('Atualizado há 5 minutos'),
+  child: const Text('Saldo disponível: R\$ 1.420,00'),
+)''';
+
+  static const String _interactiveMediaSnippet = '''
+TrCard(
+  image: Image.network(
+    'https://exemplo.com/capa.jpg',
+    height: 140,
+    fit: BoxFit.cover,
+  ),
+  title: const Text('Workshop de Flutter'),
+  subtitle: const Text('Quinta-feira, 19h • Online'),
+  onTap: () => openWorkshopDetails(),
+  semanticsLabel: 'Abrir detalhes do Workshop de Flutter',
+  child: const Text('Clique para reservar sua vaga.'),
+)''';
+
+  static const String _rawAndStyleSnippet = '''
+final ds = TrTheme.of(context);
+
+TrCard.raw(
+  elevation: 0,
+  padding: EdgeInsets.all(ds.spacing.sm),
+  style: TrCardStyle.inherit(ds).copyWith(
+    backgroundColor: ds.colors.surfaceVariant,
+    borderColor: ds.colors.primary,
+    borderWidth: 1.5,
+    borderRadius: ds.borderRadius.lg,
+  ),
+  child: const Text('Conteúdo livre com estilo customizado'),
+)''';
+
   @override
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(ds.spacing.lg),
+    return DocumentationPage(
+      title: 'TrCard — Código',
+      description: 'Exemplos copiáveis e referência completa da API de TrCard e TrCardStyle.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildImportSection(ds),
-          SizedBox(height: ds.spacing.xl),
-          _buildBasicUsage(ds),
-          SizedBox(height: ds.spacing.xl),
-          _buildWithTap(ds),
-          SizedBox(height: ds.spacing.xl),
-          _buildCustomPadding(ds),
-          SizedBox(height: ds.spacing.xl),
-          _buildProperties(ds),
-          SizedBox(height: ds.spacing.xl),
-          _buildFullExample(ds),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildImportSection(TrTheme ds) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildSectionTitle(ds, 'Importação'),
-        SizedBox(height: ds.spacing.md),
-        Text(
-          'Importe o pacote trama_ui para usar o TrCard:',
-          style: ds.typography.bodyMedium,
-        ),
-        SizedBox(height: ds.spacing.md),
-        _buildCodeSnippet(ds, '''
-import 'package:trama_ui/trama_ui.dart';
-'''),
-      ],
-    );
-  }
-
-  Widget _buildBasicUsage(TrTheme ds) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildSectionTitle(ds, 'Uso Básico'),
-        SizedBox(height: ds.spacing.md),
-        Text(
-          'A forma mais simples de usar o TrCard:',
-          style: ds.typography.bodyMedium,
-        ),
-        SizedBox(height: ds.spacing.md),
-        _buildCodeSnippet(ds, '''
-TrCard(
-  child: Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        'Título do Card',
-        style: ds.typography.titleMedium,
-      ),
-      SizedBox(height: ds.spacing.xs),
-      Text(
-        'O conteúdo do card vai aqui...',
-        style: ds.typography.bodyMedium,
-      ),
-    ],
-  ),
-)
-'''),
-        SizedBox(height: ds.spacing.md),
-        Text(
-          'Resultado:',
-          style: ds.typography.bodyMedium.copyWith(fontWeight: FontWeight.bold),
-        ),
-        SizedBox(height: ds.spacing.sm),
-        TrCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Título do Card', style: ds.typography.titleMedium),
-              SizedBox(height: ds.spacing.xs),
-              Text(
-                'O conteúdo do card vai aqui...',
-                style: ds.typography.bodyMedium.copyWith(
-                  color: ds.colors.onSurfaceVariant,
+        children: <Widget>[
+          ComponentSection(
+            title: 'Uso Básico',
+            description:
+                'Card estruturado com título, subtítulo e conteúdo principal.',
+            child: _CopyableSnippet(code: _basicSnippet, ds: ds),
+          ),
+          ComponentSection(
+            title: 'Card Interativo com Mídia',
+            description:
+                'Combine image, onTap e semanticsLabel para cartões clicáveis com capa.',
+            child: _CopyableSnippet(code: _interactiveMediaSnippet, ds: ds),
+          ),
+          ComponentSection(
+            title: 'TrCard.raw e Estilo Customizado',
+            description:
+                'Use TrCard.raw para layout livre e sobrescreva tokens via TrCardStyle.inherit(ds).copyWith(...).',
+            child: _CopyableSnippet(code: _rawAndStyleSnippet, ds: ds),
+          ),
+          ComponentSection(
+            title: 'Parâmetros de TrCard',
+            description: 'Contrato público de TrCard e TrCard.raw.',
+            child: Column(
+              children: const <Widget>[
+                ParamRow(
+                  param: 'title',
+                  type: 'Widget?',
+                  description:
+                      'Título principal opcional no topo do corpo (apenas no construtor padrão).',
                 ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildWithTap(TrTheme ds) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildSectionTitle(ds, 'Com Interação de Toque'),
-        SizedBox(height: ds.spacing.md),
-        Text(
-          'Adicione interatividade com o callback onTap:',
-          style: ds.typography.bodyMedium,
-        ),
-        SizedBox(height: ds.spacing.md),
-        _buildCodeSnippet(ds, '''
-TrCard(
-  onTap: () {
-    // Navegar para detalhes
-    Modular.to.pushNamed('/details');
-  },
-  child: Row(
-    children: [
-      Container(
-        width: 48,
-        height: 48,
-        decoration: BoxDecoration(
-          color: ds.colors.primaryContainer,
-          borderRadius: ds.borderRadius.md,
-        ),
-        child: TrIcon(
-          TrIcons.star,
-          color: ds.colors.onPrimaryContainer,
-        ),
-      ),
-      SizedBox(width: ds.spacing.md),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Card Interativo'),
-            Text('Toque para navegar'),
-          ],
-        ),
-      ),
-      TrIcon(TrIcons.chevronRight),
-    ],
-  ),
-)
-'''),
-      ],
-    );
-  }
-
-  Widget _buildCustomPadding(TrTheme ds) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildSectionTitle(ds, 'Padding Personalizado'),
-        SizedBox(height: ds.spacing.md),
-        Text('Sobrescreva o padding padrão:', style: ds.typography.bodyMedium),
-        SizedBox(height: ds.spacing.md),
-        _buildCodeSnippet(ds, '''
-// Padding compacto
-TrCard(
-  padding: EdgeInsets.all(ds.spacing.sm),
-  child: Text('Conteúdo compacto'),
-)
-
-// Padding amplo
-TrCard(
-  padding: EdgeInsets.all(ds.spacing.lg),
-  child: Text('Conteúdo espaçoso'),
-)
-
-// Apenas padding horizontal
-TrCard(
-  padding: EdgeInsets.symmetric(horizontal: ds.spacing.lg),
-  child: Text('Padding horizontal'),
-)
-'''),
-      ],
-    );
-  }
-
-  Widget _buildProperties(TrTheme ds) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildSectionTitle(ds, 'Propriedades'),
-        SizedBox(height: ds.spacing.md),
-        TrCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildPropertyRow(
-                ds,
-                'child',
-                'Widget',
-                'Obrigatório',
-                'O conteúdo do card',
-              ),
-              Divider(color: ds.colors.outlineVariant),
-              _buildPropertyRow(
-                ds,
-                'onTap',
-                'VoidCallback?',
-                'Opcional',
-                'Callback acionado ao tocar no card',
-              ),
-              Divider(color: ds.colors.outlineVariant),
-              _buildPropertyRow(
-                ds,
-                'padding',
-                'EdgeInsetsGeometry?',
-                'Opcional',
-                'Espaçamento interno (padrão: EdgeInsets.all(ds.spacing.md))',
-              ),
-              Divider(color: ds.colors.outlineVariant),
-              _buildPropertyRow(
-                ds,
-                'elevation',
-                'double?',
-                'Opcional',
-                'Elevação personalizada (raramente utilizada)',
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildPropertyRow(
-    TrTheme ds,
-    String name,
-    String type,
-    String required,
-    String description,
-  ) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: ds.spacing.sm),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: ds.spacing.sm,
-              vertical: ds.spacing.xxs,
-            ),
-            decoration: BoxDecoration(
-              color: ds.colors.primaryContainer,
-              borderRadius: ds.borderRadius.xs,
-            ),
-            child: Text(
-              name,
-              style: ds.typography.bodySmall.copyWith(
-                fontFamily: 'monospace',
-                color: ds.colors.onPrimaryContainer,
-              ),
+                ParamRow(
+                  param: 'subtitle',
+                  type: 'Widget?',
+                  description:
+                      'Texto complementar opcional abaixo de title (apenas no construtor padrão).',
+                ),
+                ParamRow(
+                  param: 'image',
+                  type: 'Widget?',
+                  description:
+                      'Mídia de cabeçalho full-bleed acima do conteúdo com padding (apenas no construtor padrão).',
+                ),
+                ParamRow(
+                  param: 'child',
+                  type: 'Widget?',
+                  description:
+                      'Conteúdo principal do corpo (obrigatório em TrCard.raw).',
+                ),
+                ParamRow(
+                  param: 'onTap',
+                  type: 'VoidCallback?',
+                  description:
+                      'Torna o card inteiro interativo por ponteiro e teclado via TrTappable.',
+                ),
+                ParamRow(
+                  param: 'padding',
+                  type: 'EdgeInsetsGeometry?',
+                  defaultValue: 'style.padding',
+                  description:
+                      'Sobrescreve o preenchimento interno ao redor de cabeçalho e corpo.',
+                ),
+                ParamRow(
+                  param: 'elevation',
+                  type: 'double?',
+                  defaultValue: 'null',
+                  description:
+                      'Sobrescrita opcional de elevação; passar 0 suprime as sombras.',
+                ),
+                ParamRow(
+                  param: 'style',
+                  type: 'TrCardStyle?',
+                  defaultValue: 'inherit(TrTheme)',
+                  description:
+                      'Configuração completa de cores, bordas, sombras, tipografia e espaçamentos.',
+                ),
+                ParamRow(
+                  param: 'semanticsLabel',
+                  type: 'String?',
+                  description:
+                      'Rótulo acessível opcional aplicado ao TrTappable ou Semantics(container: true).',
+                ),
+              ],
             ),
           ),
-          SizedBox(width: ds.spacing.sm),
-          Text(
-            type,
-            style: ds.typography.bodySmall.copyWith(
-              fontFamily: 'monospace',
-              color: ds.colors.secondary,
-            ),
-          ),
-          SizedBox(width: ds.spacing.sm),
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: ds.spacing.xs,
-              vertical: 2,
-            ),
-            decoration: BoxDecoration(
-              color: required == 'Obrigatório'
-                  ? ds.colors.errorContainer
-                  : ds.colors.surfaceContainerHighest,
-              borderRadius: ds.borderRadius.xs,
-            ),
-            child: Text(
-              required,
-              style: ds.typography.labelSmall.copyWith(
-                color: required == 'Obrigatório'
-                    ? ds.colors.onErrorContainer
-                    : ds.colors.onSurfaceVariant,
-              ),
-            ),
-          ),
-          SizedBox(width: ds.spacing.md),
-          Expanded(
-            child: Text(
-              description,
-              style: ds.typography.bodySmall.copyWith(
-                color: ds.colors.onSurfaceVariant,
-              ),
+          ComponentSection(
+            title: 'Propriedades de TrCardStyle',
+            description:
+                'Tokens customizáveis via TrCardStyle.inherit(theme).copyWith(...).',
+            child: Column(
+              children: const <Widget>[
+                ParamRow(
+                  param: 'backgroundColor',
+                  type: 'Color',
+                  defaultValue: 'colors.surface',
+                  description: 'Cor de fundo da superfície do card.',
+                ),
+                ParamRow(
+                  param: 'borderColor',
+                  type: 'Color',
+                  defaultValue: 'colors.outlineVariant',
+                  description: 'Cor do traço da borda ao redor do card.',
+                ),
+                ParamRow(
+                  param: 'borderWidth',
+                  type: 'double',
+                  defaultValue: '1.0',
+                  description: 'Espessura da borda em pixels lógicos (>= 0).',
+                ),
+                ParamRow(
+                  param: 'borderRadius',
+                  type: 'BorderRadiusGeometry',
+                  defaultValue: 'borderRadius.md',
+                  description: 'Raio externo do contêiner e limite de recorte do ClipRRect.',
+                ),
+                ParamRow(
+                  param: 'padding',
+                  type: 'EdgeInsetsGeometry',
+                  defaultValue: 'EdgeInsets.all(spacing.md)',
+                  description: 'Preenchimento interno padrão do corpo do card.',
+                ),
+                ParamRow(
+                  param: 'shadows',
+                  type: 'List<BoxShadow>',
+                  defaultValue: '[shadows.sm]',
+                  description: 'Sombras de elevação aplicadas quando elevation != 0.',
+                ),
+                ParamRow(
+                  param: 'titleTextStyle',
+                  type: 'TextStyle',
+                  defaultValue: 'typography.titleMedium',
+                  description: 'Estilo de texto herdado por TrCard.title.',
+                ),
+                ParamRow(
+                  param: 'subtitleTextStyle',
+                  type: 'TextStyle',
+                  defaultValue: 'typography.bodyMedium',
+                  description: 'Estilo de texto herdado por TrCard.subtitle.',
+                ),
+                ParamRow(
+                  param: 'titleSpacing',
+                  type: 'double',
+                  defaultValue: 'spacing.xxs (4.0)',
+                  description: 'Espaço vertical entre title e subtitle.',
+                ),
+                ParamRow(
+                  param: 'contentSpacing',
+                  type: 'double',
+                  defaultValue: 'spacing.sm (12.0)',
+                  description: 'Espaço vertical entre o cabeçalho e child.',
+                ),
+                ParamRow(
+                  param: 'tappableStyle',
+                  type: 'TrTappableStyle',
+                  defaultValue: 'TrTappableStyle.inherit',
+                  description: 'Estados de overlay e foco quando onTap é fornecido.',
+                ),
+              ],
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildFullExample(TrTheme ds) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildSectionTitle(ds, 'Exemplo Completo'),
-        SizedBox(height: ds.spacing.md),
-        Text(
-          'Um exemplo completo exibindo uma lista de cards:',
-          style: ds.typography.bodyMedium,
-        ),
-        SizedBox(height: ds.spacing.md),
-        _buildCodeSnippet(ds, '''
-// Exemplo de lista de cards
-class DocumentList extends StatelessWidget {
-  final List<Document> documents;
-
-  @override
-  Widget build(BuildContext context) {
-    final ds = TrTheme.of(context);
-
-    return ListView.separated(
-      padding: EdgeInsets.all(ds.spacing.md),
-      itemCount: documents.length,
-      separatorBuilder: (_, __) => SizedBox(height: ds.spacing.md),
-      itemBuilder: (context, index) {
-        final doc = documents[index];
-        return TrCard(
-          onTap: () => _openDocument(doc),
-          child: Row(
-            children: [
-              TrIcon(
-                TrIcons.fileText,
-                size: 32,
-                color: ds.colors.primary,
-              ),
-              SizedBox(width: ds.spacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(doc.name, style: ds.typography.titleMedium),
-                    Text(
-                      doc.date,
-                      style: ds.typography.bodySmall.copyWith(
-                        color: ds.colors.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              _buildStatusBadge(ds, doc.status),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildStatusBadge(TrTheme ds, DocumentStatus status) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: ds.spacing.sm,
-        vertical: ds.spacing.xxs,
-      ),
-      decoration: BoxDecoration(
-        color: status == DocumentStatus.approved
-            ? ds.colors.successContainer
-            : ds.colors.warningContainer,
-        borderRadius: ds.borderRadius.xs,
-      ),
-      child: Text(
-        status.label,
-        style: ds.typography.labelSmall,
       ),
     );
   }
 }
-'''),
-      ],
-    );
-  }
 
-  Widget _buildSectionTitle(TrTheme ds, String title) {
-    return Text(
-      title,
-      style: ds.typography.titleLarge.copyWith(fontWeight: FontWeight.bold),
-    );
-  }
+class _CopyableSnippet extends StatelessWidget {
+  const _CopyableSnippet({required this.code, required this.ds});
 
-  Widget _buildCodeSnippet(TrTheme ds, String code) {
+  final String code;
+  final TrTheme ds;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(ds.spacing.md),
       decoration: BoxDecoration(
-        color: ds.colors.surfaceContainerHighest,
-        borderRadius: ds.borderRadius.sm,
+        color: ds.colors.surfaceVariant,
+        borderRadius: ds.borderRadius.md,
+        border: Border.all(color: ds.colors.outlineVariant),
       ),
-      child: SelectableText(
-        code.trim(),
-        style: ds.typography.bodySmall.copyWith(
-          fontFamily: 'monospace',
-          color: ds.colors.onSurfaceVariant,
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: <Widget>[
+              TrIconButton(
+                icon: TrIcons.copy,
+                tooltip: 'Copiar snippet',
+                size: 18,
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: code));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Código copiado para a área de transferência.'),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+          SelectableText(
+            code,
+            style: ds.typography.bodySmall.copyWith(
+              fontFamily: 'monospace',
+              color: ds.colors.onSurface,
+            ),
+          ),
+        ],
       ),
     );
   }

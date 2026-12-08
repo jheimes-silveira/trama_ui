@@ -10,16 +10,20 @@ class DoAndDontItem {
     required this.type,
     required this.title,
     required this.description,
+    this.example,
     this.code,
   });
 
   final DoAndDontType type;
   final String title;
   final String description;
+
+  /// Exemplo prático visual exibido ao expandir o item no acordeão.
+  final Widget? example;
   final String? code;
 }
 
-/// Widget para exibir lista de Do's and Don'ts.
+/// Widget para exibir lista de Do's and Don'ts organizada em [TrAccordion].
 class DoAndDontList extends StatelessWidget {
   const DoAndDontList({super.key, required this.items});
 
@@ -27,53 +31,26 @@ class DoAndDontList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: items.map((item) => _DoAndDontCard(item: item)).toList(),
-    );
-  }
-}
-
-class _DoAndDontCard extends StatelessWidget {
-  const _DoAndDontCard({required this.item});
-
-  final DoAndDontItem item;
-
-  @override
-  Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
-    final isDo = item.type == DoAndDontType.do_;
-    final color = isDo ? ds.colors.success : ds.colors.error;
-    final bgColor = isDo
-        ? ds.colors.success.withValues(alpha: 0.1)
-        : ds.colors.error.withValues(alpha: 0.1);
-    final icon = isDo ? TrIcons.checkCircle : TrIcons.close;
-    final label = isDo ? 'Do' : "Don't";
 
     return Container(
-      margin: EdgeInsets.only(bottom: ds.spacing.md),
       decoration: BoxDecoration(
-        color: bgColor,
+        color: ds.colors.surface,
         borderRadius: ds.borderRadius.md,
-        border: Border.all(color: color.withValues(alpha: 0.3)),
+        border: Border.all(color: ds.colors.outlineVariant),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: ds.spacing.md,
-              vertical: ds.spacing.sm,
-            ),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(ds.borderRadius.md.topLeft.x),
-                topRight: Radius.circular(ds.borderRadius.md.topRight.x),
-              ),
-            ),
-            child: Row(
+      child: TrAccordion(
+        children: items.asMap().entries.map((entry) {
+          final index = entry.key;
+          final item = entry.value;
+          final isDo = item.type == DoAndDontType.do_;
+          final color = isDo ? ds.colors.success : ds.colors.error;
+          final icon = isDo ? TrIcons.checkCircle : TrIcons.close;
+          final label = isDo ? 'Do' : "Don't";
+
+          return TrAccordionItem(
+            initiallyExpanded: index == 0,
+            title: Row(
               children: [
                 TrIcon(icon, size: 18, color: color),
                 SizedBox(width: ds.spacing.sm),
@@ -99,20 +76,50 @@ class _DoAndDontCard extends StatelessWidget {
                   child: Text(
                     item.title,
                     style: ds.typography.titleSmall.copyWith(
-                      fontWeight: FontWeight.bold,
+                      color: ds.colors.onSurface,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
               ],
             ),
-          ),
-          // Content
-          Padding(
-            padding: EdgeInsets.all(ds.spacing.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.description, style: ds.typography.bodyMedium),
+                Text(
+                  item.description,
+                  style: ds.typography.bodyMedium.copyWith(
+                    color: ds.colors.onSurfaceVariant,
+                  ),
+                ),
+                if (item.example != null) ...[
+                  SizedBox(height: ds.spacing.md),
+                  Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.all(ds.spacing.md),
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: 0.06),
+                      borderRadius: ds.borderRadius.sm,
+                      border: Border.all(color: color.withValues(alpha: 0.25)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isDo
+                              ? 'Exemplo prático (Recomendado)'
+                              : 'Exemplo prático (Evite)',
+                          style: ds.typography.labelSmall.copyWith(
+                            color: color,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        SizedBox(height: ds.spacing.sm),
+                        item.example!,
+                      ],
+                    ),
+                  ),
+                ],
                 if (item.code != null) ...[
                   SizedBox(height: ds.spacing.md),
                   Container(
@@ -126,14 +133,15 @@ class _DoAndDontCard extends StatelessWidget {
                       item.code!,
                       style: ds.typography.bodySmall.copyWith(
                         fontFamily: 'monospace',
+                        color: ds.colors.onSurface,
                       ),
                     ),
                   ),
                 ],
               ],
             ),
-          ),
-        ],
+          );
+        }).toList(),
       ),
     );
   }

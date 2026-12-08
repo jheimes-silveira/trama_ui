@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -242,23 +243,58 @@ class ResizableStorybookPayload {
 typedef ResizableStorybookPayloadLoader =
     Future<ResizableStorybookPayload> Function();
 
-/// Executa o processamento pesado de temas e atributos em uma nova isolate.
-ResizableStorybookPayload _prepareResizableStorybookPayload(void _) {
-  return ResizableStorybookPayload(
-    lightTheme: TrTheme.light(),
-    darkTheme: TrTheme.dark(),
-    attributes: _buildResizableAttributes(),
-  );
+/// Cache em memória dos temas pré-construídos na isolate para evitar
+/// recriação e transferência repetida de [ThemeData] entre isolates.
+({ThemeData lightTheme, ThemeData darkTheme})? _cachedThemes;
+
+/// Requisição em voo deduplicada para evitar spawn simultâneo de múltiplas
+/// isolates quando a aba é aberta ou reconstruída rapidamente.
+Future<({ThemeData lightTheme, ThemeData darkTheme})>? _inFlightThemesLoad;
+
+/// Limpa o cache em memória do payload do Storybook (apenas para testes).
+@visibleForTesting
+void resetResizableStorybookPayloadCache() {
+  _cachedThemes = null;
+  _inFlightThemesLoad = null;
+}
+
+/// Executa o processamento pesado dos temas [TrTheme] em uma isolate separada.
+({ThemeData lightTheme, ThemeData darkTheme}) _prepareResizableThemes(void _) {
+  return (lightTheme: TrTheme.light(), darkTheme: TrTheme.dark());
 }
 
 /// Carrega [ResizableStorybookPayload] em uma isolate separada via [compute]
-/// (compatível com VM/desktop/mobile e fallback seguro na Web).
+/// (compatível com VM/desktop/mobile e fallback seguro na Web), reutilizando
+/// os temas já computados em cache e gerando uma lista limpa de atributos.
 @visibleForTesting
-Future<ResizableStorybookPayload> loadResizableStorybookPayload() {
-  return compute<void, ResizableStorybookPayload>(
-    _prepareResizableStorybookPayload,
-    null,
-  );
+Future<ResizableStorybookPayload> loadResizableStorybookPayload() async {
+  final cached = _cachedThemes;
+  if (cached != null) {
+    return ResizableStorybookPayload(
+      lightTheme: cached.lightTheme,
+      darkTheme: cached.darkTheme,
+      attributes: _buildResizableAttributes(),
+    );
+  }
+
+  final pending = _inFlightThemesLoad ??= compute<
+    void,
+    ({ThemeData lightTheme, ThemeData darkTheme})
+  >(_prepareResizableThemes, null);
+
+  try {
+    final themes = await pending;
+    _cachedThemes = themes;
+    return ResizableStorybookPayload(
+      lightTheme: themes.lightTheme,
+      darkTheme: themes.darkTheme,
+      attributes: _buildResizableAttributes(),
+    );
+  } finally {
+    if (identical(_inFlightThemesLoad, pending)) {
+      _inFlightThemesLoad = null;
+    }
+  }
 }
 
 /// Aba Storybook interativa para o componente [TrResizable].
@@ -300,6 +336,38 @@ class _ResizableStorybookPageState extends State<ResizableStorybookPage>
     });
   }
 
+  Future<void> _waitForTransitionsIfNeeded() async {
+    if (!mounted) return;
+
+    // Aguarda o término de eventual animação de rota para não competir com a
+    // montagem inicial pesada do DevicePreview/Storybook na UI thread.
+    final routeAnimation = ModalRoute.of(context)?.animation;
+    if (routeAnimation != null &&
+        routeAnimation.status == AnimationStatus.forward) {
+      final completer = Completer<void>();
+      void listener(AnimationStatus status) {
+        if (status == AnimationStatus.completed ||
+            status == AnimationStatus.dismissed) {
+          routeAnimation.removeStatusListener(listener);
+          if (!completer.isCompleted) {
+            completer.complete();
+          }
+        }
+      }
+
+      routeAnimation.addStatusListener(listener);
+      await completer.future;
+    }
+
+    if (!mounted) return;
+
+    // Garante que o frame atual de loading conclua antes de montar a árvore
+    // pesada do Storybook, evitando engasgo perceptível na abertura da aba.
+    if (SchedulerBinding.instance.schedulerPhase != SchedulerPhase.idle) {
+      await SchedulerBinding.instance.endOfFrame;
+    }
+  }
+
   Future<void> _loadPayload() async {
     if (!_isLoading || _error != null) {
       setState(() {
@@ -311,6 +379,8 @@ class _ResizableStorybookPageState extends State<ResizableStorybookPage>
     try {
       final loader = widget.payloadLoader ?? loadResizableStorybookPayload;
       final payload = await loader();
+      if (!mounted) return;
+      await _waitForTransitionsIfNeeded();
       if (!mounted) return;
       setState(() {
         _payload = payload;
@@ -330,20 +400,34 @@ class _ResizableStorybookPageState extends State<ResizableStorybookPage>
   Widget build(BuildContext context) {
     super.build(context);
 
+    final Widget child;
     if (_isLoading) {
-      return const _ResizableStorybookLoadingView();
+      child = const _ResizableStorybookLoadingView(
+        key: ValueKey<String>('resizable-storybook-loading'),
+      );
+    } else if (_error != null || _payload == null) {
+      child = _ResizableStorybookErrorView(
+        key: const ValueKey<String>('resizable-storybook-error'),
+        onRetry: _loadPayload,
+      );
+    } else {
+      child = RepaintBoundary(
+        key: const ValueKey<String>('resizable-storybook-content'),
+        child: _ResizableStorybookContent(payload: _payload!),
+      );
     }
 
-    if (_error != null || _payload == null) {
-      return _ResizableStorybookErrorView(onRetry: _loadPayload);
-    }
-
-    return _ResizableStorybookContent(payload: _payload!);
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 180),
+      switchInCurve: Curves.easeOut,
+      switchOutCurve: Curves.easeIn,
+      child: child,
+    );
   }
 }
 
 class _ResizableStorybookLoadingView extends StatelessWidget {
-  const _ResizableStorybookLoadingView();
+  const _ResizableStorybookLoadingView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -374,7 +458,7 @@ class _ResizableStorybookLoadingView extends StatelessWidget {
 }
 
 class _ResizableStorybookErrorView extends StatelessWidget {
-  const _ResizableStorybookErrorView({required this.onRetry});
+  const _ResizableStorybookErrorView({super.key, required this.onRetry});
 
   final VoidCallback onRetry;
 

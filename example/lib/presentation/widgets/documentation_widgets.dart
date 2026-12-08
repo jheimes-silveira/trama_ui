@@ -224,9 +224,11 @@ class UsageRule extends StatelessWidget {
           TrIcon(TrIcons.checkCircle, size: 16, color: ds.colors.success),
           SizedBox(width: ds.spacing.sm),
           Expanded(
-            child: RichText(
-              text: TextSpan(
-                style: ds.typography.bodyMedium,
+            child: Text.rich(
+              TextSpan(
+                style: ds.typography.bodyMedium.copyWith(
+                  color: ds.colors.onSurface,
+                ),
                 children: [
                   TextSpan(
                     text: '$rule: ',

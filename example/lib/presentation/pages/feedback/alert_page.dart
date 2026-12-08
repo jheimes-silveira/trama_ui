@@ -5,6 +5,7 @@ import '../../widgets/component_doc_tabs_scaffold.dart';
 import 'alert/alert_accessibility.dart';
 import 'alert/alert_code.dart';
 import 'alert/alert_overview.dart';
+import 'alert/alert_storybook.dart';
 import 'alert/alert_variants.dart';
 
 /// Documentation page for [TrAlert].
@@ -44,6 +45,12 @@ class AlertPage extends StatelessWidget {
           label: 'Acessibilidade',
           icon: TrIcons.accessibility,
           child: const AlertAccessibilityPage(),
+        ),
+        ComponentDocTab(
+          id: 'storybook',
+          label: 'Storybook',
+          icon: TrIcons.bookOpen,
+          child: const AlertStorybookPage(),
         ),
       ],
     );

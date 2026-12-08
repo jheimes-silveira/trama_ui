@@ -1,204 +1,177 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
 
-/// Code documentation page for the TrGridView component.
+/// Code examples and API parameters for [TrGridView].
 class GridViewCodePage extends StatelessWidget {
+  /// Creates a [GridViewCodePage].
   const GridViewCodePage({super.key});
+
+  static const String _basicSnippet = '''
+TrGridView(
+  crossAxisCount: 2,
+  crossAxisSpacing: ds.spacing.sm,
+  mainAxisSpacing: ds.spacing.sm,
+  itemCount: products.length,
+  itemBuilder: (context, index) {
+    final product = products[index];
+    return TrCard(
+      child: Text(product.name),
+    );
+  },
+)''';
+
+  static const String _responsiveSnippet = '''
+LayoutBuilder(
+  builder: (context, constraints) {
+    final columns = constraints.maxWidth >= 720
+        ? 4
+        : constraints.maxWidth >= 480
+            ? 3
+            : 2;
+
+    return TrGridView(
+      crossAxisCount: columns,
+      crossAxisSpacing: ds.spacing.md,
+      mainAxisSpacing: ds.spacing.md,
+      padding: EdgeInsets.all(ds.spacing.md),
+      itemCount: shortcuts.length,
+      itemBuilder: (context, index) => ShortcutTile(shortcuts[index]),
+    );
+  },
+)''';
+
+  static const String _advancedSnippet = '''
+TrGridView(
+  crossAxisCount: 3,
+  crossAxisSpacing: 12,
+  mainAxisSpacing: 12,
+  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+  reverse: true,
+  clipBehavior: Clip.antiAlias,
+  physics: const NeverScrollableScrollPhysics(),
+  itemCount: items.length,
+  itemBuilder: (context, index) => Semantics(
+    label: 'Item \${index + 1} de \${items.length}',
+    child: MetricCard(metric: items[index]),
+  ),
+)''';
 
   @override
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(ds.spacing.lg),
+    return DocumentationPage(
+      title: 'TrGridView — Código',
+      description: 'Exemplos copiáveis e referência completa de propriedades.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildHeader(ds),
-          SizedBox(height: ds.spacing.xl),
-          _buildBasicUsage(ds),
-          SizedBox(height: ds.spacing.xl),
-          _buildCustomColumns(ds),
-          SizedBox(height: ds.spacing.xl),
-          _buildWithSpacing(ds),
-          SizedBox(height: ds.spacing.xl),
-          _buildProductGrid(ds),
-          SizedBox(height: ds.spacing.xl),
-          _buildParameters(ds),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHeader(TrTheme ds) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Código',
-          style: ds.typography.headlineMedium.copyWith(
-            fontWeight: FontWeight.bold,
+        children: <Widget>[
+          ComponentSection(
+            title: 'Uso Básico',
+            description:
+                'Grade de 2 colunas com espaçamento derivado dos tokens de TrTheme.',
+            child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
-        ),
-        SizedBox(height: ds.spacing.sm),
-        Text(
-          'Exemplos de implementação e padrões de uso do componente TrGridView.',
-          style: ds.typography.bodyLarge.copyWith(
-            color: ds.colors.onSurfaceVariant,
+          ComponentSection(
+            title: 'Grade Responsiva com LayoutBuilder',
+            description:
+                'Adapte crossAxisCount conforme a largura disponível do container.',
+            child: _CopyableSnippet(code: _responsiveSnippet, ds: ds),
           ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildBasicUsage(TrTheme ds) {
-    return ComponentSection(
-      title: 'Uso Básico',
-      description: 'Grade simples com 2 colunas e configurações padrão.',
-      child: _CodeBlock(
-        code: '''TrGridView(
-  itemCount: 6,
-  itemBuilder: (context, index) => Container(
-    child: Text('Item \${index + 1}'),
-  ),
-)''',
-      ),
-    );
-  }
-
-  Widget _buildCustomColumns(TrTheme ds) {
-    return ComponentSection(
-      title: 'Número Personalizado de Colunas',
-      description: 'Ajuste o número de colunas usando crossAxisCount.',
-      child: _CodeBlock(
-        code: '''TrGridView(
-  itemCount: 9,
-  crossAxisCount: 3,
-  crossAxisSpacing: ds.spacing.md,
-  mainAxisSpacing: ds.spacing.md,
-  itemBuilder: (context, index) => _GridItem(index: index),
-)''',
-      ),
-    );
-  }
-
-  Widget _buildWithSpacing(TrTheme ds) {
-    return ComponentSection(
-      title: 'Com Espaçamento Personalizado',
-      description:
-          'Adicione espaçamento entre os itens e preenchimento interno ao redor da grade.',
-      child: _CodeBlock(
-        code: '''TrGridView(
-  itemCount: 6,
-  crossAxisCount: 2,
-  crossAxisSpacing: ds.spacing.md,
-  mainAxisSpacing: ds.spacing.md,
-  padding: EdgeInsets.all(ds.spacing.md),
-  itemBuilder: (context, index) => _CardItem(index: index),
-)''',
-      ),
-    );
-  }
-
-  Widget _buildProductGrid(TrTheme ds) {
-    return ComponentSection(
-      title: 'Exemplo de Grade de Produtos',
-      description: 'Exemplo prático demonstrando um layout de catálogo de produtos.',
-      child: _CodeBlock(
-        code: '''TrGridView(
-  crossAxisCount: 2,
-  crossAxisSpacing: ds.spacing.md,
-  mainAxisSpacing: ds.spacing.md,
-  padding: EdgeInsets.all(ds.spacing.md),
-  itemCount: products.length,
-  itemBuilder: (context, index) => ProductCard(
-    product: products[index],
-    onTap: () => navigateToDetail(products[index].id),
-    onAddToCart: () => addToCart(products[index]),
-  ),
-)''',
-      ),
-    );
-  }
-
-  Widget _buildParameters(TrTheme ds) {
-    return ComponentSection(
-      title: 'Parâmetros',
-      description: 'Lista completa de parâmetros disponíveis para o TrGridView.',
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ParamRow(
-            param: 'itemCount',
-            type: 'int',
-            isRequired: true,
-            description: 'Número de itens na grade.',
+          ComponentSection(
+            title: 'Configuração Avançada e Semântica',
+            description:
+                'Personalize padding, reverse, clipBehavior e rótulos semânticos nos itens.',
+            child: _CopyableSnippet(code: _advancedSnippet, ds: ds),
           ),
-          ParamRow(
-            param: 'itemBuilder',
-            type: 'IndexedWidgetBuilder',
-            isRequired: true,
-            description: 'Função que constrói cada item da grade.',
-          ),
-          ParamRow(
-            param: 'crossAxisCount',
-            type: 'int',
-            defaultValue: '2',
-            description: 'Número de colunas na grade.',
-          ),
-          ParamRow(
-            param: 'crossAxisSpacing',
-            type: 'double',
-            defaultValue: '0',
-            description: 'Espaçamento horizontal entre as colunas.',
-          ),
-          ParamRow(
-            param: 'mainAxisSpacing',
-            type: 'double',
-            defaultValue: '0',
-            description: 'Espaçamento vertical entre as linhas.',
-          ),
-          ParamRow(
-            param: 'padding',
-            type: 'EdgeInsetsGeometry?',
-            description: 'Espaçamento interno ao redor de toda a grade.',
-          ),
-          ParamRow(
-            param: 'controller',
-            type: 'ScrollController?',
-            description: 'Controlador da posição de rolagem.',
-          ),
-          ParamRow(
-            param: 'physics',
-            type: 'ScrollPhysics?',
-            defaultValue: 'NeverScrollableScrollPhysics',
-            description: 'Comportamento de rolagem da grade.',
-          ),
-          ParamRow(
-            param: 'shrinkWrap',
-            type: 'bool',
-            defaultValue: 'false',
-            description: 'Define se a grade deve se ajustar ao tamanho do conteúdo.',
-          ),
-          ParamRow(
-            param: 'primary',
-            type: 'bool?',
-            defaultValue: 'null',
-            description: 'Define se esta é a visualização de rolagem primária.',
-          ),
-          ParamRow(
-            param: 'reverse',
-            type: 'bool',
-            defaultValue: 'false',
-            description: 'Define se a direção de rolagem deve ser invertida.',
-          ),
-          ParamRow(
-            param: 'clipBehavior',
-            type: 'Clip',
-            defaultValue: 'Clip.hardEdge',
-            description: 'Comportamento de recorte para conteúdo excedente.',
+          ComponentSection(
+            title: 'Parâmetros de TrGridView',
+            description: 'Contrato público completo de TrGridView.',
+            child: Column(
+              children: const <Widget>[
+                ParamRow(
+                  param: 'itemCount',
+                  type: 'int',
+                  description:
+                      'Obrigatório. Quantidade total de itens renderizados na grade.',
+                ),
+                ParamRow(
+                  param: 'itemBuilder',
+                  type: 'IndexedWidgetBuilder',
+                  description:
+                      'Obrigatório. Construtor chamado para cada índice da grade.',
+                ),
+                ParamRow(
+                  param: 'padding',
+                  type: 'EdgeInsetsGeometry?',
+                  defaultValue: 'null',
+                  description: 'Espaçamento interno aplicado ao redor da grade.',
+                ),
+                ParamRow(
+                  param: 'crossAxisCount',
+                  type: 'int',
+                  defaultValue: '2',
+                  description: 'Número de colunas no eixo transversal.',
+                ),
+                ParamRow(
+                  param: 'crossAxisSpacing',
+                  type: 'double',
+                  defaultValue: '0',
+                  description: 'Espaçamento horizontal entre colunas.',
+                ),
+                ParamRow(
+                  param: 'mainAxisSpacing',
+                  type: 'double',
+                  defaultValue: '0',
+                  description: 'Espaçamento vertical entre linhas.',
+                ),
+                ParamRow(
+                  param: 'controller',
+                  type: 'ScrollController?',
+                  defaultValue: 'null',
+                  description:
+                      'Controlador de rolagem opcional repassado ao AlignedGridView.',
+                ),
+                ParamRow(
+                  param: 'physics',
+                  type: 'ScrollPhysics?',
+                  defaultValue: 'NeverScrollableScrollPhysics()',
+                  description:
+                      'Física de rolagem; quando null, desabilita rolagem própria para compor com o pai.',
+                ),
+                ParamRow(
+                  param: 'shrinkWrap',
+                  type: 'bool',
+                  defaultValue: 'false (interno: true)',
+                  description:
+                      'Parâmetro exposto na API; internamente o AlignedGridView usa shrinkWrap: true.',
+                ),
+                ParamRow(
+                  param: 'primary',
+                  type: 'bool?',
+                  defaultValue: 'null (interno: false)',
+                  description:
+                      'Parâmetro exposto na API; internamente o AlignedGridView usa primary: false.',
+                ),
+                ParamRow(
+                  param: 'reverse',
+                  type: 'bool',
+                  defaultValue: 'false',
+                  description:
+                      'Inverte a ordem de exibição das linhas no eixo principal.',
+                ),
+                ParamRow(
+                  param: 'clipBehavior',
+                  type: 'Clip',
+                  defaultValue: 'Clip.hardEdge',
+                  description:
+                      'Comportamento de recorte para conteúdo que ultrapasse os limites da grade.',
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -206,28 +179,52 @@ class GridViewCodePage extends StatelessWidget {
   }
 }
 
-class _CodeBlock extends StatelessWidget {
-  const _CodeBlock({required this.code});
+class _CopyableSnippet extends StatelessWidget {
+  const _CopyableSnippet({required this.code, required this.ds});
 
   final String code;
+  final TrTheme ds;
 
   @override
   Widget build(BuildContext context) {
-    final ds = TrTheme.of(context);
-
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(ds.spacing.md),
       decoration: BoxDecoration(
-        color: ds.colors.surfaceContainerHighest,
+        color: ds.colors.background,
         borderRadius: ds.borderRadius.md,
+        border: Border.all(color: ds.colors.outlineVariant),
       ),
-      child: SelectableText(
-        code,
-        style: ds.typography.bodySmall.copyWith(
-          fontFamily: 'monospace',
-          color: ds.colors.onSurface,
-        ),
+      child: Stack(
+        children: <Widget>[
+          Padding(
+            padding: EdgeInsets.only(right: ds.spacing.xl),
+            child: SelectableText(
+              code,
+              style: ds.typography.bodySmall.copyWith(
+                fontFamily: 'monospace',
+                color: ds.colors.onSurface,
+              ),
+            ),
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: TrIconButton(
+              icon: TrIcons.copy,
+              tooltip: 'Copiar código',
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: code));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Código copiado para a área de transferência.'),
+                    duration: Duration(seconds: 2),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1045,10 +1045,11 @@ packages:
   storybook_ds:
     dependency: "direct main"
     description:
-      path: "../../../../bkp_regazzo/projetos/storybook_ds"
-      relative: true
-    source: path
-    version: "1.3.1"
+      name: storybook_ds
+      sha256: "308816fcdfc482d36b04dc16acea77263460a0d94b8ebbeb96912f47340d07a2"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.4.1"
   stream_channel:
     dependency: transitive
     description:

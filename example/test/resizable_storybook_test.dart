@@ -24,14 +24,20 @@ Future<void> _waitForStorybookLoaded(WidgetTester tester) async {
 
 void main() {
   test(
-    'loadResizableStorybookPayload prepara temas e atributos em nova isolate',
+    'loadResizableStorybookPayload prepara temas em isolate, reutiliza cache e isola atributos',
     () async {
-      final payload = await loadResizableStorybookPayload();
+      resetResizableStorybookPayloadCache();
 
-      expect(payload.lightTheme.brightness, equals(Brightness.light));
-      expect(payload.darkTheme.brightness, equals(Brightness.dark));
+      final first = await loadResizableStorybookPayload();
+      final second = await loadResizableStorybookPayload();
+
+      expect(first.lightTheme.brightness, equals(Brightness.light));
+      expect(first.darkTheme.brightness, equals(Brightness.dark));
+      expect(identical(first.lightTheme, second.lightTheme), isTrue);
+      expect(identical(first.darkTheme, second.darkTheme), isTrue);
+      expect(identical(first.attributes, second.attributes), isFalse);
       expect(
-        payload.attributes.map((a) => a.name).toList(),
+        first.attributes.map((a) => a.name).toList(),
         equals([
           'axis',
           'panelCount',
