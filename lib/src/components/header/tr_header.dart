@@ -17,7 +17,7 @@ class TrHeaderAction extends StatelessWidget {
   });
 
   /// Cria uma ação padrão de voltar usando [TrIcons.arrowBack].
-  TrHeaderAction.back({
+  const TrHeaderAction.back({
     required this.onPress,
     this.semanticsLabel = 'Voltar',
     super.key,
