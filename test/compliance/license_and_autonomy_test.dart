@@ -143,7 +143,7 @@ void main() {
           ('data_presentation', 'avatar'),
           ('data_presentation', 'badge'),
           ('data_presentation', 'calendar'),
-          ('data_presentation', 'card'),
+          ('containers', 'card'),
           ('data_presentation', 'item'),
           ('data_presentation', 'item_group'),
           ('data_presentation', 'line_calendar'),
