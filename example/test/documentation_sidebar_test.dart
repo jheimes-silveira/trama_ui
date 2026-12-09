@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 import 'package:trama_ui_example/data/models/menu_model.dart';
 import 'package:trama_ui_example/main.dart';
-import 'package:trama_ui_example/pages/placeholder_pages.dart';
+import 'package:trama_ui_example/presentation/pages/introduction/home_page.dart';
 import 'package:trama_ui_example/presentation/widgets/documentation_sidebar.dart';
 
 void main() {

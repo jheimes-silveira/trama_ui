@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'pages/placeholder_pages.dart';
+import 'presentation/pages/introduction/home_page.dart';
+import 'presentation/pages/introduction/getting_started_page.dart';
+import 'presentation/pages/introduction/tokens_page.dart';
+import 'presentation/pages/introduction/principles_page.dart';
 import 'presentation/pages/containers/card_page.dart';
 import 'presentation/pages/containers/grid_view_page.dart';
 import 'presentation/pages/containers/layout_grid_page.dart';
@@ -456,6 +459,22 @@ GoRouter createAppRouter({
   ValueChanged<CatalogThemeId>? onThemeSelected,
   Listenable? refreshListenable,
 }) {
+  // Reconstrói a árvore sempre que o listenable notifica (ex.:
+  // CatalogThemeController), relendo os builders de tema. Sem isso, os
+  // builders do GoRouter só reexecutam em navegação e as props de tema do
+  // shell/páginas ficariam presas ao valor capturado na primeira montagem —
+  // o seletor nunca refletiria o tema salvo/selecionado.
+  Widget watched(Widget Function() build) {
+    final listenable = refreshListenable;
+    if (listenable == null) {
+      return build();
+    }
+    return ListenableBuilder(
+      listenable: listenable,
+      builder: (context, _) => build(),
+    );
+  }
+
   return GoRouter(
     initialLocation: '/${AppRoutes.home}',
     refreshListenable: refreshListenable,
@@ -463,21 +482,32 @@ GoRouter createAppRouter({
       // Shell route for documentation pages (with sidebar)
       ShellRoute(
         builder: (context, state, child) {
-          return DocumentationShellPage(
-            themeMode: themeModeBuilder(),
-            onThemeModeChanged: onThemeModeChanged,
-            selectedTheme:
-                themeIdBuilder?.call() ?? CatalogThemeId.tramaDefault,
-            onThemeSelected: onThemeSelected,
-            child: child,
+          return watched(
+            () => DocumentationShellPage(
+              themeMode: themeModeBuilder(),
+              onThemeModeChanged: onThemeModeChanged,
+              selectedTheme:
+                  themeIdBuilder?.call() ?? CatalogThemeId.tramaDefault,
+              onThemeSelected: onThemeSelected,
+              child: child,
+            ),
           );
         },
         routes: [
           // Introduction
           GoRoute(
             path: '/${AppRoutes.home}',
-            pageBuilder: (context, state) =>
-                NoTransitionPage(key: state.pageKey, child: const HomePage()),
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: watched(
+                () => HomePage(
+                  selectedTheme:
+                      themeIdBuilder?.call() ?? CatalogThemeId.tramaDefault,
+                  onThemeSelected: onThemeSelected,
+                  onThemeModeChanged: onThemeModeChanged,
+                ),
+              ),
+            ),
           ),
           GoRoute(
             path: '/${AppRoutes.gettingStarted}',
@@ -488,8 +518,17 @@ GoRouter createAppRouter({
           ),
           GoRoute(
             path: '/${AppRoutes.tokens}',
-            pageBuilder: (context, state) =>
-                NoTransitionPage(key: state.pageKey, child: const TokensPage()),
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: watched(
+                () => TokensPage(
+                  selectedTheme:
+                      themeIdBuilder?.call() ?? CatalogThemeId.tramaDefault,
+                  onThemeSelected: onThemeSelected,
+                  onThemeModeChanged: onThemeModeChanged,
+                ),
+              ),
+            ),
           ),
           GoRoute(
             path: '/${AppRoutes.principles}',
@@ -1142,10 +1181,15 @@ GoRouter createAppRouter({
     ],
     errorPageBuilder: (context, state) => NoTransitionPage(
       key: state.pageKey,
-      child: DocumentationShellPage(
-        themeMode: themeModeBuilder(),
-        onThemeModeChanged: onThemeModeChanged,
-        child: const HomePage(),
+      child: watched(
+        () => DocumentationShellPage(
+          themeMode: themeModeBuilder(),
+          onThemeModeChanged: onThemeModeChanged,
+          selectedTheme:
+              themeIdBuilder?.call() ?? CatalogThemeId.tramaDefault,
+          onThemeSelected: onThemeSelected,
+          child: const HomePage(),
+        ),
       ),
     ),
   );

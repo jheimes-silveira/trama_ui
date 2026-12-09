@@ -1,0 +1,26 @@
+feature: "reestruturacao-introducao"
+source: "recommended"
+current_step: execution
+variant: web
+steps:
+  intent:
+    status: completed
+    summary: "Transformar as 4 páginas da Introdução em experiência coesa, confiável, educativa, interativa e navegável. Escopo: papéis distintos por página, vitrine viva em Bem-vindo, Como usar atualizado e copiável, comparativo valor fixo vs token semântico, Princípios demonstrados em cenários reais e navegação contextual em 3 níveis."
+  tech_alignment:
+    status: skipped
+  design:
+    status: skipped
+  scope:
+    status: completed
+    variant: web
+    summary: "4 páginas recriadas em presentation/pages/introduction/ (home, getting_started, tokens, principles) + introduction_widgets.dart compartilhado; app_router e menu_model atualizados; placeholder_pages.dart removido; demos trocam tema global via callbacks do router. Sem endpoints nem tabelas (catálogo local)."
+  validation:
+    status: pending
+  task_plan:
+    status: completed
+    summary: "6 tasks geradas (T1 widgets compartilhados; T2 Bem-vindo, T3 Como usar, T4 Tokens, T5 Princípios em paralelo após T1; T6 integração sequencial) com Seção 5 preenchida via QA (CTs por task) e task_plan.md salvo. Aguardando aprovação do usuário."
+  execution:
+    status: completed
+    tasks_completed: 6
+    tasks_total: 6
+    summary: "6/6 tasks concluidas (T1 com ciclo de correção no Tech Review; T4 e T6 com ciclo no QA). Suíte completa example/test 110/110 verde; analyze 0 erros (21 infos deprecated pré-existentes fora do escopo); lib/ intocada. Nenhuma bloqueada."

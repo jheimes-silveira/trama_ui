@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:trama_ui/trama_ui.dart';
 
-import '../../pages/placeholder_pages.dart';
+import '../../presentation/pages/introduction/home_page.dart';
+import '../../presentation/pages/introduction/getting_started_page.dart';
+import '../../presentation/pages/introduction/tokens_page.dart';
+import '../../presentation/pages/introduction/principles_page.dart';
 import '../../presentation/pages/containers/card_page.dart';
 import '../../presentation/pages/containers/grid_view_page.dart';
 import '../../presentation/pages/containers/layout_grid_page.dart';

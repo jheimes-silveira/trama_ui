@@ -5,7 +5,7 @@ import 'package:trama_ui/trama_ui.dart';
 import 'package:trama_ui_example/app_router.dart';
 import 'package:trama_ui_example/data/models/menu_model.dart';
 import 'package:trama_ui_example/main.dart';
-import 'package:trama_ui_example/pages/placeholder_pages.dart';
+import 'package:trama_ui_example/presentation/pages/introduction/home_page.dart';
 import 'package:trama_ui_example/presentation/widgets/component_doc_tabs_scaffold.dart';
 import 'package:trama_ui_example/shell_page.dart';
 
