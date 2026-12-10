@@ -5,6 +5,13 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## 0.2.1
+
+### Corrigido
+- **Suporte a Web, Windows e Linux no pub.dev**: declaradas as seis plataformas (`android`, `ios`, `linux`, `macos`, `web`, `windows`) no `pubspec.yaml`. Antes, a etiqueta de plataforma parava em Android/iOS/macOS porque a análise do pana encontrava o `webview_flutter` (sem implementação para Web/Windows/Linux) no grafo de imports do pacote.
+- **`TrProductDescriptionWebView` funcional na Web**: registro da implementação `webview_flutter_web` (iframe) por meio de import condicional (`dart.library.ui_web`), com nova dependência direta `webview_flutter_web`. No navegador, a URL base do HTML é ignorada (limitação dessa implementação) e imagens/links relativos devem usar URLs absolutas.
+- **Fallback no Windows e no Linux**: como o `webview_flutter` também não tem implementação para desktop, o componente passa a renderizar a descrição com o renderer interno `TrHtmlText` nessas plataformas, em vez de montar um WebView sem implementação.
+
 ## 0.2.0
 
 ### Alterado

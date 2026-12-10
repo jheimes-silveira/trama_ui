@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:trama_ui/trama_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'tr_webview_backend.dart';
+
 bool _looksLikeHtml(String s) {
   final t = s.trim();
   if (t.isEmpty) {
@@ -61,9 +63,12 @@ $bodyInnerHtml
 
 /// Exibe a descrição do produto (HTML da API ou texto simples) em um WebView.
 ///
-/// Usa webview_flutter (https://pub.dev/packages/webview_flutter).
+/// Usa webview_flutter (https://pub.dev/packages/webview_flutter) no
+/// Android, iOS e macOS, e a implementação `webview_flutter_web`
+/// (iframe) no navegador. No Windows e no Linux, onde o plugin não tem
+/// implementação, renderiza o HTML com o fallback `TrHtmlText`.
 /// A altura do quadro é fixa para funcionar dentro de listas/scroll;
-/// o conteúdo rola dentro do WebView.
+/// o conteúdo rola dentro da área.
 class TrProductDescriptionWebView extends StatefulWidget {
   const TrProductDescriptionWebView({
     required this.description,
@@ -87,15 +92,18 @@ class TrProductDescriptionWebView extends StatefulWidget {
 
 class _DSProductDescriptionWebViewState
     extends State<TrProductDescriptionWebView> {
-  late final WebViewController _controller;
+  WebViewController? _controller;
   String? _lastLoadedPayload;
 
   @override
   void initState() {
     super.initState();
-    _controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(const Color(0x00000000));
+    registerTrWebViewPlatform();
+    if (trWebViewSupported) {
+      _controller = WebViewController()
+        ..setJavaScriptMode(JavaScriptMode.unrestricted)
+        ..setBackgroundColor(const Color(0x00000000));
+    }
   }
 
   @override
@@ -134,8 +142,15 @@ class _DSProductDescriptionWebViewState
       bodyInnerHtml: body,
       horizontalPaddingPx: ds.spacing.md,
     );
+    final controller = _controller;
+    if (controller == null) {
+      return;
+    }
     unawaited(
-      _controller.loadHtmlString(doc, baseUrl: widget.baseUrl?.toString()),
+      controller.loadHtmlString(
+        doc,
+        baseUrl: trWebViewBaseUrl(widget.baseUrl?.toString()),
+      ),
     );
   }
 
@@ -161,12 +176,32 @@ class _DSProductDescriptionWebViewState
       );
     }
 
+    if (!trWebViewSupported) {
+      // Windows/Linux (e demais ambientes sem implementação do plugin):
+      // fallback para o renderer interno de HTML do Trama UI.
+      return ClipRRect(
+        borderRadius: ds.borderRadius.sm,
+        child: SizedBox(
+          height: widget.viewportHeight,
+          width: double.infinity,
+          child: TrHtmlText(
+            data: widget.description,
+            style: ds.typography.bodyMedium.copyWith(
+              color: ds.colors.onSurfaceVariant,
+              height: 1.4,
+            ),
+            shrinkWrap: false,
+          ),
+        ),
+      );
+    }
+
     return ClipRRect(
       borderRadius: ds.borderRadius.sm,
       child: SizedBox(
         height: widget.viewportHeight,
         width: double.infinity,
-        child: WebViewWidget(controller: _controller),
+        child: WebViewWidget(controller: _controller!),
       ),
     );
   }

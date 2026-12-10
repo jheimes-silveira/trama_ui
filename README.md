@@ -39,10 +39,10 @@ Ou adicione manualmente ao seu `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  trama_ui: ^0.2.0
+  trama_ui: ^0.2.1
 ```
 
-> Requer Dart SDK `^3.13.0` e Flutter `>=3.47.0`.
+> Requer Dart SDK `^3.13.0` e Flutter `>=3.47.0`. Suporta Android, iOS, macOS, **Web**, Windows e Linux.
 
 ### Notas de migração para a 0.2.0
 
