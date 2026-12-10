@@ -4,7 +4,7 @@
 
 # trama_ui
 
-**Design System completo para Flutter** — tokens unificados, temas claro/escuro via `ThemeExtension` e mais de 50 componentes acessíveis prontos para mobile, web e desktop.
+**Design System completo para Flutter** — tokens unificados, suporte nativo a múltiplos temas claro/escuro via `ThemeExtension` e mais de 50 componentes acessíveis prontos para mobile, web e desktop.
 
 <p align="center">
   <a href="https://pub.dev/packages/trama_ui"><img src="https://img.shields.io/pub/v/trama_ui.svg" alt="pub package" /></a>
@@ -20,7 +20,7 @@
 ## Por que usar o trama_ui?
 
 - **Tokens duplos sem fricção (`TrTokens` + `TrTheme`):** use constantes estáticas (`TrTokens.spaceMd`, `TrTokens.radiusMd`) ou valores reativos ao tema via `ThemeExtension` (`TrTheme.of(context)`), com fallback seguro que nunca retorna `null`.
-- **Customização total a partir do tema:** `TrTheme.light(...)` e `TrTheme.dark(...)` configuram o app em 2 linhas e permitem redefinir **cores, tipografia (`fontFamily` + escala), densidade (`spacing`), geometria (`borderRadius`), elevação (`shadows`) e espessura de bordas (`borderWidth`)** — transformando todos os componentes ativos sem reescrever telas, além de sobrescritas cirúrgicas via `Tr<Componente>Style.inherit(theme)`.
+- **Múltiplos temas sem complicação (white-label, presets e claro/escuro):** crie quantos temas quiser com `TrTheme.light(...)` e `TrTheme.dark(...)` redefinindo **cores, tipografia (`fontFamily` + escala), densidade (`spacing`), geometria (`borderRadius`), elevação (`shadows`) e espessura de bordas (`borderWidth`)**. Alterne o tema em tempo real no `MaterialApp` com transição suave nativa (`TrTheme.lerp`) e transforme todos os componentes ativos sem tocar nas telas — ou faça ajustes pontuais com `Tr<Componente>Style.inherit(theme)`.
 - **Pronto para apps brasileiros e globais:** `TrTextField` já traz factories com máscaras de domínio (`.cpf()`, `.phone()`, `.cpfOrCnpj()`, `.email()`, `.password()`), e `TrLocalizations` oferece `pt_BR` (padrão) e `en` sem geradores externos.
 - **Acessibilidade e teclado de primeira classe:** foco confinado em modais (`FocusScope` + `Escape`), navegação por setas em abas (`TrTabs`), anúncios em `Semantics(liveRegion: true)` em alertas/toasts e suíte automatizada de contraste WCAG AA.
 - **Catálogo completo com prefixo único `Tr`:** mais de 50 componentes cobrindo desde fundação (`TrTappable`, `TrPortal`) e formulários até overlays, calendários com `TrLocalDate`/`TrDateRange`, toasts empilháveis estilo Sonner e tabelas de dados (`TrDataTable`).
@@ -131,9 +131,24 @@ class HomePage extends StatelessWidget {
 }
 ```
 
-### 3. Personalize completamente o tema da sua marca
+---
 
-Todo componente público ativo do `trama_ui` herda seus estilos diretamente de `TrTheme.of(context)`. Você pode transformar a identidade inteira do app — de um visual corporativo compacto a um estilo orgânico arredondado ou editorial de alto contraste — passando apenas os tokens desejados em `TrTheme.light(...)` e `TrTheme.dark(...)`:
+## Múltiplos temas com troca instantânea
+
+Lidar com **múltiplos temas** — seja para apps **white-label**, múltiplas marcas, perfis visuais selecionáveis pelo usuário ou modos claro/escuro — é simples no `trama_ui` porque todo componente público ativo herda seus estilos diretamente de `TrTheme.of(context)`.
+
+Basta definir seus temas com `TrTheme.light(...)` e `TrTheme.dark(...)` e alterná-los no `MaterialApp`. Toda a interface — cores, cantos, espaçamentos, tipografia, sombras e bordas — se atualiza automaticamente com **transição animada nativa** (`TrTheme.lerp`), sem condicionais espalhadas pelas telas nem duplicação de widgets.
+
+<p align="center">
+  <img src="doc/img/linkedin_trama_ui_temas.gif" alt="Demonstração do trama_ui alternando ao vivo entre múltiplos temas (Trama Padrão, Corporativo, Orgânico e Editorial) nos modos claro e escuro" width="100%" />
+</p>
+<p align="center">
+  <em>Alternância ao vivo entre múltiplos temas completos (Trama Padrão, Corporativo, Orgânico e Editorial) nos modos claro e escuro — sem alterar uma linha das telas.</em>
+</p>
+
+### Defina e alterne entre temas com facilidade
+
+Você pode criar um tema com identidade totalmente própria — de um visual corporativo compacto a um estilo orgânico arredondado ou editorial de alto contraste — passando apenas os tokens desejados:
 
 ```dart
 final brandTheme = TrTheme.light(
@@ -160,6 +175,25 @@ final brandTheme = TrTheme.light(
   ),
   borderWidth: 2.0,
   fontFamily: 'Space Grotesk',
+);
+```
+
+Para suportar vários temas simultaneamente em tempo de execução, basta mapear os presets e injetar o tema selecionado no `MaterialApp`:
+
+```dart
+final themes = <String, ({ThemeData light, ThemeData dark})>{
+  'padrao': (light: TrTheme.light(), dark: TrTheme.dark()),
+  'marca': (light: brandTheme, dark: brandDarkTheme),
+};
+
+// Troque apenas a chave ativa (via ValueNotifier, Provider, Riverpod, Bloc, etc.)
+final active = themes[selectedThemeKey]!;
+
+MaterialApp(
+  theme: active.light,
+  darkTheme: active.dark,
+  themeMode: currentThemeMode,
+  home: const HomePage(),
 );
 ```
 

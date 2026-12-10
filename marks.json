@@ -1,0 +1,65 @@
+{
+  "video": "page@4bf8bc6cc12f778cb7991de55e0dcbf4.webm",
+  "marks": [
+    {
+      "name": "start_trama_light",
+      "t": 12.28
+    },
+    {
+      "name": "corp_light",
+      "t": 14.233
+    },
+    {
+      "name": "corp_dark",
+      "t": 15.484
+    },
+    {
+      "name": "org_dark",
+      "t": 17.418
+    },
+    {
+      "name": "org_light",
+      "t": 18.669
+    },
+    {
+      "name": "edit_light",
+      "t": 20.614
+    },
+    {
+      "name": "edit_dark",
+      "t": 21.866
+    },
+    {
+      "name": "trama_dark",
+      "t": 23.744
+    },
+    {
+      "name": "trama_light",
+      "t": 24.99
+    },
+    {
+      "name": "page_cores",
+      "t": 26.131
+    },
+    {
+      "name": "page_tipografia",
+      "t": 27.645
+    },
+    {
+      "name": "page_espacamento",
+      "t": 29.161
+    },
+    {
+      "name": "page_bordas",
+      "t": 30.677
+    },
+    {
+      "name": "page_sombras",
+      "t": 32.194
+    },
+    {
+      "name": "end",
+      "t": 33.901
+    }
+  ]
+}

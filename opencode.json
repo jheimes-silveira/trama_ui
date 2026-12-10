@@ -1,5 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "model": "openrouter/openrouter/free",
   "permission": {
     "edit": "allow",
     "bash": {
