@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -23,8 +23,7 @@ class ProgressAccessibilityPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Critérios WCAG 2.1 AA Atendidos',
-            description:
-                'Suporte nativo a leitores de tela, movimento reduzido e alto contraste.',
+            description: 'Suporte nativo a leitores de tela, movimento reduzido e alto contraste.',
             child: Column(
               children: const <Widget>[
                 UsageRule(
@@ -56,8 +55,7 @@ class ProgressAccessibilityPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Boas Práticas (Do & Don\'t)',
-            description:
-                'Recomendações de acessibilidade ao integrar TrProgress em fluxos reais.',
+            description: 'Recomendações de acessibilidade ao integrar TrProgress em fluxos reais.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
@@ -83,9 +81,8 @@ const TrProgress.linear(
                       Expanded(
                         child: TrProgress.linear(
                           value: 0.9,
-                          style: TrProgressStyle.inherit(ds).copyWith(
-                            fillColor: ds.colors.warning,
-                          ),
+                          style: TrProgressStyle.inherit(ds)
+                              .copyWith(fillColor: ds.colors.warning),
                           semanticsLabel: 'Uso de cota em 90%',
                         ),
                       ),

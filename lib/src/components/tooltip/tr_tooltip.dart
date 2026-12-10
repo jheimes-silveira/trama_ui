@@ -7,12 +7,15 @@ import 'package:trama_ui/src/components/tooltip/tr_tooltip_style.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Assinatura para construir o conteúdo de um [TrTooltip].
-typedef TrTooltipBuilder =
-    Widget Function(BuildContext context, TrTooltipController controller);
+typedef TrTooltipBuilder = Widget Function(
+  BuildContext context,
+  TrTooltipController controller,
+);
 
 /// Tooltip ancorado construído sobre [TrPortal], acionado por hover do ponteiro
 /// (com [hoverEnterDuration] e [hoverExitDuration] configuráveis) e pressão longa,
-/// com cancelamento garantido de timers em [dispose] e `Semantics(tooltip: ...)`.
+/// com cancelamento garantido de timers ao descartar o widget e
+/// `Semantics(tooltip: ...)`.
 class TrTooltip extends StatefulWidget {
   /// Cria um [TrTooltip].
   const TrTooltip({

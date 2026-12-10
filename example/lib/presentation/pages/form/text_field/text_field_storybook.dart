@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -13,10 +13,7 @@ enum TextFieldPresentationContext {
     label: 'Nome',
     caption: 'Campo de texto genérico em um formulário de cadastro.',
   ),
-  cpf(
-    label: 'CPF',
-    caption: 'Entrada de CPF com máscara brasileira.',
-  ),
+  cpf(label: 'CPF', caption: 'Entrada de CPF com máscara brasileira.'),
   password(
     label: 'Senha',
     caption: 'Campo de senha com alternância de visibilidade.',
@@ -121,8 +118,8 @@ class _TextFieldStorybookPageState extends Storybook<TextFieldStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -157,7 +154,7 @@ class _TextFieldStorybookPageState extends Storybook<TextFieldStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -190,17 +187,17 @@ class _TextFieldStorybookPageState extends Storybook<TextFieldStorybookPage>
   Widget _buildStage(TrTheme ds, TextFieldPresentationContext context) {
     final Widget field = switch (context) {
       TextFieldPresentationContext.cpf => TrTextField.cpf(
-          label: const Text('CPF'),
-        ),
+        label: const Text('CPF'),
+      ),
       TextFieldPresentationContext.password => TrTextField.password(
-          label: const Text('Senha'),
-        ),
+        label: const Text('Senha'),
+      ),
       _ => TrTextField(
-          label: const Text('Nome completo'),
-          hint: 'Ex.: Ana Souza',
-          clearable: _knob<bool>('clearable') ?? true,
-          enabled: _knob<bool>('enabled') ?? true,
-        ),
+        label: const Text('Nome completo'),
+        hint: 'Ex.: Ana Souza',
+        clearable: _knob<bool>('clearable') ?? true,
+        enabled: _knob<bool>('enabled') ?? true,
+      ),
     };
     return StorybookSurfaceCard(child: field);
   }
@@ -213,7 +210,8 @@ class _TextFieldStorybookPageState extends Storybook<TextFieldStorybookPage>
       contexts: TextFieldPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

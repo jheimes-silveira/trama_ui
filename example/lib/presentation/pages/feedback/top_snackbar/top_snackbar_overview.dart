@@ -1,6 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -140,8 +140,7 @@ class _TopSnackbarOverviewPageState extends State<TopSnackbarOverviewPage> {
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Configure tipo semântico, posição, gesto de dispensa e duração, e dispare o TrTopSnackbar real no Overlay.',
+            description: 'Configure tipo semântico, posição, gesto de dispensa e duração, e dispare o TrTopSnackbar real no Overlay.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -257,15 +256,13 @@ class _TopSnackbarOverviewPageState extends State<TopSnackbarOverviewPage> {
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes práticas para escolher o feedback certo e evitar ruído na interface.',
+            description: 'Diretrizes práticas para escolher o feedback certo e evitar ruído na interface.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para confirmações rápidas de ações assíncronas',
-                  description:
-                      'Ideal após salvar formulários, copiar links ou sincronizar dados, onde o usuário pode continuar navegando sem precisar confirmar um modal.',
+                  description: 'Ideal após salvar formulários, copiar links ou sincronizar dados, onde o usuário pode continuar navegando sem precisar confirmar um modal.',
                   example: Row(
                     children: <Widget>[
                       Expanded(
@@ -290,21 +287,18 @@ class _TopSnackbarOverviewPageState extends State<TopSnackbarOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Escreva mensagens curtas e acionáveis (até 3 linhas)',
-                  description:
-                      'Os métodos showSuccess, showInfo e showError limitam o texto a maxLines: 3. Diga claramente o que aconteceu e, em caso de erro, o próximo passo.',
+                  description: 'Os métodos showSuccess, showInfo e showError limitam o texto a maxLines: 3. Diga claramente o que aconteceu e, em caso de erro, o próximo passo.',
                   example: _InlineSnackbarPreview(
                     background: ds.colors.error,
                     foreground: ds.colors.onError,
                     icon: TrIcons.error,
-                    message:
-                        'Falha ao enviar fatura. Verifique sua conexão e tente novamente.',
+                    message: 'Falha ao enviar fatura. Verifique sua conexão e tente novamente.',
                   ),
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Prefira TrToast em novas implementações',
-                  description:
-                      'TrTopSnackbar está deprecado. Mantenha-o apenas em telas legadas e adote TrToast / showTrToast para novos fluxos.',
+                  description: 'TrTopSnackbar está deprecado. Mantenha-o apenas em telas legadas e adote TrToast / showTrToast para novos fluxos.',
                   code:
                       '// Recomendado para novas telas:\n'
                       'showTrToast(context, message: "Alterações salvas!");',
@@ -312,8 +306,7 @@ class _TopSnackbarOverviewPageState extends State<TopSnackbarOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para erros críticos que exigem decisão',
-                  description:
-                      'Como o snackbar desaparece automaticamente após alguns segundos, informações que exigem confirmação ou ação obrigatória devem usar TrDialog ou TrAlert inline.',
+                  description: 'Como o snackbar desaparece automaticamente após alguns segundos, informações que exigem confirmação ou ação obrigatória devem usar TrDialog ou TrAlert inline.',
                   code:
                       '// Evite para confirmação destrutiva:\n'
                       'TrTopSnackbar.showError(context, "Sua conta será excluída.");',
@@ -321,8 +314,7 @@ class _TopSnackbarOverviewPageState extends State<TopSnackbarOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use ScaffoldMessenger.showSnackBar diretamente',
-                  description:
-                      'Misturar snackbars nativos na base com TrTopSnackbar no topo quebra a consistência visual e pode colidir com TrFixedBottomBar ou FABs.',
+                  description: 'Misturar snackbars nativos na base com TrTopSnackbar no topo quebra a consistência visual e pode colidir com TrFixedBottomBar ou FABs.',
                   code:
                       '// Evite:\n'
                       'ScaffoldMessenger.of(context).showSnackBar(\n'
@@ -332,8 +324,7 @@ class _TopSnackbarOverviewPageState extends State<TopSnackbarOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não dispare múltiplos snackbars em sequência rápida',
-                  description:
-                      'Empilhar vários overlays simultâneos polui o topo da tela e sobrepõe mensagens importantes. Agrupe o resultado de operações em lote em uma única notificação.',
+                  description: 'Empilhar vários overlays simultâneos polui o topo da tela e sobrepõe mensagens importantes. Agrupe o resultado de operações em lote em uma única notificação.',
                   code:
                       '// Evite dentro de loops:\n'
                       'for (final item in items) {\n'
@@ -345,8 +336,7 @@ class _TopSnackbarOverviewPageState extends State<TopSnackbarOverviewPage> {
           ),
           ComponentSection(
             title: 'Exemplos em Situações Reais',
-            description:
-                'Cenários autênticos de produto demonstrando o disparo de TrTopSnackbar em fluxos do dia a dia.',
+            description: 'Cenários autênticos de produto demonstrando o disparo de TrTopSnackbar em fluxos do dia a dia.',
             child: Column(
               children: <Widget>[
                 TrCard(
@@ -387,14 +377,14 @@ class _TopSnackbarOverviewPageState extends State<TopSnackbarOverviewPage> {
                         children: <Widget>[
                           TrButton(
                             label: 'Salvar perfil',
-                                onPressed: () => TrTopSnackbar.showSuccess(
+                            onPressed: () => TrTopSnackbar.showSuccess(
                               context,
                               'Dados do perfil atualizados com sucesso.',
                             ),
                           ),
                           TrButton(
                             label: 'Simular erro de rede',
-                                variant: TrButtonVariant.outline,
+                            variant: TrButtonVariant.outline,
                             onPressed: () => TrTopSnackbar.showError(
                               context,
                               'Sem conexão com o servidor. Tente novamente em instantes.',

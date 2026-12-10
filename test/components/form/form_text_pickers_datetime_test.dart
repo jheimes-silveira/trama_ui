@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -74,8 +74,9 @@ void main() {
                     TrTextFormField(
                       key: const Key('formField'),
                       label: const Text('Nome'),
-                      validator: (v) =>
-                          (v == null || v.trim().isEmpty) ? 'Obrigatório' : null,
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? 'Obrigatório'
+                          : null,
                     ),
                   ],
                 ),
@@ -139,7 +140,10 @@ void main() {
             ),
           ),
         );
-        await tester.drag(find.byType(ListWheelScrollView), const Offset(0, -72));
+        await tester.drag(
+          find.byType(ListWheelScrollView),
+          const Offset(0, -72),
+        );
         await tester.pumpAndSettle();
         expect(pickerController.selectedIndex, 2);
 

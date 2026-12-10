@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -82,14 +82,8 @@ class ProductImageEmptyVariantsPage extends StatelessWidget {
                   name: 'Quadrado',
                   description: 'Grade de produtos.',
                 ),
-                VariantItem(
-                  name: 'Retrato',
-                  description: 'Ficha do produto.',
-                ),
-                VariantItem(
-                  name: 'Largo',
-                  description: 'Banners e faixas.',
-                ),
+                VariantItem(name: 'Retrato', description: 'Ficha do produto.'),
+                VariantItem(name: 'Largo', description: 'Banners e faixas.'),
                 VariantItem(
                   name: 'Flexível',
                   description: 'Preenche o espaço do pai.',

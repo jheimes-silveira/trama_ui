@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -12,8 +12,7 @@ class FadingNetworkProductImageAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrFadingNetworkProductImage — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para imagens de produto e estados de carregamento.',
+      description: 'Diretrizes WCAG 2.1 AA para imagens de produto e estados de carregamento.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -24,18 +23,15 @@ class FadingNetworkProductImageAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '1.1.1 Conteúdo Não Textual',
-                  description:
-                      'O empty state expõe o rótulo "Sem imagem do produto" quando a imagem não carrega.',
+                  description: 'O empty state expõe o rótulo "Sem imagem do produto" quando a imagem não carrega.',
                 ),
                 UsageRule(
                   rule: '1.4.11 Contraste Não Textual',
-                  description:
-                      'O placeholder usa cores do TrTheme com contraste adequado nos dois temas.',
+                  description: 'O placeholder usa cores do TrTheme com contraste adequado nos dois temas.',
                 ),
                 UsageRule(
                   rule: '2.2.2 Pausar, Parar, Ocultar',
-                  description:
-                      'O fade de 320ms é curto e não bloqueia a interação com a página.',
+                  description: 'O fade de 320ms é curto e não bloqueia a interação com a página.',
                 ),
               ],
             ),
@@ -48,8 +44,7 @@ class FadingNetworkProductImageAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Garanta alternativa textual do produto',
-                  description:
-                      'O nome do produto ao lado da imagem comunica o conteúdo para leitores de tela.',
+                  description: 'O nome do produto ao lado da imagem comunica o conteúdo para leitores de tela.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,

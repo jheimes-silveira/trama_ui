@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -57,7 +57,9 @@ class _SelectVariantsPageState extends State<SelectVariantsPage> {
             child: TrSelect<String>.search(
               controller: _search,
               label: const Text('Tecnologia'),
-              description: const Text('Filtre por nome ou navegue pelas seções.'),
+              description: const Text(
+                'Filtre por nome ou navegue pelas seções.',
+              ),
               placeholder: 'Selecione uma tecnologia',
               sections: const <TrSelectSection<String>>[
                 TrSelectSection<String>(
@@ -118,8 +120,7 @@ class _SelectVariantsPageState extends State<SelectVariantsPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para listas médias com busca',
-                  description:
-                      'Países, categorias e tecnologias se beneficiam da filtragem.',
+                  description: 'Países, categorias e tecnologias se beneficiam da filtragem.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,

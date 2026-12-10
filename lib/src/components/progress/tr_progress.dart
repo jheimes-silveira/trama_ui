@@ -153,14 +153,17 @@ class _TrProgressState extends State<TrProgress>
     final theme = TrTheme.of(context);
     final effectiveStyle = widget.style ?? TrProgressStyle.inherit(theme);
     final clamped = TrProgress.clampValue(widget.value);
-    final semanticValue = clamped != null ? '${(clamped * 100).round()}%' : null;
+    final semanticValue = clamped != null
+        ? '${(clamped * 100).round()}%'
+        : null;
 
     final Widget body = switch (widget.variant) {
-      TrProgressVariant.linear => _buildLinear(context, effectiveStyle, clamped),
-      TrProgressVariant.circular => _buildCircular(
+      TrProgressVariant.linear => _buildLinear(
+        context,
         effectiveStyle,
         clamped,
       ),
+      TrProgressVariant.circular => _buildCircular(effectiveStyle, clamped),
     };
 
     return Semantics(
@@ -204,10 +207,7 @@ class _TrProgressState extends State<TrProgress>
       child: SizedBox(
         width: double.infinity,
         height: style.height,
-        child: ClipRRect(
-          borderRadius: style.borderRadius,
-          child: track,
-        ),
+        child: ClipRRect(borderRadius: style.borderRadius, child: track),
       ),
     );
   }
@@ -216,8 +216,7 @@ class _TrProgressState extends State<TrProgress>
     BuildContext context,
     TrProgressStyle style,
   ) {
-    final textDirection =
-        Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
 
     Widget buildBar(double t) {
       return LayoutBuilder(
@@ -260,7 +259,8 @@ class _TrProgressState extends State<TrProgress>
 
     return AnimatedBuilder(
       animation: controller,
-      builder: (context, _) => buildBar(Curves.easeInOut.transform(controller.value)),
+      builder: (context, _) =>
+          buildBar(Curves.easeInOut.transform(controller.value)),
     );
   }
 
@@ -340,7 +340,10 @@ class _TrCircularProgressPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
-    final radius = math.max(0.0, (math.min(size.width, size.height) - strokeWidth) / 2);
+    final radius = math.max(
+      0.0,
+      (math.min(size.width, size.height) - strokeWidth) / 2,
+    );
     if (radius <= 0.0) {
       return;
     }

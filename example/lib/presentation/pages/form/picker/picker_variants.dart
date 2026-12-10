@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -38,10 +38,7 @@ class PickerVariantsPage extends StatelessWidget {
                 children: <Widget>[
                   Text('Roda única', style: ds.typography.labelLarge),
                   SizedBox(height: ds.spacing.sm),
-                  TrPicker.items(
-                    items: _months,
-                    onChanged: (_) {},
-                  ),
+                  TrPicker.items(items: _months, onChanged: (_) {}),
                   SizedBox(height: ds.spacing.lg),
                   Text('Múltiplas rodas', style: ds.typography.labelLarge),
                   SizedBox(height: ds.spacing.sm),
@@ -92,7 +89,8 @@ class PickerVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'TrPickerWheel.builder()',
-                  description: 'Constrói itens sob demanda a partir de um índice.',
+                  description:
+                      'Constrói itens sob demanda a partir de um índice.',
                 ),
                 VariantItem(
                   name: 'loop: true',

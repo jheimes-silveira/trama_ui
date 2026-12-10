@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -53,8 +53,9 @@ class _TimeFieldOverviewPageState extends State<TimeFieldOverviewPage> {
                   TrTimeField(
                     controller: _controller,
                     label: const Text('Horário da reunião'),
-                    description:
-                        const Text('Digite HH:mm ou selecione no popover.'),
+                    description: const Text(
+                      'Digite HH:mm ou selecione no popover.',
+                    ),
                     hour24: _hour24,
                     clearable: true,
                     onChanged: (_) => setState(() {}),
@@ -71,20 +72,17 @@ class _TimeFieldOverviewPageState extends State<TimeFieldOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para horários exatos',
-                  description:
-                      'Ideal para agendamentos, prazos e janelas de atendimento.',
+                  description: 'Ideal para agendamentos, prazos e janelas de atendimento.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Restrinja intervalos quando fizer sentido',
-                  description:
-                      'Use minuteInterval para limitar os minutos a múltiplos úteis.',
+                  description: 'Use minuteInterval para limitar os minutos a múltiplos úteis.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para intervalos de tempo',
-                  description:
-                      'Para durações ou períodos com data, combine com TrDateField ou componentes dedicados.',
+                  description: 'Para durações ou períodos com data, combine com TrDateField ou componentes dedicados.',
                 ),
               ],
             ),

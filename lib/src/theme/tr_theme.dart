@@ -1,6 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/tokens/tr_border_radius.dart';
 import 'package:trama_ui/src/tokens/tr_colors.dart';
 import 'package:trama_ui/src/tokens/tr_shadows.dart';
@@ -68,8 +68,11 @@ class TrTheme extends ThemeExtension<TrTheme> {
       spacing: spacing.lerp(other.spacing, t),
       borderRadius: borderRadius.lerp(other.borderRadius, t),
       shadows: shadows.lerp(other.shadows, t),
-      borderWidth: (lerpDouble(borderWidth, other.borderWidth, t) ?? borderWidth)
-          .clamp(0.0, double.infinity),
+      borderWidth:
+          (lerpDouble(borderWidth, other.borderWidth, t) ?? borderWidth).clamp(
+            0.0,
+            double.infinity,
+          ),
     );
   }
 
@@ -224,23 +227,19 @@ class TrTheme extends ThemeExtension<TrTheme> {
           ),
         ),
       ),
-      textTheme:
-          TextTheme(
-            displayLarge: trTypography.displayLarge,
-            displayMedium: trTypography.displayMedium,
-            headlineLarge: trTypography.headlineLarge,
-            headlineMedium: trTypography.headlineMedium,
-            titleLarge: trTypography.titleLarge,
-            titleMedium: trTypography.titleMedium,
-            bodyLarge: trTypography.bodyLarge,
-            bodyMedium: trTypography.bodyMedium,
-            bodySmall: trTypography.bodySmall,
-            labelLarge: trTypography.labelLarge,
-            labelSmall: trTypography.labelSmall,
-          ).apply(
-            bodyColor: trColors.onSurface,
-            displayColor: trColors.onSurface,
-          ),
+      textTheme: TextTheme(
+        displayLarge: trTypography.displayLarge,
+        displayMedium: trTypography.displayMedium,
+        headlineLarge: trTypography.headlineLarge,
+        headlineMedium: trTypography.headlineMedium,
+        titleLarge: trTypography.titleLarge,
+        titleMedium: trTypography.titleMedium,
+        bodyLarge: trTypography.bodyLarge,
+        bodyMedium: trTypography.bodyMedium,
+        bodySmall: trTypography.bodySmall,
+        labelLarge: trTypography.labelLarge,
+        labelSmall: trTypography.labelSmall,
+      ).apply(bodyColor: trColors.onSurface, displayColor: trColors.onSurface),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: trColors.primary,

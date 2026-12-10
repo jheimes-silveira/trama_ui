@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -91,8 +91,7 @@ class _CarouselOverviewPageState extends State<CarouselOverviewPage> {
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Ajuste a quantidade de banners e a exibição do overlay de texto.',
+            description: 'Ajuste a quantidade de banners e a exibição do overlay de texto.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,9 +120,12 @@ class _CarouselOverviewPageState extends State<CarouselOverviewPage> {
                   ),
                   SizedBox(height: ds.spacing.md),
                   TrCarouselSlider(
-                    headline: _showOverlay ? 'Gestão Contábil Inteligente' : null,
-                    subhead:
-                        _showOverlay ? 'Simplifique sua vida financeira' : null,
+                    headline: _showOverlay
+                        ? 'Gestão Contábil Inteligente'
+                        : null,
+                    subhead: _showOverlay
+                        ? 'Simplifique sua vida financeira'
+                        : null,
                     items: _banners(ds),
                   ),
                 ],
@@ -132,47 +134,40 @@ class _CarouselOverviewPageState extends State<CarouselOverviewPage> {
           ),
           const ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para aplicar carrosséis com foco e sem prejuízo de conteúdo.',
+            description: 'Diretrizes para aplicar carrosséis com foco e sem prejuízo de conteúdo.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para destaques e campanhas de baixa densidade informativa',
-                  description:
-                      'Banners promocionais, onboarding e mensagens de contexto funcionam bem quando o conteúdo é visual e escaneável.',
+                  description: 'Banners promocionais, onboarding e mensagens de contexto funcionam bem quando o conteúdo é visual e escaneável.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Mantenha no máximo 5 slides e headline curta',
-                  description:
-                      'Poucos slides mantêm a taxa de visualização; textos com até duas linhas evitam cortes no overlay.',
+                  description: 'Poucos slides mantêm a taxa de visualização; textos com até duas linhas evitam cortes no overlay.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Prefira um único item quando não há alternância real',
-                  description:
-                      'Com um único item o carrossel não entra em auto-play nem exibe dots, evitando ruído visual.',
+                  description: 'Com um único item o carrossel não entra em auto-play nem exibe dots, evitando ruído visual.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não esconda informação essencial apenas em slides rotativos',
-                  description:
-                      'Conteúdo crítico pode passar despercebido; use seções fixas para dados que o usuário precisa consultar.',
+                  description: 'Conteúdo crítico pode passar despercebido; use seções fixas para dados que o usuário precisa consultar.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para formulários ou fluxos com ação',
-                  description:
-                      'Interações dentro de slides rotativos atrapalham o preenchimento; prefira páginas dedicadas.',
+                  description: 'Interações dentro de slides rotativos atrapalham o preenchimento; prefira páginas dedicadas.',
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'Exemplos em Situações Reais',
-            description:
-                'Cenários de produção com banners de onboarding e destaques de produto.',
+            description: 'Cenários de produção com banners de onboarding e destaques de produto.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[

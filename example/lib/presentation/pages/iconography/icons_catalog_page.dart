@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
+
 import '../../widgets/documentation_widgets.dart';
 
 class IconsCatalogPage extends StatelessWidget {
@@ -52,8 +53,7 @@ class IconsCatalogPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Navegação e E-commerce',
-            description:
-                'Ícones para navegação principal e funcionalidades de e-commerce.',
+            description: 'Ícones para navegação principal e funcionalidades de e-commerce.',
             child: Wrap(
               spacing: ds.spacing.md,
               runSpacing: ds.spacing.md,

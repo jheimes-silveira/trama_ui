@@ -108,7 +108,8 @@ final class TrResizableStyle {
     double t,
   ) {
     return TrResizableStyle(
-      dividerColor: Color.lerp(a.dividerColor, b.dividerColor, t) ?? a.dividerColor,
+      dividerColor:
+          Color.lerp(a.dividerColor, b.dividerColor, t) ?? a.dividerColor,
       activeDividerColor:
           Color.lerp(a.activeDividerColor, b.activeDividerColor, t) ??
           a.activeDividerColor,

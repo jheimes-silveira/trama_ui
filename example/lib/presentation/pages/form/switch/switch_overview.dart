@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -22,8 +22,7 @@ class _SwitchOverviewPageState extends State<SwitchOverviewPage> {
 
     return DocumentationPage(
       title: 'TrSwitch',
-      description:
-          'Interruptor booleano animado com composição opcional de TrLabel, suporte a FormField e Semantics.',
+      description: 'Interruptor booleano animado com composição opcional de TrLabel, suporte a FormField e Semantics.',
       componentPath: 'lib/src/components/switch/tr_switch.dart',
       child: ComponentSection(
         title: 'Playground Interativo',
@@ -43,7 +42,9 @@ class _SwitchOverviewPageState extends State<SwitchOverviewPage> {
                 value: _value,
                 enabled: _enabled,
                 label: const Text('Notificações por e-mail'),
-                description: const Text('Receba alertas de segurança imediatamente.'),
+                description: const Text(
+                  'Receba alertas de segurança imediatamente.',
+                ),
                 onChanged: (next) => setState(() => _value = next),
               ),
             ],

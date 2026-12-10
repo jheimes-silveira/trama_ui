@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -14,14 +14,8 @@ enum FadingNetworkProductImagePresentationContext {
     label: 'Grade',
     caption: 'Imagem quadrada no card da grade de produtos.',
   ),
-  detail(
-    label: 'Ficha',
-    caption: 'Imagem grande na página do produto.',
-  ),
-  banner(
-    label: 'Banner',
-    caption: 'Faixa larga de destaque com imagem.',
-  ),
+  detail(label: 'Ficha', caption: 'Imagem grande na página do produto.'),
+  banner(label: 'Banner', caption: 'Faixa larga de destaque com imagem.'),
   standalone(
     label: 'Isolado',
     caption: 'Fallback visual sobre superfície neutra para inspeção.',
@@ -109,7 +103,7 @@ class _FadingNetworkProductImageStorybookPageState
   ThemeData? _previewTheme;
 
   final ValueNotifier<FadingNetworkProductImagePresentationContext>
-      _presentationContext =
+  _presentationContext =
       ValueNotifier<FadingNetworkProductImagePresentationContext>(
         FadingNetworkProductImagePresentationContext.grid,
       );
@@ -121,8 +115,8 @@ class _FadingNetworkProductImageStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -157,7 +151,7 @@ class _FadingNetworkProductImageStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -238,13 +232,16 @@ class _FadingNetworkProductImageStorybookPageState
 
   @override
   Widget buildComponentWidget(BuildContext context) {
-    return StorybookPreviewScaffold<FadingNetworkProductImagePresentationContext>(
+    return StorybookPreviewScaffold<
+      FadingNetworkProductImagePresentationContext
+    >(
       previewTheme: _previewTheme ?? Theme.of(context),
       presentationContext: _presentationContext,
       contexts: FadingNetworkProductImagePresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

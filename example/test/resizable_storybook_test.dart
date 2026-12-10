@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -23,32 +23,29 @@ Future<void> _waitForStorybookLoaded(WidgetTester tester) async {
 }
 
 void main() {
-  test(
-    'loadResizableStorybookPayload prepara temas em isolate, reutiliza cache e isola atributos',
-    () async {
-      resetResizableStorybookPayloadCache();
+  test('loadResizableStorybookPayload prepara temas em isolate, reutiliza cache e isola atributos', () async {
+    resetResizableStorybookPayloadCache();
 
-      final first = await loadResizableStorybookPayload();
-      final second = await loadResizableStorybookPayload();
+    final first = await loadResizableStorybookPayload();
+    final second = await loadResizableStorybookPayload();
 
-      expect(first.lightTheme.brightness, equals(Brightness.light));
-      expect(first.darkTheme.brightness, equals(Brightness.dark));
-      expect(identical(first.lightTheme, second.lightTheme), isTrue);
-      expect(identical(first.darkTheme, second.darkTheme), isTrue);
-      expect(identical(first.attributes, second.attributes), isFalse);
-      expect(
-        first.attributes.map((a) => a.name).toList(),
-        equals([
-          'axis',
-          'panelCount',
-          'stylePreset',
-          'minExtent',
-          'dividerThickness',
-          'handleSemanticsPrefix',
-        ]),
-      );
-    },
-  );
+    expect(first.lightTheme.brightness, equals(Brightness.light));
+    expect(first.darkTheme.brightness, equals(Brightness.dark));
+    expect(identical(first.lightTheme, second.lightTheme), isTrue);
+    expect(identical(first.darkTheme, second.darkTheme), isTrue);
+    expect(identical(first.attributes, second.attributes), isFalse);
+    expect(
+      first.attributes.map((a) => a.name).toList(),
+      equals([
+        'axis',
+        'panelCount',
+        'stylePreset',
+        'minExtent',
+        'dividerThickness',
+        'handleSemanticsPrefix',
+      ]),
+    );
+  });
 
   testWidgets(
     'ResizablePage exibe loading antes de apresentar a aba Storybook com tema do TrTheme',
@@ -184,7 +181,10 @@ void main() {
       expect(verticalResizable.children.length, equals(2));
       expect(verticalResizable.style, isNotNull);
       expect(verticalResizable.style!.dividerThickness, equals(2.0));
-      expect(verticalResizable.handleSemanticsLabelBuilder?.call(0), equals('Divisor vertical 1'));
+      expect(
+        verticalResizable.handleSemanticsLabelBuilder?.call(0),
+        equals('Divisor vertical 1'),
+      );
 
       // Aplica cenário pronto "IDE (3 painéis)".
       await tester.tap(find.text('IDE (3 painéis)'));
@@ -222,7 +222,9 @@ void main() {
       storybookState.setState(() {});
       await tester.pumpAndSettle();
 
-      final edgeResizable = tester.widget<TrResizable>(find.byType(TrResizable));
+      final edgeResizable = tester.widget<TrResizable>(
+        find.byType(TrResizable),
+      );
       expect(edgeResizable.handleSemanticsLabelBuilder, isNull);
       expect(errors, isEmpty);
     },

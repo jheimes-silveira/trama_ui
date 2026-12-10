@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
 
@@ -19,9 +19,13 @@ class PopoverMenuAccessibilityPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('• Cada TrItem possui área de toque mínima e suporte a Enter/Space.'),
+            Text(
+              '• Cada TrItem possui área de toque mínima e suporte a Enter/Space.',
+            ),
             SizedBox(height: 8),
-            Text('• Tecla Escape fecha o menu sem disparar callbacks dos itens.'),
+            Text(
+              '• Tecla Escape fecha o menu sem disparar callbacks dos itens.',
+            ),
             SizedBox(height: 8),
             Text('• Clique fora fecha o menu sem acionar nenhum item.'),
           ],

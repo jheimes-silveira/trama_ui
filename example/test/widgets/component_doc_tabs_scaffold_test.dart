@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -14,12 +14,7 @@ GoRouter _buildRouter({
 }) {
   return GoRouter(
     initialLocation: initialLocation,
-    routes: <RouteBase>[
-      GoRoute(
-        path: '/foundation/demo',
-        builder: builder,
-      ),
-    ],
+    routes: <RouteBase>[GoRoute(path: '/foundation/demo', builder: builder)],
   );
 }
 
@@ -160,12 +155,14 @@ void main() {
           expect(
             find.text(entry.componentTitle),
             findsOneWidget,
-            reason: '${entry.name} deve renderizar cabeçalho da aba Visão Geral',
+            reason:
+                '${entry.name} deve renderizar cabeçalho da aba Visão Geral',
           );
           expect(
             find.text('Playground Interativo'),
             findsOneWidget,
-            reason: '${entry.name} deve renderizar seção Playground Interativo na aba Visão Geral',
+            reason:
+                '${entry.name} deve renderizar seção Playground Interativo na aba Visão Geral',
           );
 
           await tester.tap(find.text('Código'));
@@ -179,12 +176,14 @@ void main() {
           expect(
             find.text('Parâmetros'),
             findsOneWidget,
-            reason: '${entry.name} deve renderizar seção Parâmetros na aba Código',
+            reason:
+                '${entry.name} deve renderizar seção Parâmetros na aba Código',
           );
           expect(
             find.text('Playground Interativo'),
             findsNothing,
-            reason: '${entry.name} não deve manter Visão Geral após trocar para Código',
+            reason:
+                '${entry.name} não deve manter Visão Geral após trocar para Código',
           );
 
           await tester.tap(find.text('Acessibilidade'));
@@ -193,17 +192,20 @@ void main() {
           expect(
             find.text('${entry.componentTitle} — Acessibilidade'),
             findsOneWidget,
-            reason: '${entry.name} deve renderizar cabeçalho da aba Acessibilidade',
+            reason:
+                '${entry.name} deve renderizar cabeçalho da aba Acessibilidade',
           );
           expect(
             find.text('Critérios WCAG 2.1 AA Atendidos'),
             findsOneWidget,
-            reason: '${entry.name} deve renderizar critérios WCAG na aba Acessibilidade',
+            reason:
+                '${entry.name} deve renderizar critérios WCAG na aba Acessibilidade',
           );
           expect(
             find.text('Parâmetros'),
             findsNothing,
-            reason: '${entry.name} não deve manter Código após trocar para Acessibilidade',
+            reason:
+                '${entry.name} não deve manter Código após trocar para Acessibilidade',
           );
 
           // Alterna para dark mode preservando a aba Acessibilidade ativa.
@@ -224,22 +226,26 @@ void main() {
           expect(
             Theme.of(darkContext).brightness,
             equals(Brightness.dark),
-            reason: '${entry.name} deve aplicar Brightness.dark em ThemeMode.dark',
+            reason:
+                '${entry.name} deve aplicar Brightness.dark em ThemeMode.dark',
           );
           expect(
             find.text('${entry.componentTitle} — Acessibilidade'),
             findsOneWidget,
-            reason: '${entry.name} deve preservar aba Acessibilidade após alternar para dark mode',
+            reason:
+                '${entry.name} deve preservar aba Acessibilidade após alternar para dark mode',
           );
           expect(
             find.text('Critérios WCAG 2.1 AA Atendidos'),
             findsOneWidget,
-            reason: '${entry.name} deve manter conteúdo de Acessibilidade visível em dark mode',
+            reason:
+                '${entry.name} deve manter conteúdo de Acessibilidade visível em dark mode',
           );
           expect(
             find.text('Playground Interativo'),
             findsNothing,
-            reason: '${entry.name} não deve resetar para Visão Geral ao alternar para dark mode',
+            reason:
+                '${entry.name} não deve resetar para Visão Geral ao alternar para dark mode',
           );
         }
       },
@@ -400,10 +406,7 @@ void main() {
         addTearDown(router.dispose);
 
         await tester.pumpWidget(
-          MaterialApp.router(
-            theme: TrTheme.light(),
-            routerConfig: router,
-          ),
+          MaterialApp.router(theme: TrTheme.light(), routerConfig: router),
         );
         await tester.pumpAndSettle();
 
@@ -438,10 +441,7 @@ void main() {
         addTearDown(router.dispose);
 
         await tester.pumpWidget(
-          MaterialApp.router(
-            theme: TrTheme.light(),
-            routerConfig: router,
-          ),
+          MaterialApp.router(theme: TrTheme.light(), routerConfig: router),
         );
         await tester.pumpAndSettle();
 

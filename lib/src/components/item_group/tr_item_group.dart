@@ -56,8 +56,7 @@ class TrItemGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = TrTheme.of(context);
     final effectiveStyle = style ?? TrItemGroupStyle.inherit(theme);
-    final textDirection =
-        Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
     final resolvedRadius = effectiveStyle.borderRadius.resolve(textDirection);
 
     final Widget groupContent;
@@ -107,10 +106,7 @@ class TrItemGroup extends StatelessWidget {
                 )
               : null,
         ),
-        child: ClipRRect(
-          borderRadius: resolvedRadius,
-          child: groupContent,
-        ),
+        child: ClipRRect(borderRadius: resolvedRadius, child: groupContent),
       ),
     );
 
@@ -139,11 +135,7 @@ class TrItemGroup extends StatelessWidget {
           );
 
     if (semanticsLabel != null) {
-      return Semantics(
-        container: true,
-        label: semanticsLabel,
-        child: result,
-      );
+      return Semantics(container: true, label: semanticsLabel, child: result);
     }
 
     return result;

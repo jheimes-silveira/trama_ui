@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -77,20 +77,17 @@ class _SearchFieldOverviewPageState extends State<SearchFieldOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Aplique debounce na busca',
-                  description:
-                      'Evite chamadas a cada tecla; aguarde 300-500ms de inatividade.',
+                  description: 'Evite chamadas a cada tecla; aguarde 300-500ms de inatividade.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Acione a busca com o teclado',
-                  description:
-                      'Use onSubmitted ou TextInputAction.search para executar com Enter.',
+                  description: 'Use onSubmitted ou TextInputAction.search para executar com Enter.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não deixe o estado vazio sem feedback',
-                  description:
-                      'Mostre um EmptyState quando a busca não retornar resultados.',
+                  description: 'Mostre um EmptyState quando a busca não retornar resultados.',
                 ),
               ],
             ),

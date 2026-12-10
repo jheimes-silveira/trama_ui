@@ -211,18 +211,10 @@ final class TrItemStyle {
           Color.lerp(a.foregroundColor, b.foregroundColor, t) ??
           a.foregroundColor,
       selectedForegroundColor:
-          Color.lerp(
-            a.selectedForegroundColor,
-            b.selectedForegroundColor,
-            t,
-          ) ??
+          Color.lerp(a.selectedForegroundColor, b.selectedForegroundColor, t) ??
           a.selectedForegroundColor,
       disabledForegroundColor:
-          Color.lerp(
-            a.disabledForegroundColor,
-            b.disabledForegroundColor,
-            t,
-          ) ??
+          Color.lerp(a.disabledForegroundColor, b.disabledForegroundColor, t) ??
           a.disabledForegroundColor,
       titleTextStyle:
           TextStyle.lerp(a.titleTextStyle, b.titleTextStyle, t) ??

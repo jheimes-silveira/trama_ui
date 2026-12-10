@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -74,16 +74,13 @@ void main() {
         Color captureBlockColor(String label) {
           final labelFinder = find.text(label);
           final blockColumn = find
-              .ancestor(
-                of: labelFinder,
-                matching: find.byType(Column),
-              )
+              .ancestor(of: labelFinder, matching: find.byType(Column))
               .first;
-          final containerFinder = find.descendant(
-            of: blockColumn,
-            matching: find.byType(Container),
-          ).first;
-          return (tester.widget<Container>(containerFinder).decoration as BoxDecoration)
+          final containerFinder = find
+              .descendant(of: blockColumn, matching: find.byType(Container))
+              .first;
+          return (tester.widget<Container>(containerFinder).decoration
+                  as BoxDecoration)
               .color!;
         }
 
@@ -109,35 +106,34 @@ void main() {
       },
     );
 
-    testWidgets(
-      'CT-003: exibe os 5 cards de Fundamentos com títulos exatos',
-      (tester) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: TrTheme.light(),
-            darkTheme: TrTheme.dark(),
-            home: const TokensPage(),
-          ),
-        );
+    testWidgets('CT-003: exibe os 5 cards de Fundamentos com títulos exatos', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: TrTheme.light(),
+          darkTheme: TrTheme.dark(),
+          home: const TokensPage(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final titulos = <String>[
+        'Cores',
+        'Tipografia',
+        'Espaçamento',
+        'Bordas',
+        'Sombras',
+      ];
+
+      for (final titulo in titulos) {
+        await tester.ensureVisible(find.text(titulo));
         await tester.pumpAndSettle();
+        expect(find.text(titulo), findsOneWidget);
+      }
 
-        final titulos = <String>[
-          'Cores',
-          'Tipografia',
-          'Espaçamento',
-          'Bordas',
-          'Sombras',
-        ];
-
-        for (final titulo in titulos) {
-          await tester.ensureVisible(find.text(titulo));
-          await tester.pumpAndSettle();
-          expect(find.text(titulo), findsOneWidget);
-        }
-
-        expect(tester.takeException(), isNull);
-      },
-    );
+      expect(tester.takeException(), isNull);
+    });
 
     testWidgets(
       'CT-004: tocar o card "Cores" navega para /cores via GoRouter mínimo',
@@ -167,10 +163,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(
-          router.routerDelegate.currentConfiguration.uri.path,
-          '/tokens',
-        );
+        expect(router.routerDelegate.currentConfiguration.uri.path, '/tokens');
         expect(find.text('DestinoCores'), findsNothing);
 
         await tester.ensureVisible(find.text('Cores'));
@@ -179,10 +172,7 @@ void main() {
         await tester.tap(find.text('Cores').first);
         await tester.pumpAndSettle();
 
-        expect(
-          router.routerDelegate.currentConfiguration.uri.path,
-          '/cores',
-        );
+        expect(router.routerDelegate.currentConfiguration.uri.path, '/cores');
         expect(find.text('DestinoCores'), findsOneWidget);
         expect(find.byType(TokensPage), findsNothing);
 
@@ -218,8 +208,8 @@ void main() {
           expect(find.text(preset.name), findsOneWidget);
         }
 
-        final editorialName =
-            catalogThemePresetById(CatalogThemeId.editorial).name;
+        final editorialName = catalogThemePresetById(CatalogThemeId.editorial)
+            .name;
         await tester.ensureVisible(find.text(editorialName));
         await tester.pumpAndSettle();
 
@@ -235,17 +225,11 @@ void main() {
       'CT-006: sem onThemeSelected (null), a seção de atalhos é omitida integralmente',
       (tester) async {
         await tester.pumpWidget(
-          MaterialApp(
-            theme: TrTheme.light(),
-            home: const TokensPage(),
-          ),
+          MaterialApp(theme: TrTheme.light(), home: const TokensPage()),
         );
         await tester.pumpAndSettle();
 
-        expect(
-          find.text('Valor fixo (hardcoded)'),
-          findsOneWidget,
-        );
+        expect(find.text('Valor fixo (hardcoded)'), findsOneWidget);
 
         expect(
           find.text('alterne o tema e observe o bloco da esquerda quebrar'),

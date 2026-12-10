@@ -1,14 +1,9 @@
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
 /// Tipo de notificação.
-enum TrOverlayNotificationType {
-  success,
-  error,
-  warning,
-  info,
-}
+enum TrOverlayNotificationType { success, error, warning, info }
 
 /// Dados de uma notificação.
 class TrOverlayNotificationData {
@@ -208,11 +203,7 @@ class TrOverlayNotificationManagerState
   Widget build(BuildContext context) {
     return Overlay(
       key: _overlayKey,
-      initialEntries: [
-        OverlayEntry(
-          builder: (context) => widget.child,
-        ),
-      ],
+      initialEntries: [OverlayEntry(builder: (context) => widget.child)],
     );
   }
 }
@@ -266,11 +257,7 @@ class _DSOverlayNotificationWidget extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                icon,
-                color: result.iconColor,
-                size: 24,
-              ),
+              Icon(icon, color: result.iconColor, size: 24),
               SizedBox(width: ds.spacing.sm),
               Flexible(
                 child: Column(

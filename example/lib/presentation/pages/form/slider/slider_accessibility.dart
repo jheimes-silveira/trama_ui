@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
 
@@ -18,9 +18,13 @@ class SliderAccessibilityPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('• Expõe Semantics(slider: true, value, increasedValue, decreasedValue).'),
+            Text(
+              '• Expõe Semantics(slider: true, value, increasedValue, decreasedValue).',
+            ),
             SizedBox(height: 8),
-            Text('• Qualquer valor fora de [min..max] é contido deterministicamente.'),
+            Text(
+              '• Qualquer valor fora de [min..max] é contido deterministicamente.',
+            ),
           ],
         ),
       ),

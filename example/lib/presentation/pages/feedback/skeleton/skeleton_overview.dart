@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -59,10 +59,7 @@ class _SkeletonOverviewPageState extends State<SkeletonOverviewPage> {
                     ],
                   ),
                   SizedBox(height: ds.spacing.lg),
-                  TrSkeleton(
-                    enabled: _isLoading,
-                    child: _buildContent(ds),
-                  ),
+                  TrSkeleton(enabled: _isLoading, child: _buildContent(ds)),
                 ],
               ),
             ),
@@ -141,10 +138,7 @@ class _SkeletonOverviewPageState extends State<SkeletonOverviewPage> {
                         ),
                       ),
                       SizedBox(height: ds.spacing.md),
-                      TrSkeleton(
-                        enabled: true,
-                        child: _buildList(ds, 3),
-                      ),
+                      TrSkeleton(enabled: true, child: _buildList(ds, 3)),
                     ],
                   ),
                 ),
@@ -168,10 +162,7 @@ class _SkeletonOverviewPageState extends State<SkeletonOverviewPage> {
                         ),
                       ),
                       SizedBox(height: ds.spacing.md),
-                      TrSkeleton(
-                        enabled: true,
-                        child: _buildCard(ds),
-                      ),
+                      TrSkeleton(enabled: true, child: _buildCard(ds)),
                     ],
                   ),
                 ),
@@ -206,11 +197,7 @@ class _SkeletonOverviewPageState extends State<SkeletonOverviewPage> {
                 color: ds.colors.surfaceVariant,
               ),
               SizedBox(height: ds.spacing.xs),
-              Container(
-                width: 80,
-                height: 12,
-                color: ds.colors.surfaceVariant,
-              ),
+              Container(width: 80, height: 12, color: ds.colors.surfaceVariant),
             ],
           ),
         ),

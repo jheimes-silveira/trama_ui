@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -35,8 +35,7 @@ class _LayoutGridOverviewPageState extends State<LayoutGridOverviewPage> {
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Ajuste largura mínima de coluna, limite máximo de colunas, espaçamentos e quantidade de itens para testar o reflow responsivo.',
+            description: 'Ajuste largura mínima de coluna, limite máximo de colunas, espaçamentos e quantidade de itens para testar o reflow responsivo.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,16 +127,13 @@ class _LayoutGridOverviewPageState extends State<LayoutGridOverviewPage> {
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes práticas para escolher o TrLayoutGrid em layouts responsivos sem comprometer legibilidade ou performance.',
+            description: 'Diretrizes práticas para escolher o TrLayoutGrid em layouts responsivos sem comprometer legibilidade ou performance.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
-                  title:
-                      'Use para grades responsivas de cards com alturas alinhadas por linha',
-                  description:
-                      'Ideal para dashboards de KPIs, planos de assinatura, catálogos de produtos e formulários multi-coluna onde os blocos devem preencher a mesma altura na linha.',
+                  title: 'Use para grades responsivas de cards com alturas alinhadas por linha',
+                  description: 'Ideal para dashboards de KPIs, planos de assinatura, catálogos de produtos e formulários multi-coluna onde os blocos devem preencher a mesma altura na linha.',
                   example: TrLayoutGrid(
                     minColumnWidth: 160,
                     maxColumns: 3,
@@ -179,10 +175,8 @@ class _LayoutGridOverviewPageState extends State<LayoutGridOverviewPage> {
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
-                  title:
-                      'Combine minColumnWidth com maxColumns para controlar leitura em telas largas',
-                  description:
-                      'Defina minColumnWidth para garantir espaço mínimo legível no mobile e maxColumns (ex.: 3 ou 4) para evitar cards estreitos demais em monitores ultrawide.',
+                  title: 'Combine minColumnWidth com maxColumns para controlar leitura em telas largas',
+                  description: 'Defina minColumnWidth para garantir espaço mínimo legível no mobile e maxColumns (ex.: 3 ou 4) para evitar cards estreitos demais em monitores ultrawide.',
                   example: TrLayoutGrid(
                     minColumnWidth: 180,
                     maxColumns: 2,
@@ -215,26 +209,20 @@ class _LayoutGridOverviewPageState extends State<LayoutGridOverviewPage> {
                   type: DoAndDontType.do_,
                   title:
                       'Sempre forneça ao menos um filho (children.isNotEmpty)',
-                  description:
-                      'Valide coleções vazias antes de renderizar o TrLayoutGrid, exibindo um estado vazio dedicado quando não houver itens.',
-                  code:
-                      'if (items.isEmpty) return const TrEmptyState(title: \'Nenhum item\');\nreturn TrLayoutGrid(children: items);',
+                  description: 'Valide coleções vazias antes de renderizar o TrLayoutGrid, exibindo um estado vazio dedicado quando não houver itens.',
+                  code: 'if (items.isEmpty) return const TrEmptyState(title: \'Nenhum item\');\nreturn TrLayoutGrid(children: items);',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
-                  title:
-                      'Não use para listas longas com dezenas ou centenas de itens',
-                  description:
-                      'O TrLayoutGrid renderiza todos os filhos de uma vez. Para grandes volumes de dados ou rolagem infinita, prefira GridView.builder.',
-                  code:
-                      '// Evite:\nTrLayoutGrid(children: List.generate(300, ...))\n\n// Prefira:\nGridView.builder(itemCount: 300, ...)',
+                  title: 'Não use para listas longas com dezenas ou centenas de itens',
+                  description: 'O TrLayoutGrid renderiza todos os filhos de uma vez. Para grandes volumes de dados ou rolagem infinita, prefira GridView.builder.',
+                  code: '// Evite:\nTrLayoutGrid(children: List.generate(300, ...))\n\n// Prefira:\nGridView.builder(itemCount: 300, ...)',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title:
                       'Não use para chips, tags ou botões de largura variável',
-                  description:
-                      'Todas as colunas possuem largura igual (1.fr). Para elementos cujo tamanho depende do texto, prefira Wrap.',
+                  description: 'Todas as colunas possuem largura igual (1.fr). Para elementos cujo tamanho depende do texto, prefira Wrap.',
                   example: TrLayoutGrid(
                     minColumnWidth: 90,
                     columnGap: ds.spacing.xs,
@@ -247,10 +235,8 @@ class _LayoutGridOverviewPageState extends State<LayoutGridOverviewPage> {
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
-                  title:
-                      'Não defina minColumnWidth muito pequeno para conteúdo denso',
-                  description:
-                      'Valores abaixo de 140px em cards com títulos, valores e botões causam truncamento excessivo e quebra de hierarquia visual.',
+                  title: 'Não defina minColumnWidth muito pequeno para conteúdo denso',
+                  description: 'Valores abaixo de 140px em cards com títulos, valores e botões causam truncamento excessivo e quebra de hierarquia visual.',
                   example: TrLayoutGrid(
                     minColumnWidth: 80,
                     columnGap: ds.spacing.xs,
@@ -280,8 +266,7 @@ class _LayoutGridOverviewPageState extends State<LayoutGridOverviewPage> {
           ),
           ComponentSection(
             title: 'Exemplos em Situações Reais',
-            description:
-                'Cenários práticos de aplicação demonstrando o alinhamento automático de altura e o reflow responsivo do TrLayoutGrid.',
+            description: 'Cenários práticos de aplicação demonstrando o alinhamento automático de altura e o reflow responsivo do TrLayoutGrid.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -392,9 +377,7 @@ class _PlaygroundCell extends StatelessWidget {
           ),
           SizedBox(height: ds.spacing.xxs),
           Text(
-            index.isEven
-                ? 'Altura igualada na linha'
-                : 'Conteúdo um pouco maior para demonstrar alinhamento automático',
+            index.isEven ? 'Altura igualada na linha' : 'Conteúdo um pouco maior para demonstrar alinhamento automático',
             style: ds.typography.bodySmall.copyWith(
               color: ds.colors.onSurfaceVariant,
             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -77,9 +77,9 @@ ClipRRect(
                 ParamRow(
                   param: 'assetPath',
                   type: 'String',
-                  defaultValue:
-                      "'assets/ds/product_image_empty_state.png'",
-                  description: 'Asset da ilustração, reutilizado do TrProductCard.',
+                  defaultValue: "'assets/ds/product_image_empty_state.png'",
+                  description:
+                      'Asset da ilustração, reutilizado do TrProductCard.',
                 ),
               ],
             ),

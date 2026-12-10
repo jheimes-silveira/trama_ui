@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -123,8 +123,9 @@ class _PersistentSheetStorybookPageState
     with TrStorybookThemeMixin<PersistentSheetStorybookPage> {
   ThemeData? _previewTheme;
 
-  final TrPersistentSheetController _controller =
-      TrPersistentSheetController(initialOpen: true);
+  final TrPersistentSheetController _controller = TrPersistentSheetController(
+    initialOpen: true,
+  );
 
   final ValueNotifier<PersistentSheetPresentationContext> _presentationContext =
       ValueNotifier<PersistentSheetPresentationContext>(
@@ -138,8 +139,8 @@ class _PersistentSheetStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -155,7 +156,8 @@ class _PersistentSheetStorybookPageState
   T? _knob<T>(String name) => getWhereAttribut(name) as T?;
 
   @override
-  late final List<AttributeModel> attributes = _buildPersistentSheetAttributes();
+  late final List<AttributeModel> attributes =
+      _buildPersistentSheetAttributes();
 
   @override
   String get title => 'TrPersistentSheet';
@@ -175,7 +177,7 @@ class _PersistentSheetStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -31,16 +31,14 @@ class _ResizableOverviewPageState extends State<ResizableOverviewPage> {
 
     return DocumentationPage(
       title: 'TrResizable',
-      description:
-          'Container multipainel com divisores arrastáveis e acessíveis por teclado, mantendo proporções normalizadas (soma 1.0) e respeitando minExtent.',
+      description: 'Container multipainel com divisores arrastáveis e acessíveis por teclado, mantendo proporções normalizadas (soma 1.0) e respeitando minExtent.',
       componentPath: 'lib/src/components/resizable/tr_resizable.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Arraste o divisor ou use Tab + Setas para redimensionar os painéis.',
+            description: 'Arraste o divisor ou use Tab + Setas para redimensionar os painéis.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,7 +93,9 @@ class _ResizableOverviewPageState extends State<ResizableOverviewPage> {
                       minExtents: const <double>[90.0, 100.0],
                       children: <Widget>[
                         Container(
-                          color: ds.colors.primaryContainer.withValues(alpha: 0.45),
+                          color: ds.colors.primaryContainer.withValues(
+                            alpha: 0.45,
+                          ),
                           padding: EdgeInsets.all(ds.spacing.md),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,

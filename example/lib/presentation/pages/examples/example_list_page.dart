@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 class ExampleListPage extends StatefulWidget {
@@ -159,36 +159,39 @@ class _ExampleListPageState extends State<ExampleListPage> {
     final ds = TrTheme.of(context);
 
     return TrScaffold(
-      appBars: [
-        TrAppBar(
-          breadcrumbs: [
-            TrAppBarBreadcrumb(
-              label: 'Dashboard',
-              onTap: () {
+      appBar: TrHeader(
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextButton(
+              onPressed: () {
                 // Navegar para dashboard
               },
+              child: const Text('Dashboard'),
             ),
-            TrAppBarBreadcrumb(label: 'Gestão de Usuários'),
-          ],
-          actions: [
-            TrIconButton(
-              icon: TrIcons.refresh,
-              onPressed: _loadData,
-              tooltip: 'Atualizar',
-            ),
-            TrIconButton(
-              icon: TrIcons.plus,
-              onPressed: () {
-                TrTopSnackbar.showSuccess(
-                  context,
-                  'Navegando para novo usuário...',
-                );
-              },
-              tooltip: 'Novo Usuário',
-            ),
+            const Icon(Icons.chevron_right, size: 16),
+            const Text('Gestão de Usuários'),
           ],
         ),
-      ],
+        suffixes: [
+          TrIconButton(
+            icon: TrIcons.refresh,
+            onPressed: _loadData,
+            tooltip: 'Atualizar',
+          ),
+          TrIconButton(
+            icon: TrIcons.plus,
+            onPressed: () {
+              showTrToast(
+                context: context,
+                title: Text('Navegando para novo usuário...'),
+                variant: TrToastVariant.success,
+              );
+            },
+            tooltip: 'Novo Usuário',
+          ),
+        ],
+      ),
       body: SafeArea(
         top: false,
         child: TrRefreshIndicator(
@@ -242,9 +245,10 @@ class _ExampleListPageState extends State<ExampleListPage> {
                 label: 'Novo Usuário',
                 icon: TrIcon(TrIcons.add, size: 16, color: ds.colors.onPrimary),
                 onPressed: () {
-                  TrTopSnackbar.showSuccess(
-                    context,
-                    'Navegando para novo usuário...',
+                  showTrToast(
+                    context: context,
+                    title: Text('Navegando para novo usuário...'),
+                    variant: TrToastVariant.success,
                   );
                 },
               ),
@@ -490,7 +494,10 @@ class _ExampleListPageState extends State<ExampleListPage> {
                   ),
                   InkWell(
                     onTap: () {
-                      TrTopSnackbar.showInfo(context, 'Saiba mais clicado');
+                      showTrToast(
+                        context: context,
+                        title: Text('Saiba mais clicado'),
+                      );
                     },
                     child: Text(
                       'Learn more',
@@ -507,7 +514,7 @@ class _ExampleListPageState extends State<ExampleListPage> {
           TrIconButton(
             icon: TrIcons.moreVertical,
             onPressed: () {
-              TrTopSnackbar.showInfo(context, 'Mais opções');
+              showTrToast(context: context, title: Text('Mais opções'));
             },
             tooltip: 'Mais opções',
           ),
@@ -545,9 +552,9 @@ class _ExampleListPageState extends State<ExampleListPage> {
   Widget _buildTableRow(_MockUser user, TrTheme ds) {
     return InkWell(
       onTap: () {
-        TrTopSnackbar.showInfo(
-          context,
-          'Navegando para detalhes de ${user.name}...',
+        showTrToast(
+          context: context,
+          title: Text('Navegando para detalhes de ${user.name}...'),
         );
       },
       child: Container(
@@ -628,7 +635,10 @@ class _ExampleListPageState extends State<ExampleListPage> {
                 children: [
                   _buildActionButton(
                     onPressed: () {
-                      TrTopSnackbar.showInfo(context, 'Buscar ${user.name}');
+                      showTrToast(
+                        context: context,
+                        title: Text('Buscar ${user.name}'),
+                      );
                     },
                     icon: TrIcons.search,
                     backgroundColor: ds.colors.primary,
@@ -637,7 +647,10 @@ class _ExampleListPageState extends State<ExampleListPage> {
                   const SizedBox(width: 4),
                   _buildActionButton(
                     onPressed: () {
-                      TrTopSnackbar.showInfo(context, 'Editar ${user.name}');
+                      showTrToast(
+                        context: context,
+                        title: Text('Editar ${user.name}'),
+                      );
                     },
                     icon: TrIcons.pencil,
                     backgroundColor: const Color(0xFF00C8FF),
@@ -646,7 +659,10 @@ class _ExampleListPageState extends State<ExampleListPage> {
                   const SizedBox(width: 4),
                   _buildActionButton(
                     onPressed: () {
-                      TrTopSnackbar.showInfo(context, 'Excluir ${user.name}');
+                      showTrToast(
+                        context: context,
+                        title: Text('Excluir ${user.name}'),
+                      );
                     },
                     icon: const TrIconData(
                       PhosphorIcons.trash,
@@ -931,7 +947,10 @@ class _UserCard extends StatelessWidget {
                 children: [
                   _buildMobileActionButton(
                     onPressed: () {
-                      TrTopSnackbar.showInfo(context, 'Buscar ${user.name}');
+                      showTrToast(
+                        context: context,
+                        title: Text('Buscar ${user.name}'),
+                      );
                     },
                     icon: TrIcons.search,
                     backgroundColor: ds.colors.primary,
@@ -939,7 +958,10 @@ class _UserCard extends StatelessWidget {
                   const SizedBox(width: 4),
                   _buildMobileActionButton(
                     onPressed: () {
-                      TrTopSnackbar.showInfo(context, 'Editar ${user.name}');
+                      showTrToast(
+                        context: context,
+                        title: Text('Editar ${user.name}'),
+                      );
                     },
                     icon: TrIcons.pencil,
                     backgroundColor: const Color(0xFF00C8FF),
@@ -947,7 +969,10 @@ class _UserCard extends StatelessWidget {
                   const SizedBox(width: 4),
                   _buildMobileActionButton(
                     onPressed: () {
-                      TrTopSnackbar.showInfo(context, 'Excluir ${user.name}');
+                      showTrToast(
+                        context: context,
+                        title: Text('Excluir ${user.name}'),
+                      );
                     },
                     icon: const TrIconData(
                       PhosphorIcons.trash,

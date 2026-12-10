@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -24,16 +24,14 @@ class _CollapsibleOverviewPageState extends State<CollapsibleOverviewPage> {
 
     return DocumentationPage(
       title: 'TrCollapsible',
-      description:
-          'Primitiva de colapso animado controlada por fator normalizado (0.0 a 1.0), com recorte seguro contra overflow e respeito automático a movimento reduzido.',
+      description: 'Primitiva de colapso animado controlada por fator normalizado (0.0 a 1.0), com recorte seguro contra overflow e respeito automático a movimento reduzido.',
       componentPath: 'lib/src/components/collapsible/tr_collapsible.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Alterne entre recolhido e expandido ou ajuste o fator contínuo e o eixo de expansão.',
+            description: 'Alterne entre recolhido e expandido ou ajuste o fator contínuo e o eixo de expansão.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,7 +42,9 @@ class _CollapsibleOverviewPageState extends State<CollapsibleOverviewPage> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: <Widget>[
                       TrButton(
-                        label: _value > 0.5 ? 'Recolher (0.0)' : 'Expandir (1.0)',
+                        label: _value > 0.5
+                            ? 'Recolher (0.0)'
+                            : 'Expandir (1.0)',
                         onPressed: () {
                           setState(() {
                             _value = _value > 0.5 ? 0.0 : 1.0;
@@ -115,8 +115,7 @@ class _CollapsibleOverviewPageState extends State<CollapsibleOverviewPage> {
           ),
           ComponentSection(
             title: 'Variantes & Estados',
-            description:
-                'Suporta eixo vertical ou horizontal e transição suave configurada por TrCollapsibleStyle.',
+            description: 'Suporta eixo vertical ou horizontal e transição suave configurada por TrCollapsibleStyle.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const <Widget>[
@@ -128,7 +127,8 @@ class _CollapsibleOverviewPageState extends State<CollapsibleOverviewPage> {
                     ),
                     VariantItem(
                       name: 'Axis.horizontal',
-                      description: 'Anima largura entre 0 e largura intrínseca.',
+                      description:
+                          'Anima largura entre 0 e largura intrínseca.',
                     ),
                   ],
                 ),

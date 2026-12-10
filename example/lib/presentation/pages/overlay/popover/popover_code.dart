@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -35,8 +35,7 @@ class PopoverCodePage extends StatelessWidget {
       componentPath: 'lib/src/components/popover/tr_popover.dart',
       child: ComponentSection(
         title: 'Uso Básico',
-        description:
-            'Controle a abertura do popover pelo builder ou por um TrPopoverController externo.',
+        description: 'Controle a abertura do popover pelo builder ou por um TrPopoverController externo.',
         child: Container(
           width: double.infinity,
           padding: EdgeInsets.all(ds.spacing.md),

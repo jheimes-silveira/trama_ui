@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 import 'package:trama_ui_example/presentation/pages/overlay/context_menu_page.dart';
@@ -16,7 +16,10 @@ import 'package:trama_ui_example/presentation/pages/tile/tile_page.dart';
 import 'package:trama_ui_example/presentation/widgets/component_doc_tabs_scaffold.dart';
 
 /// Estados de construção das páginas documentais da Onda 3 (overlay/tile).
-typedef _Wave3Page = ({String name, Widget Function(String? initialTabId) build});
+typedef _Wave3Page = ({
+  String name,
+  Widget Function(String? initialTabId) build,
+});
 
 const List<String> _expectedTabIds = <String>[
   'overview',
@@ -43,10 +46,7 @@ List<_Wave3Page> _buildWave3Pages() {
       build: (id) => PersistentSheetPage(initialTabId: id),
     ),
     (name: 'PopoverPage', build: (id) => PopoverPage(initialTabId: id)),
-    (
-      name: 'PopoverMenuPage',
-      build: (id) => PopoverMenuPage(initialTabId: id),
-    ),
+    (name: 'PopoverMenuPage', build: (id) => PopoverMenuPage(initialTabId: id)),
     (name: 'SheetPage', build: (id) => SheetPage(initialTabId: id)),
     (name: 'ToastPage', build: (id) => ToastPage(initialTabId: id)),
     (name: 'TooltipPage', build: (id) => TooltipPage(initialTabId: id)),
@@ -90,121 +90,134 @@ Finder _tabLabel(String label) {
 }
 
 void main() {
-  group('T3-CT-001 — Onda 3 renderiza as 5 abas padrão em tema claro e escuro', () {
-    testWidgets('wave3_overlay_tile_render_5_tabs_light_dark', (tester) async {
-      tester.view.physicalSize = const Size(1440, 900);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+  group(
+    'T3-CT-001 — Onda 3 renderiza as 5 abas padrão em tema claro e escuro',
+    () {
+      testWidgets('wave3_overlay_tile_render_5_tabs_light_dark', (
+        tester,
+      ) async {
+        tester.view.physicalSize = const Size(1440, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
 
-      final pages = _buildWave3Pages();
-      expect(pages, hasLength(12));
+        final pages = _buildWave3Pages();
+        expect(pages, hasLength(12));
 
-      final brightnesses = <Brightness>[Brightness.light, Brightness.dark];
+        final brightnesses = <Brightness>[Brightness.light, Brightness.dark];
 
-      for (final page in pages) {
-        for (final brightness in brightnesses) {
-          await tester.pumpWidget(_wrap(page.build(null), brightness));
-          await _settle(tester);
-
-          expect(
-            tester.takeException(),
-            isNull,
-            reason: '${page.name} lançou exceção ao montar em $brightness',
-          );
-
-          expect(
-            find.byType(ComponentDocTabsScaffold),
-            findsOneWidget,
-            reason: '${page.name} deve ter exatamente 1 '
-                'ComponentDocTabsScaffold em $brightness',
-          );
-
-          final scaffold = tester.widget<ComponentDocTabsScaffold>(
-            find.byType(ComponentDocTabsScaffold),
-          );
-          expect(
-            scaffold.tabs.map((tab) => tab.id).toList(),
-            equals(_expectedTabIds),
-            reason: 'IDs das abas de ${page.name} divergem do padrão '
-                'em $brightness',
-          );
-
-          final scaffoldContext = tester.element(
-            find.byType(ComponentDocTabsScaffold),
-          );
-          expect(
-            Theme.of(scaffoldContext).brightness,
-            equals(brightness),
-            reason: '${page.name} deve aplicar Brightness.$brightness',
-          );
-
-          for (final label in _expectedTabLabels) {
-            await tester.tap(_tabLabel(label));
+        for (final page in pages) {
+          for (final brightness in brightnesses) {
+            await tester.pumpWidget(_wrap(page.build(null), brightness));
             await _settle(tester);
 
             expect(
               tester.takeException(),
               isNull,
-              reason: '${page.name} lançou exceção ao abrir a aba '
-                  '"$label" em $brightness',
+              reason: '${page.name} lançou exceção ao montar em $brightness',
             );
+
+            expect(
+              find.byType(ComponentDocTabsScaffold),
+              findsOneWidget,
+              reason:
+                  '${page.name} deve ter exatamente 1 '
+                  'ComponentDocTabsScaffold em $brightness',
+            );
+
+            final scaffold = tester.widget<ComponentDocTabsScaffold>(
+              find.byType(ComponentDocTabsScaffold),
+            );
+            expect(
+              scaffold.tabs.map((tab) => tab.id).toList(),
+              equals(_expectedTabIds),
+              reason:
+                  'IDs das abas de ${page.name} divergem do padrão '
+                  'em $brightness',
+            );
+
+            final scaffoldContext = tester.element(
+              find.byType(ComponentDocTabsScaffold),
+            );
+            expect(
+              Theme.of(scaffoldContext).brightness,
+              equals(brightness),
+              reason: '${page.name} deve aplicar Brightness.$brightness',
+            );
+
+            for (final label in _expectedTabLabels) {
+              await tester.tap(_tabLabel(label));
+              await _settle(tester);
+
+              expect(
+                tester.takeException(),
+                isNull,
+                reason:
+                    '${page.name} lançou exceção ao abrir a aba '
+                    '"$label" em $brightness',
+              );
+            }
           }
         }
-      }
-    });
-  });
+      });
+    },
+  );
 
-  group('T3-CT-002 — Desmontagem segura de overlay/tile sem vazamento de Ticker', () {
-    testWidgets('wave3_overlay_tile_dispose_without_ticker_leak', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(1440, 900);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+  group(
+    'T3-CT-002 — Desmontagem segura de overlay/tile sem vazamento de Ticker',
+    () {
+      testWidgets('wave3_overlay_tile_dispose_without_ticker_leak', (
+        tester,
+      ) async {
+        tester.view.physicalSize = const Size(1440, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
 
-      final pages = _buildWave3Pages();
+        final pages = _buildWave3Pages();
 
-      for (final page in pages) {
-        final errors = <FlutterErrorDetails>[];
-        final originalOnError = FlutterError.onError;
-        FlutterError.onError = errors.add;
-        addTearDown(() => FlutterError.onError = originalOnError);
+        for (final page in pages) {
+          final errors = <FlutterErrorDetails>[];
+          final originalOnError = FlutterError.onError;
+          FlutterError.onError = errors.add;
+          addTearDown(() => FlutterError.onError = originalOnError);
 
-        // Monta a página já na aba Storybook para exercitar overlays/controllers.
-        await tester.pumpWidget(_wrap(page.build('storybook'), Brightness.light));
-        await _settle(tester);
+          // Monta a página já na aba Storybook para exercitar overlays/controllers.
+          await tester.pumpWidget(
+            _wrap(page.build('storybook'), Brightness.light),
+          );
+          await _settle(tester);
 
-        expect(
-          tester.takeException(),
-          isNull,
-          reason: '${page.name} lançou exceção ao montar na aba Storybook',
-        );
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: '${page.name} lançou exceção ao montar na aba Storybook',
+          );
 
-        // Substitui a raiz por um widget vazio para desmontar a página.
-        await tester.pumpWidget(const SizedBox.shrink());
-        await _settle(tester);
+          // Substitui a raiz por um widget vazio para desmontar a página.
+          await tester.pumpWidget(const SizedBox.shrink());
+          await _settle(tester);
 
-        expect(
-          tester.takeException(),
-          isNull,
-          reason: '${page.name} lançou exceção ao desmontar',
-        );
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: '${page.name} lançou exceção ao desmontar',
+          );
 
-        final tickerErrors = errors.where(
-          (details) =>
-              details.exceptionAsString().contains('A Ticker was active') ||
-              details.exceptionAsString().contains(
-                'setState() called after dispose()',
-              ),
-        );
-        expect(
-          tickerErrors,
-          isEmpty,
-          reason: '${page.name} vazou Ticker ou chamou setState após dispose',
-        );
-      }
-    });
-  });
+          final tickerErrors = errors.where(
+            (details) =>
+                details.exceptionAsString().contains('A Ticker was active') ||
+                details.exceptionAsString().contains(
+                  'setState() called after dispose()',
+                ),
+          );
+          expect(
+            tickerErrors,
+            isEmpty,
+            reason: '${page.name} vazou Ticker ou chamou setState após dispose',
+          );
+        }
+      });
+    },
+  );
 }

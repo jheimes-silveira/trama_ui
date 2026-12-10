@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -59,16 +59,14 @@ class _DialogOverviewPageState extends State<DialogOverviewPage> {
 
     return DocumentationPage(
       title: 'TrDialog',
-      description:
-          'Diálogo modal estilizado via TrDialogStyle.inherit(TrTheme) com FocusScope (focus trap), Semantics(scopesRoute: true, namesRoute: true), suporte a Escape e layouts horizontal, vertical e adaptativo.',
+      description: 'Diálogo modal estilizado via TrDialogStyle.inherit(TrTheme) com FocusScope (focus trap), Semantics(scopesRoute: true, namesRoute: true), suporte a Escape e layouts horizontal, vertical e adaptativo.',
       componentPath: 'lib/src/components/dialog/tr_dialog.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Configure a direção das ações e o comportamento do scrim antes de abrir o diálogo.',
+            description: 'Configure a direção das ações e o comportamento do scrim antes de abrir o diálogo.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,10 +107,7 @@ class _DialogOverviewPageState extends State<DialogOverviewPage> {
                     runSpacing: ds.spacing.sm,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: <Widget>[
-                      TrButton(
-                        label: 'Abrir TrDialog',
-                        onPressed: _openDialog,
-                      ),
+                      TrButton(label: 'Abrir TrDialog', onPressed: _openDialog),
                       Text(
                         'Último resultado: $_lastOutcome',
                         style: ds.typography.bodySmall.copyWith(

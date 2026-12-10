@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -50,9 +50,8 @@ class ProgressVariantsPage extends StatelessWidget {
                   SizedBox(height: ds.spacing.xs),
                   TrProgress.linear(
                     value: 0.75,
-                    style: TrProgressStyle.inherit(ds).copyWith(
-                      fillColor: ds.colors.success,
-                    ),
+                    style: TrProgressStyle.inherit(ds)
+                        .copyWith(fillColor: ds.colors.success),
                     semanticsLabel: 'Progresso linear em 75%',
                   ),
                   SizedBox(height: ds.spacing.md),
@@ -84,8 +83,7 @@ class ProgressVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Circular (TrProgress.circular)',
-            description:
-                'Indicador circular configurável em diâmetro (size) e espessura (strokeWidth).',
+            description: 'Indicador circular configurável em diâmetro (size) e espessura (strokeWidth).',
             child: TrCard(
               child: Wrap(
                 spacing: ds.spacing.xl,
@@ -115,9 +113,8 @@ class ProgressVariantsPage extends StatelessWidget {
                         value: 0.85,
                         size: 36,
                         strokeWidth: 4,
-                        style: TrProgressStyle.inherit(ds).copyWith(
-                          fillColor: ds.colors.success,
-                        ),
+                        style: TrProgressStyle.inherit(ds)
+                            .copyWith(fillColor: ds.colors.success),
                         semanticsLabel: 'Progresso circular em 85%',
                       ),
                       SizedBox(height: ds.spacing.xs),
@@ -151,8 +148,7 @@ class ProgressVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Customização via TrProgressStyle',
-            description:
-                'Ajuste altura, raio de borda e cores semânticas preservando tokens do tema.',
+            description: 'Ajuste altura, raio de borda e cores semânticas preservando tokens do tema.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -166,10 +162,8 @@ class ProgressVariantsPage extends StatelessWidget {
                   SizedBox(height: ds.spacing.xs),
                   TrProgress.linear(
                     value: 0.6,
-                    style: TrProgressStyle.inherit(ds).copyWith(
-                      height: 4,
-                      fillColor: ds.colors.warning,
-                    ),
+                    style: TrProgressStyle.inherit(ds)
+                        .copyWith(height: 4, fillColor: ds.colors.warning),
                   ),
                   SizedBox(height: ds.spacing.md),
                   Text(
@@ -198,18 +192,15 @@ class ProgressVariantsPage extends StatelessWidget {
               variants: <VariantItem>[
                 VariantItem(
                   name: 'TrProgress(...)',
-                  description:
-                      'Construtor padrão configurável via TrProgressVariant (linear por padrão).',
+                  description: 'Construtor padrão configurável via TrProgressVariant (linear por padrão).',
                 ),
                 VariantItem(
                   name: 'TrProgress.linear(...)',
-                  description:
-                      'Barra horizontal com largura máxima de 200px em restrições soltas e altura herdada do estilo.',
+                  description: 'Barra horizontal com largura máxima de 200px em restrições soltas e altura herdada do estilo.',
                 ),
                 VariantItem(
                   name: 'TrProgress.circular(...)',
-                  description:
-                      'Anel circular desenhado com CustomPaint, aceitando sobrescrita direta de size e strokeWidth.',
+                  description: 'Anel circular desenhado com CustomPaint, aceitando sobrescrita direta de size e strokeWidth.',
                 ),
               ],
             ),
@@ -221,18 +212,15 @@ class ProgressVariantsPage extends StatelessWidget {
               states: <StateItem>[
                 StateItem(
                   name: 'Determinado (0.0..1.0)',
-                  description:
-                      'Renderiza progresso exato sem ticker contínuo de animação.',
+                  description: 'Renderiza progresso exato sem ticker contínuo de animação.',
                 ),
                 StateItem(
                   name: 'Clamp determinístico',
-                  description:
-                      'Valores < 0.0 ou NaN viram 0.0; valores > 1.0 ou +∞ viram 1.0.',
+                  description: 'Valores < 0.0 ou NaN viram 0.0; valores > 1.0 ou +∞ viram 1.0.',
                 ),
                 StateItem(
                   name: 'Indeterminado (value: null)',
-                  description:
-                      'Loop animado respeitando MediaQuery.disableAnimationsOf(context).',
+                  description: 'Loop animado respeitando MediaQuery.disableAnimationsOf(context).',
                 ),
               ],
             ),

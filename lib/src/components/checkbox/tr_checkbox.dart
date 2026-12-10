@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/checkbox/tr_checkbox_style.dart';
 import 'package:trama_ui/src/components/label/label.dart';
 import 'package:trama_ui/src/components/tappable/tappable.dart';
@@ -80,10 +80,10 @@ class TrCheckbox extends StatelessWidget {
     final borderColor = !enabled
         ? effectiveStyle.disabledBorderColor
         : hasError
-            ? effectiveStyle.errorBorderColor
-            : value
-                ? effectiveStyle.checkedBorderColor
-                : effectiveStyle.borderColor;
+        ? effectiveStyle.errorBorderColor
+        : value
+        ? effectiveStyle.checkedBorderColor
+        : effectiveStyle.borderColor;
 
     final checkColor = enabled
         ? effectiveStyle.checkColor
@@ -99,10 +99,7 @@ class TrCheckbox extends StatelessWidget {
         color: backgroundColor,
         borderRadius: effectiveStyle.borderRadius,
         border: effectiveStyle.borderWidth > 0
-            ? Border.all(
-                color: borderColor,
-                width: effectiveStyle.borderWidth,
-              )
+            ? Border.all(color: borderColor, width: effectiveStyle.borderWidth)
             : null,
       ),
       child: value
@@ -122,8 +119,8 @@ class TrCheckbox extends StatelessWidget {
             state: !enabled
                 ? TrLabelState.disabled
                 : hasError
-                    ? TrLabelState.error
-                    : TrLabelState.normal,
+                ? TrLabelState.error
+                : TrLabelState.normal,
             label: label,
             description: description,
             error: error,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -32,8 +32,7 @@ TrPdfViewer(
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico',
-            description:
-                'Forneça os bytes do PDF; o componente gerencia toolbar, páginas e erros.',
+            description: 'Forneça os bytes do PDF; o componente gerencia toolbar, páginas e erros.',
             child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
           const ComponentSection(

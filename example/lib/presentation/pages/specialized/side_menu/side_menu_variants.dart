@@ -1,6 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -63,8 +63,7 @@ class _SideMenuVariantsPageState extends State<SideMenuVariantsPage> {
         children: <Widget>[
           ComponentSection(
             title: 'Com Toggle (expandido/compacto)',
-            description:
-                'O toggle alterna entre os modos open e compact automaticamente.',
+            description: 'O toggle alterna entre os modos open e compact automaticamente.',
             child: TrCard(
               padding: EdgeInsets.zero,
               child: SizedBox(

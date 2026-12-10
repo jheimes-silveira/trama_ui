@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 /// Ação registrada em um evento de auditoria.
@@ -90,7 +90,9 @@ class TrAuditTimeline extends StatelessWidget {
               )
               .toList();
 
-    final items = displayLogs.map((log) => _mapToTimelineItem(log, ds)).toList();
+    final items = displayLogs
+        .map((log) => _mapToTimelineItem(log, ds))
+        .toList();
 
     return Padding(
       padding: padding,

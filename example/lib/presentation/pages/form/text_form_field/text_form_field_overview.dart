@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -26,7 +26,8 @@ class _TextFormFieldOverviewPageState extends State<TextFormFieldOverviewPage> {
       description:
           'Wrapper FormField em torno de TrTextField que integra validator, '
           'onSaved e autovalidateMode com estilização de erro via TrTheme.',
-      componentPath: 'lib/src/components/text_form_field/tr_text_form_field.dart',
+      componentPath:
+          'lib/src/components/text_form_field/tr_text_form_field.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -68,20 +69,17 @@ class _TextFormFieldOverviewPageState extends State<TextFormFieldOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use sempre dentro de um Form',
-                  description:
-                      'TrTextFormField depende do Form para propagar validação e onSaved.',
+                  description: 'TrTextFormField depende do Form para propagar validação e onSaved.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Prefira-o a TrTextField em formulários validados',
-                  description:
-                      'Quando houver regras de validação, use o wrapper de FormField.',
+                  description: 'Quando houver regras de validação, use o wrapper de FormField.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não duplique validação manual',
-                  description:
-                      'Evite validar o mesmo campo em botões e no validator ao mesmo tempo.',
+                  description: 'Evite validar o mesmo campo em botões e no validator ao mesmo tempo.',
                 ),
               ],
             ),

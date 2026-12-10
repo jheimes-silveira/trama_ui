@@ -127,10 +127,10 @@ final class TrLabelStyle {
             t,
           ) ??
           a.disabledDescriptionTextStyle,
-      labelSpacing: lerpDouble(a.labelSpacing, b.labelSpacing, t) ??
-          a.labelSpacing,
-      childSpacing: lerpDouble(a.childSpacing, b.childSpacing, t) ??
-          a.childSpacing,
+      labelSpacing:
+          lerpDouble(a.labelSpacing, b.labelSpacing, t) ?? a.labelSpacing,
+      childSpacing:
+          lerpDouble(a.childSpacing, b.childSpacing, t) ?? a.childSpacing,
       horizontalSpacing:
           lerpDouble(a.horizontalSpacing, b.horizontalSpacing, t) ??
           a.horizontalSpacing,

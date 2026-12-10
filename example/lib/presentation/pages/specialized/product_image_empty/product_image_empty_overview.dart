@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -66,39 +66,33 @@ class _ProductImageEmptyOverviewPageState
           ),
           const ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para reservar espaço de imagem sem quebrar o layout.',
+            description: 'Diretrizes para reservar espaço de imagem sem quebrar o layout.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use como placeholder de produto sem imagem',
-                  description:
-                      'Mantém a grade alinhada quando o produto não possui foto cadastrada.',
+                  description: 'Mantém a grade alinhada quando o produto não possui foto cadastrada.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Defina largura e altura iguais às da imagem real',
-                  description:
-                      'Assim o layout não salta quando a imagem verdadeira carrega.',
+                  description: 'Assim o layout não salta quando a imagem verdadeira carrega.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Combine com o estado de erro de carregamento',
-                  description:
-                      'É o fallback visual de TrFadingNetworkProductImage quando a rede falha.',
+                  description: 'É o fallback visual de TrFadingNetworkProductImage quando a rede falha.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para esconder a ausência de dados',
-                  description:
-                      'Se o produto realmente não tem imagem, informe o usuário em vez de mascarar.',
+                  description: 'Se o produto realmente não tem imagem, informe o usuário em vez de mascarar.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use em tamanhos arbitrários fora da grade',
-                  description:
-                      'Mantenha a proporção usada nos cards para consistência visual.',
+                  description: 'Mantenha a proporção usada nos cards para consistência visual.',
                 ),
               ],
             ),

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -60,8 +60,7 @@ enum DividerPresentationContext {
   ),
   standalone(
     label: 'Isolado',
-    caption:
-        'Visualização focada do separador sobre superfície neutra para inspeção.',
+    caption: 'Visualização focada do separador sobre superfície neutra para inspeção.',
   );
 
   const DividerPresentationContext({
@@ -162,8 +161,7 @@ List<AttributeModel> _buildDividerAttributes() {
     ),
     AttributeModel.enumType(
       name: 'stylePreset',
-      description:
-          'Sobrescrita opcional de TrDividerStyle derivada dos tokens de TrTheme.',
+      description: 'Sobrescrita opcional de TrDividerStyle derivada dos tokens de TrTheme.',
       selectedValue: DividerStylePreset.inherited,
       values: DividerStylePreset.values,
       builders: _dividerBuildersAll,
@@ -248,10 +246,11 @@ Future<DividerStorybookPayload> loadDividerStorybookPayload() async {
     );
   }
 
-  final pending = _inFlightThemesLoad ??= compute<
-    void,
-    ({ThemeData lightTheme, ThemeData darkTheme})
-  >(_prepareDividerThemes, null);
+  final pending = _inFlightThemesLoad ??=
+      compute<void, ({ThemeData lightTheme, ThemeData darkTheme})>(
+        _prepareDividerThemes,
+        null,
+      );
 
   try {
     final themes = await pending;
@@ -499,8 +498,8 @@ class _DividerStorybookContentState extends Storybook<_DividerStorybookContent>
       selectableThemes: [
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: widget.payload.lightTheme,
-          dark: widget.payload.darkTheme,
+          light: trStorybookFmTheme(widget.payload.lightTheme),
+          dark: trStorybookFmTheme(widget.payload.darkTheme),
         ),
       ],
     );
@@ -536,7 +535,7 @@ class _DividerStorybookContentState extends Storybook<_DividerStorybookContent>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 

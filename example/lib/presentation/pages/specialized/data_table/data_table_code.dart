@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -38,8 +38,7 @@ TrDataTable<Customer>(
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico',
-            description:
-                'A linha precisa implementar operator [] para mapear os campos.',
+            description: 'A linha precisa implementar operator [] para mapear os campos.',
             child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
           const ComponentSection(

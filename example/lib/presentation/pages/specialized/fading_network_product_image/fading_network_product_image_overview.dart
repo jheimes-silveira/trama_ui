@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -80,8 +80,7 @@ class _FadingNetworkProductImageOverviewPageState
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Defina largura e altura para evitar saltos de layout',
-                  description:
-                      'O fade fica fluido e a grade não pula quando a imagem carrega.',
+                  description: 'O fade fica fluido e a grade não pula quando a imagem carrega.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
@@ -92,8 +91,7 @@ class _FadingNetworkProductImageOverviewPageState
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Trate URL vazia como ausência de imagem',
-                  description:
-                      'O componente já cai no empty state quando imageUrl é vazia.',
+                  description: 'O componente já cai no empty state quando imageUrl é vazia.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
@@ -104,8 +102,7 @@ class _FadingNetworkProductImageOverviewPageState
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não ignore o placeholder de erro',
-                  description:
-                      'O empty state é o sinal visual de que a imagem não pôde ser carregada.',
+                  description: 'O empty state é o sinal visual de que a imagem não pôde ser carregada.',
                 ),
               ],
             ),

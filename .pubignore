@@ -44,3 +44,13 @@
 
 # Assets não utilizados pelo pacote (ex.: modelos OCR pesados)
 /assets/tessdata/
+
+# Artefatos locais de captura/processamento e caches de ferramentas
+/frames/
+/rec/
+/seq/
+/doc/
+/marks.json
+/firebase-debug.log
+/.kilo/
+/.opencode/

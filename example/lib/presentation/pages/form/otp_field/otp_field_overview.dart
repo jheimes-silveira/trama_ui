@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -21,8 +21,7 @@ class _OtpFieldOverviewPageState extends State<OtpFieldOverviewPage> {
 
     return DocumentationPage(
       title: 'TrOtpField',
-      description:
-          'Campo segmentado para códigos OTP com filtro numérico padrão, distribuição automática ao colar e navegação por teclado.',
+      description: 'Campo segmentado para códigos OTP com filtro numérico padrão, distribuição automática ao colar e navegação por teclado.',
       componentPath: 'lib/src/components/otp_field/tr_otp_field.dart',
       child: ComponentSection(
         title: 'Playground Interativo',
@@ -34,7 +33,9 @@ class _OtpFieldOverviewPageState extends State<OtpFieldOverviewPage> {
               TrOtpField(
                 length: 6,
                 label: const Text('Código de verificação'),
-                description: const Text('Enviamos um código de 6 dígitos para seu e-mail.'),
+                description: const Text(
+                  'Enviamos um código de 6 dígitos para seu e-mail.',
+                ),
                 onCompleted: (code) => setState(() => _completed = code),
               ),
               if (_completed.isNotEmpty) ...<Widget>[

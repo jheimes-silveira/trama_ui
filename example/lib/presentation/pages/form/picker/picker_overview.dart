@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -82,20 +82,17 @@ class _PickerOverviewPageState extends State<PickerOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para coleções pequenas e ordenadas',
-                  description:
-                      'Meses, anos, horas e minutos são candidatos naturais para seletores de roda.',
+                  description: 'Meses, anos, horas e minutos são candidatos naturais para seletores de roda.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Combine múltiplas rodas para valores compostos',
-                  description:
-                      'Ano/mês ou hora/minuto podem ser selecionados em colunas adjacentes.',
+                  description: 'Ano/mês ou hora/minuto podem ser selecionados em colunas adjacentes.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para dados dinâmicos extensos',
-                  description:
-                      'Listas longas ou carregadas remotamente devem usar busca (TrSelect).',
+                  description: 'Listas longas ou carregadas remotamente devem usar busca (TrSelect).',
                 ),
               ],
             ),

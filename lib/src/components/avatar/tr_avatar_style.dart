@@ -85,8 +85,7 @@ final class TrAvatarStyle {
       foregroundColor:
           Color.lerp(a.foregroundColor, b.foregroundColor, t) ??
           a.foregroundColor,
-      borderColor:
-          Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
+      borderColor: Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
       textStyle: TextStyle.lerp(a.textStyle, b.textStyle, t) ?? a.textStyle,
       borderRadius:
           BorderRadiusGeometry.lerp(a.borderRadius, b.borderRadius, t) ??

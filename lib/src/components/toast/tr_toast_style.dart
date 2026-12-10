@@ -223,10 +223,8 @@ final class TrToastStyle {
       backgroundColor:
           Color.lerp(a.backgroundColor, b.backgroundColor, t) ??
           a.backgroundColor,
-      borderColor:
-          Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
-      borderWidth:
-          lerpDouble(a.borderWidth, b.borderWidth, t) ?? a.borderWidth,
+      borderColor: Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
+      borderWidth: lerpDouble(a.borderWidth, b.borderWidth, t) ?? a.borderWidth,
       iconColor: Color.lerp(a.iconColor, b.iconColor, t) ?? a.iconColor,
       iconSize: lerpDouble(a.iconSize, b.iconSize, t) ?? a.iconSize,
       borderRadius:
@@ -238,8 +236,7 @@ final class TrToastStyle {
       maxWidth: lerpDouble(a.maxWidth, b.maxWidth, t) ?? a.maxWidth,
       stackSpacing:
           lerpDouble(a.stackSpacing, b.stackSpacing, t) ?? a.stackSpacing,
-      iconSpacing:
-          lerpDouble(a.iconSpacing, b.iconSpacing, t) ?? a.iconSpacing,
+      iconSpacing: lerpDouble(a.iconSpacing, b.iconSpacing, t) ?? a.iconSpacing,
       titleSpacing:
           lerpDouble(a.titleSpacing, b.titleSpacing, t) ?? a.titleSpacing,
       titleTextStyle:
@@ -250,9 +247,7 @@ final class TrToastStyle {
           a.descriptionTextStyle,
       alignment:
           AlignmentGeometry.lerp(a.alignment, b.alignment, t) ?? a.alignment,
-      transitionDuration: t < 0.5
-          ? a.transitionDuration
-          : b.transitionDuration,
+      transitionDuration: t < 0.5 ? a.transitionDuration : b.transitionDuration,
       transitionCurve: t < 0.5 ? a.transitionCurve : b.transitionCurve,
       defaultDuration: t < 0.5 ? a.defaultDuration : b.defaultDuration,
     );

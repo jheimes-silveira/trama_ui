@@ -4,9 +4,8 @@ import 'package:trama_ui/src/iconography/tr_icon_button.dart';
 import 'package:trama_ui/src/iconography/tr_icons.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
-import 'package:super_drag_and_drop/super_drag_and_drop.dart';
 
 class TrFilePicker extends StatefulWidget {
   const TrFilePicker({
@@ -50,15 +49,14 @@ class _DSFilePickerState extends State<TrFilePicker> {
 
     setState(() => _errorMessage = null);
 
-    final result = await FilePicker.pickFiles(
+    final files = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: _allowedExtensions,
-      withData: true,
     );
 
-    if (result != null && result.files.isNotEmpty) {
-      final file = result.files.single;
-      final bytes = file.bytes;
+    if (files.isNotEmpty) {
+      final file = files.first;
+      final bytes = await file.readAsBytes();
 
       if (!_validateFileSize(bytes, file.name)) return;
 
@@ -104,142 +102,83 @@ class _DSFilePickerState extends State<TrFilePicker> {
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
 
-    return DropRegion(
-      formats: Formats.standardFormats,
-      onDropOver: (event) => DropOperation.copy,
-      onPerformDrop: (event) async {
-        await _handleDroppedFile(event);
-      },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(widget.label, style: ds.typography.labelLarge),
-          SizedBox(height: ds.spacing.xs),
-          InkWell(
-            onTap: _pickFile,
-            borderRadius: ds.borderRadius.md,
-            child: Container(
-              height: widget.height ?? 180,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: ds.colors.surfaceVariant.withValues(alpha: 0.5),
-                borderRadius: ds.borderRadius.md,
-                border: Border.all(
-                  color: _errorMessage != null
-                      ? ds.colors.error
-                      : _hasFile
-                      ? ds.colors.outlineVariant
-                      : ds.colors.outlineVariant,
-                  style: _hasFile ? BorderStyle.solid : BorderStyle.none,
-                ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(widget.label, style: ds.typography.labelLarge),
+        SizedBox(height: ds.spacing.xs),
+        InkWell(
+          onTap: _pickFile,
+          borderRadius: ds.borderRadius.md,
+          child: Container(
+            height: widget.height ?? 180,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: ds.colors.surfaceVariant.withValues(alpha: 0.5),
+              borderRadius: ds.borderRadius.md,
+              border: Border.all(
+                color: _errorMessage != null
+                    ? ds.colors.error
+                    : _hasFile
+                    ? ds.colors.outlineVariant
+                    : ds.colors.outlineVariant,
+                style: _hasFile ? BorderStyle.solid : BorderStyle.none,
               ),
-              child: Stack(
-                children: [
-                  if (!_hasFile)
-                    CustomPaint(
-                      painter: _DashedBorderPainter(
-                        color: _errorMessage != null
-                            ? ds.colors.error
-                            : ds.colors.outlineVariant,
-                        radius: ds.borderRadius.md.topLeft.x,
-                      ),
-                      child: Container(),
+            ),
+            child: Stack(
+              children: [
+                if (!_hasFile)
+                  CustomPaint(
+                    painter: _DashedBorderPainter(
+                      color: _errorMessage != null
+                          ? ds.colors.error
+                          : ds.colors.outlineVariant,
+                      radius: ds.borderRadius.md.topLeft.x,
                     ),
-                  Center(
-                    child: _buildContent(context),
+                    child: Container(),
                   ),
-                  if (_hasFile && !widget.isUploading)
-                    Positioned(
-                      top: ds.spacing.xs,
-                      right: ds.spacing.xs,
-                      child: TrIconButton(
-                        onPressed: _removeFile,
-                        icon: TrIcons.close,
-                        size: 20,
-                        color: ds.colors.onSurface,
+                Center(child: _buildContent(context)),
+                if (_hasFile && !widget.isUploading)
+                  Positioned(
+                    top: ds.spacing.xs,
+                    right: ds.spacing.xs,
+                    child: TrIconButton(
+                      onPressed: _removeFile,
+                      icon: TrIcons.close,
+                      size: 20,
+                      color: ds.colors.onSurface,
+                    ),
+                  ),
+                if (widget.isUploading)
+                  Container(
+                    decoration: BoxDecoration(
+                      color: ds.colors.surface.withValues(alpha: 0.7),
+                      borderRadius: ds.borderRadius.md,
+                    ),
+                    child: Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const CircularProgressIndicator(),
+                          SizedBox(height: ds.spacing.sm),
+                          Text('Enviando...', style: ds.typography.labelMedium),
+                        ],
                       ),
                     ),
-                  if (widget.isUploading)
-                    Container(
-                      decoration: BoxDecoration(
-                        color: ds.colors.surface.withValues(alpha: 0.7),
-                        borderRadius: ds.borderRadius.md,
-                      ),
-                      child: Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const CircularProgressIndicator(),
-                            SizedBox(height: ds.spacing.sm),
-                            Text(
-                              'Enviando...',
-                              style: ds.typography.labelMedium,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+                  ),
+              ],
             ),
           ),
-          if (_errorMessage != null) ...[
-            SizedBox(height: ds.spacing.xs),
-            Text(
-              _errorMessage!,
-              style: ds.typography.labelSmall.copyWith(color: ds.colors.error),
-            ),
-          ],
+        ),
+        if (_errorMessage != null) ...[
+          SizedBox(height: ds.spacing.xs),
+          Text(
+            _errorMessage!,
+            style: ds.typography.labelSmall.copyWith(color: ds.colors.error),
+          ),
         ],
-      ),
+      ],
     );
-  }
-
-  Future<void> _handleDroppedFile(PerformDropEvent event) async {
-    setState(() => _errorMessage = null);
-
-    final item = event.session.items.first;
-    final reader = item.dataReader;
-    if (reader == null) return;
-
-    // Try to get image formats first
-    if (reader.canProvide(Formats.png)) {
-      reader.getFile(Formats.png, (file) async {
-        final bytes = await file.readAll();
-        final name = file.fileName ?? 'file.png';
-        if (_validateFileSize(bytes, name)) {
-          setState(() {
-            _selectedBytes = bytes;
-            _selectedFileName = name;
-          });
-          widget.onChanged(bytes, name);
-        }
-      });
-    } else if (reader.canProvide(Formats.jpeg)) {
-      reader.getFile(Formats.jpeg, (file) async {
-        final bytes = await file.readAll();
-        final name = file.fileName ?? 'file.jpg';
-        if (_validateFileSize(bytes, name)) {
-          setState(() {
-            _selectedBytes = bytes;
-            _selectedFileName = name;
-          });
-          widget.onChanged(bytes, name);
-        }
-      });
-    } else if (reader.canProvide(Formats.pdf)) {
-      reader.getFile(Formats.pdf, (file) async {
-        final bytes = await file.readAll();
-        final name = file.fileName ?? 'file.pdf';
-        if (_validateFileSize(bytes, name)) {
-          setState(() {
-            _selectedBytes = bytes;
-            _selectedFileName = name;
-          });
-          widget.onChanged(bytes, name);
-        }
-      });
-    }
   }
 
   Widget _buildContent(BuildContext context) {
@@ -247,10 +186,7 @@ class _DSFilePickerState extends State<TrFilePicker> {
 
     if (_selectedBytes != null) {
       if (_isImage) {
-        return Image.memory(
-          _selectedBytes!,
-          fit: BoxFit.contain,
-        );
+        return Image.memory(_selectedBytes!, fit: BoxFit.contain);
       } else {
         return _buildFilePreview(ds);
       }
@@ -280,7 +216,7 @@ class _DSFilePickerState extends State<TrFilePicker> {
         ),
         SizedBox(height: ds.spacing.sm),
         Text(
-          'Clique ou arraste um arquivo aqui',
+          'Clique para selecionar um arquivo',
           style: ds.typography.bodyMedium.copyWith(
             color: ds.colors.onSurfaceVariant,
           ),
@@ -320,9 +256,7 @@ class _DSFilePickerState extends State<TrFilePicker> {
         SizedBox(height: ds.spacing.sm),
         Text(
           _selectedFileName ?? 'Arquivo selecionado',
-          style: ds.typography.bodyMedium.copyWith(
-            color: ds.colors.onSurface,
-          ),
+          style: ds.typography.bodyMedium.copyWith(color: ds.colors.onSurface),
           textAlign: TextAlign.center,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
@@ -333,10 +267,7 @@ class _DSFilePickerState extends State<TrFilePicker> {
 }
 
 class _DashedBorderPainter extends CustomPainter {
-  _DashedBorderPainter({
-    required this.color,
-    required this.radius,
-  });
+  _DashedBorderPainter({required this.color, required this.radius});
   final Color color;
   final double radius;
 

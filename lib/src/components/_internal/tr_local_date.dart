@@ -33,7 +33,10 @@ final class TrLocalDate implements Comparable<TrLocalDate> {
   factory TrLocalDate.parse(String input) {
     final match = _isoDatePattern.firstMatch(input.trim());
     if (match == null) {
-      throw FormatException('Invalid ISO-8601 date format (expected YYYY-MM-DD)', input);
+      throw FormatException(
+        'Invalid ISO-8601 date format (expected YYYY-MM-DD)',
+        input,
+      );
     }
     final year = int.parse(match.group(1)!);
     final month = int.parse(match.group(2)!);
@@ -117,9 +120,11 @@ final class TrLocalDate implements Comparable<TrLocalDate> {
 
   /// Número com sinal de dias corridos entre `this` e [other] (`this - other`).
   int differenceInDays(TrLocalDate other) {
-    return DateTime.utc(year, month, day)
-        .difference(DateTime.utc(other.year, other.month, other.day))
-        .inDays;
+    return DateTime.utc(
+      year,
+      month,
+      day,
+    ).difference(DateTime.utc(other.year, other.month, other.day)).inDays;
   }
 
   /// Converte para um [DateTime] local à meia-noite (`00:00:00`).

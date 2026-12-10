@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -96,7 +96,10 @@ void main() {
           offset: Offset(0, 4),
         );
         final customTypography = TrTypography.regular().copyWith(
-          bodyMedium: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+          bodyMedium: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w500,
+          ),
         );
         final customSpacing = TrSpacing.regular().copyWith(md: 20.0);
         final customRadii = TrBorderRadius.regular().copyWith(
@@ -105,42 +108,43 @@ void main() {
         final customShadows = TrShadows.regular().copyWith(sm: customShadow);
         const markerExtension = _CustomMarkerExtension(tag: 'editorial');
 
-        final variants = <({String label, Brightness brightness, ThemeData data})>[
-          (
-            label: 'light',
-            brightness: Brightness.light,
-            data: TrTheme.light(
-              colors: TrColors.light().copyWith(
-                primary: customPrimary,
-                background: customBackground,
+        final variants =
+            <({String label, Brightness brightness, ThemeData data})>[
+              (
+                label: 'light',
+                brightness: Brightness.light,
+                data: TrTheme.light(
+                  colors: TrColors.light().copyWith(
+                    primary: customPrimary,
+                    background: customBackground,
+                  ),
+                  typography: customTypography,
+                  spacing: customSpacing,
+                  borderRadius: customRadii,
+                  shadows: customShadows,
+                  borderWidth: 2.5,
+                  fontFamily: 'Inter',
+                  extensions: const [markerExtension],
+                ),
               ),
-              typography: customTypography,
-              spacing: customSpacing,
-              borderRadius: customRadii,
-              shadows: customShadows,
-              borderWidth: 2.5,
-              fontFamily: 'Inter',
-              extensions: const [markerExtension],
-            ),
-          ),
-          (
-            label: 'dark',
-            brightness: Brightness.dark,
-            data: TrTheme.dark(
-              colors: TrColors.dark().copyWith(
-                primary: customPrimary,
-                background: customBackground,
+              (
+                label: 'dark',
+                brightness: Brightness.dark,
+                data: TrTheme.dark(
+                  colors: TrColors.dark().copyWith(
+                    primary: customPrimary,
+                    background: customBackground,
+                  ),
+                  typography: customTypography,
+                  spacing: customSpacing,
+                  borderRadius: customRadii,
+                  shadows: customShadows,
+                  borderWidth: 2.5,
+                  fontFamily: 'Inter',
+                  extensions: const [markerExtension],
+                ),
               ),
-              typography: customTypography,
-              spacing: customSpacing,
-              borderRadius: customRadii,
-              shadows: customShadows,
-              borderWidth: 2.5,
-              fontFamily: 'Inter',
-              extensions: const [markerExtension],
-            ),
-          ),
-        ];
+            ];
 
         for (final variant in variants) {
           final themeData = variant.data;
@@ -220,121 +224,111 @@ void main() {
       },
     );
 
-    test(
-      'CT-003: TrTheme.copyWith preserva campos e lerp interpola borderWidth e tokens',
-      () {
-        final themeA = TrTheme(
-          colors: TrColors.light().copyWith(primary: const Color(0xFF000000)),
-          typography: TrTypography.regular(),
-          spacing: TrSpacing.regular().copyWith(md: 12.0),
-          borderRadius: TrBorderRadius.regular(),
-          shadows: TrShadows.regular(),
-          borderWidth: 1.0,
-        );
-        final themeB = TrTheme(
-          colors: TrColors.light().copyWith(primary: const Color(0xFFFFFFFF)),
-          typography: TrTypography.regular(),
-          spacing: TrSpacing.regular().copyWith(md: 20.0),
-          borderRadius: TrBorderRadius.regular(),
-          shadows: TrShadows.regular(),
-          borderWidth: 3.0,
-        );
+    test('CT-003: TrTheme.copyWith preserva campos e lerp interpola borderWidth e tokens', () {
+      final themeA = TrTheme(
+        colors: TrColors.light().copyWith(primary: const Color(0xFF000000)),
+        typography: TrTypography.regular(),
+        spacing: TrSpacing.regular().copyWith(md: 12.0),
+        borderRadius: TrBorderRadius.regular(),
+        shadows: TrShadows.regular(),
+        borderWidth: 1.0,
+      );
+      final themeB = TrTheme(
+        colors: TrColors.light().copyWith(primary: const Color(0xFFFFFFFF)),
+        typography: TrTypography.regular(),
+        spacing: TrSpacing.regular().copyWith(md: 20.0),
+        borderRadius: TrBorderRadius.regular(),
+        shadows: TrShadows.regular(),
+        borderWidth: 3.0,
+      );
 
-        final copied = themeA.copyWith(borderWidth: 2.5);
-        expect(copied.borderWidth, equals(2.5));
-        expect(copied.colors.primary, equals(themeA.colors.primary));
-        expect(copied.spacing.md, equals(themeA.spacing.md));
+      final copied = themeA.copyWith(borderWidth: 2.5);
+      expect(copied.borderWidth, equals(2.5));
+      expect(copied.colors.primary, equals(themeA.colors.primary));
+      expect(copied.spacing.md, equals(themeA.spacing.md));
 
-        final lerp0 = themeA.lerp(themeB, 0.0);
-        final lerpHalf = themeA.lerp(themeB, 0.5);
-        final lerp1 = themeA.lerp(themeB, 1.0);
+      final lerp0 = themeA.lerp(themeB, 0.0);
+      final lerpHalf = themeA.lerp(themeB, 0.5);
+      final lerp1 = themeA.lerp(themeB, 1.0);
 
-        expect(lerp0.borderWidth, equals(1.0));
-        expect(lerpHalf.borderWidth, equals(2.0));
-        expect(lerp1.borderWidth, equals(3.0));
-        expect(lerpHalf.spacing.md, equals(16.0));
-        expect(
-          lerpHalf.colors.primary,
-          equals(Color.lerp(const Color(0xFF000000), const Color(0xFFFFFFFF), 0.5)),
-        );
-      },
-    );
+      expect(lerp0.borderWidth, equals(1.0));
+      expect(lerpHalf.borderWidth, equals(2.0));
+      expect(lerp1.borderWidth, equals(3.0));
+      expect(lerpHalf.spacing.md, equals(16.0));
+      expect(
+        lerpHalf.colors.primary,
+        equals(
+          Color.lerp(const Color(0xFF000000), const Color(0xFFFFFFFF), 0.5),
+        ),
+      );
+    });
 
-    test(
-      'CT-004: TrTheme rejeita borderWidth negativo com AssertionError',
-      () {
-        final baseTheme = TrTheme.light().extension<TrTheme>()!;
+    test('CT-004: TrTheme rejeita borderWidth negativo com AssertionError', () {
+      final baseTheme = TrTheme.light().extension<TrTheme>()!;
 
-        expect(
-          () => TrTheme(
-            colors: TrColors.light(),
-            typography: TrTypography.regular(),
-            spacing: TrSpacing.regular(),
-            borderRadius: TrBorderRadius.regular(),
-            shadows: TrShadows.regular(),
-            borderWidth: -0.01,
-          ),
-          throwsA(isA<AssertionError>()),
-        );
-        expect(
-          () => TrTheme.light(borderWidth: -0.1),
-          throwsA(isA<AssertionError>()),
-        );
-        expect(
-          () => TrTheme.dark(borderWidth: -1.0),
-          throwsA(isA<AssertionError>()),
-        );
-        expect(
-          () => baseTheme.copyWith(borderWidth: -0.5),
-          throwsA(isA<AssertionError>()),
-        );
-      },
-    );
-
-    test(
-      'CT-005: TrTheme.lerp aplica fallback seguro quando other e null ou incompativel',
-      () {
-        final baseTheme = TrTheme.light(borderWidth: 2.0).extension<TrTheme>()!;
-
-        final resNull = baseTheme.lerp(null, 0.5);
-        final resForeign = baseTheme.lerp(const _ForeignThemeExtension(), 0.5);
-
-        expect(identical(resNull, baseTheme), isTrue);
-        expect(identical(resForeign, baseTheme), isTrue);
-        expect(resNull.borderWidth, equals(2.0));
-        expect(resForeign.borderWidth, equals(2.0));
-      },
-    );
-
-    test(
-      'CT-006: TrTheme aceita fronteira borderWidth == 0.0 sem erro',
-      () {
-        final baseTheme = TrTheme.light().extension<TrTheme>()!;
-
-        final direct = TrTheme(
+      expect(
+        () => TrTheme(
           colors: TrColors.light(),
           typography: TrTypography.regular(),
           spacing: TrSpacing.regular(),
           borderRadius: TrBorderRadius.regular(),
           shadows: TrShadows.regular(),
-          borderWidth: 0.0,
-        );
-        final lightZero = TrTheme.light(borderWidth: 0.0);
-        final darkZero = TrTheme.dark(borderWidth: 0.0);
-        final copiedZero = baseTheme.copyWith(borderWidth: 0.0);
+          borderWidth: -0.01,
+        ),
+        throwsA(isA<AssertionError>()),
+      );
+      expect(
+        () => TrTheme.light(borderWidth: -0.1),
+        throwsA(isA<AssertionError>()),
+      );
+      expect(
+        () => TrTheme.dark(borderWidth: -1.0),
+        throwsA(isA<AssertionError>()),
+      );
+      expect(
+        () => baseTheme.copyWith(borderWidth: -0.5),
+        throwsA(isA<AssertionError>()),
+      );
+    });
 
-        expect(direct.borderWidth, equals(0.0));
-        expect(lightZero.extension<TrTheme>()!.borderWidth, equals(0.0));
-        expect(darkZero.extension<TrTheme>()!.borderWidth, equals(0.0));
-        expect(copiedZero.borderWidth, equals(0.0));
-        expect(
-          (lightZero.inputDecorationTheme.focusedBorder as OutlineInputBorder)
-              .borderSide
-              .width,
-          equals(2.0),
-        );
-      },
-    );
+    test('CT-005: TrTheme.lerp aplica fallback seguro quando other e null ou incompativel', () {
+      final baseTheme = TrTheme.light(borderWidth: 2.0).extension<TrTheme>()!;
+
+      final resNull = baseTheme.lerp(null, 0.5);
+      final resForeign = baseTheme.lerp(const _ForeignThemeExtension(), 0.5);
+
+      expect(identical(resNull, baseTheme), isTrue);
+      expect(identical(resForeign, baseTheme), isTrue);
+      expect(resNull.borderWidth, equals(2.0));
+      expect(resForeign.borderWidth, equals(2.0));
+    });
+
+    test('CT-006: TrTheme aceita fronteira borderWidth == 0.0 sem erro', () {
+      final baseTheme = TrTheme.light().extension<TrTheme>()!;
+
+      final direct = TrTheme(
+        colors: TrColors.light(),
+        typography: TrTypography.regular(),
+        spacing: TrSpacing.regular(),
+        borderRadius: TrBorderRadius.regular(),
+        shadows: TrShadows.regular(),
+        borderWidth: 0.0,
+      );
+      final lightZero = TrTheme.light(borderWidth: 0.0);
+      final darkZero = TrTheme.dark(borderWidth: 0.0);
+      final copiedZero = baseTheme.copyWith(borderWidth: 0.0);
+
+      expect(direct.borderWidth, equals(0.0));
+      expect(lightZero.extension<TrTheme>()!.borderWidth, equals(0.0));
+      expect(darkZero.extension<TrTheme>()!.borderWidth, equals(0.0));
+      expect(copiedZero.borderWidth, equals(0.0));
+      expect(
+        (lightZero.inputDecorationTheme.focusedBorder as OutlineInputBorder)
+            .borderSide
+            .width,
+        equals(2.0),
+      );
+    });
 
     testWidgets(
       'CT-007: TrTheme.of(context) resolve e atualiza tema customizado dinamicamente',

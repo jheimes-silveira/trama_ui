@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,15 +15,13 @@ class CardVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrCard — Variantes',
-      description:
-          'Construtores padrão e raw, interatividade via TrTappable, controle de elevação, mídia de cabeçalho e customização com TrCardStyle.',
+      description: 'Construtores padrão e raw, interatividade via TrTappable, controle de elevação, mídia de cabeçalho e customização com TrCardStyle.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Construtores: TrCard vs TrCard.raw',
-            description:
-                'Use o construtor padrão para layouts estruturados com title/subtitle/image ou TrCard.raw para controle total do child.',
+            description: 'Use o construtor padrão para layouts estruturados com title/subtitle/image ou TrCard.raw para controle total do child.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
@@ -57,28 +55,30 @@ class CardVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Elevação: Padrão vs Flat (elevation: 0)',
-            description:
-                'Por padrão o card aplica theme.shadows.sm. Passar elevation: 0 remove as sombras mantendo a borda.',
+            description: 'Por padrão o card aplica theme.shadows.sm. Passar elevation: 0 remove as sombras mantendo a borda.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 const TrCard(
                   title: Text('Elevação padrão'),
-                  subtitle: Text('Exibe sombra sutil definida em TrCardStyle.shadows.'),
+                  subtitle: Text(
+                    'Exibe sombra sutil definida em TrCardStyle.shadows.',
+                  ),
                 ),
                 SizedBox(height: ds.spacing.md),
                 const TrCard(
                   elevation: 0,
                   title: Text('Elevação 0 (Flat)'),
-                  subtitle: Text('Suprime sombras; ideal para superfícies densas ou aninhadas.'),
+                  subtitle: Text(
+                    'Suprime sombras; ideal para superfícies densas ou aninhadas.',
+                  ),
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'Card Interativo (onTap) e Mídia (image)',
-            description:
-                'Fornecer onTap envolve a superfície com TrTappable (hover, press, foco por teclado). O slot image ocupa toda a largura superior sem padding.',
+            description: 'Fornecer onTap envolve a superfície com TrTappable (hover, press, foco por teclado). O slot image ocupa toda a largura superior sem padding.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
@@ -86,7 +86,9 @@ class CardVariantsPage extends StatelessWidget {
                   onTap: () {},
                   semanticsLabel: 'Abrir detalhes do relatório mensal',
                   title: const Text('Card Interativo'),
-                  subtitle: const Text('Clique ou navegue com Tab + Enter/Espaço.'),
+                  subtitle: const Text(
+                    'Clique ou navegue com Tab + Enter/Espaço.',
+                  ),
                   child: Row(
                     children: <Widget>[
                       Expanded(
@@ -128,18 +130,18 @@ class CardVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Estilos Customizados (TrCardStyle)',
-            description:
-                'Personalize cores, borda, raio, padding e tipografia via TrCardStyle.inherit(theme).copyWith(...).',
+            description: 'Personalize cores, borda, raio, padding e tipografia via TrCardStyle.inherit(theme).copyWith(...).',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 TrCard(
-                  style: TrCardStyle.inherit(ds).copyWith(
-                    borderColor: ds.colors.primary,
-                    borderWidth: 1.5,
-                  ),
+                  style: TrCardStyle.inherit(
+                    ds,
+                  ).copyWith(borderColor: ds.colors.primary, borderWidth: 1.5),
                   title: const Text('Destaque Primário'),
-                  subtitle: const Text('Borda primária de 1.5px para plano recomendado.'),
+                  subtitle: const Text(
+                    'Borda primária de 1.5px para plano recomendado.',
+                  ),
                 ),
                 SizedBox(height: ds.spacing.md),
                 TrCard(
@@ -150,35 +152,34 @@ class CardVariantsPage extends StatelessWidget {
                     padding: EdgeInsets.all(ds.spacing.sm),
                   ),
                   title: const Text('Superfície Tonal Compacta'),
-                  subtitle: const Text('Fundo surfaceVariant, borda arredondada lg e padding sm.'),
+                  subtitle: const Text(
+                    'Fundo surfaceVariant, borda arredondada lg e padding sm.',
+                  ),
                 ),
               ],
             ),
           ),
           const ComponentSection(
             title: 'Catálogo de Variantes',
-            description: 'Construtores e modos de apresentação disponíveis em TrCard.',
+            description:
+                'Construtores e modos de apresentação disponíveis em TrCard.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
                   name: 'TrCard(...)',
-                  description:
-                      'Construtor estruturado com slots opcionais image, title, subtitle e child.',
+                  description: 'Construtor estruturado com slots opcionais image, title, subtitle e child.',
                 ),
                 VariantItem(
                   name: 'TrCard.raw(child: ...)',
-                  description:
-                      'Construtor não estruturado que envolve apenas child com superfície, borda e padding.',
+                  description: 'Construtor não estruturado que envolve apenas child com superfície, borda e padding.',
                 ),
                 VariantItem(
                   name: 'Interativo (onTap != null)',
-                  description:
-                      'Habilita estados de hover, press e foco por teclado via TrTappable.',
+                  description: 'Habilita estados de hover, press e foco por teclado via TrTappable.',
                 ),
                 VariantItem(
                   name: 'Flat (elevation: 0)',
-                  description:
-                      'Suprime boxShadow mantendo cor de fundo e borda do estilo.',
+                  description: 'Suprime boxShadow mantendo cor de fundo e borda do estilo.',
                 ),
               ],
             ),

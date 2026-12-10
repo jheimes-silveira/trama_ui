@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -14,38 +14,40 @@ void main() {
   });
 
   group('TrTheme & Core Components', () {
-    testWidgets('provides TrTheme.of(context) and renders TrCard and TrButton',
-        (tester) async {
-      var pressed = false;
-      late TrTheme capturedTheme;
+    testWidgets(
+      'provides TrTheme.of(context) and renders TrCard and TrButton',
+      (tester) async {
+        var pressed = false;
+        late TrTheme capturedTheme;
 
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: TrTheme.light(),
-          home: Scaffold(
-            body: Builder(
-              builder: (context) {
-                capturedTheme = TrTheme.of(context);
-                return TrCard(
-                  child: TrButton(
-                    label: 'Continuar',
-                    onPressed: () => pressed = true,
-                  ),
-                );
-              },
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: TrTheme.light(),
+            home: Scaffold(
+              body: Builder(
+                builder: (context) {
+                  capturedTheme = TrTheme.of(context);
+                  return TrCard(
+                    child: TrButton(
+                      label: 'Continuar',
+                      onPressed: () => pressed = true,
+                    ),
+                  );
+                },
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      expect(capturedTheme.colors.primary, TrTokens.colorPrimary);
-      expect(capturedTheme.spacing.md, TrTokens.spaceMd);
-      expect(find.text('Continuar'), findsOneWidget);
+        expect(capturedTheme.colors.primary, TrTokens.colorPrimary);
+        expect(capturedTheme.spacing.md, TrTokens.spaceMd);
+        expect(find.text('Continuar'), findsOneWidget);
 
-      await tester.tap(find.text('Continuar'));
-      await tester.pump();
-      expect(pressed, isTrue);
-    });
+        await tester.tap(find.text('Continuar'));
+        await tester.pump();
+        expect(pressed, isTrue);
+      },
+    );
 
     testWidgets(
       'CT-006: TrTheme.of(context) e Tr<Comp>Style.inherit fazem fallback determinístico sem extensão TrTheme em light e dark',
@@ -60,10 +62,13 @@ void main() {
             theme: ThemeData.light(),
             home: Builder(
               builder: (context) {
-                lightRegisteredExtension = Theme.of(context).extension<TrTheme>();
+                lightRegisteredExtension = Theme.of(context)
+                    .extension<TrTheme>();
                 lightResolvedTheme = TrTheme.of(context);
                 lightAlertStyle = TrAlertStyle.inherit(lightResolvedTheme);
-                lightScaffoldStyle = TrScaffoldStyle.inherit(lightResolvedTheme);
+                lightScaffoldStyle = TrScaffoldStyle.inherit(
+                  lightResolvedTheme,
+                );
 
                 return TrScaffold(
                   body: SingleChildScrollView(
@@ -109,7 +114,8 @@ void main() {
             theme: ThemeData.dark(),
             home: Builder(
               builder: (context) {
-                darkRegisteredExtension = Theme.of(context).extension<TrTheme>();
+                darkRegisteredExtension = Theme.of(context)
+                    .extension<TrTheme>();
                 darkResolvedTheme = TrTheme.of(context);
                 darkAlertStyle = TrAlertStyle.inherit(darkResolvedTheme);
                 darkScaffoldStyle = TrScaffoldStyle.inherit(darkResolvedTheme);
@@ -123,10 +129,7 @@ void main() {
                           subtitle: Text('Sem extensão TrTheme'),
                         ),
                         TrCard(
-                          child: TrButton(
-                            label: 'Ação Dark',
-                            onPressed: () {},
-                          ),
+                          child: TrButton(label: 'Ação Dark', onPressed: () {}),
                         ),
                       ],
                     ),

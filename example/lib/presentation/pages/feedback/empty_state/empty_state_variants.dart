@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -33,15 +33,15 @@ class EmptyStateVariantsPage extends StatelessWidget {
                   _VariantRow(
                     icon: TrIcons.fileText,
                     title: 'Nenhum documento encontrado',
-                    description: 'Adicione seu primeiro documento para começar.',
+                    description:
+                        'Adicione seu primeiro documento para começar.',
                     ds: ds,
                   ),
                   SizedBox(height: ds.spacing.lg),
                   _VariantRow(
                     icon: TrIcons.account,
                     title: 'Nenhum cliente cadastrado',
-                    description:
-                        'Cadastre seu primeiro cliente para gerenciar suas informações.',
+                    description: 'Cadastre seu primeiro cliente para gerenciar suas informações.',
                     ds: ds,
                   ),
                   SizedBox(height: ds.spacing.lg),
@@ -90,8 +90,7 @@ class EmptyStateVariantsPage extends StatelessWidget {
                       TrEmptyState(
                         icon: TrIcons.parcel,
                         title: 'Sem produtos',
-                        description:
-                            'Adicione produtos ao seu catálogo.',
+                        description: 'Adicione produtos ao seu catálogo.',
                       ),
                       SizedBox(height: ds.spacing.lg),
                       TrButton(
@@ -110,8 +109,7 @@ class EmptyStateVariantsPage extends StatelessWidget {
                   TrEmptyState(
                     icon: TrIcons.search,
                     title: 'Nenhum resultado',
-                    description:
-                        'Selecione outro período ou aguarde novas movimentações.',
+                    description: 'Selecione outro período ou aguarde novas movimentações.',
                   ),
                 ],
               ),
@@ -124,8 +122,7 @@ class EmptyStateVariantsPage extends StatelessWidget {
               variants: <VariantItem>[
                 VariantItem(
                   name: 'TrEmptyState(...)',
-                  description:
-                      'Ícone circular, título e descrição centralizados em branco.',
+                  description: 'Ícone circular, título e descrição centralizados em branco.',
                 ),
                 VariantItem(
                   name: 'iconSize',
@@ -133,8 +130,7 @@ class EmptyStateVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'botão separado',
-                  description:
-                      'Ação opcional renderizada abaixo do TrEmptyState com onPressed.',
+                  description: 'Ação opcional renderizada abaixo do TrEmptyState com onPressed.',
                 ),
               ],
             ),
@@ -166,11 +162,7 @@ class _VariantRow extends StatelessWidget {
         color: ds.colors.surfaceContainerHighest,
         borderRadius: ds.borderRadius.md,
       ),
-      child: TrEmptyState(
-        icon: icon,
-        title: title,
-        description: description,
-      ),
+      child: TrEmptyState(icon: icon, title: title, description: description),
     );
   }
 }

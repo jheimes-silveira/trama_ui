@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -23,8 +23,7 @@ class AlertVariantsPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Variantes Semânticas',
-            description:
-                'Cada variante define fundo, borda, ícone padrão e contraste específicos.',
+            description: 'Cada variante define fundo, borda, ícone padrão e contraste específicos.',
             child: TrCard(
               child: Column(
                 children: <Widget>[
@@ -62,8 +61,7 @@ class AlertVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Composição de Conteúdo',
-            description:
-                'O alerta suporta apenas título, subtítulo complementar e ícone customizado.',
+            description: 'O alerta suporta apenas título, subtítulo complementar e ícone customizado.',
             child: TrCard(
               child: Column(
                 children: <Widget>[
@@ -95,16 +93,17 @@ class AlertVariantsPage extends StatelessWidget {
                     subtitle: const Text(
                       'Ideal para espaços internos de cards ou listas densas.',
                     ),
-                    style: TrAlertStyle.inherit(
-                      ds,
-                      variant: TrAlertVariant.success,
-                    ).copyWith(
-                      borderWidth: 0,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: ds.spacing.sm,
-                        vertical: ds.spacing.xs,
-                      ),
-                    ),
+                    style:
+                        TrAlertStyle.inherit(
+                          ds,
+                          variant: TrAlertVariant.success,
+                        ).copyWith(
+                          borderWidth: 0,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: ds.spacing.sm,
+                            vertical: ds.spacing.xs,
+                          ),
+                        ),
                   ),
                   SizedBox(height: ds.spacing.md),
                   TrAlert.destructive(
@@ -112,14 +111,15 @@ class AlertVariantsPage extends StatelessWidget {
                     subtitle: const Text(
                       'Destaca erros críticos em cabeçalhos de formulário.',
                     ),
-                    style: TrAlertStyle.inherit(
-                      ds,
-                      variant: TrAlertVariant.destructive,
-                    ).copyWith(
-                      borderWidth: 2.0,
-                      borderRadius: ds.borderRadius.lg,
-                      iconSize: 24.0,
-                    ),
+                    style:
+                        TrAlertStyle.inherit(
+                          ds,
+                          variant: TrAlertVariant.destructive,
+                        ).copyWith(
+                          borderWidth: 2.0,
+                          borderRadius: ds.borderRadius.lg,
+                          iconSize: 24.0,
+                        ),
                   ),
                 ],
               ),
@@ -132,23 +132,19 @@ class AlertVariantsPage extends StatelessWidget {
               variants: <VariantItem>[
                 VariantItem(
                   name: 'default_ · TrAlert(...)',
-                  description:
-                      'Fundo surface, borda outline, ícone primary (TrIcons.info) e texto onSurface.',
+                  description: 'Fundo surface, borda outline, ícone primary (TrIcons.info) e texto onSurface.',
                 ),
                 VariantItem(
                   name: 'destructive · TrAlert.destructive(...)',
-                  description:
-                      'Fundo errorContainer, borda error, ícone TrIcons.error e texto onErrorContainer.',
+                  description: 'Fundo errorContainer, borda error, ícone TrIcons.error e texto onErrorContainer.',
                 ),
                 VariantItem(
                   name: 'warning · TrAlert.warning(...)',
-                  description:
-                      'Fundo warningContainer, borda warning, ícone TrIcons.warning e texto onWarningContainer.',
+                  description: 'Fundo warningContainer, borda warning, ícone TrIcons.warning e texto onWarningContainer.',
                 ),
                 VariantItem(
                   name: 'success · TrAlert.success(...)',
-                  description:
-                      'Fundo successContainer, borda success, ícone TrIcons.checkCircle e texto onSuccessContainer.',
+                  description: 'Fundo successContainer, borda success, ícone TrIcons.checkCircle e texto onSuccessContainer.',
                 ),
               ],
             ),

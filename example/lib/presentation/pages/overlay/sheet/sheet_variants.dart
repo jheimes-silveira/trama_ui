@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -68,11 +68,13 @@ class SheetVariantsPage extends StatelessWidget {
               variants: <VariantItem>[
                 VariantItem(
                   name: 'top',
-                  description: 'Desliza do topo para baixo; arraste para cima fecha.',
+                  description:
+                      'Desliza do topo para baixo; arraste para cima fecha.',
                 ),
                 VariantItem(
                   name: 'bottom',
-                  description: 'Desliza de baixo para cima; arraste para baixo fecha.',
+                  description:
+                      'Desliza de baixo para cima; arraste para baixo fecha.',
                 ),
                 VariantItem(
                   name: 'left',

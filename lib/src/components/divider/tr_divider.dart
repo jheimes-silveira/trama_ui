@@ -16,18 +16,12 @@ class TrDivider extends StatelessWidget {
   });
 
   /// Cria um [TrDivider] horizontal.
-  const TrDivider.horizontal({
-    this.style,
-    this.semanticsLabel,
-    super.key,
-  }) : axis = Axis.horizontal;
+  const TrDivider.horizontal({this.style, this.semanticsLabel, super.key})
+    : axis = Axis.horizontal;
 
   /// Cria um [TrDivider] vertical.
-  const TrDivider.vertical({
-    this.style,
-    this.semanticsLabel,
-    super.key,
-  }) : axis = Axis.vertical;
+  const TrDivider.vertical({this.style, this.semanticsLabel, super.key})
+    : axis = Axis.vertical;
 
   /// Orientação da linha divisória.
   final Axis axis;
@@ -44,8 +38,7 @@ class TrDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = TrTheme.of(context);
-    final effectiveStyle =
-        style ?? TrDividerStyle.inherit(theme, axis: axis);
+    final effectiveStyle = style ?? TrDividerStyle.inherit(theme, axis: axis);
 
     final line = DecoratedBox(
       decoration: BoxDecoration(color: effectiveStyle.color),
@@ -69,17 +62,10 @@ class TrDivider extends StatelessWidget {
             ),
           );
 
-    final padded = Padding(
-      padding: effectiveStyle.padding,
-      child: sizedLine,
-    );
+    final padded = Padding(padding: effectiveStyle.padding, child: sizedLine);
 
     if (semanticsLabel != null) {
-      return Semantics(
-        container: true,
-        label: semanticsLabel,
-        child: padded,
-      );
+      return Semantics(container: true, label: semanticsLabel, child: padded);
     }
 
     return ExcludeSemantics(child: padded);

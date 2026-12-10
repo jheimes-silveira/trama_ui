@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -12,8 +12,7 @@ class TileGroupOverviewPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrTileGroup',
-      description:
-          'Agrupa múltiplos TrTile em um contêiner com borda compartilhada, label/description/error opcionais e inserção automática de exatamente N-1 divisores.',
+      description: 'Agrupa múltiplos TrTile em um contêiner com borda compartilhada, label/description/error opcionais e inserção automática de exatamente N-1 divisores.',
       componentPath: 'lib/src/components/tile_group/tr_tile_group.dart',
       child: ComponentSection(
         title: 'Exemplo Agrupado',

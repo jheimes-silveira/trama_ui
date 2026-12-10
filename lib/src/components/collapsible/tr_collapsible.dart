@@ -49,10 +49,7 @@ class _TrCollapsibleState extends State<TrCollapsible>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      value: widget.value,
-    );
+    _controller = AnimationController(vsync: this, value: widget.value);
   }
 
   @override
@@ -108,10 +105,7 @@ class _TrCollapsibleState extends State<TrCollapsible>
             widthFactor: widget.axis == Axis.horizontal ? factor : null,
             child: ExcludeFocus(
               excluding: isCollapsed,
-              child: ExcludeSemantics(
-                excluding: isCollapsed,
-                child: child,
-              ),
+              child: ExcludeSemantics(excluding: isCollapsed, child: child),
             ),
           ),
         );

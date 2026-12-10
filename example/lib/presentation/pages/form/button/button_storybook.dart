@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -26,10 +26,7 @@ enum ButtonPresentationContext {
     caption: 'Visualização focada do botão sobre superfície neutra.',
   );
 
-  const ButtonPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const ButtonPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -129,8 +126,8 @@ class _ButtonStorybookPageState extends Storybook<ButtonStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -165,7 +162,7 @@ class _ButtonStorybookPageState extends Storybook<ButtonStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -215,7 +212,8 @@ class _ButtonStorybookPageState extends Storybook<ButtonStorybookPage>
       contexts: ButtonPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

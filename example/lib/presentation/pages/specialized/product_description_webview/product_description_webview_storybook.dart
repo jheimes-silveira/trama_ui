@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -18,10 +18,7 @@ enum ProductDescriptionWebViewPresentationContext {
     label: 'Ficha técnica',
     caption: 'Tabela de especificações do produto.',
   ),
-  empty(
-    label: 'Vazio',
-    caption: 'Produto sem descrição cadastrada.',
-  ),
+  empty(label: 'Vazio', caption: 'Produto sem descrição cadastrada.'),
   standalone(
     label: 'Isolado',
     caption: 'Fallback visual sobre superfície neutra para inspeção.',
@@ -109,7 +106,7 @@ class _ProductDescriptionWebViewStorybookPageState
   ThemeData? _previewTheme;
 
   final ValueNotifier<ProductDescriptionWebViewPresentationContext>
-      _presentationContext =
+  _presentationContext =
       ValueNotifier<ProductDescriptionWebViewPresentationContext>(
         ProductDescriptionWebViewPresentationContext.product,
       );
@@ -121,8 +118,8 @@ class _ProductDescriptionWebViewStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -157,7 +154,7 @@ class _ProductDescriptionWebViewStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -203,14 +200,17 @@ class _ProductDescriptionWebViewStorybookPageState
 
   @override
   Widget buildComponentWidget(BuildContext context) {
-    return StorybookPreviewScaffold<ProductDescriptionWebViewPresentationContext>(
+    return StorybookPreviewScaffold<
+      ProductDescriptionWebViewPresentationContext
+    >(
       previewTheme: _previewTheme ?? Theme.of(context),
       presentationContext: _presentationContext,
       contexts: ProductDescriptionWebViewPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
       maxWidth: 560,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

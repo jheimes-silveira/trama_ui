@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -70,27 +70,23 @@ TrProgress.circular(
 
     return DocumentationPage(
       title: 'TrProgress — Código',
-      description:
-          'Exemplos copiáveis e referência completa das APIs de TrProgress e TrProgressStyle.',
+      description: 'Exemplos copiáveis e referência completa das APIs de TrProgress e TrProgressStyle.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico',
-            description:
-                'Use value entre 0.0 e 1.0 para progresso determinado ou omita para indeterminado.',
+            description: 'Use value entre 0.0 e 1.0 para progresso determinado ou omita para indeterminado.',
             child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Uso em Situação Real',
-            description:
-                'Composição de card de upload com rótulo, percentual e TrProgress.linear.',
+            description: 'Composição de card de upload com rótulo, percentual e TrProgress.linear.',
             child: _CopyableSnippet(code: _realWorldSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Uso Avançado e Estilo Customizado',
-            description:
-                'Variante circular com tamanho, traço, acessibilidade e tokens sobrescritos via copyWith.',
+            description: 'Variante circular com tamanho, traço, acessibilidade e tokens sobrescritos via copyWith.',
             child: _CopyableSnippet(code: _advancedSnippet, ds: ds),
           ),
           ComponentSection(
@@ -102,51 +98,44 @@ TrProgress.circular(
                   param: 'value',
                   type: 'double?',
                   defaultValue: 'null',
-                  description:
-                      'Fração em [0.0, 1.0] (com clamp seguro); null ativa modo indeterminado.',
+                  description: 'Fração em [0.0, 1.0] (com clamp seguro); null ativa modo indeterminado.',
                 ),
                 ParamRow(
                   param: 'variant',
                   type: 'TrProgressVariant',
                   defaultValue: 'TrProgressVariant.linear',
-                  description:
-                      'Formato de renderização: linear ou circular (fixado nos construtores nomeados).',
+                  description: 'Formato de renderização: linear ou circular (fixado nos construtores nomeados).',
                 ),
                 ParamRow(
                   param: 'style',
                   type: 'TrProgressStyle?',
                   defaultValue: 'TrProgressStyle.inherit(theme)',
-                  description:
-                      'Sobrescrita opcional de cores, altura, bordas e duração da animação.',
+                  description: 'Sobrescrita opcional de cores, altura, bordas e duração da animação.',
                 ),
                 ParamRow(
                   param: 'size',
                   type: 'double?',
                   defaultValue: 'style.circularSize',
-                  description:
-                      'Diâmetro em pixels lógicos na variante circular (deve ser > 0).',
+                  description: 'Diâmetro em pixels lógicos na variante circular (deve ser > 0).',
                 ),
                 ParamRow(
                   param: 'strokeWidth',
                   type: 'double?',
                   defaultValue: 'style.strokeWidth',
-                  description:
-                      'Espessura do arco em pixels lógicos na variante circular (deve ser > 0).',
+                  description: 'Espessura do arco em pixels lógicos na variante circular (deve ser > 0).',
                 ),
                 ParamRow(
                   param: 'semanticsLabel',
                   type: 'String?',
                   defaultValue: 'null',
-                  description:
-                      'Descrição acessível anunciada por leitores de tela junto ao percentual.',
+                  description: 'Descrição acessível anunciada por leitores de tela junto ao percentual.',
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'Propriedades de TrProgressStyle',
-            description:
-                'Tokens visuais e de animação herdados de TrTheme ou sobrescritos via copyWith.',
+            description: 'Tokens visuais e de animação herdados de TrTheme ou sobrescritos via copyWith.',
             child: Column(
               children: const <Widget>[
                 ParamRow(
@@ -159,20 +148,21 @@ TrProgress.circular(
                   param: 'fillColor',
                   type: 'Color',
                   defaultValue: 'theme.colors.primary',
-                  description: 'Cor de preenchimento do indicador em primeiro plano.',
+                  description:
+                      'Cor de preenchimento do indicador em primeiro plano.',
                 ),
                 ParamRow(
                   param: 'borderRadius',
                   type: 'BorderRadiusGeometry',
                   defaultValue: 'theme.borderRadius.full',
-                  description:
-                      'Raio dos cantos aplicado à trilha linear e à barra de preenchimento.',
+                  description: 'Raio dos cantos aplicado à trilha linear e à barra de preenchimento.',
                 ),
                 ParamRow(
                   param: 'height',
                   type: 'double',
                   defaultValue: '8.0',
-                  description: 'Altura da barra de progresso linear em pixels lógicos.',
+                  description:
+                      'Altura da barra de progresso linear em pixels lógicos.',
                 ),
                 ParamRow(
                   param: 'circularSize',
@@ -184,7 +174,8 @@ TrProgress.circular(
                   param: 'strokeWidth',
                   type: 'double',
                   defaultValue: '3.0',
-                  description: 'Espessura padrão do traço no indicador circular.',
+                  description:
+                      'Espessura padrão do traço no indicador circular.',
                 ),
                 ParamRow(
                   param: 'indeterminateDuration',

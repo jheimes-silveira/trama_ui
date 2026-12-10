@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -49,10 +49,7 @@ enum ProductImageEmptyPresentationContext {
     label: 'Ficha',
     caption: 'Imagem principal ausente na página do produto.',
   ),
-  banner(
-    label: 'Banner',
-    caption: 'Faixa larga de destaque sem imagem.',
-  ),
+  banner(label: 'Banner', caption: 'Faixa larga de destaque sem imagem.'),
   standalone(
     label: 'Isolado',
     caption: 'Empty state sobre superfície neutra para inspeção.',
@@ -125,10 +122,9 @@ class _ProductImageEmptyStorybookPageState
   ThemeData? _previewTheme;
 
   final ValueNotifier<ProductImageEmptyPresentationContext>
-      _presentationContext =
-      ValueNotifier<ProductImageEmptyPresentationContext>(
-        ProductImageEmptyPresentationContext.productGrid,
-      );
+  _presentationContext = ValueNotifier<ProductImageEmptyPresentationContext>(
+    ProductImageEmptyPresentationContext.productGrid,
+  );
 
   @override
   void initState() {
@@ -137,8 +133,8 @@ class _ProductImageEmptyStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -174,7 +170,7 @@ class _ProductImageEmptyStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -237,7 +233,8 @@ class _ProductImageEmptyStorybookPageState
       contexts: ProductImageEmptyPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

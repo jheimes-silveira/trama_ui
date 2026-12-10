@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
+
 import '../../widgets/documentation_widgets.dart';
 
 class ColorsPage extends StatelessWidget {
@@ -11,8 +12,7 @@ class ColorsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Cores (TrColors)',
-      description:
-          'Sistema de cores do Design System baseado em Material 3. Use sempre TrTheme.of(context).colors para acessar.',
+      description: 'Sistema de cores do Design System baseado em Material 3. Use sempre TrTheme.of(context).colors para acessar.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

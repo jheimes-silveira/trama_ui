@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -17,10 +17,8 @@ void main() {
   Finder themeOptionTile(CatalogThemeId id) =>
       find.byKey(ValueKey<String>('theme_option_${id.name}'));
 
-  Finder checkInTile(CatalogThemeId id) => find.descendant(
-    of: themeOptionTile(id),
-    matching: find.byType(TrIcon),
-  );
+  Finder checkInTile(CatalogThemeId id) =>
+      find.descendant(of: themeOptionTile(id), matching: find.byType(TrIcon));
 
   void useWideSurface(WidgetTester tester) {
     tester.view.physicalSize = const ui.Size(1400, 900);

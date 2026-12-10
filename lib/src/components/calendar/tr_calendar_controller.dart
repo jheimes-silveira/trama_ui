@@ -53,8 +53,7 @@ sealed class TrCalendarController<T> extends ChangeNotifier
     return TrMultipleCalendarController(
       initialDates: initialDates,
       initialMonth:
-          initialMonth ??
-          (initialDates.isNotEmpty ? initialDates.first : null),
+          initialMonth ?? (initialDates.isNotEmpty ? initialDates.first : null),
       start: start,
       end: end,
       selectableDayPredicate: selectableDayPredicate,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Variante legada de botão preservada para compatibilidade na migração.
@@ -8,9 +8,7 @@ import 'package:trama_ui/src/theme/tr_theme.dart';
 enum TrLegacyButtonVariant { primary, secondary, outline, text }
 
 /// Implementação legada de [TrButton] preservada durante a migração.
-@Deprecated(
-  'Use TrButton instead. Will be removed in a future major version.',
-)
+@Deprecated('Use TrButton instead. Will be removed in a future major version.')
 class TrLegacyButton extends StatelessWidget {
   /// Cria um [TrLegacyButton].
   const TrLegacyButton({

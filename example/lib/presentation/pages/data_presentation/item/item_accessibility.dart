@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -13,8 +13,7 @@ class ItemAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrItem — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para área de toque mínima, estados semânticos e responsividade.',
+      description: 'Diretrizes WCAG 2.1 AA para área de toque mínima, estados semânticos e responsividade.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -25,18 +24,15 @@ class ItemAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '2.5.5 Tamanho do Alvo',
-                  description:
-                      'Altura mínima padrão de 44dp garante área confortável de toque em dispositivos móveis.',
+                  description: 'Altura mínima padrão de 44dp garante área confortável de toque em dispositivos móveis.',
                 ),
                 UsageRule(
                   rule: '4.1.2 Nome, Papel, Valor',
-                  description:
-                      'Itens acionáveis reportam button, enabled e selected via TrTappable; itens desabilitados removem SemanticsAction.tap.',
+                  description: 'Itens acionáveis reportam button, enabled e selected via TrTappable; itens desabilitados removem SemanticsAction.tap.',
                 ),
                 UsageRule(
                   rule: '1.4.4 Redimensionamento de Texto',
-                  description:
-                      'Título e subtítulo ocupam Expanded com quebra automática de linhas.',
+                  description: 'Título e subtítulo ocupam Expanded com quebra automática de linhas.',
                 ),
               ],
             ),
@@ -49,8 +45,7 @@ class ItemAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use TrItem como unidade de TrItemGroup e menus',
-                  description:
-                      'Padroniza altura, foco por teclado e contraste claro/escuro.',
+                  description: 'Padroniza altura, foco por teclado e contraste claro/escuro.',
                   example: TrItem(
                     prefix: TrIcon(TrIcons.notifications),
                     title: const Text('Notificações'),
@@ -61,8 +56,7 @@ class ItemAccessibilityPage extends StatelessWidget {
                 const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não omita feedback ao usar enabled: false',
-                  description:
-                      'Sempre sinalize visualmente itens indisponíveis mantendo o contraste adequado do estado disabled.',
+                  description: 'Sempre sinalize visualmente itens indisponíveis mantendo o contraste adequado do estado disabled.',
                   example: TrItem(
                     enabled: false,
                     title: Text('Modo avançado'),

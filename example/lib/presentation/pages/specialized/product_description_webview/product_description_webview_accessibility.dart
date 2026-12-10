@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -12,8 +12,7 @@ class ProductDescriptionWebViewAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrProductDescriptionWebView — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para conteúdo HTML em WebView.',
+      description: 'Diretrizes WCAG 2.1 AA para conteúdo HTML em WebView.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -24,18 +23,15 @@ class ProductDescriptionWebViewAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '1.3.1 Informações e Relações',
-                  description:
-                      'A marcação HTML (headings, listas) mantém a estrutura semântica do conteúdo.',
+                  description: 'A marcação HTML (headings, listas) mantém a estrutura semântica do conteúdo.',
                 ),
                 UsageRule(
                   rule: '1.4.3 Contraste (Mínimo)',
-                  description:
-                      'O documento HTML injeta cores de superfície e texto do TrTheme no CSS.',
+                  description: 'O documento HTML injeta cores de superfície e texto do TrTheme no CSS.',
                 ),
                 UsageRule(
                   rule: '1.4.10 Refluxo',
-                  description:
-                      'O conteúdo rola verticalmente dentro do viewport, sem rolagem horizontal.',
+                  description: 'O conteúdo rola verticalmente dentro do viewport, sem rolagem horizontal.',
                 ),
               ],
             ),
@@ -48,14 +44,12 @@ class ProductDescriptionWebViewAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Ofereça texto alternativo nas imagens do HTML',
-                  description:
-                      'O atributo alt mantém a informação acessível quando a imagem não carrega.',
+                  description: 'O atributo alt mantém a informação acessível quando a imagem não carrega.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não embuta vídeos com autoplay',
-                  description:
-                      'Conteúdo que se move sozinho prejudica a leitura e o controle do usuário.',
+                  description: 'Conteúdo que se move sozinho prejudica a leitura e o controle do usuário.',
                 ),
               ],
             ),

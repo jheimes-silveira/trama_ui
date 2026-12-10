@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -51,7 +51,8 @@ TrRefreshIndicator(
                   param: 'onRefresh',
                   type: 'Future<void> Function()',
                   isRequired: true,
-                  description: 'Executado quando o gesto dispara a atualização.',
+                  description:
+                      'Executado quando o gesto dispara a atualização.',
                 ),
                 ParamRow(
                   param: 'child',

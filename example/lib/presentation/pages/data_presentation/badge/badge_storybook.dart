@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -11,8 +11,7 @@ const _badgeBuilderDefaultOnly = <String>[''];
 enum BadgePresentationContext {
   orderStatus(
     label: 'Status de pedido',
-    caption:
-        'Comunica o estado de um pedido (pago, em análise, recusado) em uma lista.',
+    caption: 'Comunica o estado de um pedido (pago, em análise, recusado) em uma lista.',
   ),
   tags(
     label: 'Categorias',
@@ -21,8 +20,7 @@ enum BadgePresentationContext {
   ),
   notifications(
     label: 'Notificações',
-    caption:
-        'Exibe contadores e indicadores de pendência junto de um título.',
+    caption: 'Exibe contadores e indicadores de pendência junto de um título.',
   ),
   standalone(
     label: 'Isolado',
@@ -30,10 +28,7 @@ enum BadgePresentationContext {
         'Visualização focada da pílula sobre superfície neutra para inspeção.',
   );
 
-  const BadgePresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const BadgePresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -178,8 +173,8 @@ class _BadgeStorybookPageState extends Storybook<BadgeStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -214,7 +209,7 @@ class _BadgeStorybookPageState extends Storybook<BadgeStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -291,19 +286,14 @@ class _BadgeStorybookPageState extends Storybook<BadgeStorybookPage>
         ? rawSemantics
         : null;
 
-    final variant =
-        _knob<TrBadgeVariant>('variant') ?? TrBadgeVariant.primary;
+    final variant = _knob<TrBadgeVariant>('variant') ?? TrBadgeVariant.primary;
 
     final Widget? leading = showLeading
         ? TrIcon(
-            variant == TrBadgeVariant.destructive
-                ? TrIcons.error
-                : TrIcons.tag,
+            variant == TrBadgeVariant.destructive ? TrIcons.error : TrIcons.tag,
           )
         : null;
-    final Widget? trailing = showTrailing
-        ? TrIcon(TrIcons.checkCircle)
-        : null;
+    final Widget? trailing = showTrailing ? TrIcon(TrIcons.checkCircle) : null;
 
     final child = Text(label);
 
@@ -540,8 +530,7 @@ class _BadgeStorybookPageState extends Storybook<BadgeStorybookPage>
     final showLeading = _knob<bool>('showLeading') ?? false;
     final showTrailing = _knob<bool>('showTrailing') ?? false;
     final semantics = _knob<String>('semanticsLabel');
-    final variant =
-        _knob<TrBadgeVariant>('variant') ?? TrBadgeVariant.primary;
+    final variant = _knob<TrBadgeVariant>('variant') ?? TrBadgeVariant.primary;
 
     final suffix = selectedConstructor.isEmpty ? '' : '.$selectedConstructor';
     final lines = <String>[

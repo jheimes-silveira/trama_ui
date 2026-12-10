@@ -1,4 +1,4 @@
-﻿import 'dart:math' as math;
+import 'dart:math' as math;
 
 import 'package:trama_ui/trama_ui.dart' show TrProductCard;
 import 'package:trama_ui/src/components/components.dart' show TrProductCard;
@@ -7,7 +7,7 @@ import 'package:trama_ui/src/components/tr_product_card.dart'
 import 'package:trama_ui/src/iconography/tr_icon.dart';
 import 'package:trama_ui/src/iconography/tr_icons.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Ilustração de *empty state* para produto sem imagem
 /// ou com falha de carregamento.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 import 'package:trama_ui_example/presentation/pages/form/autocomplete_page.dart';
@@ -26,7 +26,10 @@ import 'package:trama_ui_example/presentation/widgets/component_doc_tabs_scaffol
 import 'package:trama_ui_example/theme/storybook_theme_config.dart';
 
 /// Estado de construção das páginas documentais da Onda 4 (form/inputs).
-typedef _Wave4Page = ({String name, Widget Function(String? initialTabId) build});
+typedef _Wave4Page = ({
+  String name,
+  Widget Function(String? initialTabId) build,
+});
 
 const List<String> _expectedTabIds = <String>[
   'overview',
@@ -39,7 +42,10 @@ const List<String> _expectedTabIds = <String>[
 List<_Wave4Page> _buildWave4Pages() {
   return <_Wave4Page>[
     // form (17)
-    (name: 'AutocompletePage', build: (id) => AutocompletePage(initialTabId: id)),
+    (
+      name: 'AutocompletePage',
+      build: (id) => AutocompletePage(initialTabId: id),
+    ),
     (name: 'ButtonPage', build: (id) => ButtonPage(initialTabId: id)),
     (name: 'CheckboxPage', build: (id) => CheckboxPage(initialTabId: id)),
     (name: 'DateFieldPage', build: (id) => DateFieldPage(initialTabId: id)),
@@ -120,7 +126,8 @@ void main() {
             expect(
               find.byType(ComponentDocTabsScaffold),
               findsOneWidget,
-              reason: '${page.name} deve ter exatamente 1 '
+              reason:
+                  '${page.name} deve ter exatamente 1 '
                   'ComponentDocTabsScaffold na aba "$tabId"',
             );
 
@@ -138,37 +145,35 @@ void main() {
     },
   );
 
-  group(
-    'T4-CT-002 — Ausência de overflow em viewport compacto (360x640)',
-    () {
-      testWidgets('wave4_compact_viewport_no_overflow', (tester) async {
-        tester.view.physicalSize = const Size(360, 640);
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
+  group('T4-CT-002 — Ausência de overflow em viewport compacto (360x640)', () {
+    testWidgets('wave4_compact_viewport_no_overflow', (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-        final pages = _buildWave4Pages();
-        final failures = <String>[];
+      final pages = _buildWave4Pages();
+      final failures = <String>[];
 
-        for (final page in pages) {
-          for (final tabId in _expectedTabIds) {
-            await tester.pumpWidget(_wrap(page.build(tabId)));
-            await _settle(tester);
+      for (final page in pages) {
+        for (final tabId in _expectedTabIds) {
+          await tester.pumpWidget(_wrap(page.build(tabId)));
+          await _settle(tester);
 
-            final exception = tester.takeException();
-            if (exception != null) {
-              failures.add('${page.name} [$tabId] -> $exception');
-            }
+          final exception = tester.takeException();
+          if (exception != null) {
+            failures.add('${page.name} [$tabId] -> $exception');
           }
         }
+      }
 
-        expect(
-          failures,
-          isEmpty,
-          reason: 'Páginas com exceção/overflow em 360x640:\n'
-              '${failures.join('\n')}',
-        );
-      });
-    },
-  );
+      expect(
+        failures,
+        isEmpty,
+        reason:
+            'Páginas com exceção/overflow em 360x640:\n'
+            '${failures.join('\n')}',
+      );
+    });
+  });
 }

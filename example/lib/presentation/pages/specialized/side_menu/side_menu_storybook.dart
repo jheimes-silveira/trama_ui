@@ -1,6 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -11,18 +11,9 @@ const _sideMenuBuildersAll = <String>[''];
 
 /// Contextos reais de apresentação do [TrSideMenu] no preview.
 enum SideMenuPresentationContext {
-  admin(
-    label: 'Admin',
-    caption: 'Menu administrativo com seções e badges.',
-  ),
-  compact(
-    label: 'Compacto',
-    caption: 'Menu recolhido exibindo apenas ícones.',
-  ),
-  standalone(
-    label: 'Isolado',
-    caption: 'Menu mínimo sobre superfície neutra.',
-  );
+  admin(label: 'Admin', caption: 'Menu administrativo com seções e badges.'),
+  compact(label: 'Compacto', caption: 'Menu recolhido exibindo apenas ícones.'),
+  standalone(label: 'Isolado', caption: 'Menu mínimo sobre superfície neutra.');
 
   const SideMenuPresentationContext({
     required this.label,
@@ -105,8 +96,8 @@ class _SideMenuStorybookPageState extends Storybook<SideMenuStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -149,7 +140,7 @@ class _SideMenuStorybookPageState extends Storybook<SideMenuStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -231,7 +222,10 @@ class _SideMenuStorybookPageState extends Storybook<SideMenuStorybookPage>
                   ? null
                   : Padding(
                       padding: EdgeInsets.all(ds.spacing.md),
-                      child: Text('Trama Admin', style: ds.typography.titleSmall),
+                      child: Text(
+                        'Trama Admin',
+                        style: ds.typography.titleSmall,
+                      ),
                     ),
             ),
             Expanded(
@@ -260,7 +254,8 @@ class _SideMenuStorybookPageState extends Storybook<SideMenuStorybookPage>
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
       maxWidth: 720,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

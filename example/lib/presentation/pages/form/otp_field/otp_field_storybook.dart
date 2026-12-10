@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -13,10 +13,7 @@ enum OtpFieldPresentationContext {
     label: 'Verificação',
     caption: 'Código de 6 dígitos enviado por e-mail para validar o acesso.',
   ),
-  pin(
-    label: 'PIN',
-    caption: 'PIN curto de 4 dígitos para desbloqueio rápido.',
-  ),
+  pin(label: 'PIN', caption: 'PIN curto de 4 dígitos para desbloqueio rápido.'),
   masked(
     label: 'Código oculto',
     caption: 'Código sensível com os dígitos obscurecidos.',
@@ -127,8 +124,8 @@ class _OtpFieldStorybookPageState extends Storybook<OtpFieldStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -163,7 +160,7 @@ class _OtpFieldStorybookPageState extends Storybook<OtpFieldStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -215,7 +212,8 @@ class _OtpFieldStorybookPageState extends Storybook<OtpFieldStorybookPage>
       contexts: OtpFieldPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

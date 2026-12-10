@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 /// Fallback visual seguro para o [TrPdfViewer].
@@ -100,11 +100,7 @@ class PdfViewerSafePreview extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          TrIcon(
-            TrIcons.fileText,
-            size: 48,
-            color: ds.colors.onSurfaceVariant,
-          ),
+          TrIcon(TrIcons.fileText, size: 48, color: ds.colors.onSurfaceVariant),
           SizedBox(height: ds.spacing.md),
           Text(
             'Pré-visualização do documento',

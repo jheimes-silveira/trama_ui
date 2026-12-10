@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -45,7 +45,8 @@ final controller = TrAccordionController(
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico (Modo Radio)',
-            description: 'Acordeão com no máximo um item aberto simultaneamente.',
+            description:
+                'Acordeão com no máximo um item aberto simultaneamente.',
             child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
           ComponentSection(
@@ -55,7 +56,8 @@ final controller = TrAccordionController(
           ),
           ComponentSection(
             title: 'Parâmetros',
-            description: 'Contrato público de TrAccordion e TrAccordionController.',
+            description:
+                'Contrato público de TrAccordion e TrAccordionController.',
             child: Column(
               children: const <Widget>[
                 ParamRow(
@@ -68,18 +70,21 @@ final controller = TrAccordionController(
                   param: 'controller',
                   type: 'TrAccordionController?',
                   defaultValue: 'interno',
-                  description: 'Gerencia índices expandidos e restrições min/max.',
+                  description:
+                      'Gerencia índices expandidos e restrições min/max.',
                 ),
                 ParamRow(
                   param: 'style',
                   type: 'TrAccordionStyle?',
                   defaultValue: 'inherit(TrTheme)',
-                  description: 'Customização de tipografia, espaçamentos e divisores.',
+                  description:
+                      'Customização de tipografia, espaçamentos e divisores.',
                 ),
                 ParamRow(
                   param: 'onExpandedChanged',
                   type: 'ValueChanged<Set<int>>?',
-                  description: 'Notificado sempre que o conjunto expandido muda.',
+                  description:
+                      'Notificado sempre que o conjunto expandido muda.',
                 ),
               ],
             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -148,8 +148,8 @@ class _ToastStorybookPageState extends Storybook<ToastStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -184,7 +184,7 @@ class _ToastStorybookPageState extends Storybook<ToastStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -280,9 +280,7 @@ class _ToastStorybookPageState extends Storybook<ToastStorybookPage>
   }
 
   Widget _buildStage(TrTheme ds, ToastPresentationContext context) {
-    return StorybookSurfaceCard(
-      child: Center(child: _buildActiveToast()),
-    );
+    return StorybookSurfaceCard(child: Center(child: _buildActiveToast()));
   }
 
   @override

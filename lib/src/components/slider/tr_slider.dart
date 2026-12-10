@@ -237,8 +237,7 @@ class _TrSliderState extends State<TrSlider> {
   Widget build(BuildContext context) {
     final theme = TrTheme.of(context);
     final effectiveStyle = widget.style ?? TrSliderStyle.inherit(theme);
-    final textDirection =
-        Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
     final normalized = _controller.normalizedValue;
     final hasError = widget.error != null && widget.enabled;
 
@@ -265,7 +264,8 @@ class _TrSliderState extends State<TrSlider> {
           1.0,
           double.infinity,
         );
-        final thumbCenterX = thumbRadius +
+        final thumbCenterX =
+            thumbRadius +
             (textDirection == TextDirection.rtl
                 ? (1.0 - normalized) * usableWidth
                 : normalized * usableWidth);
@@ -477,8 +477,8 @@ class _TrSliderState extends State<TrSlider> {
       state: !widget.enabled
           ? TrLabelState.disabled
           : hasError
-              ? TrLabelState.error
-              : TrLabelState.normal,
+          ? TrLabelState.error
+          : TrLabelState.normal,
       label: widget.label,
       description: widget.description,
       error: widget.error,

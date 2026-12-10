@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -28,34 +28,31 @@ Future<void> _waitForStorybookLoaded(WidgetTester tester) async {
 }
 
 void main() {
-  test(
-    'loadScaffoldStorybookPayload prepara temas em isolate, reutiliza cache e isola atributos',
-    () async {
-      resetScaffoldStorybookPayloadCache();
+  test('loadScaffoldStorybookPayload prepara temas em isolate, reutiliza cache e isola atributos', () async {
+    resetScaffoldStorybookPayloadCache();
 
-      final first = await loadScaffoldStorybookPayload();
-      final second = await loadScaffoldStorybookPayload();
+    final first = await loadScaffoldStorybookPayload();
+    final second = await loadScaffoldStorybookPayload();
 
-      expect(first.lightTheme.brightness, equals(Brightness.light));
-      expect(first.darkTheme.brightness, equals(Brightness.dark));
-      expect(identical(first.lightTheme, second.lightTheme), isTrue);
-      expect(identical(first.darkTheme, second.darkTheme), isTrue);
-      expect(identical(first.attributes, second.attributes), isFalse);
-      expect(
-        first.attributes.map((a) => a.name).toList(),
-        equals([
-          'childPad',
-          'showHeader',
-          'showSidebar',
-          'showFooter',
-          'fixedBottomBarStyle',
-          'showFab',
-          'stylePreset',
-          'headerTitle',
-        ]),
-      );
-    },
-  );
+    expect(first.lightTheme.brightness, equals(Brightness.light));
+    expect(first.darkTheme.brightness, equals(Brightness.dark));
+    expect(identical(first.lightTheme, second.lightTheme), isTrue);
+    expect(identical(first.darkTheme, second.darkTheme), isTrue);
+    expect(identical(first.attributes, second.attributes), isFalse);
+    expect(
+      first.attributes.map((a) => a.name).toList(),
+      equals([
+        'childPad',
+        'showHeader',
+        'showSidebar',
+        'showFooter',
+        'fixedBottomBarStyle',
+        'showFab',
+        'stylePreset',
+        'headerTitle',
+      ]),
+    );
+  });
 
   testWidgets(
     'ScaffoldPage exibe loading antes de apresentar a aba Storybook com tema do TrTheme',

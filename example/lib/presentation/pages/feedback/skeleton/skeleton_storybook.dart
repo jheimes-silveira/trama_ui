@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -10,8 +10,7 @@ import '../../../../theme/storybook_theme_config.dart';
 enum SkeletonPresentationContext {
   feed(
     label: 'Lista',
-    caption:
-        'Simula carregamento de uma lista de pedidos com avatar e textos.',
+    caption: 'Simula carregamento de uma lista de pedidos com avatar e textos.',
   ),
   profile(
     label: 'Perfil',
@@ -266,14 +265,15 @@ class _SkeletonStorybookContent extends StatefulWidget {
       _SkeletonStorybookContentState();
 }
 
-class _SkeletonStorybookContentState extends Storybook<_SkeletonStorybookContent>
+class _SkeletonStorybookContentState
+    extends Storybook<_SkeletonStorybookContent>
     with TrStorybookThemeMixin<_SkeletonStorybookContent> {
   ThemeData? _previewTheme;
 
   final ValueNotifier<SkeletonPresentationContext> _presentationContext =
       ValueNotifier<SkeletonPresentationContext>(
-    SkeletonPresentationContext.feed,
-  );
+        SkeletonPresentationContext.feed,
+      );
 
   @override
   void initState() {
@@ -282,8 +282,8 @@ class _SkeletonStorybookContentState extends Storybook<_SkeletonStorybookContent
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: widget.payload.lightTheme,
-          dark: widget.payload.darkTheme,
+          light: trStorybookFmTheme(widget.payload.lightTheme),
+          dark: trStorybookFmTheme(widget.payload.darkTheme),
         ),
       ],
     );
@@ -319,7 +319,7 @@ class _SkeletonStorybookContentState extends Storybook<_SkeletonStorybookContent
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -594,14 +594,22 @@ class _SkeletonStorybookContentState extends Storybook<_SkeletonStorybookContent
               valueListenable: _presentationContext,
               builder: (context, scenario, _) {
                 final stage = switch (scenario) {
-                  SkeletonPresentationContext.feed =>
-                    _buildSurfaceCard(ds, child: _buildFeedContent(ds, enabled)),
-                  SkeletonPresentationContext.profile =>
-                    _buildSurfaceCard(ds, child: _buildProfileContent(ds, enabled)),
-                  SkeletonPresentationContext.productCard =>
-                    _buildSurfaceCard(ds, child: _buildCardContent(ds, enabled)),
-                  SkeletonPresentationContext.standalone =>
-                    _buildSurfaceCard(ds, child: _buildFeedContent(ds, enabled)),
+                  SkeletonPresentationContext.feed => _buildSurfaceCard(
+                    ds,
+                    child: _buildFeedContent(ds, enabled),
+                  ),
+                  SkeletonPresentationContext.profile => _buildSurfaceCard(
+                    ds,
+                    child: _buildProfileContent(ds, enabled),
+                  ),
+                  SkeletonPresentationContext.productCard => _buildSurfaceCard(
+                    ds,
+                    child: _buildCardContent(ds, enabled),
+                  ),
+                  SkeletonPresentationContext.standalone => _buildSurfaceCard(
+                    ds,
+                    child: _buildFeedContent(ds, enabled),
+                  ),
                 };
 
                 return Center(

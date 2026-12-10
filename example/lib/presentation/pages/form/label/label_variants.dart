@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -24,10 +24,12 @@ class LabelVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrLabel — Estados',
-      description: 'Estados normal, error e disabled com contraste derivado de TrTheme.',
+      description:
+          'Estados normal, error e disabled com contraste derivado de TrTheme.',
       child: ComponentSection(
         title: 'Estados Visuais',
-        description: 'Cada estado ajusta automaticamente tipografia e cores semânticas.',
+        description:
+            'Cada estado ajusta automaticamente tipografia e cores semânticas.',
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[

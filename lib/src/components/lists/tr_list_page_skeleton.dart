@@ -1,6 +1,6 @@
-﻿import 'package:trama_ui/src/components/card/card.dart';
+import 'package:trama_ui/src/components/card/card.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 /// Skeleton genérico para páginas de lista.
@@ -34,9 +34,7 @@ class TrListPageSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Skeletonizer(
-      child: _SkeletonContent(),
-    );
+    return const Skeletonizer(child: _SkeletonContent());
   }
 }
 
@@ -145,9 +143,7 @@ class _SkeletonKpis extends StatelessWidget {
             4,
             (index) => Expanded(
               child: Padding(
-                padding: EdgeInsets.only(
-                  right: index < 3 ? ds.spacing.md : 0,
-                ),
+                padding: EdgeInsets.only(right: index < 3 ? ds.spacing.md : 0),
                 child: _buildKpiCard(ds),
               ),
             ),

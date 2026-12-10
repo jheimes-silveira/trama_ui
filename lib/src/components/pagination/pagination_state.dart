@@ -1,4 +1,4 @@
-﻿import 'package:trama_ui/trama_ui.dart' show TrPagination;
+import 'package:trama_ui/trama_ui.dart' show TrPagination;
 
 /// Estado de paginação para listas do Contix (Supabase range-based).
 ///
@@ -49,7 +49,7 @@ class CSPaginationState {
   /// Gera lista de páginas visíveis com ellipses.
   ///
   /// Retorna uma lista de inteiros onde valores negativos indicam
-  /// ellipses. Ex: [1, -1, 3, 4, 5, -2, 10] significa: 1 ... 3 4 5 ... 10
+  /// ellipses. Ex.: `[1, -1, 3, 4, 5, -2, 10]` significa: 1 ... 3 4 5 ... 10
   List<int> get visiblePages {
     if (totalPages == null || totalPages! <= 7) {
       return List.generate(totalPages ?? 1, (i) => i + 1);
@@ -81,11 +81,7 @@ class CSPaginationState {
     return result;
   }
 
-  CSPaginationState copyWith({
-    int? page,
-    int? pageSize,
-    int? totalCount,
-  }) {
+  CSPaginationState copyWith({int? page, int? pageSize, int? totalCount}) {
     return CSPaginationState(
       page: page ?? this.page,
       pageSize: pageSize ?? this.pageSize,

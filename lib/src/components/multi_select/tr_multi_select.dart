@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/label/tr_label.dart';
 import 'package:trama_ui/src/components/multi_select/tr_multi_select_controller.dart';
 import 'package:trama_ui/src/components/multi_select/tr_multi_select_style.dart';
@@ -292,10 +292,7 @@ class _TrMultiSelectState<T> extends State<TrMultiSelect<T>> {
     return result;
   }
 
-  Widget _buildChip(
-    T value,
-    TrMultiSelectStyle style,
-  ) {
+  Widget _buildChip(T value, TrMultiSelectStyle style) {
     final label = _resolveLabel(value);
     final canRemove =
         widget.enabled &&
@@ -563,7 +560,9 @@ class _TrMultiSelectState<T> extends State<TrMultiSelect<T>> {
         enabled: widget.enabled,
         expanded: isOpen,
         label:
-            widget.semanticsLabel ?? widget.placeholder ?? l10n.selectPlaceholder,
+            widget.semanticsLabel ??
+            widget.placeholder ??
+            l10n.selectPlaceholder,
         value: selectedValues.map(_resolveLabel).join(', '),
         child: GestureDetector(
           onTap: widget.enabled ? _togglePopover : null,

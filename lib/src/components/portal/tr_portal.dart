@@ -5,8 +5,10 @@ import 'package:trama_ui/src/components/_internal/internal.dart';
 import 'package:trama_ui/src/components/portal/tr_portal_controller.dart';
 
 /// Assinatura para construir o conteúdo do overlay de um [TrPortal].
-typedef TrPortalBuilder =
-    Widget Function(BuildContext context, TrPortalController controller);
+typedef TrPortalBuilder = Widget Function(
+  BuildContext context,
+  TrPortalController controller,
+);
 
 /// Renderiza um portal de overlay ancorado sobre o [Overlay] mais próximo usando
 /// [OverlayPortal], [CompositedTransformTarget] e posicionamento sensível à viewport
@@ -191,8 +193,7 @@ class _TrPortalState extends State<TrPortal> {
     final resolvedFollowerAnchor = widget.followerAnchor.resolve(textDirection);
 
     final overlay = Overlay.maybeOf(overlayContext);
-    final overlayRenderBox =
-        overlay?.context.findRenderObject() as RenderBox?;
+    final overlayRenderBox = overlay?.context.findRenderObject() as RenderBox?;
     final viewportSize = (overlayRenderBox != null && overlayRenderBox.hasSize)
         ? overlayRenderBox.size
         : MediaQuery.sizeOf(overlayContext);
@@ -310,23 +311,18 @@ class _TrPortalFollower extends SingleChildRenderObjectWidget {
 class _RenderTrPortalFollower extends RenderFollowerLayer {
   _RenderTrPortalFollower({
     required super.link,
-    required Rect? targetRect,
-    required Size viewportSize,
-    required EdgeInsets viewInsets,
-    required EdgeInsets viewportPadding,
+    required this._targetRect,
+    required this._viewportSize,
+    required this._viewInsets,
+    required this._viewportPadding,
     required Alignment baseTargetAnchor,
     required Alignment baseFollowerAnchor,
     required Offset baseOffset,
-    required TrPortalOverflowStrategy overflow,
+    required this._overflow,
     required super.showWhenUnlinked,
-  }) : _targetRect = targetRect,
-       _viewportSize = viewportSize,
-       _viewInsets = viewInsets,
-       _viewportPadding = viewportPadding,
-       _baseTargetAnchor = baseTargetAnchor,
+  }) : _baseTargetAnchor = baseTargetAnchor,
        _baseFollowerAnchor = baseFollowerAnchor,
        _baseOffset = baseOffset,
-       _overflow = overflow,
        super(
          leaderAnchor: baseTargetAnchor,
          followerAnchor: baseFollowerAnchor,

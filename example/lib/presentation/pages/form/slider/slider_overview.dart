@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -33,8 +33,7 @@ class _SliderOverviewPageState extends State<SliderOverviewPage> {
 
     return DocumentationPage(
       title: 'TrSlider',
-      description:
-          'Controle deslizante contínuo ou com passos/marks, clamp estrito em [min..max] e suporte a teclado.',
+      description: 'Controle deslizante contínuo ou com passos/marks, clamp estrito em [min..max] e suporte a teclado.',
       componentPath: 'lib/src/components/slider/tr_slider.dart',
       child: ComponentSection(
         title: 'Playground Interativo',

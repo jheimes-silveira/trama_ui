@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -41,18 +41,15 @@ enum CardStylePreset {
 enum CardPresentationContext {
   dashboard(
     label: 'Painel',
-    caption:
-        'Exibe um bloco de resumo ou ação rápida dentro de um painel de controle.',
+    caption: 'Exibe um bloco de resumo ou ação rápida dentro de um painel de controle.',
   ),
   feed(
     label: 'Feed',
-    caption:
-        'Agrupa título, capa e resumo de um item em uma lista ou grade de conteúdo.',
+    caption: 'Agrupa título, capa e resumo de um item em uma lista ou grade de conteúdo.',
   ),
   checkout(
     label: 'Checkout',
-    caption:
-        'Apresenta detalhes de plano ou resumo financeiro em um fluxo de assinatura.',
+    caption: 'Apresenta detalhes de plano ou resumo financeiro em um fluxo de assinatura.',
   ),
   standalone(
     label: 'Isolado',
@@ -60,10 +57,7 @@ enum CardPresentationContext {
         'Visualização focada do card sobre superfície neutra para inspeção.',
   );
 
-  const CardPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const CardPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -116,8 +110,7 @@ const _quickPresets = <_CardQuickPreset>[
     constructorName: '',
     cardTitle: 'Design Systems em Flutter',
     cardSubtitle: 'Leitura de 6 min • Publicado hoje',
-    bodyText:
-        'Como estruturar tokens de cor, tipografia e componentes reutilizáveis.',
+    bodyText: 'Como estruturar tokens de cor, tipografia e componentes reutilizáveis.',
     showImage: true,
     interactive: true,
     flatElevation: false,
@@ -130,7 +123,8 @@ const _quickPresets = <_CardQuickPreset>[
     constructorName: 'raw',
     cardTitle: null,
     cardSubtitle: null,
-    bodyText: 'Autenticação em duas etapas ativa • Toque para gerenciar chaves.',
+    bodyText:
+        'Autenticação em duas etapas ativa • Toque para gerenciar chaves.',
     showImage: false,
     interactive: true,
     flatElevation: false,
@@ -179,7 +173,8 @@ List<AttributeModel> _buildCardAttributes() {
     ),
     AttributeModel.string(
       name: 'subtitle',
-      description: 'Subtítulo complementar abaixo de title (construtor padrão).',
+      description:
+          'Subtítulo complementar abaixo de title (construtor padrão).',
       selectedValue: 'Renovação automática em 15 de outubro',
       canBeNull: true,
       builders: _cardBuilderDefaultOnly,
@@ -278,10 +273,11 @@ Future<CardStorybookPayload> loadCardStorybookPayload() async {
     );
   }
 
-  final pending = _inFlightThemesLoad ??= compute<
-    void,
-    ({ThemeData lightTheme, ThemeData darkTheme})
-  >(_prepareCardThemes, null);
+  final pending = _inFlightThemesLoad ??=
+      compute<void, ({ThemeData lightTheme, ThemeData darkTheme})>(
+        _prepareCardThemes,
+        null,
+      );
 
   try {
     final themes = await pending;
@@ -301,10 +297,7 @@ Future<CardStorybookPayload> loadCardStorybookPayload() async {
 /// Aba Storybook interativa para o componente [TrCard].
 class CardStorybookPage extends StatefulWidget {
   /// Cria uma [CardStorybookPage].
-  const CardStorybookPage({
-    super.key,
-    @visibleForTesting this.payloadLoader,
-  });
+  const CardStorybookPage({super.key, @visibleForTesting this.payloadLoader});
 
   /// Carregador opcional usado em testes.
   @visibleForTesting
@@ -503,9 +496,7 @@ class _CardStorybookContentState extends Storybook<_CardStorybookContent>
   int _tapCount = 0;
 
   final ValueNotifier<CardPresentationContext> _presentationContext =
-      ValueNotifier<CardPresentationContext>(
-        CardPresentationContext.checkout,
-      );
+      ValueNotifier<CardPresentationContext>(CardPresentationContext.checkout);
 
   @override
   void initState() {
@@ -514,8 +505,8 @@ class _CardStorybookContentState extends Storybook<_CardStorybookContent>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: widget.payload.lightTheme,
-          dark: widget.payload.darkTheme,
+          light: trStorybookFmTheme(widget.payload.lightTheme),
+          dark: trStorybookFmTheme(widget.payload.darkTheme),
         ),
       ],
     );
@@ -549,7 +540,7 @@ class _CardStorybookContentState extends Storybook<_CardStorybookContent>
   @override
   void onUpdateTheme(MultipleThemeSettings settings) {
     setState(() {
-      _previewTheme = settings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -1034,10 +1025,7 @@ class _ContextSelectorBar extends StatelessWidget {
 }
 
 class _PresetChip extends StatelessWidget {
-  const _PresetChip({
-    required this.label,
-    required this.onTap,
-  });
+  const _PresetChip({required this.label, required this.onTap});
 
   final String label;
   final VoidCallback onTap;
@@ -1061,9 +1049,7 @@ class _PresetChip extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: ds.typography.labelSmall.copyWith(
-            color: ds.colors.onSurface,
-          ),
+          style: ds.typography.labelSmall.copyWith(color: ds.colors.onSurface),
         ),
       ),
     );

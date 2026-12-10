@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -30,15 +30,13 @@ class _AccordionVariantsPageState extends State<AccordionVariantsPage> {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrAccordion — Variantes',
-      description:
-          'Restrições de abertura (min/max), itens desabilitados e estilo sem divisores.',
+      description: 'Restrições de abertura (min/max), itens desabilitados e estilo sem divisores.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Com Mínimo/Máximo (min: 1, max: 2) e Item Desabilitado',
-            description:
-                'Garante ao menos 1 painel aberto e bloqueia interação em itens desabilitados.',
+            description: 'Garante ao menos 1 painel aberto e bloqueia interação em itens desabilitados.',
             child: TrCard(
               child: TrAccordion(
                 controller: _minOneController,
@@ -66,7 +64,8 @@ class _AccordionVariantsPageState extends State<AccordionVariantsPage> {
           ),
           const ComponentSection(
             title: 'Estados & Modos',
-            description: 'Comportamentos controlados por TrAccordionController.',
+            description:
+                'Comportamentos controlados por TrAccordionController.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
@@ -79,7 +78,8 @@ class _AccordionVariantsPageState extends State<AccordionVariantsPage> {
                 ),
                 VariantItem(
                   name: 'Item desabilitado',
-                  description: 'Exibe cores de TrColors.disabled e bloqueia ativação.',
+                  description:
+                      'Exibe cores de TrColors.disabled e bloqueia ativação.',
                 ),
               ],
             ),

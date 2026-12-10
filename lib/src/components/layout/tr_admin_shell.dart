@@ -1,7 +1,7 @@
-﻿import 'package:trama_ui/src/components/layout/tr_overlay_notification_manager.dart';
+import 'package:trama_ui/src/components/layout/tr_overlay_notification_manager.dart';
 import 'package:trama_ui/src/tokens/tr_breakpoints.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Configuração de dimensões do AdminShell.
 class TrAdminShellConfig {
@@ -53,9 +53,7 @@ typedef TrAdminShellSidebarCallback = void Function({
 });
 
 /// Callback para quando um item do menu é selecionado.
-typedef TrAdminShellMenuCallback = void Function({
-  required String menuId,
-});
+typedef TrAdminShellMenuCallback = void Function({required String menuId});
 
 /// Item de menu para o sidebar.
 class TrAdminShellMenuItem {
@@ -260,9 +258,7 @@ class TrAdminShellState extends State<TrAdminShell> {
                   child: widget.headerBuilder(context),
                 ),
                 // Conteúdo delimitado
-                Expanded(
-                  child: _buildContentArea(ds),
-                ),
+                Expanded(child: _buildContentArea(ds)),
               ],
             ),
           ),
@@ -278,15 +274,11 @@ class TrAdminShellState extends State<TrAdminShell> {
         child: Stack(
           children: [
             // Conteúdo principal
-            Positioned.fill(
-              child: widget.content,
-            ),
+            Positioned.fill(child: widget.content),
             // Notificações flutuantes (dentro dos limites do shell)
             if (widget.floatingNotifications != null)
               Positioned.fill(
-                child: IgnorePointer(
-                  child: widget.floatingNotifications,
-                ),
+                child: IgnorePointer(child: widget.floatingNotifications),
               ),
           ],
         ),
@@ -327,12 +319,7 @@ class TrAdminShellContentInsets {
 
   /// Retorna um EdgeInsets para uso em Padding/Margin.
   EdgeInsets toEdgeInsets() {
-    return EdgeInsets.only(
-      left: left,
-      top: top,
-      right: right,
-      bottom: bottom,
-    );
+    return EdgeInsets.only(left: left, top: top, right: right, bottom: bottom);
   }
 }
 

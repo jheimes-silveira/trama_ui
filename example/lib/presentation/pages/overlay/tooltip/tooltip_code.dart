@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -23,8 +23,7 @@ class TooltipCodePage extends StatelessWidget {
     final ds = TrTheme.of(context);
     return DocumentationPage(
       title: 'Código — TrTooltip',
-      description:
-          'Exemplo de uso de TrTooltip com hoverEnterDuration e semanticsTooltip.',
+      description: 'Exemplo de uso de TrTooltip com hoverEnterDuration e semanticsTooltip.',
       componentPath: 'lib/src/components/tooltip/tr_tooltip.dart',
       child: ComponentSection(
         title: 'Uso Básico',

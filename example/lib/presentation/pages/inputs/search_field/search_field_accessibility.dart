@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -23,18 +23,15 @@ class SearchFieldAccessibilityPage extends StatelessWidget {
               children: <Widget>[
                 UsageRule(
                   rule: '4.1.2 Nome, Papel, Valor',
-                  description:
-                      'O campo expõe hintText como rótulo acessível e papel de campo de texto.',
+                  description: 'O campo expõe hintText como rótulo acessível e papel de campo de texto.',
                 ),
                 UsageRule(
                   rule: '2.1.1 Teclado',
-                  description:
-                      'Navegável por teclado; onSubmitted permite executar a busca com Enter.',
+                  description: 'Navegável por teclado; onSubmitted permite executar a busca com Enter.',
                 ),
                 UsageRule(
                   rule: '3.3.3 Sugestão de Erro',
-                  description:
-                      'Quando a busca não retorna resultados, forneça uma mensagem clara em vez de vazio silencioso.',
+                  description: 'Quando a busca não retorna resultados, forneça uma mensagem clara em vez de vazio silencioso.',
                 ),
               ],
             ),
@@ -47,14 +44,12 @@ class SearchFieldAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Anuncie o resultado da busca',
-                  description:
-                      'Use liveRegion ou um texto de contagem para informar o que foi encontrado.',
+                  description: 'Use liveRegion ou um texto de contagem para informar o que foi encontrado.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use apenas placeholder como rótulo',
-                  description:
-                      'Placeholders desaparecem ao digitar; associe um rótulo semântico via Semantics quando necessário.',
+                  description: 'Placeholders desaparecem ao digitar; associe um rótulo semântico via Semantics quando necessário.',
                 ),
               ],
             ),

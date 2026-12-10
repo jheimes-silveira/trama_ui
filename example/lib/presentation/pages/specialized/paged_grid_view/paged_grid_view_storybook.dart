@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -25,10 +25,7 @@ enum PagedGridViewPresentationContext {
     label: 'Catálogo',
     caption: 'Grade de produtos com paginação incremental.',
   ),
-  search(
-    label: 'Busca',
-    caption: 'Resultados de busca em grade compacta.',
-  ),
+  search(label: 'Busca', caption: 'Resultados de busca em grade compacta.'),
   standalone(
     label: 'Isolado',
     caption: 'Grade sobre superfície neutra para inspeção.',
@@ -147,8 +144,8 @@ class _PagedGridViewStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -183,7 +180,7 @@ class _PagedGridViewStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -276,7 +273,8 @@ class _PagedGridViewStorybookPageState
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
       maxWidth: 520,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

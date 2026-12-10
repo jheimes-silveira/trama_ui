@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -23,16 +23,14 @@ class _BadgeOverviewPageState extends State<BadgeOverviewPage> {
 
     return DocumentationPage(
       title: 'TrBadge',
-      description:
-          'Pílula compacta de status e categorização com 4 variantes semânticas (primary, secondary, destructive e outline) derivadas de TrTheme.',
+      description: 'Pílula compacta de status e categorização com 4 variantes semânticas (primary, secondary, destructive e outline) derivadas de TrTheme.',
       componentPath: 'lib/src/components/badge/tr_badge.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Alterne entre as 4 variantes semânticas e visualize com ou sem ícone.',
+            description: 'Alterne entre as 4 variantes semânticas e visualize com ou sem ícone.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,15 +74,13 @@ class _BadgeOverviewPageState extends State<BadgeOverviewPage> {
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para comunicar status e categorias de forma objetiva.',
+            description: 'Diretrizes para comunicar status e categorias de forma objetiva.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use a variante semântica adequada ao estado',
-                  description:
-                      'secondary para estados neutros/em andamento, destructive para erros e outline para itens discretos.',
+                  description: 'secondary para estados neutros/em andamento, destructive para erros e outline para itens discretos.',
                   example: const Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -98,8 +94,7 @@ class _BadgeOverviewPageState extends State<BadgeOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Combine cor com texto ou ícone explícito',
-                  description:
-                      'Nunca dependa apenas da cor para indicar um estado crítico; o rótulo reforça o significado.',
+                  description: 'Nunca dependa apenas da cor para indicar um estado crítico; o rótulo reforça o significado.',
                   example: const TrBadge.destructive(
                     leading: Icon(Icons.error),
                     child: Text('Crítico'),
@@ -108,8 +103,7 @@ class _BadgeOverviewPageState extends State<BadgeOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Adicione semanticsLabel em contadores',
-                  description:
-                      'Quando o badge exibe apenas um número, descreva o significado no rótulo acessível.',
+                  description: 'Quando o badge exibe apenas um número, descreva o significado no rótulo acessível.',
                   example: const TrBadge(
                     semanticsLabel: '3 notificações não lidas',
                     child: Text('3'),
@@ -118,14 +112,12 @@ class _BadgeOverviewPageState extends State<BadgeOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use badges para textos longos',
-                  description:
-                      'Pílulas são compactas; frases inteiras quebram o layout e reduzem a escaneabilidade.',
+                  description: 'Pílulas são compactas; frases inteiras quebram o layout e reduzem a escaneabilidade.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não sobrecarregue com múltiplas badges concorrentes',
-                  description:
-                      'Em uma mesma linha, priorize o status principal; vários badges competem pela atenção.',
+                  description: 'Em uma mesma linha, priorize o status principal; vários badges competem pela atenção.',
                 ),
               ],
             ),

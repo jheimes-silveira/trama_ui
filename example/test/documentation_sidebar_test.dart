@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -30,65 +30,55 @@ void main() {
       },
     );
 
-    test(
-      'CT-002 — filtra case-insensitive por título, id ou seção sem retornar seções vazias',
-      () {
-        final sections = getMenuSections();
+    test('CT-002 — filtra case-insensitive por título, id ou seção sem retornar seções vazias', () {
+      final sections = getMenuSections();
 
-        final resTitulo = filterMenuSections(sections, 'ALERT');
-        expect(resTitulo.every((section) => section.items.isNotEmpty), isTrue);
-        final feedbackSection = resTitulo.firstWhere(
-          (section) => section.id == 'feedback',
-        );
-        expect(
-          feedbackSection.items.map((item) => item.id).toList(),
-          contains('alert'),
-        );
+      final resTitulo = filterMenuSections(sections, 'ALERT');
+      expect(resTitulo.every((section) => section.items.isNotEmpty), isTrue);
+      final feedbackSection = resTitulo.firstWhere(
+        (section) => section.id == 'feedback',
+      );
+      expect(
+        feedbackSection.items.map((item) => item.id).toList(),
+        contains('alert'),
+      );
 
-        final resId = filterMenuSections(sections, 'border-radius');
-        expect(resId.length, 1);
-        expect(resId.first.id, 'fundamentos');
-        expect(
-          resId.first.items.map((item) => item.id).toList(),
-          <String>['border-radius'],
-        );
+      final resId = filterMenuSections(sections, 'border-radius');
+      expect(resId.length, 1);
+      expect(resId.first.id, 'fundamentos');
+      expect(resId.first.items.map((item) => item.id).toList(), <String>[
+        'border-radius',
+      ]);
 
-        final resSecao = filterMenuSections(sections, 'overlay');
-        final overlaySection = resSecao.firstWhere(
-          (section) => section.id == 'overlay',
-        );
-        expect(
-          overlaySection.items.map((item) => item.id).toList(),
-          <String>[
-            'dialog',
-            'sheet',
-            'persistent-sheet',
-            'toast',
-            'popover',
-            'popover-menu',
-            'context-menu',
-            'tooltip',
-          ],
-        );
-      },
-    );
+      final resSecao = filterMenuSections(sections, 'overlay');
+      final overlaySection = resSecao.firstWhere(
+        (section) => section.id == 'overlay',
+      );
+      expect(overlaySection.items.map((item) => item.id).toList(), <String>[
+        'dialog',
+        'sheet',
+        'persistent-sheet',
+        'toast',
+        'popover',
+        'popover-menu',
+        'context-menu',
+        'tooltip',
+      ]);
+    });
 
-    test(
-      'CT-003 — retorna lista vazia quando não há correspondência ou lista de entrada é vazia',
-      () {
-        final semMatch = filterMenuSections(
-          getMenuSections(),
-          'xyz-inexistente-999',
-        );
-        final entradaVazia = filterMenuSections(
-          const <MenuSectionModel>[],
-          'alert',
-        );
+    test('CT-003 — retorna lista vazia quando não há correspondência ou lista de entrada é vazia', () {
+      final semMatch = filterMenuSections(
+        getMenuSections(),
+        'xyz-inexistente-999',
+      );
+      final entradaVazia = filterMenuSections(
+        const <MenuSectionModel>[],
+        'alert',
+      );
 
-        expect(semMatch.length, 0);
-        expect(entradaVazia.length, 0);
-      },
-    );
+      expect(semMatch.length, 0);
+      expect(entradaVazia.length, 0);
+    });
   });
 
   group('DocumentationSidebar', () {

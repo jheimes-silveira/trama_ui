@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -9,18 +9,12 @@ const _checkboxBuildersAll = <String>[''];
 
 /// Contextos reais de apresentação do [TrCheckbox] no preview interativo.
 enum CheckboxPresentationContext {
-  terms(
-    label: 'Termos',
-    caption: 'Aceite dos termos de uso em um cadastro.',
-  ),
+  terms(label: 'Termos', caption: 'Aceite dos termos de uso em um cadastro.'),
   preferences(
     label: 'Preferências',
     caption: 'Seleção de opções de configuração da conta.',
   ),
-  filters(
-    label: 'Filtros',
-    caption: 'Combinação de filtros em uma listagem.',
-  ),
+  filters(label: 'Filtros', caption: 'Combinação de filtros em uma listagem.'),
   standalone(
     label: 'Isolado',
     caption: 'Visualização focada do checkbox sobre superfície neutra.',
@@ -121,8 +115,8 @@ class _CheckboxStorybookPageState extends Storybook<CheckboxStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -157,7 +151,7 @@ class _CheckboxStorybookPageState extends Storybook<CheckboxStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -212,7 +206,8 @@ class _CheckboxStorybookPageState extends Storybook<CheckboxStorybookPage>
       contexts: CheckboxPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

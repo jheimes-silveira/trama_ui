@@ -1,6 +1,6 @@
-﻿import 'package:trama_ui/src/tokens/tr_colors.dart';
+import 'package:trama_ui/src/tokens/tr_colors.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Status de assinatura de um escritório/enterprise.
 ///
@@ -211,11 +211,7 @@ class TrEnterpriseStatusBadge extends StatelessWidget {
 }
 
 /// Tamanhos disponíveis para o [TrEnterpriseStatusBadge].
-enum TrEnterpriseStatusBadgeSize {
-  small,
-  medium,
-  large,
-}
+enum TrEnterpriseStatusBadgeSize { small, medium, large }
 
 /// Extensão para adicionar o getter de cor a [TrEnterpriseStatus]
 /// a partir de um [BuildContext].

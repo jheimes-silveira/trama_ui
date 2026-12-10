@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -87,7 +87,8 @@ class _CalendarOverviewPageState extends State<CalendarOverviewPage> {
 
   String _formatSelection() {
     return switch (_controller) {
-      final TrSingleCalendarController c => c.value?.toIso8601String() ?? 'Nenhuma',
+      final TrSingleCalendarController c =>
+        c.value?.toIso8601String() ?? 'Nenhuma',
       final TrMultipleCalendarController c =>
         c.value.isEmpty
             ? 'Nenhuma'
@@ -102,16 +103,14 @@ class _CalendarOverviewPageState extends State<CalendarOverviewPage> {
 
     return DocumentationPage(
       title: 'TrCalendar',
-      description:
-          'Calendário mensal/anual sobre TrLocalDate, TrDateRange e TrLocalizations, suportando seleção única, múltipla e intervalo com navegação rápida de mês e ano.',
+      description: 'Calendário mensal/anual sobre TrLocalDate, TrDateRange e TrLocalizations, suportando seleção única, múltipla e intervalo com navegação rápida de mês e ano.',
       componentPath: 'lib/src/components/calendar/tr_calendar.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Alterne entre os modos de seleção e toque no cabeçalho mês/ano para navegar rapidamente.',
+            description: 'Alterne entre os modos de seleção e toque no cabeçalho mês/ano para navegar rapidamente.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,15 +166,13 @@ class _CalendarOverviewPageState extends State<CalendarOverviewPage> {
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para seleção de datas únicas, múltiplas e por intervalo.',
+            description: 'Diretrizes para seleção de datas únicas, múltiplas e por intervalo.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use modo intervalo para filtros de período',
-                  description:
-                      'Relatórios e filtros de data se beneficiam de TrCalendarController.range para selecionar início e fim.',
+                  description: 'Relatórios e filtros de data se beneficiam de TrCalendarController.range para selecionar início e fim.',
                   example: const Text(
                     'TrCalendarController.range(initialRange: TrDateRange(inicio, fim))',
                     style: TextStyle(fontFamily: 'monospace'),
@@ -184,34 +181,29 @@ class _CalendarOverviewPageState extends State<CalendarOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Forneça today para testes determinísticos',
-                  description:
-                      'Passe a data de referência para evitar dependência do relógio do dispositivo em testes e demonstrações.',
+                  description: 'Passe a data de referência para evitar dependência do relógio do dispositivo em testes e demonstrações.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Bloqueie datas indisponíveis com predicado',
-                  description:
-                      'selectableDayPredicate atualiza a semântica para enabled == false e impede a seleção.',
+                  description: 'selectableDayPredicate atualiza a semântica para enabled == false e impede a seleção.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não esqueça de liberar o controller externo',
-                  description:
-                      'Sempre chame controller.dispose() no State pai quando instanciar TrCalendarController manualmente.',
+                  description: 'Sempre chame controller.dispose() no State pai quando instanciar TrCalendarController manualmente.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use o calendário como entrada de texto de data',
-                  description:
-                      'Para digitação de data única, prefira TrDateField; o calendário é para exploração visual.',
+                  description: 'Para digitação de data única, prefira TrDateField; o calendário é para exploração visual.',
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'Exemplos em Situações Reais',
-            description:
-                'Cenários comuns de produção mostrando o TrCalendar em contexto.',
+            description: 'Cenários comuns de produção mostrando o TrCalendar em contexto.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[

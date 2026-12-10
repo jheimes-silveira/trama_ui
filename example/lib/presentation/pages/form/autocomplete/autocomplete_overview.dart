@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 /// Overview tab for [TrAutocomplete].
@@ -45,10 +45,7 @@ class _AutocompleteOverviewPageState extends State<AutocompleteOverviewPage> {
         ),
         if (_selected != null) ...<Widget>[
           SizedBox(height: theme.spacing.sm),
-          Text(
-            'Selecionado: $_selected',
-            style: theme.typography.bodySmall,
-          ),
+          Text('Selecionado: $_selected', style: theme.typography.bodySmall),
         ],
       ],
     );

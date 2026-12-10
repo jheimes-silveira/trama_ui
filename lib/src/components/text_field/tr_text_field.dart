@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/src/components/label/tr_label.dart';
 import 'package:trama_ui/src/components/text_field/tr_text_field_style.dart';
@@ -9,8 +9,10 @@ import 'package:trama_ui/src/localization/tr_localizations.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Builder para widgets personalizados de prefixo ou sufixo dentro de [TrTextField].
-typedef TrTextFieldAffixBuilder =
-    Widget Function(BuildContext context, TrTextFieldStyle style);
+typedef TrTextFieldAffixBuilder = Widget Function(
+  BuildContext context,
+  TrTextFieldStyle style,
+);
 
 /// Um campo de entrada de texto tematizado que integra [TrLabel], botão de
 /// limpeza opcional, builders de prefixo/sufixo, bloqueio estrito de
@@ -106,9 +108,7 @@ class TrTextField extends StatefulWidget {
       clearable: clearable,
       prefixBuilder: prefixBuilder,
       suffixBuilder: suffixBuilder,
-      inputFormatters: <TextInputFormatter>[
-        TrBrazilDocumentMasks.cpf(),
-      ],
+      inputFormatters: <TextInputFormatter>[TrBrazilDocumentMasks.cpf()],
     );
   }
 

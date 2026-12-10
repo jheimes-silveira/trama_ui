@@ -32,9 +32,8 @@ final class TrItemGroupStyle {
       borderWidth: theme.borderWidth,
       borderRadius: theme.borderRadius.md,
       padding: EdgeInsets.zero,
-      dividerStyle: TrDividerStyle.inherit(theme).copyWith(
-        padding: EdgeInsets.zero,
-      ),
+      dividerStyle: TrDividerStyle.inherit(theme)
+          .copyWith(padding: EdgeInsets.zero),
       labelTextStyle: theme.typography.labelMedium.copyWith(
         color: colors.onSurface,
         fontWeight: FontWeight.w600,
@@ -112,8 +111,7 @@ final class TrItemGroupStyle {
       backgroundColor:
           Color.lerp(a.backgroundColor, b.backgroundColor, t) ??
           a.backgroundColor,
-      borderColor:
-          Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
+      borderColor: Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
       borderWidth: lerpDouble(a.borderWidth, b.borderWidth, t) ?? a.borderWidth,
       borderRadius:
           BorderRadiusGeometry.lerp(a.borderRadius, b.borderRadius, t) ??

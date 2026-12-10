@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/header/tr_header_style.dart';
 import 'package:trama_ui/src/components/tappable/tappable.dart';
 import 'package:trama_ui/src/iconography/tr_icon.dart';
@@ -149,10 +149,7 @@ class TrHeader extends StatelessWidget implements PreferredSizeWidget {
         ),
         if (suffixes.isNotEmpty) ...[
           SizedBox(width: effectiveStyle.actionSpacing),
-          _ActionRow(
-            actions: suffixes,
-            spacing: effectiveStyle.actionSpacing,
-          ),
+          _ActionRow(actions: suffixes, spacing: effectiveStyle.actionSpacing),
         ],
       ],
     );
@@ -162,10 +159,7 @@ class TrHeader extends StatelessWidget implements PreferredSizeWidget {
     return Row(
       children: [
         if (prefixes.isNotEmpty) ...[
-          _ActionRow(
-            actions: prefixes,
-            spacing: effectiveStyle.actionSpacing,
-          ),
+          _ActionRow(actions: prefixes, spacing: effectiveStyle.actionSpacing),
           SizedBox(width: effectiveStyle.actionSpacing),
         ],
         Expanded(
@@ -180,10 +174,7 @@ class TrHeader extends StatelessWidget implements PreferredSizeWidget {
         ),
         if (suffixes.isNotEmpty) ...[
           SizedBox(width: effectiveStyle.actionSpacing),
-          _ActionRow(
-            actions: suffixes,
-            spacing: effectiveStyle.actionSpacing,
-          ),
+          _ActionRow(actions: suffixes, spacing: effectiveStyle.actionSpacing),
         ],
       ],
     );
@@ -191,10 +182,7 @@ class TrHeader extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class _ActionRow extends StatelessWidget {
-  const _ActionRow({
-    required this.actions,
-    required this.spacing,
-  });
+  const _ActionRow({required this.actions, required this.spacing});
 
   final List<Widget> actions;
   final double spacing;

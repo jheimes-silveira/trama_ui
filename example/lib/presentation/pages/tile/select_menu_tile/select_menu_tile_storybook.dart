@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -23,7 +23,8 @@ enum SelectMenuTilePresentationContext {
   ),
   standalone(
     label: 'Isolado',
-    caption: 'Visualização focada do tile de seleção sobre uma superfície neutra.',
+    caption:
+        'Visualização focada do tile de seleção sobre uma superfície neutra.',
   );
 
   const SelectMenuTilePresentationContext({
@@ -162,8 +163,8 @@ class _SelectMenuTileStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -198,7 +199,7 @@ class _SelectMenuTileStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -229,7 +230,8 @@ class _SelectMenuTileStorybookPageState
 
   Widget _buildExtraConfig(BuildContext context) {
     return StorybookQuickPresets(
-      description: 'Aplica rótulos, ícones, subtítulos e estados do tile gatilho.',
+      description:
+          'Aplica rótulos, ícones, subtítulos e estados do tile gatilho.',
       presets: <StorybookQuickPreset>[
         for (final preset in _quickPresets)
           StorybookQuickPreset(
@@ -271,10 +273,7 @@ class _SelectMenuTileStorybookPageState
           value: 'en-US',
           title: Text('English (US)'),
         ),
-        TrSelectMenuTileOption<String>(
-          value: 'es-ES',
-          title: Text('Español'),
-        ),
+        TrSelectMenuTileOption<String>(value: 'es-ES', title: Text('Español')),
       ],
     );
   }

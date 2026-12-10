@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
+
 import '../../widgets/documentation_widgets.dart';
 
 class TypographyPage extends StatelessWidget {
@@ -11,8 +12,7 @@ class TypographyPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Tipografia (TrTypography)',
-      description:
-          'Escala de tipografia Material 3 usando a fonte Outfit. Use sempre TrTheme.of(context).typography.',
+      description: 'Escala de tipografia Material 3 usando a fonte Outfit. Use sempre TrTheme.of(context).typography.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

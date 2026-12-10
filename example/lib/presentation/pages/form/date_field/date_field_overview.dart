@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -32,7 +32,8 @@ class _DateFieldOverviewPageState extends State<DateFieldOverviewPage> {
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description: 'Alterne limpeza e somente leitura com preview imediato.',
+            description:
+                'Alterne limpeza e somente leitura com preview imediato.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,8 +53,9 @@ class _DateFieldOverviewPageState extends State<DateFieldOverviewPage> {
                   SizedBox(height: ds.spacing.sm),
                   TrDateField(
                     label: const Text('Data de nascimento'),
-                    description:
-                        const Text('Digite dd/MM/yyyy ou selecione no calendário.'),
+                    description: const Text(
+                      'Digite dd/MM/yyyy ou selecione no calendário.',
+                    ),
                     initialDate: TrLocalDate(1995, 6, 20),
                     clearable: _clearable,
                     readOnly: _readOnly,
@@ -71,8 +73,7 @@ class _DateFieldOverviewPageState extends State<DateFieldOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use em formulários que exigem data exata',
-                  description:
-                      'Ideal para datas de nascimento, entrega, vencimento e agendamento.',
+                  description: 'Ideal para datas de nascimento, entrega, vencimento e agendamento.',
                   example: TrDateField(
                     label: const Text('Data de entrega'),
                     initialDate: TrLocalDate(2026, 1, 15),
@@ -82,14 +83,12 @@ class _DateFieldOverviewPageState extends State<DateFieldOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Restrinja o intervalo quando fizer sentido',
-                  description:
-                      'Use start/end para impedir seleções fora da janela permitida.',
+                  description: 'Use start/end para impedir seleções fora da janela permitida.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para períodos complexos',
-                  description:
-                      'Para intervalos com hora ou múltiplas datas, prefira componentes dedicados de calendário.',
+                  description: 'Para intervalos com hora ou múltiplas datas, prefira componentes dedicados de calendário.',
                 ),
               ],
             ),

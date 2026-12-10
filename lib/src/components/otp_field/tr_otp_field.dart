@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/src/components/label/label.dart';
 import 'package:trama_ui/src/components/otp_field/tr_otp_field_style.dart';
@@ -278,7 +278,8 @@ class _TrOtpFieldState extends State<TrOtpField> {
       if (widget.numericOnly) FilteringTextInputFormatter.digitsOnly,
       ...?widget.inputFormatters,
     ];
-    final effectiveKeyboardType = widget.keyboardType ??
+    final effectiveKeyboardType =
+        widget.keyboardType ??
         (widget.numericOnly ? TextInputType.number : TextInputType.text);
 
     final slots = Semantics(
@@ -293,10 +294,10 @@ class _TrOtpFieldState extends State<TrOtpField> {
           final borderColor = !widget.enabled
               ? effectiveStyle.disabledBorderColor
               : hasError
-                  ? effectiveStyle.errorBorderColor
-                  : isFocused
-                      ? effectiveStyle.focusedBorderColor
-                      : effectiveStyle.borderColor;
+              ? effectiveStyle.errorBorderColor
+              : isFocused
+              ? effectiveStyle.focusedBorderColor
+              : effectiveStyle.borderColor;
           final borderWidth = isFocused
               ? effectiveStyle.focusedBorderWidth
               : effectiveStyle.borderWidth;
@@ -311,10 +312,7 @@ class _TrOtpFieldState extends State<TrOtpField> {
                     : effectiveStyle.disabledBackgroundColor,
                 borderRadius: effectiveStyle.borderRadius,
                 border: borderWidth > 0
-                    ? Border.all(
-                        color: borderColor,
-                        width: borderWidth,
-                      )
+                    ? Border.all(color: borderColor, width: borderWidth)
                     : null,
               ),
               child: Center(
@@ -360,8 +358,8 @@ class _TrOtpFieldState extends State<TrOtpField> {
       state: !widget.enabled
           ? TrLabelState.disabled
           : hasError
-              ? TrLabelState.error
-              : TrLabelState.normal,
+          ? TrLabelState.error
+          : TrLabelState.normal,
       label: widget.label,
       description: widget.description,
       error: widget.error,

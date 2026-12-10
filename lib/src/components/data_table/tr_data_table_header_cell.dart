@@ -1,5 +1,5 @@
-﻿import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Célula de cabeçalho para tabelas de dados.
 ///
@@ -54,10 +54,7 @@ class TrDataTableHeaderCell extends StatelessWidget {
         ),
         if (sortable) ...[
           const SizedBox(width: 4),
-          _SortIndicator(
-            ascending: sortAscending,
-            ds: ds,
-          ),
+          _SortIndicator(ascending: sortAscending, ds: ds),
         ],
       ],
     );
@@ -82,10 +79,7 @@ class TrDataTableHeaderCell extends StatelessWidget {
 }
 
 class _SortIndicator extends StatelessWidget {
-  const _SortIndicator({
-    required this.ascending,
-    required this.ds,
-  });
+  const _SortIndicator({required this.ascending, required this.ds});
 
   final bool? ascending;
   final TrTheme ds;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -23,24 +23,20 @@ class EmptyStateAccessibilityPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Critérios WCAG 2.1 AA Atendidos',
-            description:
-                'Texto legível, contraste adaptado ao tema e anúncio claro do estado.',
+            description: 'Texto legível, contraste adaptado ao tema e anúncio claro do estado.',
             child: Column(
               children: const <Widget>[
                 UsageRule(
                   rule: '1.3.1 Informações e Relações',
-                  description:
-                      'Título e descrição são Text widgets lidos em ordem natural por leitores de tela.',
+                  description: 'Título e descrição são Text widgets lidos em ordem natural por leitores de tela.',
                 ),
                 UsageRule(
                   rule: '1.4.3 Contraste (Mínimo)',
-                  description:
-                      'Usa TrColors.onSurface e onSurfaceVariant herdados do TrTheme, adaptados ao claro e escuro.',
+                  description: 'Usa TrColors.onSurface e onSurfaceVariant herdados do TrTheme, adaptados ao claro e escuro.',
                 ),
                 UsageRule(
                   rule: '1.4.11 Contraste Não Textual',
-                  description:
-                      'Ícone usa TrColors.primary com alpha 0.6 sobre surfaceContainerHighest com alpha 0.4.',
+                  description: 'Ícone usa TrColors.primary com alpha 0.6 sobre surfaceContainerHighest com alpha 0.4.',
                 ),
               ],
             ),

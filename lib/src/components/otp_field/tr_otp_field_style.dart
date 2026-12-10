@@ -1,6 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/label/tr_label_style.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
@@ -56,8 +56,7 @@ final class TrOtpFieldStyle {
       cursorColor: colors.primary,
       borderRadius: theme.borderRadius.sm,
       borderWidth: theme.borderWidth,
-      focusedBorderWidth:
-          theme.borderWidth > 0 ? theme.borderWidth * 2.0 : 2.0,
+      focusedBorderWidth: theme.borderWidth > 0 ? theme.borderWidth * 2.0 : 2.0,
       labelStyle: TrLabelStyle.inherit(theme),
       spacing: theme.spacing.sm,
     );
@@ -160,8 +159,7 @@ final class TrOtpFieldStyle {
       disabledBackgroundColor:
           Color.lerp(a.disabledBackgroundColor, b.disabledBackgroundColor, t) ??
           a.disabledBackgroundColor,
-      borderColor:
-          Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
+      borderColor: Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
       focusedBorderColor:
           Color.lerp(a.focusedBorderColor, b.focusedBorderColor, t) ??
           a.focusedBorderColor,
@@ -175,8 +173,7 @@ final class TrOtpFieldStyle {
       disabledTextStyle:
           TextStyle.lerp(a.disabledTextStyle, b.disabledTextStyle, t) ??
           a.disabledTextStyle,
-      cursorColor:
-          Color.lerp(a.cursorColor, b.cursorColor, t) ?? a.cursorColor,
+      cursorColor: Color.lerp(a.cursorColor, b.cursorColor, t) ?? a.cursorColor,
       borderRadius:
           BorderRadiusGeometry.lerp(a.borderRadius, b.borderRadius, t) ??
           a.borderRadius,

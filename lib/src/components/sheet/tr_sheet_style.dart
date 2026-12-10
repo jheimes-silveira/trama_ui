@@ -156,10 +156,8 @@ final class TrSheetStyle {
           a.backgroundColor,
       barrierColor:
           Color.lerp(a.barrierColor, b.barrierColor, t) ?? a.barrierColor,
-      borderColor:
-          Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
-      borderWidth:
-          lerpDouble(a.borderWidth, b.borderWidth, t) ?? a.borderWidth,
+      borderColor: Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
+      borderWidth: lerpDouble(a.borderWidth, b.borderWidth, t) ?? a.borderWidth,
       dragHandleColor:
           Color.lerp(a.dragHandleColor, b.dragHandleColor, t) ??
           a.dragHandleColor,
@@ -178,9 +176,7 @@ final class TrSheetStyle {
       maxVerticalRatio:
           lerpDouble(a.maxVerticalRatio, b.maxVerticalRatio, t) ??
           a.maxVerticalRatio,
-      transitionDuration: t < 0.5
-          ? a.transitionDuration
-          : b.transitionDuration,
+      transitionDuration: t < 0.5 ? a.transitionDuration : b.transitionDuration,
       transitionCurve: t < 0.5 ? a.transitionCurve : b.transitionCurve,
       dismissDragThreshold:
           lerpDouble(a.dismissDragThreshold, b.dismissDragThreshold, t) ??

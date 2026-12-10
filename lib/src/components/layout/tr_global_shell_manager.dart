@@ -1,7 +1,7 @@
-﻿import 'package:trama_ui/src/components/layout/tr_admin_shell.dart';
+import 'package:trama_ui/src/components/layout/tr_admin_shell.dart';
 import 'package:trama_ui/src/tokens/tr_breakpoints.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Configuração do shell global.
 class TrGlobalShellConfig {
@@ -152,10 +152,7 @@ class _DSGlobalShellOverlayState extends State<_DSGlobalShellOverlay> {
           left: 0,
           top: 0,
           bottom: 0,
-          child: SizedBox(
-            width: _sidebarWidth,
-            child: widget.sidebar,
-          ),
+          child: SizedBox(width: _sidebarWidth, child: widget.sidebar),
         ),
 
         // Header fixo no topo
@@ -251,21 +248,11 @@ class TrShellOverlayWrapper extends StatelessWidget {
 
         // Overlay no topo
         if (topOverlay != null)
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            child: topOverlay!,
-          ),
+          Positioned(left: 0, right: 0, top: 0, child: topOverlay!),
 
         // Overlay na base
         if (bottomOverlay != null)
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: bottomOverlay!,
-          ),
+          Positioned(left: 0, right: 0, bottom: 0, child: bottomOverlay!),
       ],
     );
   }

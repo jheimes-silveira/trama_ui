@@ -1,6 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -17,16 +17,14 @@ class TopSnackbarCodePage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrTopSnackbar — Código',
-      description:
-          'Exemplos copiáveis de uso básico, integração em fluxos assíncronos, layout customizado com showCustom e referência completa de parâmetros.',
+      description: 'Exemplos copiáveis de uso básico, integração em fluxos assíncronos, layout customizado com showCustom e referência completa de parâmetros.',
       componentPath: 'lib/src/components/top_snackbar/tr_top_snackbar.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico',
-            description:
-                'Disparo direto dos três métodos semânticos prontos (success, info e error).',
+            description: 'Disparo direto dos três métodos semânticos prontos (success, info e error).',
             child: _CodeSnippetCard(
               code: '''// Sucesso (3000ms padrão)
 TrTopSnackbar.showSuccess(
@@ -49,8 +47,7 @@ TrTopSnackbar.showError(
           ),
           ComponentSection(
             title: 'Uso em Situação Real (Ação Assíncrona)',
-            description:
-                'Verifique context.mounted antes de disparar o snackbar após chamadas assíncronas.',
+            description: 'Verifique context.mounted antes de disparar o snackbar após chamadas assíncronas.',
             child: _CodeSnippetCard(
               code: '''Future<void> _onSaveProfile() async {
   try {
@@ -75,8 +72,7 @@ TrTopSnackbar.showError(
           ),
           ComponentSection(
             title: 'Uso Avançado (showCustom + Callbacks)',
-            description:
-                'Renderize qualquer widget no rootOverlay com controle de posição, padding, persistência e callbacks.',
+            description: 'Renderize qualquer widget no rootOverlay com controle de posição, padding, persistência e callbacks.',
             child: _CodeSnippetCard(
               code: '''final ds = TrTheme.of(context);
 
@@ -116,8 +112,7 @@ TrTopSnackbar.showCustom(
           ),
           ComponentSection(
             title: 'Parâmetros de TrTopSnackbar',
-            description:
-                'Parâmetros aceitos por showSuccess, showInfo, showError e showCustom.',
+            description: 'Parâmetros aceitos por showSuccess, showInfo, showError e showCustom.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,31 +120,27 @@ TrTopSnackbar.showCustom(
                   const ParamRow(
                     param: 'context',
                     type: 'BuildContext',
-                    description:
-                        'Contexto usado para resolver TrTheme e o Overlay ativo.',
+                    description: 'Contexto usado para resolver TrTheme e o Overlay ativo.',
                   ),
                   SizedBox(height: ds.spacing.xs),
                   const ParamRow(
                     param: 'message / child',
                     type: 'String / Widget',
-                    description:
-                        'Texto exibido (até 3 linhas) nos métodos semânticos ou Widget livre em showCustom.',
+                    description: 'Texto exibido (até 3 linhas) nos métodos semânticos ou Widget livre em showCustom.',
                   ),
                   SizedBox(height: ds.spacing.xs),
                   const ParamRow(
                     param: 'displayDuration',
                     type: 'Duration',
                     defaultValue: '3000ms (3500ms em showError)',
-                    description:
-                        'Tempo que o snackbar permanece visível antes de desaparecer automaticamente.',
+                    description: 'Tempo que o snackbar permanece visível antes de desaparecer automaticamente.',
                   ),
                   SizedBox(height: ds.spacing.xs),
                   const ParamRow(
                     param: 'dismissType',
                     type: 'DismissType',
                     defaultValue: 'DismissType.onTap',
-                    description:
-                        'Gesto que dispensa o snackbar antecipadamente (onTap, onSwipe ou none).',
+                    description: 'Gesto que dispensa o snackbar antecipadamente (onTap, onSwipe ou none).',
                   ),
                   SizedBox(height: ds.spacing.xs),
                   const ParamRow(
@@ -172,8 +163,7 @@ TrTopSnackbar.showCustom(
                     param: 'persistent',
                     type: 'bool',
                     defaultValue: 'false',
-                    description:
-                        'Quando true, mantém o snackbar fixo até ser dispensado manualmente ou pelo controller.',
+                    description: 'Quando true, mantém o snackbar fixo até ser dispensado manualmente ou pelo controller.',
                   ),
                   SizedBox(height: ds.spacing.xs),
                   const ParamRow(
@@ -196,8 +186,7 @@ TrTopSnackbar.showCustom(
                     param: 'onAnimationControllerInit',
                     type: 'ControllerCallback?',
                     defaultValue: 'null',
-                    description:
-                        'Disponível apenas em showCustom para controlar a animação programaticamente.',
+                    description: 'Disponível apenas em showCustom para controlar a animação programaticamente.',
                   ),
                 ],
               ),
@@ -232,7 +221,9 @@ class _CodeSnippetCard extends StatelessWidget {
                   Clipboard.setData(ClipboardData(text: code));
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('Código copiado para a área de transferência'),
+                      content: Text(
+                        'Código copiado para a área de transferência',
+                      ),
                     ),
                   );
                 },

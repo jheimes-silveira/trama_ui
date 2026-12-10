@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
 
@@ -18,9 +18,13 @@ class OtpFieldAccessibilityPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('• Suporta navegação com ArrowLeft, ArrowRight e Backspace entre dígitos.'),
+            Text(
+              '• Suporta navegação com ArrowLeft, ArrowRight e Backspace entre dígitos.',
+            ),
             SizedBox(height: 8),
-            Text('• Colar o código completo preenche todos os campos automaticamente.'),
+            Text(
+              '• Colar o código completo preenche todos os campos automaticamente.',
+            ),
           ],
         ),
       ),

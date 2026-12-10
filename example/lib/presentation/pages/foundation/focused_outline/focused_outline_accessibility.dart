@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -12,8 +12,7 @@ class FocusedOutlineAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrFocusedOutline — Acessibilidade',
-      description:
-          'Conformidade WCAG 2.1 AA para visibilidade e contraste de foco por teclado.',
+      description: 'Conformidade WCAG 2.1 AA para visibilidade e contraste de foco por teclado.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -24,38 +23,34 @@ class FocusedOutlineAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '2.4.7 Foco Visível',
-                  description:
-                      'Exibe indicador de foco nítido (>= 2px) em volta de controles focáveis.',
+                  description: 'Exibe indicador de foco nítido (>= 2px) em volta de controles focáveis.',
                 ),
                 UsageRule(
                   rule: '1.4.11 Contraste Não-Textual',
-                  description:
-                      'Deriva a cor diretamente de TrTheme.colors.primary em claro e escuro.',
+                  description: 'Deriva a cor diretamente de TrTheme.colors.primary em claro e escuro.',
                 ),
                 UsageRule(
                   rule: '2.4.11 Aparência do Foco',
-                  description:
-                      'Desenhado externamente via outset sem provocar deslocamento de layout (layout shift).',
+                  description: 'Desenhado externamente via outset sem provocar deslocamento de layout (layout shift).',
                 ),
               ],
             ),
           ),
           const ComponentSection(
             title: 'Boas Práticas (Do & Don\'t)',
-            description: 'Como integrar o anel de foco sem poluir interações por toque.',
+            description:
+                'Como integrar o anel de foco sem poluir interações por toque.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Posicione fora de ClipRRect internos',
-                  description:
-                      'Envolva o elemento já estilizado para que o anel com outset negativo não seja cortado.',
+                  description: 'Envolva o elemento já estilizado para que o anel com outset negativo não seja cortado.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não reduza width para 0 em controles de teclado',
-                  description:
-                      'Mantenha espessura mínima de 2px para preservar visibilidade sob alto contraste.',
+                  description: 'Mantenha espessura mínima de 2px para preservar visibilidade sob alto contraste.',
                 ),
               ],
             ),

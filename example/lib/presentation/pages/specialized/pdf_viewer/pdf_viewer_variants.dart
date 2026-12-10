@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -21,8 +21,7 @@ class PdfViewerVariantsPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Com Toolbar e Navegação',
-            description:
-                'showToolbar: true e canJumpToPage: true (padrão).',
+            description: 'showToolbar: true e canJumpToPage: true (padrão).',
             child: TrCard(
               child: SizedBox(
                 height: 300,

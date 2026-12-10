@@ -1,5 +1,5 @@
-﻿import 'package:trama_ui/src/components/tr_product_card.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/src/components/tr_product_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TrProductGridItem extends StatelessWidget {
   const TrProductGridItem({

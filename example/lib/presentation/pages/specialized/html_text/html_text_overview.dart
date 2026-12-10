@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -33,7 +33,7 @@ class _HtmlTextOverviewPageState extends State<HtmlTextOverviewPage> {
       title: 'TrHtmlText',
       description:
           'Renderiza textos que podem conter HTML (ex.: descrições vindas da '
-          'API) usando flutter_html. Texto sem tags é exibido como texto puro e '
+          'API) com renderizador interno sobre package:html. Texto sem tags é exibido como texto puro e '
           'seguro, e links herdam a cor primária do TrTheme.',
       componentPath: 'lib/src/components/html_text/tr_html_text.dart',
       child: Column(
@@ -80,39 +80,33 @@ class _HtmlTextOverviewPageState extends State<HtmlTextOverviewPage> {
           ),
           const ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para exibir conteúdo rico com segurança.',
+            description: 'Diretrizes para exibir conteúdo rico com segurança.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para descrições vindas da API',
-                  description:
-                      'Campos como descrição de produto ou termos legais costumam trazer marcação HTML pronta.',
+                  description: 'Campos como descrição de produto ou termos legais costumam trazer marcação HTML pronta.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Deixe o style vir do TrTheme',
-                  description:
-                      'Passe ds.typography.bodyMedium para manter tipografia e contraste coerentes nos dois temas.',
+                  description: 'Passe ds.typography.bodyMedium para manter tipografia e contraste coerentes nos dois temas.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Limite linhas com maxLines quando o espaço é curto',
-                  description:
-                      'Em grades e cards, maxLines evita alturas imprevisíveis e mantém o layout estável.',
+                  description: 'Em grades e cards, maxLines evita alturas imprevisíveis e mantém o layout estável.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para textos que você controla',
-                  description:
-                      'Se você escreve o texto no app, use Text diretamente; HTML adiciona custo sem benefício.',
+                  description: 'Se você escreve o texto no app, use Text diretamente; HTML adiciona custo sem benefício.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não confie em HTML para layout complexo',
-                  description:
-                      'TrHtmlText é para texto rico, não para compor telas inteiras com tabelas e grids.',
+                  description: 'TrHtmlText é para texto rico, não para compor telas inteiras com tabelas e grids.',
                 ),
               ],
             ),

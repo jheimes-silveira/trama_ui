@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Tipo legado de barra de navegação inferior preservado para compatibilidade retroativa.
@@ -79,9 +79,7 @@ class TrLegacyBottomNavigationBar extends StatelessWidget {
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.vertical(
-          top: ds.borderRadius.lg.topLeft,
-        ),
+        borderRadius: BorderRadius.vertical(top: ds.borderRadius.lg.topLeft),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: ColoredBox(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -13,8 +13,7 @@ enum LayoutGridPresentationContext {
   ),
   pricingPlans(
     label: 'Planos',
-    caption:
-        'Compara planos lado a lado mantendo os botões de ação alinhados na base.',
+    caption: 'Compara planos lado a lado mantendo os botões de ação alinhados na base.',
   ),
   responsiveForm(
     label: 'Formulário',
@@ -23,8 +22,7 @@ enum LayoutGridPresentationContext {
   ),
   standalone(
     label: 'Isolado',
-    caption:
-        'Visualização focada das células da grade para inspeção de colunas e gaps.',
+    caption: 'Visualização focada das células da grade para inspeção de colunas e gaps.',
   );
 
   const LayoutGridPresentationContext({
@@ -130,8 +128,8 @@ class _LayoutGridStorybookPageState extends Storybook<LayoutGridStorybookPage>
       selectableThemes: [
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -205,7 +203,7 @@ class _LayoutGridStorybookPageState extends Storybook<LayoutGridStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -528,37 +526,36 @@ class _LayoutGridStorybookPageState extends Storybook<LayoutGridStorybookPage>
           );
         },
       ),
-      LayoutGridPresentationContext.standalone => List<Widget>.generate(
-        count,
-        (index) {
-          final palette = <Color>[
-            ds.colors.primary,
-            ds.colors.secondary,
-            ds.colors.tertiary,
-            ds.colors.success,
-            ds.colors.warning,
-            ds.colors.error,
-          ];
-          final accent = palette[index % palette.length];
-          return Container(
-            height: 64,
-            decoration: BoxDecoration(
-              color: accent.withValues(alpha: 0.16),
-              borderRadius: ds.borderRadius.sm,
-              border: Border.all(color: accent.withValues(alpha: 0.45)),
+      LayoutGridPresentationContext.standalone => List<Widget>.generate(count, (
+        index,
+      ) {
+        final palette = <Color>[
+          ds.colors.primary,
+          ds.colors.secondary,
+          ds.colors.tertiary,
+          ds.colors.success,
+          ds.colors.warning,
+          ds.colors.error,
+        ];
+        final accent = palette[index % palette.length];
+        return Container(
+          height: 64,
+          decoration: BoxDecoration(
+            color: accent.withValues(alpha: 0.16),
+            borderRadius: ds.borderRadius.sm,
+            border: Border.all(color: accent.withValues(alpha: 0.45)),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            'Célula ${index + 1}',
+            style: ds.typography.labelMedium.copyWith(
+              color: ds.colors.onSurface,
+              fontWeight: FontWeight.w600,
             ),
-            alignment: Alignment.center,
-            child: Text(
-              'Célula ${index + 1}',
-              style: ds.typography.labelMedium.copyWith(
-                color: ds.colors.onSurface,
-                fontWeight: FontWeight.w600,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
-          );
-        },
-      ),
+            overflow: TextOverflow.ellipsis,
+          ),
+        );
+      }),
     };
   }
 
@@ -636,7 +633,9 @@ class _ContextSelectorBar extends StatelessWidget {
                   color: item == active
                       ? ds.colors.onPrimaryContainer
                       : ds.colors.onSurfaceVariant,
-                  fontWeight: item == active ? FontWeight.w600 : FontWeight.w500,
+                  fontWeight: item == active
+                      ? FontWeight.w600
+                      : FontWeight.w500,
                 ),
               ),
             ),

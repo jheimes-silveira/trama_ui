@@ -1,7 +1,7 @@
 import 'package:trama_ui/src/iconography/tr_icon.dart';
 import 'package:trama_ui/src/iconography/tr_icons.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 /// Variantes de tamanho para o componente [TrChosen].
@@ -590,10 +590,7 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          CompositedTransformTarget(
-            link: _layerLink,
-            child: _buildTrigger(ds),
-          ),
+          CompositedTransformTarget(link: _layerLink, child: _buildTrigger(ds)),
           _buildDropdown(ds),
         ],
       ),
@@ -666,10 +663,7 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
                             ),
                     ),
                     if (widget.allowClear && _hasSelection) ...[
-                      _ClearButton(
-                        onTap: _onClear,
-                        ds: ds,
-                      ),
+                      _ClearButton(onTap: _onClear, ds: ds),
                     ],
                     SizedBox(width: ds.spacing.xs),
                     TrIcon(
@@ -690,10 +684,7 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
   Widget _buildMultipleDisplay(TrTheme ds) {
     final values = widget.values ?? [];
     if (values.isEmpty) {
-      return Text(
-        widget.placeholder,
-        style: _textStyle,
-      );
+      return Text(widget.placeholder, style: _textStyle);
     }
 
     return LayoutBuilder(
@@ -1019,21 +1010,14 @@ class _DSChosenState<T> extends State<TrChosen<T>> {
         color: isSelected ? ds.colors.primary : Colors.transparent,
       ),
       child: isSelected
-          ? TrIcon(
-              TrIcons.check,
-              size: 14,
-              color: ds.colors.onPrimary,
-            )
+          ? TrIcon(TrIcons.check, size: 14, color: ds.colors.onPrimary)
           : null,
     );
   }
 }
 
 class _ClearButton extends StatelessWidget {
-  const _ClearButton({
-    required this.onTap,
-    required this.ds,
-  });
+  const _ClearButton({required this.onTap, required this.ds});
 
   final VoidCallback onTap;
   final TrTheme ds;

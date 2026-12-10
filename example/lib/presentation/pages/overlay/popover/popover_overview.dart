@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -29,16 +29,14 @@ class _PopoverOverviewPageState extends State<PopoverOverviewPage> {
 
     return DocumentationPage(
       title: 'TrPopover',
-      description:
-          'Superfície flutuante ancorada via TrPortal com reposicionamento automático (flip/shift), fechamento por clique fora (TapRegion) e tecla Escape.',
+      description: 'Superfície flutuante ancorada via TrPortal com reposicionamento automático (flip/shift), fechamento por clique fora (TapRegion) e tecla Escape.',
       componentPath: 'lib/src/components/popover/tr_popover.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Configure as opções de fechamento e abra o popover ancorado ao botão.',
+            description: 'Configure as opções de fechamento e abra o popover ancorado ao botão.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

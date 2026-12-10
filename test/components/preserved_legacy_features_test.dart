@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -121,7 +121,10 @@ void main() {
           of: find.byKey(const Key('ct017_password')),
           matching: find.byType(TextField),
         );
-        expect(tester.widget<TextField>(passwordFieldFinder).obscureText, isTrue);
+        expect(
+          tester.widget<TextField>(passwordFieldFinder).obscureText,
+          isTrue,
+        );
 
         await tester.tap(
           find.descendant(

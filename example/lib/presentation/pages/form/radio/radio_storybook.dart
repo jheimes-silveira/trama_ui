@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -13,23 +13,14 @@ enum RadioPresentationContext {
     label: 'Pagamento',
     caption: 'Seleção exclusiva da forma de pagamento no checkout.',
   ),
-  plan(
-    label: 'Plano',
-    caption: 'Escolha de plano de assinatura.',
-  ),
-  shipping(
-    label: 'Entrega',
-    caption: 'Escolha do tipo de frete disponível.',
-  ),
+  plan(label: 'Plano', caption: 'Escolha de plano de assinatura.'),
+  shipping(label: 'Entrega', caption: 'Escolha do tipo de frete disponível.'),
   standalone(
     label: 'Isolado',
     caption: 'Visualização focada do rádio sobre superfície neutra.',
   );
 
-  const RadioPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const RadioPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -103,9 +94,7 @@ class _RadioStorybookPageState extends Storybook<RadioStorybookPage>
   ThemeData? _previewTheme;
 
   final ValueNotifier<RadioPresentationContext> _presentationContext =
-      ValueNotifier<RadioPresentationContext>(
-        RadioPresentationContext.payment,
-      );
+      ValueNotifier<RadioPresentationContext>(RadioPresentationContext.payment);
 
   @override
   void initState() {
@@ -114,8 +103,8 @@ class _RadioStorybookPageState extends Storybook<RadioStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -150,7 +139,7 @@ class _RadioStorybookPageState extends Storybook<RadioStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -207,7 +196,8 @@ class _RadioStorybookPageState extends Storybook<RadioStorybookPage>
       contexts: RadioPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

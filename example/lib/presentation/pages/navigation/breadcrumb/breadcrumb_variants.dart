@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 class BreadcrumbVariantsPage extends StatelessWidget {
@@ -10,8 +10,10 @@ class BreadcrumbVariantsPage extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.all(ds.spacing.md),
       children: [
-        Text('Com item colapsado (TrPopover) e separador customizado',
-            style: ds.typography.titleMedium),
+        Text(
+          'Com item colapsado (TrPopover) e separador customizado',
+          style: ds.typography.titleMedium,
+        ),
         SizedBox(height: ds.spacing.sm),
         TrBreadcrumb(
           divider: const Text('/'),

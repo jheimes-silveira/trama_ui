@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -26,10 +26,7 @@ enum PickerPresentationContext {
     caption: 'Visualização focada do seletor sobre superfície neutra.',
   );
 
-  const PickerPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const PickerPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -127,8 +124,8 @@ class _PickerStorybookPageState extends Storybook<PickerStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -163,7 +160,7 @@ class _PickerStorybookPageState extends Storybook<PickerStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -234,11 +231,7 @@ class _PickerStorybookPageState extends Storybook<PickerStorybookPage>
     };
 
     return StorybookSurfaceCard(
-      child: TrPicker(
-        wheels: wheels,
-        enabled: enabled,
-        onChanged: (_) {},
-      ),
+      child: TrPicker(wheels: wheels, enabled: enabled, onChanged: (_) {}),
     );
   }
 
@@ -250,7 +243,8 @@ class _PickerStorybookPageState extends Storybook<PickerStorybookPage>
       contexts: PickerPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

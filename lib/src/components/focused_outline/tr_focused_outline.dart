@@ -66,8 +66,7 @@ class _TrFocusedOutlineState extends State<TrFocusedOutline> {
   @override
   Widget build(BuildContext context) {
     final theme = TrTheme.of(context);
-    final effectiveStyle =
-        widget.style ?? TrFocusedOutlineStyle.inherit(theme);
+    final effectiveStyle = widget.style ?? TrFocusedOutlineStyle.inherit(theme);
     final showOutline =
         effectiveStyle.width > 0 &&
         shouldShowTrFocusOutline(
@@ -84,8 +83,7 @@ class _TrFocusedOutlineState extends State<TrFocusedOutline> {
       );
     }
 
-    final textDirection =
-        Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
     final outset = effectiveStyle.spacing;
     final effectiveRadius = _expandBorderRadius(
       widget.borderRadius ?? effectiveStyle.borderRadius,

@@ -1,5 +1,5 @@
-﻿import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Indicador de progresso de capacidade de recursos.
 ///
@@ -99,8 +99,7 @@ class TrCapacityProgressBar extends StatelessWidget {
     // Label de capacidade
     final suffixLabel = suffix.isNotEmpty ? ' $suffix' : '';
     final label =
-        customLabel ??
-        '$current de ${max == 0 ? '∞' : '$max$suffixLabel'}';
+        customLabel ?? '$current de ${max == 0 ? '∞' : '$max$suffixLabel'}';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -256,10 +255,10 @@ class TrBlockedEnterpriseBanner extends StatelessWidget {
 
     final defaultMessage = isFullyBlocked
         ? 'Este escritório está cancelado. '
-            'Todas as ações de escrita estão bloqueadas.'
+              'Todas as ações de escrita estão bloqueadas.'
         : 'Este escritório está suspenso. '
-            'Apenas visualização permitida. '
-            'Ações de escrita bloqueadas.';
+              'Apenas visualização permitida. '
+              'Ações de escrita bloqueadas.';
 
     return Container(
       padding: EdgeInsets.all(ds.spacing.md),
@@ -339,8 +338,8 @@ class TrTrialExpirationWarning extends StatelessWidget {
                   isExpired
                       ? 'O período de teste expirou!'
                       : 'O período de teste expira em '
-                          '$daysRemaining '
-                          'dia${daysRemaining == 1 ? '' : 's'}.',
+                            '$daysRemaining '
+                            'dia${daysRemaining == 1 ? '' : 's'}.',
                   style: ds.typography.bodyMedium.copyWith(
                     fontWeight: FontWeight.w600,
                     color: isExpired

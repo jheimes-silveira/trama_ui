@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -60,7 +60,8 @@ controller.close();''';
           ),
           ComponentSection(
             title: 'Abertura Imperativa e Fechamento Idempotente',
-            description: 'Retorna TrPersistentSheetController para controle externo.',
+            description:
+                'Retorna TrPersistentSheetController para controle externo.',
             child: _PersistentSheetCodeSnippet(
               code: _imperativeSnippet,
               ds: ds,
@@ -74,7 +75,8 @@ controller.close();''';
                 ParamRow(
                   param: 'controller',
                   type: 'TrPersistentSheetController?',
-                  description: 'Controla open(), close() idempotente e toggle().',
+                  description:
+                      'Controla open(), close() idempotente e toggle().',
                 ),
                 ParamRow(
                   param: 'child / builder',
@@ -92,7 +94,8 @@ controller.close();''';
                   param: 'draggable',
                   type: 'bool',
                   defaultValue: 'true',
-                  description: 'Permite recolher o painel por gesto de arraste.',
+                  description:
+                      'Permite recolher o painel por gesto de arraste.',
                 ),
                 ParamRow(
                   param: 'style',

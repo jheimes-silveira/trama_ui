@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
 
@@ -11,7 +11,8 @@ class PopoverAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return const DocumentationPage(
       title: 'Acessibilidade — TrPopover',
-      description: 'Diretrizes de foco, teclado e leitores de tela para TrPopover.',
+      description:
+          'Diretrizes de foco, teclado e leitores de tela para TrPopover.',
       componentPath: 'lib/src/components/popover/tr_popover.dart',
       child: ComponentSection(
         title: 'Contrato Acessível',
@@ -25,7 +26,9 @@ class PopoverAccessibilityPage extends StatelessWidget {
             SizedBox(height: 8),
             Text('• Fechamento por clique fora via TapRegion compartilhado.'),
             SizedBox(height: 8),
-            Text('• Suporte a semanticsLabel para anunciar o contexto do popover.'),
+            Text(
+              '• Suporte a semanticsLabel para anunciar o contexto do popover.',
+            ),
           ],
         ),
       ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -30,15 +30,13 @@ class SelectGroupVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrSelectGroup — Variantes',
-      description:
-          'Modos rádio e checkbox, descrições auxiliares, validação integrada ao Form, estados desabilitados e customização via TrSelectGroupStyle.',
+      description: 'Modos rádio e checkbox, descrições auxiliares, validação integrada ao Form, estados desabilitados e customização via TrSelectGroupStyle.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Modo Rádio (exclusivo)',
-            description:
-                'Renderiza TrRadio por item. Apenas uma opção fica selecionada por vez.',
+            description: 'Renderiza TrRadio por item. Apenas uma opção fica selecionada por vez.',
             child: TrCard(
               child: TrSelectGroup<String>.radio(
                 initialValue: 'today',
@@ -62,8 +60,7 @@ class SelectGroupVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Modo Checkbox (múltiplo)',
-            description:
-                'Renderiza TrCheckbox por item, permitindo combinar várias opções.',
+            description: 'Renderiza TrCheckbox por item, permitindo combinar várias opções.',
             child: TrCard(
               child: TrSelectGroup<String>.checkbox(
                 initialValue: const <String>{'Email', 'Push'},
@@ -73,22 +70,15 @@ class SelectGroupVariantsPage extends StatelessWidget {
                     value: 'Email',
                     label: Text('E-mail'),
                   ),
-                  TrSelectGroupItem<String>(
-                    value: 'Push',
-                    label: Text('Push'),
-                  ),
-                  TrSelectGroupItem<String>(
-                    value: 'SMS',
-                    label: Text('SMS'),
-                  ),
+                  TrSelectGroupItem<String>(value: 'Push', label: Text('Push')),
+                  TrSelectGroupItem<String>(value: 'SMS', label: Text('SMS')),
                 ],
               ),
             ),
           ),
           ComponentSection(
             title: 'Com descrição auxiliar',
-            description:
-                'Cada item pode exibir uma descrição secundária abaixo do rótulo para dar contexto.',
+            description: 'Cada item pode exibir uma descrição secundária abaixo do rótulo para dar contexto.',
             child: TrCard(
               child: TrSelectGroup<String>.radio(
                 initialValue: 'anual',
@@ -111,24 +101,19 @@ class SelectGroupVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Validação com Form',
-            description:
-                'Exige ao menos uma opção em modo checkbox através do validator do FormField.',
+            description: 'Exige ao menos uma opção em modo checkbox através do validator do FormField.',
             child: const _ValidationDemo(),
           ),
           ComponentSection(
             title: 'Grupo desabilitado',
-            description:
-                'Com enabled: false todos os itens ficam não interativos e o rótulo esmaece.',
+            description: 'Com enabled: false todos os itens ficam não interativos e o rótulo esmaece.',
             child: TrCard(
               child: TrSelectGroup<String>.radio(
                 enabled: false,
                 initialValue: 'pro',
                 label: const Text('Plano atual (somente leitura)'),
                 items: const <TrSelectGroupItem<String>>[
-                  TrSelectGroupItem<String>(
-                    value: 'pro',
-                    label: Text('Pro'),
-                  ),
+                  TrSelectGroupItem<String>(value: 'pro', label: Text('Pro')),
                   TrSelectGroupItem<String>(
                     value: 'enterprise',
                     label: Text('Enterprise'),
@@ -139,8 +124,7 @@ class SelectGroupVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Item individualmente desabilitado',
-            description:
-                'Marque enabled: false em um TrSelectGroupItem para restringir apenas aquela opção.',
+            description: 'Marque enabled: false em um TrSelectGroupItem para restringir apenas aquela opção.',
             child: TrCard(
               child: TrSelectGroup<String>.checkbox(
                 initialValue: const <String>{'view'},
@@ -152,7 +136,9 @@ class SelectGroupVariantsPage extends StatelessWidget {
                   TrSelectGroupItem<String>(
                     value: 'billing',
                     label: Text('Gerenciar cobrança'),
-                    description: Text('Disponível apenas para administradores.'),
+                    description: Text(
+                      'Disponível apenas para administradores.',
+                    ),
                     enabled: false,
                   ),
                 ],
@@ -161,29 +147,23 @@ class SelectGroupVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Estilo customizado via TrSelectGroupStyle',
-            description:
-                'Ajuste espaçamento entre itens e cores dos controles derivando os tokens do TrTheme.',
+            description: 'Ajuste espaçamento entre itens e cores dos controles derivando os tokens do TrTheme.',
             child: TrCard(
               child: TrSelectGroup<String>.radio(
                 style: customStyle,
                 initialValue: 'a',
                 label: const Text('Indicador de destaque'),
                 items: const <TrSelectGroupItem<String>>[
-                  TrSelectGroupItem<String>(
-                    value: 'a',
-                    label: Text('Opção A'),
-                  ),
-                  TrSelectGroupItem<String>(
-                    value: 'b',
-                    label: Text('Opção B'),
-                  ),
+                  TrSelectGroupItem<String>(value: 'a', label: Text('Opção A')),
+                  TrSelectGroupItem<String>(value: 'b', label: Text('Opção B')),
                 ],
               ),
             ),
           ),
           const ComponentSection(
             title: 'Catálogo de Variantes',
-            description: 'Construtores e recursos disponíveis em TrSelectGroup.',
+            description:
+                'Construtores e recursos disponíveis em TrSelectGroup.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
@@ -200,8 +180,7 @@ class SelectGroupVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'controller',
-                  description:
-                      'TrSelectGroupController opcional para ler/controlar a seleção.',
+                  description: 'TrSelectGroupController opcional para ler/controlar a seleção.',
                 ),
                 VariantItem(
                   name: 'validator',
@@ -221,7 +200,8 @@ class SelectGroupVariantsPage extends StatelessWidget {
               states: <StateItem>[
                 StateItem(
                   name: 'normal',
-                  description: 'Grupo interativo com controles em contraste do tema.',
+                  description:
+                      'Grupo interativo com controles em contraste do tema.',
                 ),
                 StateItem(
                   name: 'disabled',
@@ -230,8 +210,7 @@ class SelectGroupVariantsPage extends StatelessWidget {
                 ),
                 StateItem(
                   name: 'error',
-                  description:
-                      'validator retorna mensagem; o rótulo e o texto de erro assumem colors.error.',
+                  description: 'validator retorna mensagem; o rótulo e o texto de erro assumem colors.error.',
                 ),
               ],
             ),
@@ -279,18 +258,9 @@ class _ValidationDemoState extends State<_ValidationDemo> {
               return null;
             },
             items: const <TrSelectGroupItem<String>>[
-              TrSelectGroupItem<String>(
-                value: 'Email',
-                label: Text('E-mail'),
-              ),
-              TrSelectGroupItem<String>(
-                value: 'Push',
-                label: Text('Push'),
-              ),
-              TrSelectGroupItem<String>(
-                value: 'SMS',
-                label: Text('SMS'),
-              ),
+              TrSelectGroupItem<String>(value: 'Email', label: Text('E-mail')),
+              TrSelectGroupItem<String>(value: 'Push', label: Text('Push')),
+              TrSelectGroupItem<String>(value: 'SMS', label: Text('SMS')),
             ],
           ),
           SizedBox(height: ds.spacing.md),

@@ -1,10 +1,15 @@
-﻿import 'package:trama_ui/trama_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// Wrapper em torno do SideMenu do easy_sidemenu com tematização do Trama UI.
-@Deprecated(
-  'Use TrSidebar instead. Will be removed in a future major version.',
-)
+/// Wrapper de menu lateral com tematização do Trama UI.
+///
+/// Os itens são renderizados internamente (builder customizado ou item
+/// padrão) em vez do widget `SideMenu` do `easy_sidemenu`, porque aquela
+/// biblioteca ainda depende do `Material` do SDK do Flutter — incompatível
+/// com o `material_ui` a partir do Flutter 3.47. Os tipos públicos
+/// (`SideMenuController`, `SideMenuItem`, `SideMenuDisplayMode`) são
+/// mantidos para compatibilidade.
+@Deprecated('Use TrSidebar instead. Will be removed in a future major version.')
 class TrSideMenu extends StatefulWidget {
   const TrSideMenu({
     required this.controller,
@@ -33,50 +38,20 @@ class TrSideMenu extends StatefulWidget {
 
 class _DSSideMenuState extends State<TrSideMenu> {
   bool _isExpanded = true;
-  late ValueNotifier<SideMenuDisplayMode> _displayModeNotifier;
-
-  @override
-  void initState() {
-    super.initState();
-    _displayModeNotifier = ValueNotifier(SideMenuDisplayMode.open);
-  }
-
-  @override
-  void dispose() {
-    _displayModeNotifier.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
-
-    return SideMenu(
-      controller: widget.controller,
-      showToggle: widget.showToggle,
-      onDisplayModeChanged: (mode) {
-        setState(() {
-          _isExpanded = mode == SideMenuDisplayMode.open;
-        });
-        _displayModeNotifier.value = mode;
-        widget.onDisplayModeChanged?.call(mode);
-      },
-      theme: _buildTheme(ds),
-      title: widget.title,
-      footer: widget.footer,
-      items: widget.items,
-    );
-  }
-
-  SideMenuThemeData _buildTheme(TrTheme ds) {
     final colors = ds.colors;
-    return SideMenuThemeData(
-      displayMode: _isExpanded
-          ? SideMenuDisplayMode.open
-          : SideMenuDisplayMode.compact,
-      openWidth: widget.openWidth,
-      compactWidth: widget.compactWidth,
-      menuDecoration: BoxDecoration(
+    final mode = _isExpanded
+        ? SideMenuDisplayMode.open
+        : SideMenuDisplayMode.compact;
+    final width = _isExpanded ? widget.openWidth : widget.compactWidth;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      width: width,
+      decoration: BoxDecoration(
         color: colors.background,
         border: ds.borderWidth > 0
             ? Border(
@@ -87,7 +62,137 @@ class _DSSideMenuState extends State<TrSideMenu> {
               )
             : null,
       ),
-      backgroundColor: colors.background,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (widget.title != null)
+            Padding(padding: const EdgeInsets.all(12), child: widget.title!),
+          Expanded(
+            child: AnimatedBuilder(
+              animation: widget.controller,
+              builder: (context, _) {
+                return ListView(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  children: [
+                    for (var i = 0; i < widget.items.length; i++)
+                      _buildItem(context, ds, widget.items[i], i, mode),
+                  ],
+                );
+              },
+            ),
+          ),
+          if (widget.footer != null)
+            Padding(padding: const EdgeInsets.all(12), child: widget.footer!),
+          if (widget.showToggle) _buildToggle(colors),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildToggle(TrColors colors) {
+    return Align(
+      alignment: _isExpanded ? Alignment.centerRight : Alignment.center,
+      child: IconButton(
+        onPressed: _toggle,
+        tooltip: _isExpanded ? 'Recolher menu' : 'Expandir menu',
+        icon: Icon(
+          _isExpanded ? Icons.chevron_left : Icons.chevron_right,
+          color: colors.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+
+  void _toggle() {
+    setState(() => _isExpanded = !_isExpanded);
+    widget.onDisplayModeChanged?.call(
+      _isExpanded ? SideMenuDisplayMode.open : SideMenuDisplayMode.compact,
+    );
+  }
+
+  Widget _buildItem(
+    BuildContext context,
+    TrTheme ds,
+    SideMenuItem item,
+    int index,
+    SideMenuDisplayMode mode,
+  ) {
+    // Itens com builder (inclui TrSideMenuSectionItem, TrSideMenuSpacerItem
+    // e TrSideMenuMenuItem) são responsáveis pelo próprio conteúdo e toque.
+    final builder = item.builder;
+    if (builder != null) {
+      return builder(context, mode);
+    }
+    return _buildPlainItem(ds, item, index, mode);
+  }
+
+  Widget _buildPlainItem(
+    TrTheme ds,
+    SideMenuItem item,
+    int index,
+    SideMenuDisplayMode mode,
+  ) {
+    final colors = ds.colors;
+    final isExpanded = mode == SideMenuDisplayMode.open;
+    final isSelected = widget.controller.currentIndex == index;
+    final iconColor = isSelected ? colors.primary : colors.onSurfaceVariant;
+
+    Widget icon =
+        item.iconWidget ??
+        (item.icon != null
+            ? Icon(item.icon!.icon, size: 20, color: iconColor)
+            : const SizedBox.shrink());
+    if (item.badge != null) {
+      icon = Stack(
+        clipBehavior: Clip.none,
+        children: [
+          icon,
+          Positioned(top: -6, right: -12, child: item.badge!),
+        ],
+      );
+    }
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => item.onTap?.call(index, widget.controller),
+        borderRadius: ds.borderRadius.sm,
+        child: Container(
+          height: 44,
+          padding: EdgeInsets.symmetric(horizontal: isExpanded ? 12 : 0),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? colors.primary.withValues(alpha: 0.15)
+                : Colors.transparent,
+            borderRadius: ds.borderRadius.sm,
+          ),
+          child: Row(
+            mainAxisAlignment: isExpanded
+                ? MainAxisAlignment.start
+                : MainAxisAlignment.center,
+            children: [
+              icon,
+              if (isExpanded) ...[
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    item.title ?? '',
+                    style: TextStyle(
+                      color: isSelected ? colors.primary : colors.onSurface,
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.normal,
+                      fontSize: 14,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                if (item.trailing != null) item.trailing!,
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -99,14 +204,14 @@ class TrSideMenuSectionItem extends SideMenuItem {
     required TrColors colors,
     super.key,
   }) : super(
-          builder: (context, displayMode) {
-            return _SectionItemContent(
-              label: label,
-              colors: colors,
-              displayMode: displayMode,
-            );
-          },
-        );
+         builder: (context, displayMode) {
+           return _SectionItemContent(
+             label: label,
+             colors: colors,
+             displayMode: displayMode,
+           );
+         },
+       );
 }
 
 class _SectionItemContent extends StatelessWidget {
@@ -128,11 +233,7 @@ class _SectionItemContent extends StatelessWidget {
 
   Widget _buildContent(bool isExpanded) {
     return Padding(
-      padding: EdgeInsets.only(
-        left: isExpanded ? 16 : 0,
-        top: 12,
-        bottom: 4,
-      ),
+      padding: EdgeInsets.only(left: isExpanded ? 16 : 0, top: 12, bottom: 4),
       child: Text(
         label,
         style: TextStyle(
@@ -150,11 +251,11 @@ class _SectionItemContent extends StatelessWidget {
 /// Item espaçador para o menu lateral.
 class TrSideMenuSpacerItem extends SideMenuItem {
   TrSideMenuSpacerItem({super.key})
-      : super(
-          builder: (context, displayMode) {
-            return const SizedBox(height: 16);
-          },
-        );
+    : super(
+        builder: (context, displayMode) {
+          return const SizedBox(height: 16);
+        },
+      );
 }
 
 /// Item de menu com ícone, rótulo e badge opcional.
@@ -169,19 +270,19 @@ class TrSideMenuMenuItem extends SideMenuItem {
     String? badge,
     VoidCallback? onTap,
   }) : super(
-          builder: (context, displayMode) {
-            return _DSSideMenuItemContent(
-              icon: icon,
-              label: label,
-              badge: badge,
-              targetIndex: targetIndex,
-              controller: controller,
-              colors: colors,
-              onTap: onTap,
-              displayMode: displayMode,
-            );
-          },
-        );
+         builder: (context, displayMode) {
+           return _DSSideMenuItemContent(
+             icon: icon,
+             label: label,
+             badge: badge,
+             targetIndex: targetIndex,
+             controller: controller,
+             colors: colors,
+             onTap: onTap,
+             displayMode: displayMode,
+           );
+         },
+       );
 }
 
 class _DSSideMenuItemContent extends StatelessWidget {
@@ -224,9 +325,7 @@ class _DSSideMenuItemContent extends StatelessWidget {
         borderRadius: ds.borderRadius.sm,
         child: Container(
           height: 44,
-          padding: EdgeInsets.symmetric(
-            horizontal: isExpanded ? 12 : 0,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: isExpanded ? 12 : 0),
           decoration: BoxDecoration(
             color: isSelected
                 ? colors.primary.withValues(alpha: 0.15)

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -14,7 +14,8 @@ class TimelineVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrTimeline — Variantes',
-      description: 'Com/sem detalhes, subtítulo e cores de destaque por evento.',
+      description:
+          'Com/sem detalhes, subtítulo e cores de destaque por evento.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -53,7 +54,10 @@ class TimelineVariantsPage extends StatelessWidget {
                     title: 'Documento recebido',
                     timestamp: '14:32',
                     subtitle: 'Nota Fiscal #12345',
-                    details: <String>['Emitente: Empresa ABC', 'Valor: R\$ 5.230,00'],
+                    details: <String>[
+                      'Emitente: Empresa ABC',
+                      'Valor: R\$ 5.230,00',
+                    ],
                   ),
                   TrTimelineItem(
                     title: 'Análise concluída',

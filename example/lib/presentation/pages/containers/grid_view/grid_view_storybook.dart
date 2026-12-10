@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -10,19 +10,13 @@ import '../../../../theme/storybook_theme_config.dart';
 const _gridViewBuildersAll = <String>[''];
 
 /// Presets de padding interno para o [TrGridView].
-enum GridViewPaddingPreset {
-  none,
-  compact,
-  comfortable,
-  spacious,
-}
+enum GridViewPaddingPreset { none, compact, comfortable, spacious }
 
 /// Contextos reais de apresentação do [TrGridView] no preview interativo.
 enum GridViewPresentationContext {
   productCatalog(
     label: 'Catálogo',
-    caption:
-        'Vitrine de produtos com cards de altura alinhada automaticamente por linha.',
+    caption: 'Vitrine de produtos com cards de altura alinhada automaticamente por linha.',
   ),
   categoryShortcuts(
     label: 'Atalhos',
@@ -31,8 +25,7 @@ enum GridViewPresentationContext {
   ),
   kpiDashboard(
     label: 'KPIs',
-    caption:
-        'Painel de indicadores financeiros e métricas operacionais lado a lado.',
+    caption: 'Painel de indicadores financeiros e métricas operacionais lado a lado.',
   ),
   standalone(
     label: 'Isolado',
@@ -209,10 +202,11 @@ Future<_GridViewStorybookPayload> _loadPayload() async {
     );
   }
 
-  final pending = _inFlightThemesLoad ??= compute<
-    void,
-    ({ThemeData lightTheme, ThemeData darkTheme})
-  >(_prepareThemes, null);
+  final pending = _inFlightThemesLoad ??=
+      compute<void, ({ThemeData lightTheme, ThemeData darkTheme})>(
+        _prepareThemes,
+        null,
+      );
 
   try {
     final themes = await pending;
@@ -330,8 +324,8 @@ class _GridViewStorybookContentState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: widget.payload.lightTheme,
-          dark: widget.payload.darkTheme,
+          light: trStorybookFmTheme(widget.payload.lightTheme),
+          dark: trStorybookFmTheme(widget.payload.darkTheme),
         ),
       ],
     );
@@ -361,7 +355,7 @@ class _GridViewStorybookContentState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleTheme) {
     setState(() {
-      _previewTheme = multipleTheme.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -467,71 +461,71 @@ class _GridViewStorybookContentState
           return Scaffold(
             backgroundColor: ds.colors.background,
             body: ValueListenableBuilder<GridViewPresentationContext>(
-            valueListenable: _presentationContext,
-            builder: (context, currentContext, _) {
-              final gridWidget = TrGridView(
-                crossAxisCount: crossAxisCount,
-                itemCount: itemCount,
-                crossAxisSpacing: crossAxisSpacing,
-                mainAxisSpacing: mainAxisSpacing,
-                padding: _resolvePadding(paddingPreset),
-                reverse: reverse,
-                itemBuilder: (ctx, index) => _buildContextTile(
-                  ds: ds,
-                  presentationContext: currentContext,
-                  index: index,
-                ),
-              );
+              valueListenable: _presentationContext,
+              builder: (context, currentContext, _) {
+                final gridWidget = TrGridView(
+                  crossAxisCount: crossAxisCount,
+                  itemCount: itemCount,
+                  crossAxisSpacing: crossAxisSpacing,
+                  mainAxisSpacing: mainAxisSpacing,
+                  padding: _resolvePadding(paddingPreset),
+                  reverse: reverse,
+                  itemBuilder: (ctx, index) => _buildContextTile(
+                    ds: ds,
+                    presentationContext: currentContext,
+                    index: index,
+                  ),
+                );
 
-              return Center(
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.all(ds.spacing.md),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 480),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        Wrap(
-                          spacing: ds.spacing.xs,
-                          runSpacing: ds.spacing.xs,
-                          children: GridViewPresentationContext.values.map((
-                            ctxOption,
-                          ) {
-                            final selected = ctxOption == currentContext;
-                            return ChoiceChip(
-                              label: Text(ctxOption.label),
-                              selected: selected,
-                              onSelected: (_) =>
-                                  _presentationContext.value = ctxOption,
-                            );
-                          }).toList(),
-                        ),
-                        SizedBox(height: ds.spacing.xs),
-                        Text(
-                          currentContext.caption,
-                          style: ds.typography.bodySmall.copyWith(
-                            color: ds.colors.onSurfaceVariant,
+                return Center(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.all(ds.spacing.md),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 480),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          Wrap(
+                            spacing: ds.spacing.xs,
+                            runSpacing: ds.spacing.xs,
+                            children: GridViewPresentationContext.values.map((
+                              ctxOption,
+                            ) {
+                              final selected = ctxOption == currentContext;
+                              return ChoiceChip(
+                                label: Text(ctxOption.label),
+                                selected: selected,
+                                onSelected: (_) =>
+                                    _presentationContext.value = ctxOption,
+                              );
+                            }).toList(),
                           ),
-                        ),
-                        SizedBox(height: ds.spacing.md),
-                        Container(
-                          padding: EdgeInsets.all(ds.spacing.sm),
-                          decoration: BoxDecoration(
-                            color: ds.colors.surface,
-                            borderRadius: ds.borderRadius.md,
-                            border: Border.all(
-                              color: ds.colors.outlineVariant,
+                          SizedBox(height: ds.spacing.xs),
+                          Text(
+                            currentContext.caption,
+                            style: ds.typography.bodySmall.copyWith(
+                              color: ds.colors.onSurfaceVariant,
                             ),
                           ),
-                          child: gridWidget,
-                        ),
-                      ],
+                          SizedBox(height: ds.spacing.md),
+                          Container(
+                            padding: EdgeInsets.all(ds.spacing.sm),
+                            decoration: BoxDecoration(
+                              color: ds.colors.surface,
+                              borderRadius: ds.borderRadius.md,
+                              border: Border.all(
+                                color: ds.colors.outlineVariant,
+                              ),
+                            ),
+                            child: gridWidget,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              );
-            },
+                );
+              },
             ),
           );
         },
@@ -696,9 +690,7 @@ class _GridViewStorybookContentState
         ),
         child: Text(
           'Item ${index + 1}',
-          style: ds.typography.labelMedium.copyWith(
-            color: ds.colors.onSurface,
-          ),
+          style: ds.typography.labelMedium.copyWith(color: ds.colors.onSurface),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,

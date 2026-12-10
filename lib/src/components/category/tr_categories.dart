@@ -1,11 +1,11 @@
-﻿import 'package:trama_ui/trama_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Faixa de categorias em árvore: nível raiz em orbs; níveis inferiores em
 /// chips com expansão animada conforme o caminho de seleção interno.
 ///
 /// [onSelectionChanged] recebe o caminho (raiz → folha) e o nó folha; com
-/// caminho vazio, [leaf] é `null` (nenhuma categoria selecionada).
+/// caminho vazio, o nó folha é `null` (nenhuma categoria selecionada).
 class TrCategories extends StatefulWidget {
   const TrCategories({
     required this.items,
@@ -418,9 +418,7 @@ class _DSCategoryOrb extends StatelessWidget {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: ds.colors.surfaceContainerHighest,
-                          border: Border.all(
-                            color: ds.colors.outlineVariant,
-                          ),
+                          border: Border.all(color: ds.colors.outlineVariant),
                         ),
                         child: ClipOval(
                           child: SizedBox(
@@ -495,10 +493,7 @@ class _SelectedRingOrb extends StatelessWidget {
 /// Mesmo *empty state* e fade de rede que
 /// [TrFadingNetworkProductImage] no grid de produto.
 class _OrbCategoryImage extends StatelessWidget {
-  const _OrbCategoryImage({
-    required this.imageUrl,
-    required this.diameter,
-  });
+  const _OrbCategoryImage({required this.imageUrl, required this.diameter});
 
   final String imageUrl;
   final double diameter;
@@ -507,10 +502,7 @@ class _OrbCategoryImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final trimmed = imageUrl.trim();
     if (trimmed.isEmpty) {
-      return TrProductImageEmpty(
-        width: diameter,
-        height: diameter,
-      );
+      return TrProductImageEmpty(width: diameter, height: diameter);
     }
 
     return TrFadingNetworkProductImage(

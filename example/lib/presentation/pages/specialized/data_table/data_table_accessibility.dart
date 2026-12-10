@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -24,18 +24,15 @@ class DataTableAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '1.3.1 Informações e Relações',
-                  description:
-                      'Cabeçalhos de coluna identificam cada célula; mantenha títulos curtos e descritivos.',
+                  description: 'Cabeçalhos de coluna identificam cada célula; mantenha títulos curtos e descritivos.',
                 ),
                 UsageRule(
                   rule: '2.1.1 Teclado',
-                  description:
-                      'Ordenação e ações devem ser acionáveis por teclado, não apenas por hover.',
+                  description: 'Ordenação e ações devem ser acionáveis por teclado, não apenas por hover.',
                 ),
                 UsageRule(
                   rule: '1.4.11 Contraste Não Textual',
-                  description:
-                      'Células com cor (status/valores) devem manter contraste adequado nos dois temas.',
+                  description: 'Células com cor (status/valores) devem manter contraste adequado nos dois temas.',
                 ),
               ],
             ),
@@ -48,14 +45,12 @@ class DataTableAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Descreva o status com texto, não só com cor',
-                  description:
-                      'Combine cor e rótulo textual para que a informação não dependa apenas da cor.',
+                  description: 'Combine cor e rótulo textual para que a informação não dependa apenas da cor.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não sobrecarregue a tabela com muitas colunas',
-                  description:
-                      'Em telas estreitas, limite colunas e priorize as informações essenciais.',
+                  description: 'Em telas estreitas, limite colunas e priorize as informações essenciais.',
                 ),
               ],
             ),

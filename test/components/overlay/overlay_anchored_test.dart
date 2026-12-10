@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -17,10 +17,7 @@ void main() {
       final popDark = TrPopoverStyle.inherit(darkTheme);
       final popMid = TrPopoverStyle.lerp(popLight, popDark, 0.5);
       expect(popMid.backgroundColor, isNot(equals(popLight.backgroundColor)));
-      expect(
-        popLight.copyWith(borderWidth: 2.0).borderWidth,
-        equals(2.0),
-      );
+      expect(popLight.copyWith(borderWidth: 2.0).borderWidth, equals(2.0));
 
       final menuLight = TrPopoverMenuStyle.inherit(lightTheme);
       final menuDark = TrPopoverMenuStyle.inherit(darkTheme);
@@ -64,10 +61,8 @@ void main() {
                 semanticsLabel: 'Popover de detalhes',
                 popoverBuilder: (context, _) =>
                     const Text('Detalhes do Popover'),
-                builder: (context, ctrl, _) => TrButton(
-                  label: 'Abrir Popover',
-                  onPressed: ctrl.toggle,
-                ),
+                builder: (context, ctrl, _) =>
+                    TrButton(label: 'Abrir Popover', onPressed: ctrl.toggle),
               ),
             ),
           );
@@ -134,10 +129,8 @@ void main() {
                     ],
                   ),
                 ],
-                builder: (context, controller, _) => TrButton(
-                  label: 'Abrir Menu',
-                  onPressed: controller.toggle,
-                ),
+                builder: (context, controller, _) =>
+                    TrButton(label: 'Abrir Menu', onPressed: controller.toggle),
               ),
             ),
           ),
@@ -253,142 +246,147 @@ void main() {
     );
   });
 
-  group('CT-040 — Dismiss externo (clique fora/Escape) e descarte de timer', () {
-    testWidgets(
-      'Clique fora e Escape fecham TrPopover, TrPopoverMenu e TrContextMenu sem acionar itens',
-      (tester) async {
-        var actionCount = 0;
+  group(
+    'CT-040 — Dismiss externo (clique fora/Escape) e descarte de timer',
+    () {
+      testWidgets(
+        'Clique fora e Escape fecham TrPopover, TrPopoverMenu e TrContextMenu sem acionar itens',
+        (tester) async {
+          var actionCount = 0;
 
-        // 1. TrPopover — tap outside
-        final popoverController = TrPopoverController(initialShowing: true);
-        addTearDown(popoverController.dispose);
+          // 1. TrPopover — tap outside
+          final popoverController = TrPopoverController(initialShowing: true);
+          addTearDown(popoverController.dispose);
 
-        await tester.pumpWidget(
-          buildTestApp(
-            child: Center(
-              child: TrPopover(
-                controller: popoverController,
-                popoverBuilder: (context, _) =>
-                    const Text('Conteúdo Popover Externo'),
-                child: const Text('Gatilho Popover'),
-              ),
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(find.text('Conteúdo Popover Externo'), findsOneWidget);
-
-        await tester.tapAt(const Offset(5, 5));
-        await tester.pumpAndSettle();
-        expect(find.text('Conteúdo Popover Externo'), findsNothing);
-
-        // 2. TrPopoverMenu — Escape
-        final menuController = TrPopoverController(initialShowing: true);
-        addTearDown(menuController.dispose);
-
-        await tester.pumpWidget(
-          buildTestApp(
-            child: Center(
-              child: TrPopoverMenu(
-                controller: menuController,
-                menu: <Widget>[
-                  TrItemGroup(
-                    children: <Widget>[
-                      TrItem(
-                        title: const Text('Ação Menu'),
-                        onPress: () => actionCount++,
-                      ),
-                    ],
-                  ),
-                ],
-                child: const Text('Gatilho Menu'),
-              ),
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(find.text('Ação Menu'), findsOneWidget);
-
-        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-        await tester.pumpAndSettle();
-        expect(find.text('Ação Menu'), findsNothing);
-        expect(actionCount, equals(0));
-
-        // 3. TrContextMenu — secondary tap + tap outside
-        await tester.pumpWidget(
-          buildTestApp(
-            child: Center(
-              child: TrContextMenu(
-                menu: <Widget>[
-                  TrItemGroup(
-                    children: <Widget>[
-                      TrItem(
-                        title: const Text('Ação Contexto'),
-                        onPress: () => actionCount++,
-                      ),
-                    ],
-                  ),
-                ],
-                child: const SizedBox(
-                  width: 180,
-                  height: 80,
-                  child: Center(child: Text('Alvo Contexto')),
+          await tester.pumpWidget(
+            buildTestApp(
+              child: Center(
+                child: TrPopover(
+                  controller: popoverController,
+                  popoverBuilder: (context, _) =>
+                      const Text('Conteúdo Popover Externo'),
+                  child: const Text('Gatilho Popover'),
                 ),
               ),
             ),
-          ),
-        );
+          );
+          await tester.pumpAndSettle();
+          expect(find.text('Conteúdo Popover Externo'), findsOneWidget);
 
-        final center = tester.getCenter(find.text('Alvo Contexto'));
-        final secondary = await tester.createGesture(
-          kind: PointerDeviceKind.mouse,
-          buttons: kSecondaryMouseButton,
-        );
-        await secondary.down(center);
-        await secondary.up();
-        await tester.pumpAndSettle();
-        expect(find.text('Ação Contexto'), findsOneWidget);
+          await tester.tapAt(const Offset(5, 5));
+          await tester.pumpAndSettle();
+          expect(find.text('Conteúdo Popover Externo'), findsNothing);
 
-        await tester.tapAt(const Offset(5, 5));
-        await tester.pumpAndSettle();
-        expect(find.text('Ação Contexto'), findsNothing);
-        expect(actionCount, equals(0));
-      },
-    );
+          // 2. TrPopoverMenu — Escape
+          final menuController = TrPopoverController(initialShowing: true);
+          addTearDown(menuController.dispose);
 
-    testWidgets(
-      'Desmontar TrTooltip durante hoverEnterDuration cancela timer sem Pending timers',
-      (tester) async {
-        await tester.pumpWidget(
-          buildTestApp(
-            child: const Center(
-              child: TrTooltip(
-                hoverEnterDuration: Duration(milliseconds: 500),
-                tip: Text('Atalho Ctrl+K'),
-                child: SizedBox(
-                  width: 120,
-                  height: 48,
-                  child: Center(child: Text('Alvo Descartável')),
+          await tester.pumpWidget(
+            buildTestApp(
+              child: Center(
+                child: TrPopoverMenu(
+                  controller: menuController,
+                  menu: <Widget>[
+                    TrItemGroup(
+                      children: <Widget>[
+                        TrItem(
+                          title: const Text('Ação Menu'),
+                          onPress: () => actionCount++,
+                        ),
+                      ],
+                    ),
+                  ],
+                  child: const Text('Gatilho Menu'),
                 ),
               ),
             ),
-          ),
-        );
+          );
+          await tester.pumpAndSettle();
+          expect(find.text('Ação Menu'), findsOneWidget);
 
-        final targetCenter = tester.getCenter(find.text('Alvo Descartável'));
-        final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
-        await mouse.addPointer(location: Offset.zero);
-        addTearDown(mouse.removePointer);
+          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+          await tester.pumpAndSettle();
+          expect(find.text('Ação Menu'), findsNothing);
+          expect(actionCount, equals(0));
 
-        await mouse.moveTo(targetCenter);
-        await tester.pump(const Duration(milliseconds: 100));
+          // 3. TrContextMenu — secondary tap + tap outside
+          await tester.pumpWidget(
+            buildTestApp(
+              child: Center(
+                child: TrContextMenu(
+                  menu: <Widget>[
+                    TrItemGroup(
+                      children: <Widget>[
+                        TrItem(
+                          title: const Text('Ação Contexto'),
+                          onPress: () => actionCount++,
+                        ),
+                      ],
+                    ),
+                  ],
+                  child: const SizedBox(
+                    width: 180,
+                    height: 80,
+                    child: Center(child: Text('Alvo Contexto')),
+                  ),
+                ),
+              ),
+            ),
+          );
 
-        await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pump(const Duration(milliseconds: 1000));
+          final center = tester.getCenter(find.text('Alvo Contexto'));
+          final secondary = await tester.createGesture(
+            kind: PointerDeviceKind.mouse,
+            buttons: kSecondaryMouseButton,
+          );
+          await secondary.down(center);
+          await secondary.up();
+          await tester.pumpAndSettle();
+          expect(find.text('Ação Contexto'), findsOneWidget);
 
-        expect(find.text('Atalho Ctrl+K'), findsNothing);
-        expect(tester.takeException(), isNull);
-      },
-    );
-  });
+          await tester.tapAt(const Offset(5, 5));
+          await tester.pumpAndSettle();
+          expect(find.text('Ação Contexto'), findsNothing);
+          expect(actionCount, equals(0));
+        },
+      );
+
+      testWidgets(
+        'Desmontar TrTooltip durante hoverEnterDuration cancela timer sem Pending timers',
+        (tester) async {
+          await tester.pumpWidget(
+            buildTestApp(
+              child: const Center(
+                child: TrTooltip(
+                  hoverEnterDuration: Duration(milliseconds: 500),
+                  tip: Text('Atalho Ctrl+K'),
+                  child: SizedBox(
+                    width: 120,
+                    height: 48,
+                    child: Center(child: Text('Alvo Descartável')),
+                  ),
+                ),
+              ),
+            ),
+          );
+
+          final targetCenter = tester.getCenter(find.text('Alvo Descartável'));
+          final mouse = await tester.createGesture(
+            kind: PointerDeviceKind.mouse,
+          );
+          await mouse.addPointer(location: Offset.zero);
+          addTearDown(mouse.removePointer);
+
+          await mouse.moveTo(targetCenter);
+          await tester.pump(const Duration(milliseconds: 100));
+
+          await tester.pumpWidget(const SizedBox.shrink());
+          await tester.pump(const Duration(milliseconds: 1000));
+
+          expect(find.text('Atalho Ctrl+K'), findsNothing);
+          expect(tester.takeException(), isNull);
+        },
+      );
+    },
+  );
 }

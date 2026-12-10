@@ -6,16 +6,17 @@ import 'package:trama_ui/src/components/portal/portal.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Assinatura para construir o conteúdo de sobreposição de um [TrPopover].
-typedef TrPopoverBuilder =
-    Widget Function(BuildContext context, TrPopoverController controller);
+typedef TrPopoverBuilder = Widget Function(
+  BuildContext context,
+  TrPopoverController controller,
+);
 
 /// Assinatura para construir o widget alvo de ancoragem de um [TrPopover].
-typedef TrPopoverTargetBuilder =
-    Widget Function(
-      BuildContext context,
-      TrPopoverController controller,
-      Widget? child,
-    );
+typedef TrPopoverTargetBuilder = Widget Function(
+  BuildContext context,
+  TrPopoverController controller,
+  Widget? child,
+);
 
 /// Superfície de popover ancorada construída sobre [TrPortal], com suporte a
 /// posicionamento com inversão/deslocamento na viewport, fechamento por toque
@@ -161,7 +162,9 @@ class _TrPopoverState extends State<TrPopover> {
   }
 
   bool _handleHardwareKey(KeyEvent event) {
-    if (!mounted || !widget.dismissOnEscape || !_effectiveController.isShowing) {
+    if (!mounted ||
+        !widget.dismissOnEscape ||
+        !_effectiveController.isShowing) {
       return false;
     }
     if (event is KeyDownEvent &&
@@ -257,10 +260,7 @@ class _TrPopoverState extends State<TrPopover> {
           ),
         );
       },
-      child: TapRegion(
-        groupId: _effectiveGroupId,
-        child: target,
-      ),
+      child: TapRegion(groupId: _effectiveGroupId, child: target),
     );
   }
 }

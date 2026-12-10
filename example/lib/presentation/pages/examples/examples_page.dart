@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
+
 import '../../../app_router.dart';
 import '../../widgets/documentation_widgets.dart';
 import 'design_system_docs_page.dart';
@@ -17,8 +18,7 @@ class ExamplesPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Exemplos Práticos',
-      description:
-          'Demonstrações completas de padrões de UI usando o Design System Trama UI.',
+      description: 'Demonstrações completas de padrões de UI usando o Design System Trama UI.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -52,7 +52,10 @@ class ExamplesPage extends StatelessWidget {
                   title: 'Formulário',
                   description: 'Tela de cadastro com validação e ações.',
                   onTap: () {
-                    TrTopSnackbar.showInfo(context, 'Em desenvolvimento');
+                    showTrToast(
+                      context: context,
+                      title: Text('Em desenvolvimento'),
+                    );
                   },
                   ds: ds,
                 ),
@@ -61,7 +64,10 @@ class ExamplesPage extends StatelessWidget {
                   title: 'Tela de Detalhe',
                   description: 'Visualização de registro com ações.',
                   onTap: () {
-                    TrTopSnackbar.showInfo(context, 'Em desenvolvimento');
+                    showTrToast(
+                      context: context,
+                      title: Text('Em desenvolvimento'),
+                    );
                   },
                   ds: ds,
                 ),
@@ -70,7 +76,10 @@ class ExamplesPage extends StatelessWidget {
                   title: 'Dashboard',
                   description: 'Visão geral com métricas e gráficos.',
                   onTap: () {
-                    TrTopSnackbar.showInfo(context, 'Em desenvolvimento');
+                    showTrToast(
+                      context: context,
+                      title: Text('Em desenvolvimento'),
+                    );
                   },
                   ds: ds,
                 ),

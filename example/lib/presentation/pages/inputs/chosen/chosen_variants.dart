@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -55,8 +55,7 @@ class _ChosenVariantsPageState extends State<ChosenVariantsPage> {
 
     return DocumentationPage(
       title: 'TrChosen — Variantes',
-      description:
-          'Seleção única, múltipla, tamanhos (small/medium/large) e opções agrupadas.',
+      description: 'Seleção única, múltipla, tamanhos (small/medium/large) e opções agrupadas.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -149,8 +148,7 @@ class _ChosenVariantsPageState extends State<ChosenVariantsPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para listas com busca e grupos',
-                  description:
-                      'Países, times e categorias se beneficiam de filtragem e agrupamento.',
+                  description: 'Países, times e categorias se beneficiam de filtragem e agrupamento.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,

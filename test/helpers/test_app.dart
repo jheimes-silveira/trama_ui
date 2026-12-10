@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 /// Fallback Material delegate for tests without `flutter_localizations`,
@@ -42,18 +42,14 @@ ThemeData buildCustomTrTheme({
   Color? surface,
   double? radiusMd,
 }) {
-  final base = brightness == Brightness.dark
-      ? TrTheme.dark()
-      : TrTheme.light();
+  final base = brightness == Brightness.dark ? TrTheme.dark() : TrTheme.light();
   final baseExtension = base.extension<TrTheme>()!;
   final customColors = baseExtension.colors.copyWith(
     primary: primary,
     surface: surface,
   );
   final customRadius = radiusMd != null
-      ? baseExtension.borderRadius.copyWith(
-          md: BorderRadius.circular(radiusMd),
-        )
+      ? baseExtension.borderRadius.copyWith(md: BorderRadius.circular(radiusMd))
       : baseExtension.borderRadius;
 
   return base.copyWith(
@@ -62,10 +58,7 @@ ThemeData buildCustomTrTheme({
       surface: customColors.surface,
     ),
     extensions: <ThemeExtension<dynamic>>[
-      baseExtension.copyWith(
-        colors: customColors,
-        borderRadius: customRadius,
-      ),
+      baseExtension.copyWith(colors: customColors, borderRadius: customRadius),
     ],
   );
 }

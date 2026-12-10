@@ -1,6 +1,6 @@
 // ignore_for_file: deprecated_member_use_from_same_package
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -131,9 +131,8 @@ void main() {
                   TrSelectGroup<String>.radio(
                     controller: radioController,
                     label: const Text('Plano'),
-                    validator: (value) => (value == null || value.isEmpty)
-                        ? 'Obrigatório'
-                        : null,
+                    validator: (value) =>
+                        (value == null || value.isEmpty) ? 'Obrigatório' : null,
                     items: const <TrSelectGroupItem<String>>[
                       TrSelectGroupItem<String>(
                         value: 'Mensal',
@@ -149,9 +148,8 @@ void main() {
                   TrSelectGroup<String>.checkbox(
                     controller: checkboxController,
                     label: const Text('Canais'),
-                    validator: (value) => (value == null || value.isEmpty)
-                        ? 'Obrigatório'
-                        : null,
+                    validator: (value) =>
+                        (value == null || value.isEmpty) ? 'Obrigatório' : null,
                     items: const <TrSelectGroupItem<String>>[
                       TrSelectGroupItem<String>(
                         value: 'Email',
@@ -273,8 +271,7 @@ void main() {
                         TrSelectionItem<String>(value: 'A', label: 'Opção A'),
                         TrSelectionItem<String>(value: 'B', label: 'Opção B'),
                       ],
-                      onChanged: (v) =>
-                          setState(() => selectionGroupValue = v),
+                      onChanged: (v) => setState(() => selectionGroupValue = v),
                     ),
                   ],
                 );
@@ -292,138 +289,141 @@ void main() {
     );
   });
 
-  group('CT-048 — Estado vazio localizado e validação obrigatória em TrSelectGroup', () {
-    testWidgets(
-      'TrSelect, TrMultiSelect e TrAutocomplete exibem estado vazio localizado sem alterar seleção prévia',
-      (tester) async {
-        final expectedEmpty = TrLocalizations.fromLocale(
-          const Locale('pt', 'BR'),
-        ).emptySearchResults;
-        final selectController = TrSelectController<String>(value: 'Dart');
-        final multiController = TrMultiSelectController<String>(
-          value: const <String>{'Dart'},
-        );
-        final autocompleteController = TrAutocompleteController();
-        addTearDown(selectController.dispose);
-        addTearDown(multiController.dispose);
-        addTearDown(autocompleteController.dispose);
+  group(
+    'CT-048 — Estado vazio localizado e validação obrigatória em TrSelectGroup',
+    () {
+      testWidgets(
+        'TrSelect, TrMultiSelect e TrAutocomplete exibem estado vazio localizado sem alterar seleção prévia',
+        (tester) async {
+          final expectedEmpty = TrLocalizations.fromLocale(
+            const Locale('pt', 'BR'),
+          ).emptySearchResults;
+          final selectController = TrSelectController<String>(value: 'Dart');
+          final multiController = TrMultiSelectController<String>(
+            value: const <String>{'Dart'},
+          );
+          final autocompleteController = TrAutocompleteController();
+          addTearDown(selectController.dispose);
+          addTearDown(multiController.dispose);
+          addTearDown(autocompleteController.dispose);
 
-        await tester.pumpWidget(
-          buildTestApp(
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: <Widget>[
-                TrSelect<String>.search(
-                  key: const Key('select-empty'),
-                  controller: selectController,
-                  sections: _techSections,
-                ),
-                const SizedBox(height: 16),
-                TrMultiSelect<String>.search(
-                  key: const Key('multi-empty'),
-                  controller: multiController,
-                  sections: _techSections,
-                ),
-                const SizedBox(height: 16),
-                TrAutocomplete(
-                  key: const Key('auto-empty'),
-                  controller: autocompleteController,
-                  hint: 'Buscar cidade',
-                  options: const <String>['Brasília', 'Curitiba'],
-                ),
-              ],
-            ),
-          ),
-        );
-
-        // 1. TrSelect
-        await tester.tap(find.byKey(const Key('select-empty')));
-        await tester.pumpAndSettle();
-        await tester.enterText(
-          find.widgetWithText(TextField, 'Buscar...'),
-          'zzz-inexistente',
-        );
-        await tester.pumpAndSettle();
-        expect(find.text(expectedEmpty), findsOneWidget);
-        expect(selectController.value, equals('Dart'));
-        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-        await tester.pumpAndSettle();
-
-        // 2. TrMultiSelect
-        await tester.tap(find.byKey(const Key('multi-empty')));
-        await tester.pumpAndSettle();
-        await tester.enterText(
-          find.widgetWithText(TextField, 'Buscar...'),
-          'zzz-inexistente',
-        );
-        await tester.pumpAndSettle();
-        expect(find.text(expectedEmpty), findsOneWidget);
-        expect(multiController.value, equals(<String>{'Dart'}));
-        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-        await tester.pumpAndSettle();
-
-        // 3. TrAutocomplete
-        await tester.enterText(
-          find.descendant(
-            of: find.byKey(const Key('auto-empty')),
-            matching: find.byType(TextField),
-          ),
-          'zzz-inexistente',
-        );
-        await tester.pumpAndSettle();
-        expect(find.text(expectedEmpty), findsOneWidget);
-        expect(find.text('Brasília'), findsNothing);
-        expect(tester.takeException(), isNull);
-      },
-    );
-
-    testWidgets(
-      'TrSelectGroup vazio reprova FormState.validate() exibindo erro com TrColors.light().error',
-      (tester) async {
-        final formKey = GlobalKey<FormState>();
-
-        await tester.pumpWidget(
-          buildTestApp(
-            child: Form(
-              key: formKey,
-              child: Padding(
+          await tester.pumpWidget(
+            buildTestApp(
+              child: ListView(
                 padding: const EdgeInsets.all(16),
-                child: TrSelectGroup<String>.checkbox(
-                  label: const Text('Preferências'),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Selecione ao menos uma opção';
-                    }
-                    return null;
-                  },
-                  items: const <TrSelectGroupItem<String>>[
-                    TrSelectGroupItem<String>(
-                      value: 'Email',
-                      label: Text('Email'),
-                    ),
-                    TrSelectGroupItem<String>(
-                      value: 'Push',
-                      label: Text('Push'),
-                    ),
-                  ],
+                children: <Widget>[
+                  TrSelect<String>.search(
+                    key: const Key('select-empty'),
+                    controller: selectController,
+                    sections: _techSections,
+                  ),
+                  const SizedBox(height: 16),
+                  TrMultiSelect<String>.search(
+                    key: const Key('multi-empty'),
+                    controller: multiController,
+                    sections: _techSections,
+                  ),
+                  const SizedBox(height: 16),
+                  TrAutocomplete(
+                    key: const Key('auto-empty'),
+                    controller: autocompleteController,
+                    hint: 'Buscar cidade',
+                    options: const <String>['Brasília', 'Curitiba'],
+                  ),
+                ],
+              ),
+            ),
+          );
+
+          // 1. TrSelect
+          await tester.tap(find.byKey(const Key('select-empty')));
+          await tester.pumpAndSettle();
+          await tester.enterText(
+            find.widgetWithText(TextField, 'Buscar...'),
+            'zzz-inexistente',
+          );
+          await tester.pumpAndSettle();
+          expect(find.text(expectedEmpty), findsOneWidget);
+          expect(selectController.value, equals('Dart'));
+          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+          await tester.pumpAndSettle();
+
+          // 2. TrMultiSelect
+          await tester.tap(find.byKey(const Key('multi-empty')));
+          await tester.pumpAndSettle();
+          await tester.enterText(
+            find.widgetWithText(TextField, 'Buscar...'),
+            'zzz-inexistente',
+          );
+          await tester.pumpAndSettle();
+          expect(find.text(expectedEmpty), findsOneWidget);
+          expect(multiController.value, equals(<String>{'Dart'}));
+          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+          await tester.pumpAndSettle();
+
+          // 3. TrAutocomplete
+          await tester.enterText(
+            find.descendant(
+              of: find.byKey(const Key('auto-empty')),
+              matching: find.byType(TextField),
+            ),
+            'zzz-inexistente',
+          );
+          await tester.pumpAndSettle();
+          expect(find.text(expectedEmpty), findsOneWidget);
+          expect(find.text('Brasília'), findsNothing);
+          expect(tester.takeException(), isNull);
+        },
+      );
+
+      testWidgets(
+        'TrSelectGroup vazio reprova FormState.validate() exibindo erro com TrColors.light().error',
+        (tester) async {
+          final formKey = GlobalKey<FormState>();
+
+          await tester.pumpWidget(
+            buildTestApp(
+              child: Form(
+                key: formKey,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: TrSelectGroup<String>.checkbox(
+                    label: const Text('Preferências'),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Selecione ao menos uma opção';
+                      }
+                      return null;
+                    },
+                    items: const <TrSelectGroupItem<String>>[
+                      TrSelectGroupItem<String>(
+                        value: 'Email',
+                        label: Text('Email'),
+                      ),
+                      TrSelectGroupItem<String>(
+                        value: 'Push',
+                        label: Text('Push'),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        );
+          );
 
-        expect(formKey.currentState!.validate(), isFalse);
-        await tester.pump();
+          expect(formKey.currentState!.validate(), isFalse);
+          await tester.pump();
 
-        final errorFinder = find.text('Selecione ao menos uma opção');
-        expect(errorFinder, findsOneWidget);
+          final errorFinder = find.text('Selecione ao menos uma opção');
+          expect(errorFinder, findsOneWidget);
 
-        final errorText = tester.widget<Text>(errorFinder);
-        expect(errorText.style?.color, equals(TrColors.light().error));
-        expect(tester.takeException(), isNull);
-      },
-    );
-  });
+          final errorText = tester.widget<Text>(errorFinder);
+          expect(errorText.style?.color, equals(TrColors.light().error));
+          expect(tester.takeException(), isNull);
+        },
+      );
+    },
+  );
 
   group('Contratos de estilo (inherit, copyWith, lerp)', () {
     test('TrSelectStyle, TrMultiSelectStyle, TrSelectGroupStyle e TrAutocompleteStyle', () {
@@ -462,7 +462,10 @@ void main() {
 
       final autoLight = TrAutocompleteStyle.inherit(lightTheme);
       final autoDark = TrAutocompleteStyle.inherit(darkTheme);
-      expect(autoLight.optionTextStyle.color, equals(TrColors.light().onSurface));
+      expect(
+        autoLight.optionTextStyle.color,
+        equals(TrColors.light().onSurface),
+      );
       expect(autoDark.optionTextStyle.color, equals(TrColors.dark().onSurface));
       expect(autoLight.copyWith(popoverMaxHeight: 300).popoverMaxHeight, 300);
       expect(

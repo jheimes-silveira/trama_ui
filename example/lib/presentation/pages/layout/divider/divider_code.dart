@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -57,20 +57,17 @@ TrDivider.horizontal(
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico (Horizontal)',
-            description:
-                'Separador padrão entre grupos de conteúdo em uma coluna ou card.',
+            description: 'Separador padrão entre grupos de conteúdo em uma coluna ou card.',
             child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Vertical com IntrinsicHeight',
-            description:
-                'Use TrDivider.vertical dentro de IntrinsicHeight ou SizedBox com altura definida.',
+            description: 'Use TrDivider.vertical dentro de IntrinsicHeight ou SizedBox com altura definida.',
             child: _CopyableSnippet(code: _verticalSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Destaque e Semântica',
-            description:
-                'Personalize cor/espessura e adicione semanticsLabel apenas em quebras estruturais relevantes.',
+            description: 'Personalize cor/espessura e adicione semanticsLabel apenas em quebras estruturais relevantes.',
             child: _CopyableSnippet(code: _semanticSnippet, ds: ds),
           ),
           ComponentSection(
@@ -93,16 +90,14 @@ TrDivider.horizontal(
                 ParamRow(
                   param: 'semanticsLabel',
                   type: 'String?',
-                  description:
-                      'Descrição semântica opcional; quando null, aplica ExcludeSemantics.',
+                  description: 'Descrição semântica opcional; quando null, aplica ExcludeSemantics.',
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'Propriedades de TrDividerStyle',
-            description:
-                'Tokens customizáveis via TrDividerStyle.inherit(theme, axis: ...).copyWith(...).',
+            description: 'Tokens customizáveis via TrDividerStyle.inherit(theme, axis: ...).copyWith(...).',
             child: Column(
               children: const <Widget>[
                 ParamRow(
@@ -121,8 +116,7 @@ TrDivider.horizontal(
                   param: 'padding',
                   type: 'EdgeInsetsGeometry',
                   defaultValue: 'spacing.sm (eixo)',
-                  description:
-                      'Espaçamento externo ao redor da linha (vertical no horizontal e vice-versa).',
+                  description: 'Espaçamento externo ao redor da linha (vertical no horizontal e vice-versa).',
                 ),
               ],
             ),

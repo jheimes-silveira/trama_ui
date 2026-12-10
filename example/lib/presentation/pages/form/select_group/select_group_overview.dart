@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -48,8 +48,7 @@ class _SelectGroupOverviewPageState extends State<SelectGroupOverviewPage> {
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Alterne o modo de seleção, o estado habilitado e a exibição das descrições auxiliares.',
+            description: 'Alterne o modo de seleção, o estado habilitado e a exibição das descrições auxiliares.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,9 +58,7 @@ class _SelectGroupOverviewPageState extends State<SelectGroupOverviewPage> {
                     runSpacing: ds.spacing.sm,
                     children: <Widget>[
                       TrButton(
-                        label: _checkboxMode
-                            ? 'Modo: Checkbox'
-                            : 'Modo: Rádio',
+                        label: _checkboxMode ? 'Modo: Checkbox' : 'Modo: Rádio',
                         onPressed: () {
                           setState(() => _checkboxMode = !_checkboxMode);
                         },
@@ -113,18 +110,24 @@ class _SelectGroupOverviewPageState extends State<SelectGroupOverviewPage> {
                                       const TrSelectGroupItem<String>(
                                         value: 'Email',
                                         label: Text('E-mail'),
-                                        description: Text('Resumo diário no seu inbox.'),
+                                        description: Text(
+                                          'Resumo diário no seu inbox.',
+                                        ),
                                       ),
                                       const TrSelectGroupItem<String>(
                                         value: 'Push',
                                         label: Text('Push'),
-                                        description: Text('Notificações instantâneas no app.'),
+                                        description: Text(
+                                          'Notificações instantâneas no app.',
+                                        ),
                                       ),
                                       TrSelectGroupItem<String>(
                                         value: 'SMS',
                                         label: const Text('SMS'),
                                         description: _showDescription
-                                            ? const Text('Apenas alertas críticos.')
+                                            ? const Text(
+                                                'Apenas alertas críticos.',
+                                              )
                                             : null,
                                       ),
                                     ],
@@ -159,12 +162,16 @@ class _SelectGroupOverviewPageState extends State<SelectGroupOverviewPage> {
                                       const TrSelectGroupItem<String>(
                                         value: 'mensal',
                                         label: Text('Mensal'),
-                                        description: Text('Cobrança todo mês, cancele quando quiser.'),
+                                        description: Text(
+                                          'Cobrança todo mês, cancele quando quiser.',
+                                        ),
                                       ),
                                       const TrSelectGroupItem<String>(
                                         value: 'anual',
                                         label: Text('Anual'),
-                                        description: Text('Economize 20% pagando à vista.'),
+                                        description: Text(
+                                          'Economize 20% pagando à vista.',
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -186,15 +193,13 @@ class _SelectGroupOverviewPageState extends State<SelectGroupOverviewPage> {
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para escolher entre seleção exclusiva (rádio) e múltipla (checkbox) com clareza semântica.',
+            description: 'Diretrizes para escolher entre seleção exclusiva (rádio) e múltipla (checkbox) com clareza semântica.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use rádio para escolhas mutuamente exclusivas',
-                  description:
-                      'Planos, métodos de pagamento, período de um relatório ou qualquer cenário em que apenas uma opção pode ficar ativa.',
+                  description: 'Planos, métodos de pagamento, período de um relatório ou qualquer cenário em que apenas uma opção pode ficar ativa.',
                   example: TrSelectGroup<String>.radio(
                     initialValue: 'cartao',
                     items: const <TrSelectGroupItem<String>>[
@@ -212,8 +217,7 @@ class _SelectGroupOverviewPageState extends State<SelectGroupOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use checkbox quando mais de uma opção pode ser escolhida',
-                  description:
-                      'Canais de notificação, permissões de perfil ou categorias de interesse combinam com múltipla seleção e validação de mínimo.',
+                  description: 'Canais de notificação, permissões de perfil ou categorias de interesse combinam com múltipla seleção e validação de mínimo.',
                   example: TrSelectGroup<String>.checkbox(
                     initialValue: const <String>{'Email', 'Push'},
                     items: const <TrSelectGroupItem<String>>[
@@ -235,8 +239,7 @@ class _SelectGroupOverviewPageState extends State<SelectGroupOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Sempre forneça um label que descreva o grupo',
-                  description:
-                      'O label identifica o conjunto de opções para todos os usuários, inclusive leitores de tela. Use description para dar contexto adicional.',
+                  description: 'O label identifica o conjunto de opções para todos os usuários, inclusive leitores de tela. Use description para dar contexto adicional.',
                   example: TrSelectGroup<String>.radio(
                     initialValue: 'sim',
                     label: const Text('Deseja receber novidades?'),
@@ -255,8 +258,7 @@ class _SelectGroupOverviewPageState extends State<SelectGroupOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para listas longas de opções',
-                  description:
-                      'Com muitos itens o grupo vertical fica extenso e difícil de escanear. Para listas grandes, prefira um campo de busca/dropdown.',
+                  description: 'Com muitos itens o grupo vertical fica extenso e difícil de escanear. Para listas grandes, prefira um campo de busca/dropdown.',
                   code: '''// Evite dezenas de opções em um grupo vertical
 TrSelectGroup<String>.radio(
   items: List.generate(40, (i) => TrSelectGroupItem(
@@ -271,8 +273,7 @@ TrSelectGroup<String>.radio(
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não misture semânticas de rádio e checkbox no mesmo grupo',
-                  description:
-                      'Escolha um único modo por grupo. Misturar seleção exclusiva e múltipla confunde o usuário e quebra leitores de tela.',
+                  description: 'Escolha um único modo por grupo. Misturar seleção exclusiva e múltipla confunde o usuário e quebra leitores de tela.',
                   code: '''// Evite alternar o modo do mesmo grupo entre estados
 TrSelectGroup<String>.radio(
   mode: TrSelectGroupMode.checkbox, // conflito
@@ -282,8 +283,7 @@ TrSelectGroup<String>.radio(
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não dependa apenas da cor para indicar indisponibilidade',
-                  description:
-                      'Itens desabilitados devem ficar realmente não interativos (enabled: false) e vir acompanhados de texto que explique a restrição.',
+                  description: 'Itens desabilitados devem ficar realmente não interativos (enabled: false) e vir acompanhados de texto que explique a restrição.',
                   example: TrSelectGroup<String>.checkbox(
                     items: const <TrSelectGroupItem<String>>[
                       TrSelectGroupItem<String>(
@@ -304,8 +304,7 @@ TrSelectGroup<String>.radio(
           ),
           ComponentSection(
             title: 'Exemplos em Situações Reais',
-            description:
-                'Cenários de produção que combinam o grupo com cards, descrições e estados de indisponibilidade.',
+            description: 'Cenários de produção que combinam o grupo com cards, descrições e estados de indisponibilidade.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -344,7 +343,9 @@ TrSelectGroup<String>.radio(
                           TrSelectGroupItem<String>(
                             value: 'empresa',
                             label: Text('Empresa'),
-                            description: Text('Fale com vendas · usuários ilimitados'),
+                            description: Text(
+                              'Fale com vendas · usuários ilimitados',
+                            ),
                           ),
                         ],
                       ),
@@ -383,12 +384,16 @@ TrSelectGroup<String>.radio(
                           TrSelectGroupItem<String>(
                             value: 'Push',
                             label: Text('Push no app'),
-                            description: Text('Alertas instantâneos de menções.'),
+                            description: Text(
+                              'Alertas instantâneos de menções.',
+                            ),
                           ),
                           TrSelectGroupItem<String>(
                             value: 'SMS',
                             label: Text('SMS'),
-                            description: Text('Apenas alertas críticos de segurança.'),
+                            description: Text(
+                              'Apenas alertas críticos de segurança.',
+                            ),
                           ),
                         ],
                       ),
@@ -430,7 +435,9 @@ TrSelectGroup<String>.radio(
                           TrSelectGroupItem<String>(
                             value: 'billing',
                             label: Text('Gerenciar cobrança'),
-                            description: Text('Disponível apenas para administradores.'),
+                            description: Text(
+                              'Disponível apenas para administradores.',
+                            ),
                             enabled: false,
                           ),
                         ],

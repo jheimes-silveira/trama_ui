@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -57,7 +57,8 @@ await showTrDialog<void>(
         children: <Widget>[
           ComponentSection(
             title: 'Uso com showTrDialog',
-            description: 'Abertura modal com retorno tipado e ações horizontais.',
+            description:
+                'Abertura modal com retorno tipado e ações horizontais.',
             child: _DialogCodeSnippet(code: _basicSnippet, ds: ds),
           ),
           ComponentSection(
@@ -78,7 +79,8 @@ await showTrDialog<void>(
                 ParamRow(
                   param: 'body',
                   type: 'Widget?',
-                  description: 'Conteúdo descritivo principal com scroll automático.',
+                  description:
+                      'Conteúdo descritivo principal com scroll automático.',
                 ),
                 ParamRow(
                   param: 'actions',

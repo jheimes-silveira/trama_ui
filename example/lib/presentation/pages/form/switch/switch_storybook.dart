@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -26,10 +26,7 @@ enum SwitchPresentationContext {
     caption: 'Visualização focada do interruptor sobre superfície neutra.',
   );
 
-  const SwitchPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const SwitchPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -114,8 +111,8 @@ class _SwitchStorybookPageState extends Storybook<SwitchStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -150,7 +147,7 @@ class _SwitchStorybookPageState extends Storybook<SwitchStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -205,7 +202,8 @@ class _SwitchStorybookPageState extends Storybook<SwitchStorybookPage>
       contexts: SwitchPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

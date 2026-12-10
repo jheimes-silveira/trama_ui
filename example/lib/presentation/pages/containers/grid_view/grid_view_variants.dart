@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,15 +15,13 @@ class GridViewVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrGridView — Variantes',
-      description:
-          'Configurações de colunas (2, 3 e 4), densidade de espaçamento, preenchimento interno (padding) e ordem reversa.',
+      description: 'Configurações de colunas (2, 3 e 4), densidade de espaçamento, preenchimento interno (padding) e ordem reversa.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: '2 Colunas (Padrão)',
-            description:
-                'Ideal para cards de produto, métricas e blocos informativos em telas mobile.',
+            description: 'Ideal para cards de produto, métricas e blocos informativos em telas mobile.',
             child: TrCard(
               padding: EdgeInsets.all(ds.spacing.md),
               child: TrGridView(
@@ -40,8 +38,7 @@ class GridViewVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: '3 Colunas',
-            description:
-                'Indicado para grades de categorias, atalhos com ícone ou miniaturas.',
+            description: 'Indicado para grades de categorias, atalhos com ícone ou miniaturas.',
             child: TrCard(
               padding: EdgeInsets.all(ds.spacing.md),
               child: TrGridView(
@@ -58,8 +55,7 @@ class GridViewVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: '4 Colunas',
-            description:
-                'Adequado para tablets/desktop ou seletores compactos de ícones e cores.',
+            description: 'Adequado para tablets/desktop ou seletores compactos de ícones e cores.',
             child: TrCard(
               padding: EdgeInsets.all(ds.spacing.md),
               child: TrGridView(
@@ -67,17 +63,14 @@ class GridViewVariantsPage extends StatelessWidget {
                 crossAxisSpacing: ds.spacing.xs,
                 mainAxisSpacing: ds.spacing.xs,
                 itemCount: 8,
-                itemBuilder: (context, index) => _VariantTile(
-                  title: '#${index + 1}',
-                  subtitle: '4 col',
-                ),
+                itemBuilder: (context, index) =>
+                    _VariantTile(title: '#${index + 1}', subtitle: '4 col'),
               ),
             ),
           ),
           ComponentSection(
             title: 'Espaçamento Compacto vs Amplo e Padding',
-            description:
-                'Compare crossAxisSpacing/mainAxisSpacing compactos (4px) com espaçamentos amplos (20px) combinados com padding.',
+            description: 'Compare crossAxisSpacing/mainAxisSpacing compactos (4px) com espaçamentos amplos (20px) combinados com padding.',
             child: Column(
               children: <Widget>[
                 TrCard(
@@ -138,8 +131,7 @@ class GridViewVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Ordem Reversa (reverse: true)',
-            description:
-                'Inverte a direção de empilhamento das linhas no eixo principal.',
+            description: 'Inverte a direção de empilhamento das linhas no eixo principal.',
             child: TrCard(
               padding: EdgeInsets.all(ds.spacing.md),
               child: TrGridView(
@@ -162,28 +154,23 @@ class GridViewVariantsPage extends StatelessWidget {
               variants: <VariantItem>[
                 VariantItem(
                   name: '2 Colunas (crossAxisCount: 2)',
-                  description:
-                      'Configuração padrão para vitrines de produtos e painéis de KPIs.',
+                  description: 'Configuração padrão para vitrines de produtos e painéis de KPIs.',
                 ),
                 VariantItem(
                   name: '3 Colunas (crossAxisCount: 3)',
-                  description:
-                      'Densidade intermediária para atalhos de navegação e galerias.',
+                  description: 'Densidade intermediária para atalhos de navegação e galerias.',
                 ),
                 VariantItem(
                   name: '4 Colunas (crossAxisCount: 4)',
-                  description:
-                      'Alta densidade recomendada para telas largas ou itens compactos.',
+                  description: 'Alta densidade recomendada para telas largas ou itens compactos.',
                 ),
                 VariantItem(
                   name: 'Espaçamento e Padding',
-                  description:
-                      'Controle independente via crossAxisSpacing, mainAxisSpacing e padding.',
+                  description: 'Controle independente via crossAxisSpacing, mainAxisSpacing e padding.',
                 ),
                 VariantItem(
                   name: 'Ordem Reversa (reverse: true)',
-                  description:
-                      'Inverte a ordem das linhas mantendo a animação de entrada escalonada.',
+                  description: 'Inverte a ordem das linhas mantendo a animação de entrada escalonada.',
                 ),
               ],
             ),

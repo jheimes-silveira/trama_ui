@@ -35,9 +35,8 @@ final class TrTileGroupStyle {
       borderWidth: theme.borderWidth,
       borderRadius: theme.borderRadius.md,
       padding: EdgeInsets.zero,
-      dividerStyle: TrDividerStyle.inherit(
-        theme,
-      ).copyWith(padding: EdgeInsets.zero),
+      dividerStyle: TrDividerStyle.inherit(theme)
+          .copyWith(padding: EdgeInsets.zero),
       labelTextStyle: theme.typography.labelMedium.copyWith(
         color: colors.onSurface,
         fontWeight: FontWeight.w600,

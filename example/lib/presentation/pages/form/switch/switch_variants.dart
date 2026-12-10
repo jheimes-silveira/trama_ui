@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -21,9 +21,17 @@ class SwitchVariantsPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            TrSwitch(value: false, label: const Text('Desligado'), onChanged: (_) {}),
+            TrSwitch(
+              value: false,
+              label: const Text('Desligado'),
+              onChanged: (_) {},
+            ),
             SizedBox(height: ds.spacing.sm),
-            TrSwitch(value: true, label: const Text('Ligado'), onChanged: (_) {}),
+            TrSwitch(
+              value: true,
+              label: const Text('Ligado'),
+              onChanged: (_) {},
+            ),
             SizedBox(height: ds.spacing.sm),
             TrSwitch(
               value: false,

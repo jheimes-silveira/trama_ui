@@ -1,18 +1,14 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Extensão para adicionar propriedades de raio de borda complementares a [TrBorderRadius].
 extension TrBorderRadiusExtensions on TrBorderRadius {
   /// Cria um [BorderRadius] com apenas os cantos superiores arredondados.
-  BorderRadius get onlyTop => BorderRadius.only(
-    topLeft: md.topLeft,
-    topRight: md.topRight,
-  );
+  BorderRadius get onlyTop =>
+      BorderRadius.only(topLeft: md.topLeft, topRight: md.topRight);
 
   /// Cria um [BorderRadius] com apenas os cantos inferiores arredondados.
-  BorderRadius get onlyBottom => BorderRadius.only(
-    bottomLeft: md.bottomLeft,
-    bottomRight: md.bottomRight,
-  );
+  BorderRadius get onlyBottom =>
+      BorderRadius.only(bottomLeft: md.bottomLeft, bottomRight: md.bottomRight);
 }
 
 class TrBorderRadius extends ThemeExtension<TrBorderRadius> {

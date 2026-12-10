@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -32,8 +32,7 @@ class _PersistentSheetOverviewPageState
 
     return DocumentationPage(
       title: 'TrPersistentSheet',
-      description:
-          'Folha persistente não modal integrada ao TrScaffold que mantém o conteúdo subjacente interativo enquanto aberta e suporta close() idempotente via TrPersistentSheetController.',
+      description: 'Folha persistente não modal integrada ao TrScaffold que mantém o conteúdo subjacente interativo enquanto aberta e suporta close() idempotente via TrPersistentSheetController.',
       componentPath:
           'lib/src/components/persistent_sheet/tr_persistent_sheet.dart',
       child: Column(
@@ -41,8 +40,7 @@ class _PersistentSheetOverviewPageState
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo com TrScaffold',
-            description:
-                'Abra e feche o sheet persistente enquanto interage com o botão no body do TrScaffold.',
+            description: 'Abra e feche o sheet persistente enquanto interage com o botão no body do TrScaffold.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

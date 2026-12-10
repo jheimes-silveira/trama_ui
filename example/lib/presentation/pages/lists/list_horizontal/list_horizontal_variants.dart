@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -18,11 +18,7 @@ class ListHorizontalVariantsPage extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          TrIcon(
-            TrIcons.bell,
-            size: 24,
-            color: ds.colors.onSecondaryContainer,
-          ),
+          TrIcon(TrIcons.bell, size: 24, color: ds.colors.onSecondaryContainer),
           SizedBox(height: ds.spacing.xs),
           Text(
             'Item ${index + 1}',
@@ -83,8 +79,7 @@ class ListHorizontalVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Sem Título e Lista Vazia',
-            description:
-                'Sem título/ver tudo a lista não exibe cabeçalho; sem itens não renderiza conteúdo.',
+            description: 'Sem título/ver tudo a lista não exibe cabeçalho; sem itens não renderiza conteúdo.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

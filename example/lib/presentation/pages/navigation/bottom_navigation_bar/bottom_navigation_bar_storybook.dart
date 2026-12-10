@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -101,10 +101,9 @@ class _BottomNavigationBarStorybookPageState
   int _index = 0;
 
   final ValueNotifier<BottomNavigationBarPresentationContext>
-  _presentationContext =
-      ValueNotifier<BottomNavigationBarPresentationContext>(
-        BottomNavigationBarPresentationContext.appMain,
-      );
+  _presentationContext = ValueNotifier<BottomNavigationBarPresentationContext>(
+    BottomNavigationBarPresentationContext.appMain,
+  );
 
   @override
   void initState() {
@@ -113,8 +112,8 @@ class _BottomNavigationBarStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -150,7 +149,7 @@ class _BottomNavigationBarStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -186,7 +185,10 @@ class _BottomNavigationBarStorybookPageState
     switch (context) {
       case BottomNavigationBarPresentationContext.ecommerce:
         return const <TrBottomNavigationBarItem>[
-          TrBottomNavigationBarItem(icon: TrIcons.categories, label: 'Catálogo'),
+          TrBottomNavigationBarItem(
+            icon: TrIcons.categories,
+            label: 'Catálogo',
+          ),
           TrBottomNavigationBarItem(icon: TrIcons.cart, label: 'Carrinho'),
           TrBottomNavigationBarItem(icon: TrIcons.account, label: 'Conta'),
         ];
@@ -245,7 +247,8 @@ class _BottomNavigationBarStorybookPageState
       contexts: BottomNavigationBarPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

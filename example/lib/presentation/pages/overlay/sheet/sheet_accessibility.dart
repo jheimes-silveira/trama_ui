@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -12,8 +12,7 @@ class SheetAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrSheet — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para painéis modais, focus trap, SafeArea e alternativas ao gesto de arraste.',
+      description: 'Diretrizes WCAG 2.1 AA para painéis modais, focus trap, SafeArea e alternativas ao gesto de arraste.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -24,23 +23,19 @@ class SheetAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '2.1.2 Focus Trap Modal',
-                  description:
-                      'FocusScope com TraversalEdgeBehavior.closedLoop mantém a navegação via Tab dentro do painel enquanto aberto.',
+                  description: 'FocusScope com TraversalEdgeBehavior.closedLoop mantém a navegação via Tab dentro do painel enquanto aberto.',
                 ),
                 UsageRule(
                   rule: '2.5.1 Alternativa ao Gesto de Arraste',
-                  description:
-                      'Mesmo com arraste habilitado, Escape (quando dismissível) e botões explícitos permitem fechar sem gestos de deslize.',
+                  description: 'Mesmo com arraste habilitado, Escape (quando dismissível) e botões explícitos permitem fechar sem gestos de deslize.',
                 ),
                 UsageRule(
                   rule: '4.1.2 Escopo Semântico de Rota',
-                  description:
-                      'Semantics(scopesRoute: true, namesRoute: true) isola a árvore atrás do scrim para leitores de tela.',
+                  description: 'Semantics(scopesRoute: true, namesRoute: true) isola a árvore atrás do scrim para leitores de tela.',
                 ),
                 UsageRule(
                   rule: '1.4.4 / SafeArea & Overflow',
-                  description:
-                      'Padding adaptativo evita notches/barras do sistema e SingleChildScrollView impede cortes sob TextScaler 2.0x.',
+                  description: 'Padding adaptativo evita notches/barras do sistema e SingleChildScrollView impede cortes sob TextScaler 2.0x.',
                 ),
               ],
             ),
@@ -53,14 +48,12 @@ class SheetAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Inclua botão de fechar ou ação primária clara',
-                  description:
-                      'Usuários de teclado e Switch Access dependem de controles acionáveis além do arraste.',
+                  description: 'Usuários de teclado e Switch Access dependem de controles acionáveis além do arraste.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não dependa exclusivamente de swipe para confirmar ou sair',
-                  description:
-                      'Sempre mantenha uma saída por botão ou barrierDismissible: true.',
+                  description: 'Sempre mantenha uma saída por botão ou barrierDismissible: true.',
                 ),
               ],
             ),

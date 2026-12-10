@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -24,18 +24,15 @@ class RefreshIndicatorAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '2.1.1 Teclado',
-                  description:
-                      'O gesto de arrastar não é acessível por teclado; forneça um botão de atualizar equivalente.',
+                  description: 'O gesto de arrastar não é acessível por teclado; forneça um botão de atualizar equivalente.',
                 ),
                 UsageRule(
                   rule: '4.1.3 Mensagens de Status',
-                  description:
-                      'O toast de sucesso é anunciado como live region, informando o término da atualização.',
+                  description: 'O toast de sucesso é anunciado como live region, informando o término da atualização.',
                 ),
                 UsageRule(
                   rule: '2.3.3 Animações a partir de Interações',
-                  description:
-                      'O indicador respeita o movimento reduzido do sistema ao animar.',
+                  description: 'O indicador respeita o movimento reduzido do sistema ao animar.',
                 ),
               ],
             ),
@@ -48,14 +45,12 @@ class RefreshIndicatorAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Ofereça um controle alternativo de atualização',
-                  description:
-                      'Um botão de atualizar garante acesso a quem não usa gestos.',
+                  description: 'Um botão de atualizar garante acesso a quem não usa gestos.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não deixe a atualização silenciosa',
-                  description:
-                      'Sem feedback, usuários de leitores de tela não sabem que a ação concluiu.',
+                  description: 'Sem feedback, usuários de leitores de tela não sabem que a ação concluiu.',
                 ),
               ],
             ),

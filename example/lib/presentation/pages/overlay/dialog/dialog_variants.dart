@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,15 +15,13 @@ class DialogVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrDialog — Variantes',
-      description:
-          'Construtores para disposição horizontal, vertical, adaptativa e conteúdo livre (raw).',
+      description: 'Construtores para disposição horizontal, vertical, adaptativa e conteúdo livre (raw).',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Disposição Horizontal',
-            description:
-                'Alinha ações à direita em linha e quebra automaticamente em coluna se faltar espaço.',
+            description: 'Alinha ações à direita em linha e quebra automaticamente em coluna se faltar espaço.',
             child: TrDialog.horizontal(
               title: const Text('Descartar rascunho?'),
               body: const Text('As alterações não salvas serão perdidas.'),
@@ -39,8 +37,7 @@ class DialogVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Disposição Vertical',
-            description:
-                'Empilha ações em largura total para fluxos de confirmação mobile.',
+            description: 'Empilha ações em largura total para fluxos de confirmação mobile.',
             child: TrDialog.vertical(
               title: const Text('Atualizar aplicativo'),
               body: const Text(
@@ -86,7 +83,8 @@ class DialogVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'TrDialog.adaptive',
-                  description: 'Vertical em <480px, horizontal em telas maiores.',
+                  description:
+                      'Vertical em <480px, horizontal em telas maiores.',
                 ),
                 VariantItem(
                   name: 'TrDialog.raw',

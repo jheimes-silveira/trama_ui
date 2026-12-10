@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -23,8 +23,7 @@ class SkeletonVariantsPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Texto',
-            description:
-                'Skeleton para títulos e parágrafos mantendo a tipografia percebida.',
+            description: 'Skeleton para títulos e parágrafos mantendo a tipografia percebida.',
             child: TrCard(
               child: TrSkeleton(
                 enabled: true,
@@ -61,10 +60,7 @@ class SkeletonVariantsPage extends StatelessWidget {
             description:
                 'Skeleton para itens de lista com avatar, título e subtítulo.',
             child: TrCard(
-              child: TrSkeleton(
-                enabled: true,
-                child: _buildList(ds),
-              ),
+              child: TrSkeleton(enabled: true, child: _buildList(ds)),
             ),
           ),
           ComponentSection(
@@ -72,10 +68,7 @@ class SkeletonVariantsPage extends StatelessWidget {
             description:
                 'Skeleton para cards de produto preservando imagem e conteúdo.',
             child: TrCard(
-              child: TrSkeleton(
-                enabled: true,
-                child: _buildCard(ds),
-              ),
+              child: TrSkeleton(enabled: true, child: _buildCard(ds)),
             ),
           ),
           ComponentSection(
@@ -129,13 +122,11 @@ class SkeletonVariantsPage extends StatelessWidget {
               variants: <VariantItem>[
                 VariantItem(
                   name: 'TrSkeleton(...)',
-                  description:
-                      'Wrapper padrão para conteúdo fora de slivers (enabled: true por padrão).',
+                  description: 'Wrapper padrão para conteúdo fora de slivers (enabled: true por padrão).',
                 ),
                 VariantItem(
                   name: 'TrSkeleton.sliver(...)',
-                  description:
-                      'Versão sliver para CustomScrollView com mesmo parâmetro enabled.',
+                  description: 'Versão sliver para CustomScrollView com mesmo parâmetro enabled.',
                 ),
               ],
             ),

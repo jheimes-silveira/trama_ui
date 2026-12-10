@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
@@ -36,8 +36,10 @@ class TrImageViewer extends StatefulWidget {
     this.maxScale = 5.0,
     this.initialScale,
     this.onScaleChanged,
-  }) : assert(imageUrl != null || imageBytes != null,
-            'Either imageUrl or imageBytes must be provided');
+  }) : assert(
+         imageUrl != null || imageBytes != null,
+         'Either imageUrl or imageBytes must be provided',
+       );
 
   /// URL da imagem para carregar.
   final String? imageUrl;

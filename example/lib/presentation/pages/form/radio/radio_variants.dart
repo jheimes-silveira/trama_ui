@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -21,9 +21,19 @@ class RadioVariantsPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            TrRadio<String>(value: 'a', groupValue: 'a', label: const Text('Selecionado'), onChanged: (_) {}),
+            TrRadio<String>(
+              value: 'a',
+              groupValue: 'a',
+              label: const Text('Selecionado'),
+              onChanged: (_) {},
+            ),
             SizedBox(height: ds.spacing.sm),
-            TrRadio<String>(value: 'b', groupValue: 'a', label: const Text('Não selecionado'), onChanged: (_) {}),
+            TrRadio<String>(
+              value: 'b',
+              groupValue: 'a',
+              label: const Text('Não selecionado'),
+              onChanged: (_) {},
+            ),
             SizedBox(height: ds.spacing.sm),
             TrRadio<String>(
               value: 'c',

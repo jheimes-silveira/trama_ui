@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -82,8 +82,14 @@ class _TextFieldVariantsPageState extends State<TextFieldVariantsPage> {
             description: 'Construtores disponíveis em TrTextField.',
             child: VariantList(
               variants: <VariantItem>[
-                VariantItem(name: 'TrTextField()', description: 'Campo genérico.'),
-                VariantItem(name: 'TrTextField.cpf()', description: 'Máscara de CPF.'),
+                VariantItem(
+                  name: 'TrTextField()',
+                  description: 'Campo genérico.',
+                ),
+                VariantItem(
+                  name: 'TrTextField.cpf()',
+                  description: 'Máscara de CPF.',
+                ),
                 VariantItem(
                   name: 'TrTextField.cpfOrCnpj()',
                   description: 'Máscara dinâmica de CPF/CNPJ.',
@@ -92,7 +98,10 @@ class _TextFieldVariantsPageState extends State<TextFieldVariantsPage> {
                   name: 'TrTextField.phone()',
                   description: 'Máscara de telefone.',
                 ),
-                VariantItem(name: 'TrTextField.email()', description: 'E-mail.'),
+                VariantItem(
+                  name: 'TrTextField.email()',
+                  description: 'E-mail.',
+                ),
                 VariantItem(
                   name: 'TrTextField.password()',
                   description: 'Senha com alternância de visibilidade.',
@@ -108,14 +117,12 @@ class _TextFieldVariantsPageState extends State<TextFieldVariantsPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Prefira construtores com máscara',
-                  description:
-                      'CPF, CNPJ, telefone e e-mail já trazem formatação e teclado adequados.',
+                  description: 'CPF, CNPJ, telefone e e-mail já trazem formatação e teclado adequados.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use máscara para valores livres',
-                  description:
-                      'Campos genéricos devem usar o construtor padrão sem formatação.',
+                  description: 'Campos genéricos devem usar o construtor padrão sem formatação.',
                 ),
               ],
             ),

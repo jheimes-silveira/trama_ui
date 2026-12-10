@@ -24,7 +24,10 @@ class TrResizable extends StatefulWidget {
     this.minExtent = 0.0,
     this.handleSemanticsLabelBuilder,
     super.key,
-  }) : assert(children.length >= 2, 'TrResizable requires at least 2 children.'),
+  }) : assert(
+         children.length >= 2,
+         'TrResizable requires at least 2 children.',
+       ),
        assert(minExtent >= 0.0, 'minExtent must not be negative.');
 
   /// Widgets renderizados dentro de cada painel redimensionável.
@@ -67,12 +70,16 @@ class _TrResizableState extends State<TrResizable> {
   double _dragAccumulatedDelta = 0.0;
 
   TrResizableController get _effectiveController =>
-      widget.controller ?? (_internalController ??= _createInternalController());
+      widget.controller ??
+      (_internalController ??= _createInternalController());
 
   TrResizableController _createInternalController() {
     final ratios =
         widget.initialRatios ??
-        List<double>.filled(widget.children.length, 1.0 / widget.children.length);
+        List<double>.filled(
+          widget.children.length,
+          1.0 / widget.children.length,
+        );
     return TrResizableController(
       initialRatios: ratios,
       minExtents: widget.minExtents,
@@ -130,8 +137,7 @@ class _TrResizableState extends State<TrResizable> {
     final theme = TrTheme.of(context);
     final effectiveStyle = widget.style ?? TrResizableStyle.inherit(theme);
     final controller = _effectiveController;
-    final textDirection =
-        Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
 
     assert(
       controller.panelCount == widget.children.length,
@@ -206,10 +212,7 @@ class _TrResizableState extends State<TrResizable> {
               height: widget.axis == Axis.vertical ? totalExtent : crossExtent,
               child: Stack(
                 clipBehavior: Clip.none,
-                children: <Widget>[
-                  mainFlex,
-                  ...handles,
-                ],
+                children: <Widget>[mainFlex, ...handles],
               ),
             );
           },
@@ -299,7 +302,9 @@ class _TrResizableState extends State<TrResizable> {
             ),
             child: Center(
               child: Container(
-                width: isHorizontal ? style.handleWidth : style.handleLength - 8,
+                width: isHorizontal
+                    ? style.handleWidth
+                    : style.handleLength - 8,
                 height: isHorizontal
                     ? style.handleLength - 8
                     : style.handleWidth,

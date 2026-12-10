@@ -1,6 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -22,8 +22,7 @@ enum TopSnackbarPresentationContext {
   ),
   reportsExport(
     label: 'Relatórios',
-    caption:
-        'Feedback informativo ao enfileirar exportação em segundo plano.',
+    caption: 'Feedback informativo ao enfileirar exportação em segundo plano.',
   ),
   billingAlert(
     label: 'Financeiro',
@@ -32,8 +31,7 @@ enum TopSnackbarPresentationContext {
   ),
   standalone(
     label: 'Isolado',
-    caption:
-        'Visualização focada do banner e disparo direto no Overlay para inspeção.',
+    caption: 'Visualização focada do banner e disparo direto no Overlay para inspeção.',
   );
 
   const TopSnackbarPresentationContext({
@@ -265,10 +263,7 @@ class _TopSnackbarStorybookPageState extends Storybook<TopSnackbarStorybookPage>
               ),
               child: Row(
                 children: <Widget>[
-                  TrIcon(
-                    TrIcons.warning,
-                    color: ds.colors.onWarningContainer,
-                  ),
+                  TrIcon(TrIcons.warning, color: ds.colors.onWarningContainer),
                   SizedBox(width: ds.spacing.sm),
                   Expanded(
                     child: Text(
@@ -384,7 +379,9 @@ class _TopSnackbarStorybookPageState extends Storybook<TopSnackbarStorybookPage>
                     Wrap(
                       spacing: ds.spacing.xs,
                       runSpacing: ds.spacing.xs,
-                      children: TopSnackbarPresentationContext.values.map((ctx) {
+                      children: TopSnackbarPresentationContext.values.map((
+                        ctx,
+                      ) {
                         final selected = ctx == activeContext;
                         return TrButton(
                           label: ctx.label,

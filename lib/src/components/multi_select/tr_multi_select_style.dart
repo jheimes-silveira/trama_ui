@@ -56,8 +56,7 @@ class TrMultiSelectStyle {
       errorBorderColor: colors.error,
       disabledBorderColor: colors.outlineVariant,
       borderWidth: theme.borderWidth,
-      focusedBorderWidth:
-          theme.borderWidth > 0 ? theme.borderWidth * 1.5 : 1.5,
+      focusedBorderWidth: theme.borderWidth > 0 ? theme.borderWidth * 1.5 : 1.5,
       borderRadius: theme.borderRadius.md,
       contentPadding: EdgeInsets.symmetric(
         horizontal: spacing.md,

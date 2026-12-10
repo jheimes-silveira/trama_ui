@@ -1,9 +1,9 @@
-﻿import 'dart:typed_data';
+import 'dart:typed_data';
 
 import 'package:trama_ui/src/iconography/iconography.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class TrPdfViewer extends StatefulWidget {
@@ -91,11 +91,7 @@ class _DSPdfViewerState extends State<TrPdfViewer> {
       ),
       child: Row(
         children: [
-          TrIcon(
-            TrIcons.fileText,
-            color: ds.colors.error,
-            size: 20,
-          ),
+          TrIcon(TrIcons.fileText, color: ds.colors.error, size: 20),
           SizedBox(width: ds.spacing.sm),
           Expanded(
             child: Text(
@@ -107,9 +103,7 @@ class _DSPdfViewerState extends State<TrPdfViewer> {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          if (_totalPages > 0) ...[
-            _buildPageNavigation(ds),
-          ],
+          if (_totalPages > 0) ...[_buildPageNavigation(ds)],
         ],
       ),
     );
@@ -215,9 +209,7 @@ class _DSPdfViewerState extends State<TrPdfViewer> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          CircularProgressIndicator(
-            color: ds.colors.primary,
-          ),
+          CircularProgressIndicator(color: ds.colors.primary),
           SizedBox(height: ds.spacing.md),
           Text(
             'Carregando PDF...',
@@ -235,11 +227,7 @@ class _DSPdfViewerState extends State<TrPdfViewer> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          TrIcon(
-            TrIcons.error,
-            color: ds.colors.error,
-            size: 48,
-          ),
+          TrIcon(TrIcons.error, color: ds.colors.error, size: 48),
           SizedBox(height: ds.spacing.md),
           Text(
             'Erro ao carregar PDF',

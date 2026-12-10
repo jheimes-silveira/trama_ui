@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,15 +15,13 @@ class ScaffoldVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrScaffold — Variantes',
-      description:
-          'Disposições de TrFixedBottomBar (row e column), modo childPad e compatibilidade com TrLegacyScaffold.',
+      description: 'Disposições de TrFixedBottomBar (row e column), modo childPad e compatibilidade com TrLegacyScaffold.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'TrFixedBottomBar — Row vs Column',
-            description:
-                'Modos de disposição e bloqueio automático quando isLoadingPositive ou isLoadingNegative está ativo.',
+            description: 'Modos de disposição e bloqueio automático quando isLoadingPositive ou isLoadingNegative está ativo.',
             child: Column(
               children: <Widget>[
                 TrFixedBottomBar(
@@ -48,8 +46,7 @@ class ScaffoldVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Transição Segura (TrLegacyScaffold)',
-            description:
-                'Implementação anterior preservada em _legacy/ com @Deprecated durante a migração.',
+            description: 'Implementação anterior preservada em _legacy/ com @Deprecated durante a migração.',
             child: Container(
               height: 120,
               decoration: BoxDecoration(
@@ -72,11 +69,13 @@ class ScaffoldVariantsPage extends StatelessWidget {
               variants: <VariantItem>[
                 VariantItem(
                   name: 'header + child + footer',
-                  description: 'Composição estrutural vertical padrão do Trama UI.',
+                  description:
+                      'Composição estrutural vertical padrão do Trama UI.',
                 ),
                 VariantItem(
                   name: 'sidebar + mainArea',
-                  description: 'Barra lateral persistente com divisor direcional.',
+                  description:
+                      'Barra lateral persistente com divisor direcional.',
                 ),
                 VariantItem(
                   name: 'appBars + TrScrollController',

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -39,7 +39,8 @@ TrAvatar(
           ),
           ComponentSection(
             title: 'Com ImageProvider e Fallback',
-            description: 'Fallback exibido durante carregamento ou falha de rede.',
+            description:
+                'Fallback exibido durante carregamento ou falha de rede.',
             child: _CopyableSnippet(code: _networkSnippet, ds: ds),
           ),
           ComponentSection(

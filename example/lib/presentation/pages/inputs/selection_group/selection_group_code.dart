@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -42,7 +42,9 @@ TrSelectGroup<String>.radio(
               ),
               child: SelectableText(
                 _snippet,
-                style: ds.typography.bodySmall.copyWith(fontFamily: 'monospace'),
+                style: ds.typography.bodySmall.copyWith(
+                  fontFamily: 'monospace',
+                ),
               ),
             ),
           ),
@@ -65,7 +67,8 @@ TrSelectGroup<String>.radio(
                 ParamRow(
                   param: 'label / description / error',
                   type: 'Widget?',
-                  description: 'Rótulo, descrição e mensagem de erro via TrLabel.',
+                  description:
+                      'Rótulo, descrição e mensagem de erro via TrLabel.',
                 ),
                 ParamRow(
                   param: 'validator',

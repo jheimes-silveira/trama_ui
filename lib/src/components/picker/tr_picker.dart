@@ -18,13 +18,12 @@ class TrPickerWheel {
 
   /// Cria um [TrPickerWheel] com carregamento sob demanda apoiado por um [IndexedWidgetBuilder].
   const TrPickerWheel.builder({
-    required int itemCount,
+    required this._itemCount,
     required IndexedWidgetBuilder this.builder,
     this.flex = 1,
     this.loop = false,
     this.semanticsLabel,
-  }) : children = null,
-       _itemCount = itemCount;
+  }) : children = null;
 
   /// Lista estática de widgets de itens.
   final List<Widget>? children;
@@ -229,7 +228,8 @@ class _TrPickerState extends State<TrPicker> {
 
     final next = List<int>.generate(
       widget.wheels.length,
-      (i) => i == wheelIndex ? normalized : (i < current.length ? current[i] : 0),
+      (i) =>
+          i == wheelIndex ? normalized : (i < current.length ? current[i] : 0),
     );
     _effectiveController.setIndexes(next);
     widget.onChanged?.call(next);

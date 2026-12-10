@@ -1,6 +1,6 @@
-﻿import 'package:trama_ui/src/tokens/tr_breakpoints.dart';
+import 'package:trama_ui/src/tokens/tr_breakpoints.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget que delimita a área de conteúdo para não vazar
 /// sob o header ou sidebar do AdminShell.
@@ -202,36 +202,16 @@ class TrSafeOverlayStack extends StatelessWidget {
 
         // Overlays posicionados
         if (topOverlay != null)
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            child: topOverlay!,
-          ),
+          Positioned(left: 0, right: 0, top: 0, child: topOverlay!),
 
         if (bottomOverlay != null)
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: bottomOverlay!,
-          ),
+          Positioned(left: 0, right: 0, bottom: 0, child: bottomOverlay!),
 
         if (leftOverlay != null)
-          Positioned(
-            left: 0,
-            top: 0,
-            bottom: 0,
-            child: leftOverlay!,
-          ),
+          Positioned(left: 0, top: 0, bottom: 0, child: leftOverlay!),
 
         if (rightOverlay != null)
-          Positioned(
-            right: 0,
-            top: 0,
-            bottom: 0,
-            child: rightOverlay!,
-          ),
+          Positioned(right: 0, top: 0, bottom: 0, child: rightOverlay!),
       ],
     );
   }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -31,8 +31,7 @@ class ContextMenuCodePage extends StatelessWidget {
       componentPath: 'lib/src/components/context_menu/tr_context_menu.dart',
       child: ComponentSection(
         title: 'Uso Básico',
-        description:
-            'Envolva qualquer widget com TrContextMenu e forneça os grupos de itens.',
+        description: 'Envolva qualquer widget com TrContextMenu e forneça os grupos de itens.',
         child: Container(
           width: double.infinity,
           padding: EdgeInsets.all(ds.spacing.md),

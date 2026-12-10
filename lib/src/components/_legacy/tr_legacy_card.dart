@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Implementação legada do container de card preservada para compatibilidade
@@ -46,9 +46,7 @@ class TrLegacyCard extends StatelessWidget {
             offset: const Offset(0, 1),
           ),
         ],
-        border: Border.all(
-          color: ds.colors.outline,
-        ),
+        border: Border.all(color: ds.colors.outline),
       ),
       child: ClipRRect(
         borderRadius: ds.borderRadius.sm,

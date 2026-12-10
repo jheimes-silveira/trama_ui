@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -13,8 +13,7 @@ class LineCalendarAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrLineCalendar — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para faixas horizontais de data, área de toque e semântica de bloqueio.',
+      description: 'Diretrizes WCAG 2.1 AA para faixas horizontais de data, área de toque e semântica de bloqueio.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -25,13 +24,11 @@ class LineCalendarAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '2.5.5 Tamanho do Alvo',
-                  description:
-                      'Dimensão padrão de 52x68dp supera o mínimo recomendado para toques confortáveis.',
+                  description: 'Dimensão padrão de 52x68dp supera o mínimo recomendado para toques confortáveis.',
                 ),
                 UsageRule(
                   rule: '4.1.2 Nome, Papel, Valor',
-                  description:
-                      'Células reportam button, selected e enabled conforme estado real; dias bloqueados expõem enabled == false.',
+                  description: 'Células reportam button, selected e enabled conforme estado real; dias bloqueados expõem enabled == false.',
                 ),
               ],
             ),
@@ -55,8 +52,7 @@ class LineCalendarAccessibilityPage extends StatelessWidget {
                 const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não gere listas gigantes sem builder lazy',
-                  description:
-                      'O TrLineCalendar já utiliza ListView.builder com itemExtent fixo para manter 60/120fps.',
+                  description: 'O TrLineCalendar já utiliza ListView.builder com itemExtent fixo para manter 60/120fps.',
                   code: 'TrLineCalendar(\n  // ListView.builder interno com itemExtent\n  initialScroll: today,\n)',
                 ),
               ],

@@ -1,13 +1,11 @@
-﻿import 'package:trama_ui/trama_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Menu lateral expansível/recolhível do Trama UI.
 ///
 /// Este componente fornece um menu com categorias recolhíveis,
 /// semelhante ao padrão de design system governamental.
-@Deprecated(
-  'Use TrSidebar instead. Will be removed in a future major version.',
-)
+@Deprecated('Use TrSidebar instead. Will be removed in a future major version.')
 class TrExpandableSideMenu extends StatefulWidget {
   const TrExpandableSideMenu({
     required this.sections,
@@ -422,9 +420,7 @@ class _MenuItemWidgetState extends State<_MenuItemWidget> {
             horizontal: widget.isMenuCollapsed ? 0 : leftPadding,
             vertical: widget.ds.spacing.xxs,
           ),
-          margin: EdgeInsets.symmetric(
-            horizontal: widget.ds.spacing.xs,
-          ),
+          margin: EdgeInsets.symmetric(horizontal: widget.ds.spacing.xs),
           decoration: BoxDecoration(
             color: backgroundColor,
             borderRadius: widget.ds.borderRadius.sm,

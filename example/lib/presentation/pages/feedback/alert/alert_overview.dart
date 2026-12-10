@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -94,8 +94,7 @@ class _AlertOverviewPageState extends State<AlertOverviewPage> {
                     contentPadding: EdgeInsets.zero,
                     title: const Text('Exibir subtítulo'),
                     value: _showSubtitle,
-                    onChanged: (value) =>
-                        setState(() => _showSubtitle = value),
+                    onChanged: (value) => setState(() => _showSubtitle = value),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
@@ -108,8 +107,7 @@ class _AlertOverviewPageState extends State<AlertOverviewPage> {
                     contentPadding: EdgeInsets.zero,
                     title: const Text('Estilo compacto sem borda'),
                     value: _compactStyle,
-                    onChanged: (value) =>
-                        setState(() => _compactStyle = value),
+                    onChanged: (value) => setState(() => _compactStyle = value),
                   ),
                   SizedBox(height: ds.spacing.md),
                   TrAlert(
@@ -168,9 +166,7 @@ class _AlertOverviewPageState extends State<AlertOverviewPage> {
                       'orientações neutras.',
                   example: TrAlert.success(
                     title: Text('Backup concluído'),
-                    subtitle: Text(
-                      'Última cópia armazenada hoje às 09:15.',
-                    ),
+                    subtitle: Text('Última cópia armazenada hoje às 09:15.'),
                   ),
                 ),
                 DoAndDontItem(
@@ -190,9 +186,7 @@ class _AlertOverviewPageState extends State<AlertOverviewPage> {
                         title: Text('Aviso 2: limite próximo'),
                       ),
                       SizedBox(height: ds.spacing.xs),
-                      const TrAlert(
-                        title: Text('Info 3: nova atualização'),
-                      ),
+                      const TrAlert(title: Text('Info 3: nova atualização')),
                     ],
                   ),
                 ),

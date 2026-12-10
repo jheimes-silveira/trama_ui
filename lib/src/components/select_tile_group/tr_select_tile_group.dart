@@ -15,10 +15,8 @@ class TrSelectTileGroupController<T> extends ChangeNotifier {
   ///
   /// Quando [multiSelect] é `false`, no máximo o primeiro elemento de [initialValue]
   /// é mantido.
-  TrSelectTileGroupController({
-    Set<T>? initialValue,
-    this.multiSelect = false,
-  }) : _value = _normalizeInitial(initialValue, multiSelect);
+  TrSelectTileGroupController({Set<T>? initialValue, this.multiSelect = false})
+    : _value = _normalizeInitial(initialValue, multiSelect);
 
   /// Cria um controlador de seleção única (rádio).
   TrSelectTileGroupController.radio({T? initialValue})

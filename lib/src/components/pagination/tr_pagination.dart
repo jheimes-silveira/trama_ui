@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/pagination/tr_pagination_controller.dart';
 import 'package:trama_ui/src/components/pagination/tr_pagination_style.dart';
 import 'package:trama_ui/src/components/tappable/tappable.dart';

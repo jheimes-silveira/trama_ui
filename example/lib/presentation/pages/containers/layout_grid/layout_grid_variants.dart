@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,15 +15,13 @@ class LayoutGridVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrLayoutGrid — Variantes',
-      description:
-          'Configurações de minColumnWidth, limite maxColumns e espaçamentos personalizados (columnGap e rowGap).',
+      description: 'Configurações de minColumnWidth, limite maxColumns e espaçamentos personalizados (columnGap e rowGap).',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Largura Mínima de Coluna (minColumnWidth)',
-            description:
-                'Valores menores criam mais colunas por linha; valores maiores priorizam cards amplos.',
+            description: 'Valores menores criam mais colunas por linha; valores maiores priorizam cards amplos.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,8 +67,7 @@ class LayoutGridVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Limite de Colunas (maxColumns)',
-            description:
-                'Impede que a grade ultrapasse o número desejado de colunas mesmo em viewports largos.',
+            description: 'Impede que a grade ultrapasse o número desejado de colunas mesmo em viewports largos.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,8 +96,7 @@ class LayoutGridVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Espaçamentos Personalizados (columnGap / rowGap)',
-            description:
-                'Por padrão ambos herdam TrTheme.spacing.md. Personalize independentemente para grades mais densas ou arejadas.',
+            description: 'Por padrão ambos herdam TrTheme.spacing.md. Personalize independentemente para grades mais densas ou arejadas.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,23 +152,19 @@ class LayoutGridVariantsPage extends StatelessWidget {
               variants: <VariantItem>[
                 VariantItem(
                   name: 'Padrão (minColumnWidth: 200)',
-                  description:
-                      'Calcula colunas automaticamente com espaçamento TrTheme.spacing.md.',
+                  description: 'Calcula colunas automaticamente com espaçamento TrTheme.spacing.md.',
                 ),
                 VariantItem(
                   name: 'Limitado (maxColumns)',
-                  description:
-                      'Restringe o teto de colunas em telas largas mantendo o reflow no mobile.',
+                  description: 'Restringe o teto de colunas em telas largas mantendo o reflow no mobile.',
                 ),
                 VariantItem(
                   name: 'Espaçamento customizado (columnGap / rowGap)',
-                  description:
-                      'Controla separação horizontal e vertical de forma independente.',
+                  description: 'Controla separação horizontal e vertical de forma independente.',
                 ),
                 VariantItem(
                   name: 'Altura de linha (rowHeight)',
-                  description:
-                      'Usa auto por padrão para igualar a altura ao item mais alto da linha.',
+                  description: 'Usa auto por padrão para igualar a altura ao item mais alto da linha.',
                 ),
               ],
             ),

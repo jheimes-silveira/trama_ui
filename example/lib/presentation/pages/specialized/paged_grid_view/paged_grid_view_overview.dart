@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -48,19 +48,14 @@ class _PagedGridViewOverviewPageState extends State<PagedGridViewOverviewPage> {
               borderRadius: ds.borderRadius.xs,
             ),
             alignment: Alignment.center,
-            child: TrIcon(
-              TrIcons.bag,
-              color: ds.colors.onSurfaceVariant,
-            ),
+            child: TrIcon(TrIcons.bag, color: ds.colors.onSurfaceVariant),
           ),
           SizedBox(height: ds.spacing.xs),
           Text(
             _products[index % _products.length],
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: ds.typography.bodySmall.copyWith(
-              color: ds.colors.onSurface,
-            ),
+            style: ds.typography.bodySmall.copyWith(color: ds.colors.onSurface),
           ),
         ],
       ),
@@ -77,7 +72,8 @@ class _PagedGridViewOverviewPageState extends State<PagedGridViewOverviewPage> {
           'Grade alinhada com carregamento incremental (scroll infinito). '
           'Dispara onLoadMore ao se aproximar do fim, exibindo esqueletos '
           'sobrepostos durante o carregamento.',
-      componentPath: 'lib/src/components/paged_grid_view/tr_paged_grid_view.dart',
+      componentPath:
+          'lib/src/components/paged_grid_view/tr_paged_grid_view.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -123,39 +119,33 @@ class _PagedGridViewOverviewPageState extends State<PagedGridViewOverviewPage> {
           ),
           const ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para grades com paginação incremental.',
+            description: 'Diretrizes para grades com paginação incremental.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para catálogos grandes com paginação',
-                  description:
-                      'Ideal para grades de produtos que carregam mais itens ao rolar.',
+                  description: 'Ideal para grades de produtos que carregam mais itens ao rolar.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Respeite perPage da API',
-                  description:
-                      'perPage deve espelhar o parâmetro da requisição (ex.: até 200 na Nuvemshop).',
+                  description: 'perPage deve espelhar o parâmetro da requisição (ex.: até 200 na Nuvemshop).',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use TrPaginationLoadDropped ao descartar requisições',
-                  description:
-                      'Quando o filtro muda durante o request, sinalize para não avançar a página.',
+                  description: 'Quando o filtro muda durante o request, sinalize para não avançar a página.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para poucos itens estáticos',
-                  description:
-                      'Para listas curtas e fixas, uma grade simples é suficiente.',
+                  description: 'Para listas curtas e fixas, uma grade simples é suficiente.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não esqueça de definir hasMore corretamente',
-                  description:
-                      'hasMore: false evita requisições repetidas ao fim da lista.',
+                  description: 'hasMore: false evita requisições repetidas ao fim da lista.',
                 ),
               ],
             ),

@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-typedef DsProviderBuilder =
-    Widget Function(
-      ThemeMode themeMode,
-      ThemeData lightTheme,
-      ThemeData darkTheme,
-    );
+typedef DsProviderBuilder = Widget Function(
+  ThemeMode themeMode,
+  ThemeData lightTheme,
+  ThemeData darkTheme,
+);
 
 class DsProvider extends StatelessWidget {
   const DsProvider({

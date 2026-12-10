@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -243,7 +243,9 @@ void main() {
         expect(leaves, isNotEmpty);
 
         final ids = leaves.map((item) => item.id).toList();
-        final routes = leaves.map((item) => RouteMapping.getPath(item.id)).toList();
+        final routes = leaves
+            .map((item) => RouteMapping.getPath(item.id))
+            .toList();
 
         expect(
           routes.every((route) => route != null),
@@ -266,10 +268,10 @@ void main() {
 
         // Nenhum termo proibido em IDs ou rotas.
         expect(
-          findExcludedTermViolations(
-            <String>[...ids, ...resolvedRoutes],
-            excludedCatalogTerms,
-          ),
+          findExcludedTermViolations(<String>[
+            ...ids,
+            ...resolvedRoutes,
+          ], excludedCatalogTerms),
           isEmpty,
           reason: 'Menu contém item interno/legado/utilitário proibido.',
         );
@@ -302,20 +304,26 @@ void main() {
         expect(
           find.byType(ComponentDocTabsScaffold),
           findsNothing,
-          reason: 'Rota inexistente não pode renderizar ComponentDocTabsScaffold.',
+          reason:
+              'Rota inexistente não pode renderizar ComponentDocTabsScaffold.',
         );
 
         // Auditor rejeita termos proibidos.
-        final violations = findExcludedTermViolations(
-          const <String>['/_internal/foo', '/utils/portal'],
-          excludedCatalogTerms,
-        );
+        final violations = findExcludedTermViolations(const <String>[
+          '/_internal/foo',
+          '/utils/portal',
+        ], excludedCatalogTerms);
         expect(violations, hasLength(2));
-        expect(violations, containsAll(<String>['/_internal/foo', '/utils/portal']));
+        expect(
+          violations,
+          containsAll(<String>['/_internal/foo', '/utils/portal']),
+        );
 
         // Prova de sensibilidade: rota inexistente é detectada como quebrada.
         expect(
-          findUnresolvableRoutes(router, const <String>['/categoria/rota-inexistente-qa']),
+          findUnresolvableRoutes(router, const <String>[
+            '/categoria/rota-inexistente-qa',
+          ]),
           hasLength(1),
         );
       },
@@ -355,10 +363,10 @@ void main() {
           reason: 'Rotas de componente duplicadas.',
         );
         expect(
-          findExcludedTermViolations(
-            <String>[...componentIds, ...routes],
-            excludedCatalogTerms,
-          ),
+          findExcludedTermViolations(<String>[
+            ...componentIds,
+            ...routes,
+          ], excludedCatalogTerms),
           isEmpty,
           reason: 'Componente contém item interno/legado/utilitário proibido.',
         );
@@ -366,15 +374,15 @@ void main() {
         // 2. Cruzamento com o filesystem real: zero páginas órfãs e zero
         // componentes sem página.
         final filesystemIds = scanComponentPageIds();
-        final orphanIds = filesystemIds.difference(componentIds.toSet()).toList()
-          ..sort();
+        final orphanIds =
+            filesystemIds.difference(componentIds.toSet()).toList()..sort();
         expect(
           orphanIds,
           isEmpty,
           reason: 'Páginas órfãs (sem entrada no menu): $orphanIds',
         );
-        final missingIds = componentIds.toSet().difference(filesystemIds).toList()
-          ..sort();
+        final missingIds =
+            componentIds.toSet().difference(filesystemIds).toList()..sort();
         expect(
           missingIds,
           isEmpty,
@@ -421,8 +429,9 @@ void main() {
             findsOneWidget,
             reason: 'Rota "/$route" não abriu ComponentDocTabsScaffold.',
           );
-          final scaffold =
-              tester.widget<ComponentDocTabsScaffold>(scaffoldFinder);
+          final scaffold = tester.widget<ComponentDocTabsScaffold>(
+            scaffoldFinder,
+          );
           expect(
             scaffold.tabs.map((tab) => tab.id).toList(),
             equals(canonicalTabIds),
@@ -441,17 +450,19 @@ void main() {
       'T7-CT-002 — integrity_validator_fails_on_duplicate_or_broken_route',
       (tester) async {
         // Prova de sensibilidade: duplicata de rota é detectada.
-        final duplicatas = findDuplicateValues(
-          const <String>['/layout/divider', '/layout/divider'],
-        );
+        final duplicatas = findDuplicateValues(const <String>[
+          '/layout/divider',
+          '/layout/divider',
+        ]);
         expect(duplicatas, hasLength(1));
         expect(duplicatas, equals(const <String>['/layout/divider']));
 
         // Controle positivo: rotas distintas não são marcadas como duplicata.
         expect(
-          findDuplicateValues(
-            const <String>['/layout/divider', '/layout/resizable'],
-          ),
+          findDuplicateValues(const <String>[
+            '/layout/divider',
+            '/layout/resizable',
+          ]),
           isEmpty,
         );
 
@@ -462,10 +473,9 @@ void main() {
         addTearDown(router.dispose);
 
         // Prova de sensibilidade: rota inexistente é detectada como quebrada.
-        final quebradas = findUnresolvableRoutes(
-          router,
-          const <String>['/layout/nao-existe'],
-        );
+        final quebradas = findUnresolvableRoutes(router, const <String>[
+          '/layout/nao-existe',
+        ]);
         expect(quebradas, hasLength(1));
         expect(quebradas, equals(const <String>['/layout/nao-existe']));
 

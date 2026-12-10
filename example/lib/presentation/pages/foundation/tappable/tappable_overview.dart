@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -26,16 +26,14 @@ class _TappableOverviewPageState extends State<TappableOverviewPage> {
 
     return DocumentationPage(
       title: 'TrTappable',
-      description:
-          'Superfície interativa base que gerencia estados hovered, pressed, focused (integrado a TrFocusedOutline) e disabled com semântica de botão e ativação por toque ou teclado.',
+      description: 'Superfície interativa base que gerencia estados hovered, pressed, focused (integrado a TrFocusedOutline) e disabled com semântica de botão e ativação por toque ou teclado.',
       componentPath: 'lib/src/components/tappable/tr_tappable.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Experimente clique, long-press, navegação via Tab + Enter/Space e estado desabilitado.',
+            description: 'Experimente clique, long-press, navegação via Tab + Enter/Space e estado desabilitado.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,7 +65,9 @@ class _TappableOverviewPageState extends State<TappableOverviewPage> {
                       onPress: () => setState(() => _tapCount++),
                       onLongPress: () => setState(() => _longPressCount++),
                       builder: (context, states, child) {
-                        final isDisabled = states.contains(WidgetState.disabled);
+                        final isDisabled = states.contains(
+                          WidgetState.disabled,
+                        );
                         final isPressed = states.contains(WidgetState.pressed);
                         final isHovered = states.contains(WidgetState.hovered);
 
@@ -85,17 +85,17 @@ class _TappableOverviewPageState extends State<TappableOverviewPage> {
                             color: isDisabled
                                 ? ds.colors.surfaceContainerHighest
                                 : isPressed
-                                    ? ds.colors.primary
-                                    : isHovered
-                                        ? ds.colors.primaryContainer
-                                        : ds.colors.surface,
+                                ? ds.colors.primary
+                                : isHovered
+                                ? ds.colors.primaryContainer
+                                : ds.colors.surface,
                             borderRadius: ds.borderRadius.sm,
                             border: Border.all(
                               color: isDisabled
                                   ? ds.colors.disabled
                                   : _selected
-                                      ? ds.colors.primary
-                                      : ds.colors.outline,
+                                  ? ds.colors.primary
+                                  : ds.colors.outline,
                             ),
                           ),
                           child: Row(
@@ -103,13 +103,15 @@ class _TappableOverviewPageState extends State<TappableOverviewPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
                               Text(
-                                isDisabled ? 'Desabilitado' : 'Acionar TrTappable',
+                                isDisabled
+                                    ? 'Desabilitado'
+                                    : 'Acionar TrTappable',
                                 style: ds.typography.labelLarge.copyWith(
                                   color: isDisabled
                                       ? ds.colors.disabled
                                       : isPressed
-                                          ? ds.colors.onPrimary
-                                          : ds.colors.onSurface,
+                                      ? ds.colors.onPrimary
+                                      : ds.colors.onSurface,
                                 ),
                               ),
                             ],
@@ -131,13 +133,13 @@ class _TappableOverviewPageState extends State<TappableOverviewPage> {
           ),
           const ComponentSection(
             title: 'Estados Gerenciados',
-            description:
-                'Resolvidos deterministicamente via WidgetState com TrFocusedOutline integrado.',
+            description: 'Resolvidos deterministicamente via WidgetState com TrFocusedOutline integrado.',
             child: StateList(
               states: <StateItem>[
                 StateItem(
                   name: 'hovered',
-                  description: 'Ativado por ponteiro com SystemMouseCursors.click.',
+                  description:
+                      'Ativado por ponteiro com SystemMouseCursors.click.',
                 ),
                 StateItem(
                   name: 'pressed',

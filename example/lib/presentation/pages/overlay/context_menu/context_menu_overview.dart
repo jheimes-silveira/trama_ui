@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -22,8 +22,7 @@ class _ContextMenuOverviewPageState extends State<ContextMenuOverviewPage> {
 
     return DocumentationPage(
       title: 'TrContextMenu',
-      description:
-          'Menu contextual acionado por clique direito (kSecondaryMouseButton) em Web/Desktop e long-press em mobile, ancorado via TrPortal na posição exata do gesto.',
+      description: 'Menu contextual acionado por clique direito (kSecondaryMouseButton) em Web/Desktop e long-press em mobile, ancorado via TrPortal na posição exata do gesto.',
       componentPath: 'lib/src/components/context_menu/tr_context_menu.dart',
       child: ComponentSection(
         title: 'Playground Interativo',

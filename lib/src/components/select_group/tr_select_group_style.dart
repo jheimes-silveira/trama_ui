@@ -69,7 +69,11 @@ class TrSelectGroupStyle {
       itemSpacing: lerpDouble(itemSpacing, other.itemSpacing, t)!,
       labelStyle: TrLabelStyle.lerp(labelStyle, other.labelStyle, t),
       radioStyle: TrRadioStyle.lerp(radioStyle, other.radioStyle, t),
-      checkboxStyle: TrCheckboxStyle.lerp(checkboxStyle, other.checkboxStyle, t),
+      checkboxStyle: TrCheckboxStyle.lerp(
+        checkboxStyle,
+        other.checkboxStyle,
+        t,
+      ),
       errorTextStyle: TextStyle.lerp(errorTextStyle, other.errorTextStyle, t)!,
     );
   }

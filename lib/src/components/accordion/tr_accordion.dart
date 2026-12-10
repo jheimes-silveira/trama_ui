@@ -198,11 +198,7 @@ class _TrAccordionState extends State<TrAccordion> {
       curve: style.collapsibleStyle.curve,
       child:
           item.icon ??
-          TrIcon(
-            TrIcons.chevronDown,
-            size: style.iconSize,
-            color: iconColor,
-          ),
+          TrIcon(TrIcons.chevronDown, size: style.iconSize, color: iconColor),
     );
 
     return Column(

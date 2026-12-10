@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -24,16 +24,14 @@ class _ItemOverviewPageState extends State<ItemOverviewPage> {
 
     return DocumentationPage(
       title: 'TrItem',
-      description:
-          'Linha estruturada para listas e menus com prefix, title, subtitle, details e suffix, respondendo a estados hover, pressed, selected e disabled.',
+      description: 'Linha estruturada para listas e menus com prefix, title, subtitle, details e suffix, respondendo a estados hover, pressed, selected e disabled.',
       componentPath: 'lib/src/components/item/tr_item.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Alterne seleção e habilitação ou clique no item para inspecionar feedback tátil.',
+            description: 'Alterne seleção e habilitação ou clique no item para inspecionar feedback tátil.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,15 +65,13 @@ class _ItemOverviewPageState extends State<ItemOverviewPage> {
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para compor linhas de lista e menu com hierarquia clara.',
+            description: 'Diretrizes para compor linhas de lista e menu com hierarquia clara.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use prefix e suffix para orientar a ação',
-                  description:
-                      'Um ícone inicial contextualiza o item e o chevron final indica navegação.',
+                  description: 'Um ícone inicial contextualiza o item e o chevron final indica navegação.',
                   example: TrItem(
                     prefix: TrIcon(TrIcons.notifications),
                     title: const Text('Notificações'),
@@ -86,8 +82,7 @@ class _ItemOverviewPageState extends State<ItemOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use details para metadados alinhados à direita',
-                  description:
-                      'Valores, datas e contadores podem ocupar o slot details sem competir com o título.',
+                  description: 'Valores, datas e contadores podem ocupar o slot details sem competir com o título.',
                   example: TrItem(
                     title: const Text('Fatura de agosto'),
                     subtitle: const Text('Paga em 12/08'),
@@ -98,8 +93,7 @@ class _ItemOverviewPageState extends State<ItemOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Sinalize seleção com selected',
-                  description:
-                      'O estado selecionado aplica a cor primária e expõe semantics selecionado para leitores de tela.',
+                  description: 'O estado selecionado aplica a cor primária e expõe semantics selecionado para leitores de tela.',
                   example: TrItem(
                     selected: true,
                     prefix: TrIcon(TrIcons.checkCircle),
@@ -110,14 +104,12 @@ class _ItemOverviewPageState extends State<ItemOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use enabled: false sem feedback visual',
-                  description:
-                      'Itens indisponíveis devem manter o contraste do estado disabled para não parecerem clicáveis.',
+                  description: 'Itens indisponíveis devem manter o contraste do estado disabled para não parecerem clicáveis.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não empilhe mais de um subtitle por item',
-                  description:
-                      'Prefira mover informações extras para details ou para uma tela de detalhe.',
+                  description: 'Prefira mover informações extras para details ou para uma tela de detalhe.',
                 ),
               ],
             ),
@@ -191,7 +183,9 @@ class _ItemOverviewPageState extends State<ItemOverviewPage> {
                   child: TrItem(
                     prefix: TrIcon(TrIcons.notifications),
                     title: const Text('Modo avançado'),
-                    subtitle: const Text('Disponível apenas no plano Enterprise'),
+                    subtitle: const Text(
+                      'Disponível apenas no plano Enterprise',
+                    ),
                     enabled: false,
                     onPress: () {},
                   ),

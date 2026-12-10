@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
+
 import '../../widgets/documentation_widgets.dart';
 
 class BorderRadiusPage extends StatelessWidget {
@@ -11,8 +12,7 @@ class BorderRadiusPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Bordas (TrBorderRadius)',
-      description:
-          'Valores de raio para cantos arredondados. Use sempre TrTheme.of(context).borderRadius.',
+      description: 'Valores de raio para cantos arredondados. Use sempre TrTheme.of(context).borderRadius.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

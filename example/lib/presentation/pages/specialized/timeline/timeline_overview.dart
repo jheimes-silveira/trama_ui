@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -124,20 +124,17 @@ class _TimelineOverviewPageState extends State<TimelineOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para históricos cronológicos de um registro',
-                  description:
-                      'Ideal para acompanhar o ciclo de vida de pedidos, documentos e processos.',
+                  description: 'Ideal para acompanhar o ciclo de vida de pedidos, documentos e processos.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Ordene do mais recente ou do mais antigo de forma consistente',
-                  description:
-                      'Mantenha a mesma direção cronológica em toda a aplicação.',
+                  description: 'Mantenha a mesma direção cronológica em toda a aplicação.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Resuma detalhes em poucas linhas por evento',
-                  description:
-                      'details deve trazer informações curtas; para muito conteúdo, use um detalhe expansível.',
+                  description: 'details deve trazer informações curtas; para muito conteúdo, use um detalhe expansível.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
@@ -148,8 +145,7 @@ class _TimelineOverviewPageState extends State<TimelineOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não sobrecarregue com dezenas de eventos visíveis',
-                  description:
-                      'Considere paginação ou filtros quando houver muitos eventos.',
+                  description: 'Considere paginação ou filtros quando houver muitos eventos.',
                 ),
               ],
             ),

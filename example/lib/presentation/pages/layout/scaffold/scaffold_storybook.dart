@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -45,23 +45,19 @@ enum ScaffoldBottomBarOption {
 enum ScaffoldPresentationContext {
   dashboardShell(
     label: 'Painel administrativo',
-    caption:
-        'Combina cabeçalho, navegação lateral opcional e cartões operacionais em um shell de página.',
+    caption: 'Combina cabeçalho, navegação lateral opcional e cartões operacionais em um shell de página.',
   ),
   checkoutFlow(
     label: 'Fluxo de checkout',
-    caption:
-        'Organiza revisão de pedido e confirmação com TrFixedBottomBar ancorada na base.',
+    caption: 'Organiza revisão de pedido e confirmação com TrFixedBottomBar ancorada na base.',
   ),
   formEditor(
     label: 'Editor de cadastro',
-    caption:
-        'Estrutura campos de formulário com padding consistente e ações de salvamento.',
+    caption: 'Estrutura campos de formulário com padding consistente e ações de salvamento.',
   ),
   standalone(
     label: 'Isolado',
-    caption:
-        'Visualização esquemática dos slots ativos (header, sidebar, body, footer e barra inferior).',
+    caption: 'Visualização esquemática dos slots ativos (header, sidebar, body, footer e barra inferior).',
   );
 
   const ScaffoldPresentationContext({
@@ -203,7 +199,8 @@ List<AttributeModel> _buildScaffoldAttributes() {
     AttributeModel(
       name: 'showFooter',
       type: 'bool',
-      description: 'Exibe o slot estrutural opcional footer abaixo do conteúdo.',
+      description:
+          'Exibe o slot estrutural opcional footer abaixo do conteúdo.',
       selectedValue: VariableOption(value: false),
       builders: _scaffoldBuildersAll,
     ),
@@ -218,14 +215,14 @@ List<AttributeModel> _buildScaffoldAttributes() {
     AttributeModel(
       name: 'showFab',
       type: 'bool',
-      description: 'Exibe um FloatingActionButton no slot floatingActionButton.',
+      description:
+          'Exibe um FloatingActionButton no slot floatingActionButton.',
       selectedValue: VariableOption(value: false),
       builders: _scaffoldBuildersAll,
     ),
     AttributeModel.enumType(
       name: 'stylePreset',
-      description:
-          'Sobrescrita opcional de TrScaffoldStyle derivada dos tokens de TrTheme.',
+      description: 'Sobrescrita opcional de TrScaffoldStyle derivada dos tokens de TrTheme.',
       selectedValue: ScaffoldStylePreset.inherited,
       values: ScaffoldStylePreset.values,
       builders: _scaffoldBuildersAll,
@@ -299,10 +296,11 @@ Future<ScaffoldStorybookPayload> loadScaffoldStorybookPayload() async {
     );
   }
 
-  final pending = _inFlightThemesLoad ??= compute<
-    void,
-    ({ThemeData lightTheme, ThemeData darkTheme})
-  >(_prepareScaffoldThemes, null);
+  final pending = _inFlightThemesLoad ??=
+      compute<void, ({ThemeData lightTheme, ThemeData darkTheme})>(
+        _prepareScaffoldThemes,
+        null,
+      );
 
   try {
     final themes = await pending;
@@ -527,7 +525,8 @@ class _ScaffoldStorybookContent extends StatefulWidget {
       _ScaffoldStorybookContentState();
 }
 
-class _ScaffoldStorybookContentState extends Storybook<_ScaffoldStorybookContent>
+class _ScaffoldStorybookContentState
+    extends Storybook<_ScaffoldStorybookContent>
     with TrStorybookThemeMixin<_ScaffoldStorybookContent> {
   ThemeData? _previewTheme;
 
@@ -543,8 +542,8 @@ class _ScaffoldStorybookContentState extends Storybook<_ScaffoldStorybookContent
       selectableThemes: [
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: widget.payload.lightTheme,
-          dark: widget.payload.darkTheme,
+          light: trStorybookFmTheme(widget.payload.lightTheme),
+          dark: trStorybookFmTheme(widget.payload.darkTheme),
         ),
       ],
     );
@@ -580,7 +579,7 @@ class _ScaffoldStorybookContentState extends Storybook<_ScaffoldStorybookContent
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -975,11 +974,7 @@ class _ScaffoldStorybookContentState extends Storybook<_ScaffoldStorybookContent
       ScaffoldPresentationContext.formEditor => ListView(
         padding: EdgeInsets.symmetric(vertical: ds.spacing.sm),
         children: [
-          _buildInfoCard(
-            ds,
-            title: 'Nome completo',
-            subtitle: 'Marina Costa',
-          ),
+          _buildInfoCard(ds, title: 'Nome completo', subtitle: 'Marina Costa'),
           SizedBox(height: ds.spacing.xs),
           _buildInfoCard(
             ds,

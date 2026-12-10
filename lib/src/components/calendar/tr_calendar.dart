@@ -248,7 +248,8 @@ class _TrCalendarState extends State<TrCalendar> {
         );
         onPrevious = _effectiveController.previousMonth;
         onNext = _effectiveController.nextMonth;
-        onTitleTap = () => setState(() => _viewMode = TrCalendarViewMode.months);
+        onTitleTap = () =>
+            setState(() => _viewMode = TrCalendarViewMode.months);
         previousLabel = l10n.previousMonthLabel;
         nextLabel = l10n.nextMonthLabel;
       case TrCalendarViewMode.months:
@@ -441,11 +442,7 @@ class _TrCalendarState extends State<TrCalendar> {
         ),
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          child: Text(
-            '$dayNumber',
-            style: textStyle,
-            maxLines: 1,
-          ),
+          child: Text('$dayNumber', style: textStyle, maxLines: 1),
         ),
       ),
     );
@@ -504,7 +501,9 @@ class _TrCalendarState extends State<TrCalendar> {
         ),
         child: Text(
           l10n.shortMonthName(month),
-          style: isCurrentMonth ? style.selectedDayTextStyle : style.dayTextStyle,
+          style: isCurrentMonth
+              ? style.selectedDayTextStyle
+              : style.dayTextStyle,
         ),
       ),
     );
@@ -565,7 +564,9 @@ class _TrCalendarState extends State<TrCalendar> {
         ),
         child: Text(
           '$year',
-          style: isCurrentYear ? style.selectedDayTextStyle : style.dayTextStyle,
+          style: isCurrentYear
+              ? style.selectedDayTextStyle
+              : style.dayTextStyle,
         ),
       ),
     );

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/persistent_sheet/tr_persistent_sheet_controller.dart';
 import 'package:trama_ui/src/components/persistent_sheet/tr_persistent_sheet_style.dart';
 import 'package:trama_ui/src/components/sheet/tr_sheet.dart';
@@ -9,11 +9,10 @@ import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Assinatura do construtor de conteúdo de [TrPersistentSheet] que recebe o
 /// [TrPersistentSheetController] ativo.
-typedef TrPersistentSheetBuilder =
-    Widget Function(
-      BuildContext context,
-      TrPersistentSheetController controller,
-    );
+typedef TrPersistentSheetBuilder = Widget Function(
+  BuildContext context,
+  TrPersistentSheetController controller,
+);
 
 /// Exibe uma folha persistente não modal integrada ao [TrScaffold] (por meio
 /// de seu [Scaffold] subjacente quando `side == TrSheetSide.bottom`) ou por
@@ -280,7 +279,8 @@ class _TrPersistentSheetState extends State<TrPersistentSheet>
     final effectiveStyle =
         widget.style ?? TrPersistentSheetStyle.inherit(theme);
 
-    if (_disableAnimations || effectiveStyle.transitionDuration <= Duration.zero) {
+    if (_disableAnimations ||
+        effectiveStyle.transitionDuration <= Duration.zero) {
       _animationController.value = targetOpen ? 1.0 : 0.0;
       setState(() {});
       return;
@@ -359,10 +359,7 @@ class _TrPersistentSheetState extends State<TrPersistentSheet>
             widthFactor: !_isVertical ? factor : null,
             child: ExcludeFocus(
               excluding: factor == 0.0,
-              child: ExcludeSemantics(
-                excluding: factor == 0.0,
-                child: child,
-              ),
+              child: ExcludeSemantics(excluding: factor == 0.0, child: child),
             ),
           ),
         );
@@ -451,7 +448,8 @@ class _TrOverlayPersistentSheetState extends State<_TrOverlayPersistentSheet>
     final theme = TrTheme.of(context);
     final effectiveStyle =
         widget.style ?? TrPersistentSheetStyle.inherit(theme);
-    if (_disableAnimations || effectiveStyle.transitionDuration <= Duration.zero) {
+    if (_disableAnimations ||
+        effectiveStyle.transitionDuration <= Duration.zero) {
       widget.onDismissed();
       return;
     }
@@ -647,8 +645,7 @@ class _TrPersistentSheetSurfaceState extends State<_TrPersistentSheetSurface>
         widget.style ?? TrPersistentSheetStyle.inherit(theme);
     final l10n = TrLocalizations.of(context);
     final effectiveLabel = widget.semanticsLabel ?? l10n.sheetLabel;
-    final textDirection =
-        Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
 
     final resolvedRadius = _resolveEdgeRadius(
       effectiveStyle.borderRadius.resolve(textDirection),
@@ -747,9 +744,7 @@ class _TrPersistentSheetSurfaceState extends State<_TrPersistentSheetSurface>
     final hasBoundedHeight = viewportConstraints.hasBoundedHeight;
 
     final bodyContent = hasBoundedHeight
-        ? Flexible(
-            child: SingleChildScrollView(child: widget.child),
-          )
+        ? Flexible(child: SingleChildScrollView(child: widget.child))
         : widget.child;
 
     Widget content = Padding(
@@ -759,12 +754,14 @@ class _TrPersistentSheetSurfaceState extends State<_TrPersistentSheetSurface>
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                if (widget.side == TrSheetSide.bottom && handle != null) ...<Widget>[
+                if (widget.side == TrSheetSide.bottom &&
+                    handle != null) ...<Widget>[
                   Center(child: handle),
                   SizedBox(height: effectiveStyle.dragHandleGap),
                 ],
                 bodyContent,
-                if (widget.side == TrSheetSide.top && handle != null) ...<Widget>[
+                if (widget.side == TrSheetSide.top &&
+                    handle != null) ...<Widget>[
                   SizedBox(height: effectiveStyle.dragHandleGap),
                   Center(child: handle),
                 ],
@@ -776,7 +773,8 @@ class _TrPersistentSheetSurfaceState extends State<_TrPersistentSheetSurface>
                   ? CrossAxisAlignment.stretch
                   : CrossAxisAlignment.start,
               children: <Widget>[
-                if (widget.side == TrSheetSide.right && handle != null) ...<Widget>[
+                if (widget.side == TrSheetSide.right &&
+                    handle != null) ...<Widget>[
                   Center(child: handle),
                   SizedBox(width: effectiveStyle.dragHandleGap),
                 ],
@@ -785,7 +783,8 @@ class _TrPersistentSheetSurfaceState extends State<_TrPersistentSheetSurface>
                       ? SingleChildScrollView(child: widget.child)
                       : widget.child,
                 ),
-                if (widget.side == TrSheetSide.left && handle != null) ...<Widget>[
+                if (widget.side == TrSheetSide.left &&
+                    handle != null) ...<Widget>[
                   SizedBox(width: effectiveStyle.dragHandleGap),
                   Center(child: handle),
                 ],
@@ -843,7 +842,9 @@ class _TrPersistentSheetSurfaceState extends State<_TrPersistentSheetSurface>
           : double.infinity;
       return BoxConstraints(
         minWidth: hasBoundedWidth ? viewportConstraints.maxWidth : 0.0,
-        maxWidth: hasBoundedWidth ? viewportConstraints.maxWidth : double.infinity,
+        maxWidth: hasBoundedWidth
+            ? viewportConstraints.maxWidth
+            : double.infinity,
         maxHeight: maxHeight,
       );
     }

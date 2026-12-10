@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -38,7 +38,10 @@ class ComponentDocTabsScaffold extends StatefulWidget {
     required this.routePath,
     required this.tabs,
     this.initialTabId,
-  }) : assert(tabs.length > 0, 'ComponentDocTabsScaffold requires at least 1 tab');
+  }) : assert(
+         tabs.length > 0,
+         'ComponentDocTabsScaffold requires at least 1 tab',
+       );
 
   /// Route path used when synchronizing URL query parameters (e.g.
   /// `'foundation/collapsible'`).
@@ -111,10 +114,8 @@ class _ComponentDocTabsScaffoldState extends State<ComponentDocTabsScaffold>
       _tabController.removeListener(_onTabChanged);
       _tabController.dispose();
       final targetTabId = _lastSyncedRouteTab ?? widget.initialTabId;
-      _selectedTabIndex = _resolveTabIndex(targetTabId).clamp(
-        0,
-        widget.tabs.length - 1,
-      );
+      _selectedTabIndex = _resolveTabIndex(targetTabId)
+          .clamp(0, widget.tabs.length - 1);
       _tabController = TabController(
         length: widget.tabs.length,
         initialIndex: _selectedTabIndex,

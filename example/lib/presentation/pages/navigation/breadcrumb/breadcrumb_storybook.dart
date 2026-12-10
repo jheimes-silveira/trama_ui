@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -83,8 +83,7 @@ class BreadcrumbStorybookPage extends StatefulWidget {
       _BreadcrumbStorybookPageState();
 }
 
-class _BreadcrumbStorybookPageState
-    extends Storybook<BreadcrumbStorybookPage>
+class _BreadcrumbStorybookPageState extends Storybook<BreadcrumbStorybookPage>
     with TrStorybookThemeMixin<BreadcrumbStorybookPage> {
   ThemeData? _previewTheme;
 
@@ -100,8 +99,8 @@ class _BreadcrumbStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -136,7 +135,7 @@ class _BreadcrumbStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -198,15 +197,10 @@ class _BreadcrumbStorybookPageState
     ];
   }
 
-  Widget _buildStage(
-    TrTheme ds,
-    BreadcrumbPresentationContext context,
-  ) {
+  Widget _buildStage(TrTheme ds, BreadcrumbPresentationContext context) {
     final useCollapsed = _knob<bool>('useCollapsed') ?? false;
     return StorybookSurfaceCard(
-      child: TrBreadcrumb(
-        children: _itemsFor(context, useCollapsed),
-      ),
+      child: TrBreadcrumb(children: _itemsFor(context, useCollapsed)),
     );
   }
 
@@ -218,7 +212,8 @@ class _BreadcrumbStorybookPageState
       contexts: BreadcrumbPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

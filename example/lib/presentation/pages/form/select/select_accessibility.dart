@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 /// Accessibility guidelines tab for `TrSelect`.
@@ -11,10 +11,7 @@ class SelectAccessibilityPage extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.all(theme.spacing.lg),
       children: <Widget>[
-        Text(
-          'Acessibilidade em TrSelect',
-          style: theme.typography.titleMedium,
-        ),
+        Text('Acessibilidade em TrSelect', style: theme.typography.titleMedium),
         SizedBox(height: theme.spacing.sm),
         Text(
           '• O gatilho expõe Semantics(button: true, expanded, value) para leitores de tela.\n'

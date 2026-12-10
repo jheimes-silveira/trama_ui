@@ -1,6 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -98,8 +98,7 @@ class _SideMenuOverviewPageState extends State<SideMenuOverviewPage> {
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Navegue entre os itens e alterne o modo expandido/compacto pelo toggle.',
+            description: 'Navegue entre os itens e alterne o modo expandido/compacto pelo toggle.',
             child: TrCard(
               padding: EdgeInsets.zero,
               child: SizedBox(
@@ -139,33 +138,28 @@ class _SideMenuOverviewPageState extends State<SideMenuOverviewPage> {
           ),
           const ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para navegação lateral em aplicações administrativas.',
+            description: 'Diretrizes para navegação lateral em aplicações administrativas.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Prefira TrSidebar em novos desenvolvimentos',
-                  description:
-                      'TrSideMenu é legado e está depreciado; TrSidebar oferece a API recomendada.',
+                  description: 'TrSideMenu é legado e está depreciado; TrSidebar oferece a API recomendada.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Agrupe itens em seções para muitos destinos',
-                  description:
-                      'Use TrSideMenuSectionItem para separar grupos e melhorar a escaneabilidade.',
+                  description: 'Use TrSideMenuSectionItem para separar grupos e melhorar a escaneabilidade.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use em telas estreitas sem modo compacto',
-                  description:
-                      'Em mobile, o menu lateral deve recolher ou virar drawer.',
+                  description: 'Em mobile, o menu lateral deve recolher ou virar drawer.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não sobrecarregue com badges em todos os itens',
-                  description:
-                      'Reserve badges para contagens que exigem atenção do usuário.',
+                  description: 'Reserve badges para contagens que exigem atenção do usuário.',
                 ),
               ],
             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -62,19 +62,18 @@ TrAlert.warning(
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico',
-            description: 'Alerta informativo padrão com título e subtítulo opcional.',
+            description:
+                'Alerta informativo padrão com título e subtítulo opcional.',
             child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Construtores Nomeados em Situações Reais',
-            description:
-                'Atalhos semânticos para erro (destructive), aviso (warning) e confirmação (success).',
+            description: 'Atalhos semânticos para erro (destructive), aviso (warning) e confirmação (success).',
             child: _CopyableSnippet(code: _realWorldSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Uso Avançado, Estilo e Acessibilidade',
-            description:
-                'Ícone customizado, rótulo explícito em liveRegion e override seguro via TrAlertStyle.inherit.',
+            description: 'Ícone customizado, rótulo explícito em liveRegion e override seguro via TrAlertStyle.inherit.',
             child: _CopyableSnippet(code: _advancedSnippet, ds: ds),
           ),
           const ComponentSection(
@@ -91,43 +90,37 @@ TrAlert.warning(
                 ParamRow(
                   param: 'subtitle',
                   type: 'Widget?',
-                  description:
-                      'Widget opcional de descrição complementar abaixo de title.',
+                  description: 'Widget opcional de descrição complementar abaixo de title.',
                 ),
                 ParamRow(
                   param: 'icon',
                   type: 'Widget?',
                   defaultValue: 'TrIcon semântico',
-                  description:
-                      'Sobrescrita opcional do ícone inicial. Herda iconColor e iconSize.',
+                  description: 'Sobrescrita opcional do ícone inicial. Herda iconColor e iconSize.',
                 ),
                 ParamRow(
                   param: 'variant',
                   type: 'TrAlertVariant',
                   defaultValue: 'TrAlertVariant.default_',
-                  description:
-                      'Variante semântica (default_, destructive, warning, success).',
+                  description: 'Variante semântica (default_, destructive, warning, success).',
                 ),
                 ParamRow(
                   param: 'style',
                   type: 'TrAlertStyle?',
                   defaultValue: 'TrAlertStyle.inherit',
-                  description:
-                      'Sobrescrita completa de cores, borda, tipografia e espaçamentos.',
+                  description: 'Sobrescrita completa de cores, borda, tipografia e espaçamentos.',
                 ),
                 ParamRow(
                   param: 'semanticsLabel',
                   type: 'String?',
-                  description:
-                      'Rótulo explícito opcional para anúncio em Semantics(liveRegion: true).',
+                  description: 'Rótulo explícito opcional para anúncio em Semantics(liveRegion: true).',
                 ),
               ],
             ),
           ),
           const ComponentSection(
             title: 'Propriedades de TrAlertStyle',
-            description:
-                'Tokens customizáveis via TrAlertStyle.inherit(theme, variant: ...).copyWith(...).',
+            description: 'Tokens customizáveis via TrAlertStyle.inherit(theme, variant: ...).copyWith(...).',
             child: Column(
               children: <Widget>[
                 ParamRow(
@@ -146,8 +139,7 @@ TrAlert.warning(
                   param: 'borderWidth',
                   type: 'double',
                   defaultValue: '1.0',
-                  description:
-                      'Espessura da borda em pixels lógicos (0 remove a borda).',
+                  description: 'Espessura da borda em pixels lógicos (0 remove a borda).',
                 ),
                 ParamRow(
                   param: 'borderRadius',
@@ -159,7 +151,8 @@ TrAlert.warning(
                   param: 'padding',
                   type: 'EdgeInsetsGeometry',
                   defaultValue: 'EdgeInsets.all(spacing.md)',
-                  description: 'Preenchimento interno ao redor do ícone e textos.',
+                  description:
+                      'Preenchimento interno ao redor do ícone e textos.',
                 ),
                 ParamRow(
                   param: 'iconColor',
@@ -177,8 +170,7 @@ TrAlert.warning(
                   param: 'spacing',
                   type: 'double',
                   defaultValue: 'theme.spacing.sm',
-                  description:
-                      'Espaçamento horizontal entre o ícone e a coluna de texto.',
+                  description: 'Espaçamento horizontal entre o ícone e a coluna de texto.',
                 ),
                 ParamRow(
                   param: 'titleSpacing',

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -68,20 +68,17 @@ return TrLayoutGrid(
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico',
-            description:
-                'Grade responsiva com minColumnWidth padrão (200px) e espaçamento herdado do TrTheme.',
+            description: 'Grade responsiva com minColumnWidth padrão (200px) e espaçamento herdado do TrTheme.',
             child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Grade de Planos com Limite de Colunas',
-            description:
-                'Combina minColumnWidth, maxColumns e tokens de espaçamento do tema ativo.',
+            description: 'Combina minColumnWidth, maxColumns e tokens de espaçamento do tema ativo.',
             child: _CopyableSnippet(code: _dashboardSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Proteção contra Lista Vazia',
-            description:
-                'Sempre trate coleções vazias antes de instanciar TrLayoutGrid.',
+            description: 'Sempre trate coleções vazias antes de instanciar TrLayoutGrid.',
             child: _CopyableSnippet(code: _emptyGuardSnippet, ds: ds),
           ),
           ComponentSection(
@@ -93,22 +90,19 @@ return TrLayoutGrid(
                   param: 'children',
                   type: 'List<Widget>',
                   defaultValue: 'required',
-                  description:
-                      'Lista não vazia de widgets exibidos na grade (cada item é expandido para preencher sua célula).',
+                  description: 'Lista não vazia de widgets exibidos na grade (cada item é expandido para preencher sua célula).',
                 ),
                 ParamRow(
                   param: 'minColumnWidth',
                   type: 'double',
                   defaultValue: '200',
-                  description:
-                      'Largura mínima desejada para cada coluna em pixels lógicos.',
+                  description: 'Largura mínima desejada para cada coluna em pixels lógicos.',
                 ),
                 ParamRow(
                   param: 'maxColumns',
                   type: 'int?',
                   defaultValue: 'null',
-                  description:
-                      'Limite máximo opcional de colunas por linha, independente da largura disponível.',
+                  description: 'Limite máximo opcional de colunas por linha, independente da largura disponível.',
                 ),
                 ParamRow(
                   param: 'columnGap',
@@ -126,8 +120,7 @@ return TrLayoutGrid(
                   param: 'rowHeight',
                   type: 'IntrinsicContentTrackSize',
                   defaultValue: 'auto',
-                  description:
-                      'Estratégia de dimensionamento da altura das linhas no LayoutGrid.',
+                  description: 'Estratégia de dimensionamento da altura das linhas no LayoutGrid.',
                 ),
               ],
             ),

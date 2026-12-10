@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -31,8 +31,7 @@ class _SelectTileGroupOverviewPageState
 
     return DocumentationPage(
       title: 'TrSelectTileGroup',
-      description:
-          'Grupo de tiles selecionáveis com suporte a seleção única (radio) e múltipla, controller reativo, bloqueio por item e integração com FormField.',
+      description: 'Grupo de tiles selecionáveis com suporte a seleção única (radio) e múltipla, controller reativo, bloqueio por item e integração com FormField.',
       componentPath:
           'lib/src/components/select_tile_group/tr_select_tile_group.dart',
       child: ComponentSection(

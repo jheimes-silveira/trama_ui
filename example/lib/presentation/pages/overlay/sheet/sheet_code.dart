@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -87,7 +87,8 @@ await showTrSheet<void>(
                   param: 'barrierDismissible',
                   type: 'bool',
                   defaultValue: 'true',
-                  description: 'Permite fechar ao tocar no scrim ou pressionar Escape.',
+                  description:
+                      'Permite fechar ao tocar no scrim ou pressionar Escape.',
                 ),
                 ParamRow(
                   param: 'draggable',
@@ -99,7 +100,8 @@ await showTrSheet<void>(
                   param: 'showDragHandle',
                   type: 'bool',
                   defaultValue: 'true',
-                  description: 'Exibe a alça visual na borda interna do painel.',
+                  description:
+                      'Exibe a alça visual na borda interna do painel.',
                 ),
                 ParamRow(
                   param: 'style',

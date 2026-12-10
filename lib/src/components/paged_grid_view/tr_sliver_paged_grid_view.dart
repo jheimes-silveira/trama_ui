@@ -1,6 +1,6 @@
-﻿import 'package:trama_ui/src/components/tr_skeleton.dart';
+import 'package:trama_ui/src/components/tr_skeleton.dart';
 import 'package:trama_ui/src/components/paged_grid_view/tr_pagination.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 /// [SliverAlignedGrid] em grade alinhada com carregamento incremental.
@@ -144,10 +144,7 @@ class TrSliverPagedGridViewState extends State<TrSliverPagedGridView> {
           return TrSkeleton(
             child: widget.itemCount > 0
                 ? widget.itemBuilder(context, 0)
-                : const SizedBox(
-                    height: 200,
-                    child: Card(),
-                  ),
+                : const SizedBox(height: 200, child: Card()),
           );
         }
         return widget.itemBuilder(context, index);

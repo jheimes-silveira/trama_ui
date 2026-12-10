@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -46,7 +46,9 @@ class _PdfViewerOverviewPageState extends State<PdfViewerOverviewPage> {
                     runSpacing: ds.spacing.sm,
                     children: <Widget>[
                       TrButton(
-                        label: _showToolbar ? 'Toolbar: Ligada' : 'Toolbar: Desligada',
+                        label: _showToolbar
+                            ? 'Toolbar: Ligada'
+                            : 'Toolbar: Desligada',
                         variant: TrButtonVariant.outline,
                         onPressed: () =>
                             setState(() => _showToolbar = !_showToolbar),
@@ -83,32 +85,28 @@ class _PdfViewerOverviewPageState extends State<PdfViewerOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para leitura de documentos contratuais e fiscais',
-                  description:
-                      'Ideal quando o usuário precisa inspecionar o conteúdo completo de um PDF dentro do app.',
+                  description: 'Ideal quando o usuário precisa inspecionar o conteúdo completo de um PDF dentro do app.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Ofereça estados de carregamento e erro',
-                  description:
-                      'Documentos remotos podem falhar; informe carregamento e erro de forma clara.',
+                  description: 'Documentos remotos podem falhar; informe carregamento e erro de forma clara.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Garanta um fallback quando a plataforma não suporta',
-                  description:
-                      'Em ambientes sem renderização nativa, exiba uma representação segura e um caminho alternativo (baixar/abrir externo).',
+                  description: 'Em ambientes sem renderização nativa, exiba uma representação segura e um caminho alternativo (baixar/abrir externo).',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para exibir trechos curtos de texto',
-                  description:
-                      'Para conteúdo textual simples, prefira HtmlText ou texto estruturado em vez de um PDF pesado.',
+                  description: 'Para conteúdo textual simples, prefira HtmlText ou texto estruturado em vez de um PDF pesado.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
-                  title: 'Não monte o visualizador em telas que não precisam dele',
-                  description:
-                      'A renderização é custosa; monte apenas quando o usuário abre o documento.',
+                  title:
+                      'Não monte o visualizador em telas que não precisam dele',
+                  description: 'A renderização é custosa; monte apenas quando o usuário abre o documento.',
                 ),
               ],
             ),

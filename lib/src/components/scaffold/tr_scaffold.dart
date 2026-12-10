@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_appbar/flutter_appbar.dart' as fa;
+import 'package:flutter_nested_scroll/flutter_nested_scroll.dart' as fns;
 import 'package:trama_ui/src/components/scaffold/tr_fixed_bottom_bar.dart';
 import 'package:trama_ui/src/components/scaffold/tr_scaffold_style.dart';
 import 'package:trama_ui/src/components/tr_app_bar.dart';
@@ -220,10 +221,7 @@ class TrScaffold extends StatelessWidget {
 
     final Widget stack = Column(
       mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        ?fixedBottomBar,
-        ?bottomNavigationBar,
-      ],
+      children: <Widget>[?fixedBottomBar, ?bottomNavigationBar],
     );
 
     if (isBottomBarScrollable && controller != null) {
@@ -249,7 +247,7 @@ class TrScaffold extends StatelessWidget {
 }
 
 /// Controlador de rolagem especializado para cabeçalhos sincronizados dentro de [TrScaffold].
-class TrScrollController extends fa.NestedScrollController {
+class TrScrollController extends fns.NestedScrollController {
   /// Controlador interno que gerencia as posições sincronizadas das barras superiores.
   final fa.AppBarController appBarController = fa.AppBarController();
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -24,8 +24,7 @@ class RefreshIndicatorOverviewPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Lista com pull-to-refresh; ao soltar, um toast confirma a atualização.',
+            description: 'Lista com pull-to-refresh; ao soltar, um toast confirma a atualização.',
             child: TrCard(
               child: SizedBox(
                 height: 320,
@@ -85,26 +84,22 @@ class RefreshIndicatorOverviewPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use em listas e grids que carregam dados remotos',
-                  description:
-                      'O gesto de puxar para atualizar é intuitivo para conteúdos que mudam com frequência.',
+                  description: 'O gesto de puxar para atualizar é intuitivo para conteúdos que mudam com frequência.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Confirme o término com um feedback não intrusivo',
-                  description:
-                      'Um toast de sucesso comunica que a atualização concluiu, especialmente quando nada muda visualmente.',
+                  description: 'Um toast de sucesso comunica que a atualização concluiu, especialmente quando nada muda visualmente.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use como única forma de atualizar',
-                  description:
-                      'Ofereça também um botão de atualizar para usuários de teclado e leitores de tela.',
+                  description: 'Ofereça também um botão de atualizar para usuários de teclado e leitores de tela.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não aplique em conteúdo que não muda',
-                  description:
-                      'Atualizações sem efeito real frustram o usuário; reserve para dados dinâmicos.',
+                  description: 'Atualizações sem efeito real frustram o usuário; reserve para dados dinâmicos.',
                 ),
               ],
             ),

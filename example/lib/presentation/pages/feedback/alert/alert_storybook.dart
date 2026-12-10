@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -76,10 +76,7 @@ enum AlertPresentationContext {
         'Visualização focada do alerta sobre superfície neutra para inspeção.',
   );
 
-  const AlertPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const AlertPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -115,8 +112,7 @@ const _quickPresets = <_AlertQuickPreset>[
     constructorName: 'destructive',
     variant: TrAlertVariant.destructive,
     alertTitle: 'Pagamento não autorizado',
-    alertSubtitle:
-        'A operadora recusou o cartão final 4821. Tente outro meio de pagamento.',
+    alertSubtitle: 'A operadora recusou o cartão final 4821. Tente outro meio de pagamento.',
     iconPreset: AlertIconPreset.semanticDefault,
     stylePreset: AlertStylePreset.inherited,
     semanticsLabel: 'Erro: pagamento não autorizado no cartão final 4821.',
@@ -127,8 +123,7 @@ const _quickPresets = <_AlertQuickPreset>[
     constructorName: 'warning',
     variant: TrAlertVariant.warning,
     alertTitle: 'Certificado digital próximo do vencimento',
-    alertSubtitle:
-        'Envie o novo arquivo .pfx em até 5 dias úteis para evitar bloqueio fiscal.',
+    alertSubtitle: 'Envie o novo arquivo .pfx em até 5 dias úteis para evitar bloqueio fiscal.',
     iconPreset: AlertIconPreset.warning,
     stylePreset: AlertStylePreset.inherited,
     semanticsLabel: null,
@@ -139,7 +134,8 @@ const _quickPresets = <_AlertQuickPreset>[
     constructorName: 'success',
     variant: TrAlertVariant.success,
     alertTitle: 'Integração sincronizada com sucesso',
-    alertSubtitle: '142 pedidos foram importados e conciliados sem divergências.',
+    alertSubtitle:
+        '142 pedidos foram importados e conciliados sem divergências.',
     iconPreset: AlertIconPreset.semanticDefault,
     stylePreset: AlertStylePreset.inherited,
     semanticsLabel: null,
@@ -150,8 +146,7 @@ const _quickPresets = <_AlertQuickPreset>[
     constructorName: '',
     variant: TrAlertVariant.default_,
     alertTitle: 'Janela de manutenção no domingo',
-    alertSubtitle:
-        'Das 02h às 04h (BRT), relatórios em lote podem apresentar fila temporária.',
+    alertSubtitle: 'Das 02h às 04h (BRT), relatórios em lote podem apresentar fila temporária.',
     iconPreset: AlertIconPreset.notifications,
     stylePreset: AlertStylePreset.roundedLarge,
     semanticsLabel: null,
@@ -182,8 +177,7 @@ List<AttributeModel> _buildAlertAttributes() {
     AttributeModel.string(
       name: 'subtitle',
       description: 'Texto complementar opcional exibido abaixo do título.',
-      selectedValue:
-          'A operadora recusou o cartão final 4821. Verifique o limite ou tente Pix.',
+      selectedValue: 'A operadora recusou o cartão final 4821. Verifique o limite ou tente Pix.',
       canBeNull: true,
       builders: _alertBuildersAll,
     ),
@@ -203,16 +197,14 @@ List<AttributeModel> _buildAlertAttributes() {
     ),
     AttributeModel.enumType(
       name: 'stylePreset',
-      description:
-          'Sobrescrita opcional de TrAlertStyle derivada dos tokens de TrTheme.',
+      description: 'Sobrescrita opcional de TrAlertStyle derivada dos tokens de TrTheme.',
       selectedValue: AlertStylePreset.inherited,
       values: AlertStylePreset.values,
       builders: _alertBuildersAll,
     ),
     AttributeModel.string(
       name: 'semanticsLabel',
-      description:
-          'Rótulo explícito opcional para anúncio em Semantics(liveRegion: true).',
+      description: 'Rótulo explícito opcional para anúncio em Semantics(liveRegion: true).',
       selectedValue: null,
       canBeNull: true,
       builders: _alertBuildersAll,
@@ -270,10 +262,11 @@ Future<AlertStorybookPayload> loadAlertStorybookPayload() async {
     );
   }
 
-  final pending = _inFlightThemesLoad ??= compute<
-    void,
-    ({ThemeData lightTheme, ThemeData darkTheme})
-  >(_prepareAlertThemes, null);
+  final pending = _inFlightThemesLoad ??=
+      compute<void, ({ThemeData lightTheme, ThemeData darkTheme})>(
+        _prepareAlertThemes,
+        null,
+      );
 
   try {
     final themes = await pending;
@@ -293,10 +286,7 @@ Future<AlertStorybookPayload> loadAlertStorybookPayload() async {
 /// Aba Storybook interativa para o componente [TrAlert].
 class AlertStorybookPage extends StatefulWidget {
   /// Cria uma [AlertStorybookPage].
-  const AlertStorybookPage({
-    super.key,
-    @visibleForTesting this.payloadLoader,
-  });
+  const AlertStorybookPage({super.key, @visibleForTesting this.payloadLoader});
 
   /// Carregador opcional usado em testes para controlar o ciclo de loading.
   @visibleForTesting
@@ -356,9 +346,7 @@ class _AlertStorybookPageState extends State<AlertStorybookPage>
     }
 
     if (_error != null || _payload == null) {
-      return _AlertStorybookErrorView(
-        onRetry: () => unawaited(_loadPayload()),
-      );
+      return _AlertStorybookErrorView(onRetry: () => unawaited(_loadPayload()));
     }
 
     return _AlertStorybookContent(payload: _payload!);
@@ -456,8 +444,8 @@ class _AlertStorybookContentState extends Storybook<_AlertStorybookContent>
       selectableThemes: [
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: widget.payload.lightTheme,
-          dark: widget.payload.darkTheme,
+          light: trStorybookFmTheme(widget.payload.lightTheme),
+          dark: trStorybookFmTheme(widget.payload.darkTheme),
         ),
       ],
     );
@@ -549,7 +537,7 @@ class _AlertStorybookContentState extends Storybook<_AlertStorybookContent>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -845,10 +833,7 @@ class _PresentationContextSelector extends StatelessWidget {
 }
 
 class _StorybookPresetChip extends StatelessWidget {
-  const _StorybookPresetChip({
-    required this.label,
-    required this.onTap,
-  });
+  const _StorybookPresetChip({required this.label, required this.onTap});
 
   final String label;
   final VoidCallback onTap;
@@ -868,9 +853,7 @@ class _StorybookPresetChip extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: ds.typography.labelSmall.copyWith(
-            color: ds.colors.onSurface,
-          ),
+          style: ds.typography.labelSmall.copyWith(color: ds.colors.onSurface),
         ),
       ),
     );

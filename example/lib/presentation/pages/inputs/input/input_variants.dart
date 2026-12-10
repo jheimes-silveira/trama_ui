@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -74,7 +74,8 @@ class _InputVariantsPageState extends State<InputVariantsPage> {
           ),
           ComponentSection(
             title: 'Máscaras Brasileiras',
-            description: 'Construtores prontos para CPF, CNPJ, telefone e senha.',
+            description:
+                'Construtores prontos para CPF, CNPJ, telefone e senha.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,14 +114,26 @@ class _InputVariantsPageState extends State<InputVariantsPage> {
             description: 'Construtores disponíveis.',
             child: VariantList(
               variants: <VariantItem>[
-                VariantItem(name: 'TrTextField()', description: 'Campo genérico.'),
-                VariantItem(name: 'TrTextField.cpf()', description: 'Máscara de CPF.'),
+                VariantItem(
+                  name: 'TrTextField()',
+                  description: 'Campo genérico.',
+                ),
+                VariantItem(
+                  name: 'TrTextField.cpf()',
+                  description: 'Máscara de CPF.',
+                ),
                 VariantItem(
                   name: 'TrTextField.cpfOrCnpj()',
                   description: 'Máscara dinâmica CPF/CNPJ.',
                 ),
-                VariantItem(name: 'TrTextField.phone()', description: 'Telefone.'),
-                VariantItem(name: 'TrTextField.email()', description: 'E-mail.'),
+                VariantItem(
+                  name: 'TrTextField.phone()',
+                  description: 'Telefone.',
+                ),
+                VariantItem(
+                  name: 'TrTextField.email()',
+                  description: 'E-mail.',
+                ),
                 VariantItem(
                   name: 'TrTextField.password()',
                   description: 'Senha com visibilidade alternável.',
@@ -136,8 +149,7 @@ class _InputVariantsPageState extends State<InputVariantsPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Prefira construtores com máscara',
-                  description:
-                      'CPF, CNPJ, telefone e e-mail já trazem formatação e teclado adequados.',
+                  description: 'CPF, CNPJ, telefone e e-mail já trazem formatação e teclado adequados.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -121,14 +121,12 @@ class _SelectionGroupVariantsPageState
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Prefira TrSelectGroup ao TrSelectionGroup',
-                  description:
-                      'TrSelectionGroup está depreciado; use TrSelectGroup em código novo.',
+                  description: 'TrSelectionGroup está depreciado; use TrSelectGroup em código novo.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não misture modos no mesmo grupo',
-                  description:
-                      'Escolha rádio ou checkbox por grupo para manter a semântica clara.',
+                  description: 'Escolha rádio ou checkbox por grupo para manter a semântica clara.',
                 ),
               ],
             ),

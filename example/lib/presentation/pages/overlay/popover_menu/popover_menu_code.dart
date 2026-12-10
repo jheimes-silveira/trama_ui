@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -37,7 +37,8 @@ class PopoverMenuCodePage extends StatelessWidget {
       componentPath: 'lib/src/components/popover_menu/tr_popover_menu.dart',
       child: ComponentSection(
         title: 'Uso Básico',
-        description: 'Itens são fechados automaticamente ao serem selecionados.',
+        description:
+            'Itens são fechados automaticamente ao serem selecionados.',
         child: Container(
           width: double.infinity,
           padding: EdgeInsets.all(ds.spacing.md),

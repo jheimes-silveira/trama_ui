@@ -1,6 +1,6 @@
-﻿import 'package:trama_ui/src/components/tr_skeleton.dart';
+import 'package:trama_ui/src/components/tr_skeleton.dart';
 import 'package:trama_ui/src/components/paged_grid_view/tr_pagination.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 /// [GridView] em grade alinhada com carregamento incremental.
@@ -212,9 +212,7 @@ class TrPagedGridViewState extends State<TrPagedGridView> {
       itemCount: totalItems,
       itemBuilder: (context, index) {
         if (index >= widget.itemCount) {
-          return TrSkeleton(
-            child: widget.itemBuilder(context, 0),
-          );
+          return TrSkeleton(child: widget.itemBuilder(context, 0));
         }
         return widget.itemBuilder(context, index);
       },

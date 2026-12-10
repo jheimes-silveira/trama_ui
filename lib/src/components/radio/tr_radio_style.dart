@@ -1,6 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/label/tr_label_style.dart';
 import 'package:trama_ui/src/components/tappable/tr_tappable_style.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
@@ -43,9 +43,8 @@ final class TrRadioStyle {
       disabledDotColor: colors.disabled,
       borderWidth: theme.borderWidth,
       labelStyle: TrLabelStyle.inherit(theme),
-      tappableStyle: TrTappableStyle.inherit(theme).copyWith(
-        borderRadius: radius,
-      ),
+      tappableStyle: TrTappableStyle.inherit(theme)
+          .copyWith(borderRadius: radius),
     );
   }
 

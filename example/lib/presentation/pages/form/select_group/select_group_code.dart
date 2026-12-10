@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -81,8 +81,7 @@ TrSelectGroup<String>.radio(
 
     return DocumentationPage(
       title: 'TrSelectGroup — Código',
-      description:
-          'Exemplos copiáveis e referência completa de parâmetros do componente e de TrSelectGroupStyle.',
+      description: 'Exemplos copiáveis e referência completa de parâmetros do componente e de TrSelectGroupStyle.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -94,14 +93,12 @@ TrSelectGroup<String>.radio(
           ),
           ComponentSection(
             title: 'Uso em Situação Real (checkbox + validação)',
-            description:
-                'Combinação de descrições auxiliares, seleção múltipla e validator integrado ao Form.',
+            description: 'Combinação de descrições auxiliares, seleção múltipla e validator integrado ao Form.',
             child: _CopyableSnippet(code: _realSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Avançado: Controlador, Estilo e Semântica',
-            description:
-                'Use um TrSelectGroupController para ler/controlar a seleção, personalize o estilo via copyWith e informe semanticsLabel em contextos ambíguos.',
+            description: 'Use um TrSelectGroupController para ler/controlar a seleção, personalize o estilo via copyWith e informe semanticsLabel em contextos ambíguos.',
             child: _CopyableSnippet(code: _advancedSnippet, ds: ds),
           ),
           ComponentSection(
@@ -114,34 +111,29 @@ TrSelectGroup<String>.radio(
                   type: 'List<TrSelectGroupItem<T>>',
                   defaultValue: 'obrigatório',
                   isRequired: true,
-                  description:
-                      'Lista de opções exibidas; cada item possui value, label, description e enabled.',
+                  description: 'Lista de opções exibidas; cada item possui value, label, description e enabled.',
                 ),
                 ParamRow(
                   param: 'controller',
                   type: 'TrSelectGroupController<T>?',
-                  description:
-                      'Controlador externo da seleção. Mutuamente exclusivo com initialValue.',
+                  description: 'Controlador externo da seleção. Mutuamente exclusivo com initialValue.',
                 ),
                 ParamRow(
                   param: 'initialValue',
                   type: 'Set<T>?',
                   defaultValue: '{}',
-                  description:
-                      'Seleção inicial quando não há controller. Em .radio recebe um T único.',
+                  description: 'Seleção inicial quando não há controller. Em .radio recebe um T único.',
                 ),
                 ParamRow(
                   param: 'mode',
                   type: 'TrSelectGroupMode?',
                   defaultValue: 'checkbox',
-                  description:
-                      'Modo de seleção (radio ou checkbox). Inferido do controller quando presente.',
+                  description: 'Modo de seleção (radio ou checkbox). Inferido do controller quando presente.',
                 ),
                 ParamRow(
                   param: 'onChanged',
                   type: 'ValueChanged<Set<T>>?',
-                  description:
-                      'Callback chamado a cada alteração na seleção.',
+                  description: 'Callback chamado a cada alteração na seleção.',
                 ),
                 ParamRow(
                   param: 'label',
@@ -156,34 +148,29 @@ TrSelectGroup<String>.radio(
                 ParamRow(
                   param: 'error',
                   type: 'Widget?',
-                  description:
-                      'Mensagem de erro customizada. Sobrepõe o errorText do FormField.',
+                  description: 'Mensagem de erro customizada. Sobrepõe o errorText do FormField.',
                 ),
                 ParamRow(
                   param: 'style',
                   type: 'TrSelectGroupStyle?',
                   defaultValue: 'inherit(TrTheme)',
-                  description:
-                      'Espaçamento entre itens e estilos de label, radio e checkbox.',
+                  description: 'Espaçamento entre itens e estilos de label, radio e checkbox.',
                 ),
                 ParamRow(
                   param: 'semanticsLabel',
                   type: 'String?',
-                  description:
-                      'Rótulo acessível anunciado para o grupo inteiro, útil quando o label visual é insuficiente.',
+                  description: 'Rótulo acessível anunciado para o grupo inteiro, útil quando o label visual é insuficiente.',
                 ),
                 ParamRow(
                   param: 'enabled',
                   type: 'bool',
                   defaultValue: 'true',
-                  description:
-                      'Habilita ou desabilita todo o grupo (itens ficam não interativos).',
+                  description: 'Habilita ou desabilita todo o grupo (itens ficam não interativos).',
                 ),
                 ParamRow(
                   param: 'validator',
                   type: 'FormFieldValidator<Set<T>>?',
-                  description:
-                      'Validação integrada ao Form do Flutter.',
+                  description: 'Validação integrada ao Form do Flutter.',
                 ),
                 ParamRow(
                   param: 'onSaved',
@@ -227,16 +214,14 @@ TrSelectGroup<String>.radio(
                   param: 'enabled',
                   type: 'bool',
                   defaultValue: 'true',
-                  description:
-                      'Define se apenas esta opção é interativa.',
+                  description: 'Define se apenas esta opção é interativa.',
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'TrSelectGroupController',
-            description:
-                'Gerencia os valores selecionados respeitando modo, mínimo e máximo.',
+            description: 'Gerencia os valores selecionados respeitando modo, mínimo e máximo.',
             child: Column(
               children: const <Widget>[
                 ParamRow(
@@ -249,8 +234,7 @@ TrSelectGroup<String>.radio(
                   param: '.checkbox({value, min, max})',
                   type: 'factory',
                   defaultValue: 'min: 0',
-                  description:
-                      'Cria um controlador de múltipla escolha com limites opcionais.',
+                  description: 'Cria um controlador de múltipla escolha com limites opcionais.',
                 ),
                 ParamRow(
                   param: 'select(item)',
@@ -277,8 +261,7 @@ TrSelectGroup<String>.radio(
           ),
           ComponentSection(
             title: 'Propriedades de TrSelectGroupStyle',
-            description:
-                'Tokens customizáveis via TrSelectGroupStyle.inherit(theme).copyWith(...).',
+            description: 'Tokens customizáveis via TrSelectGroupStyle.inherit(theme).copyWith(...).',
             child: Column(
               children: const <Widget>[
                 ParamRow(
@@ -302,14 +285,12 @@ TrSelectGroup<String>.radio(
                 ParamRow(
                   param: 'checkboxStyle',
                   type: 'TrCheckboxStyle',
-                  description:
-                      'Estilo dos itens em modo checkbox (fundo, borda, check).',
+                  description: 'Estilo dos itens em modo checkbox (fundo, borda, check).',
                 ),
                 ParamRow(
                   param: 'errorTextStyle',
                   type: 'TextStyle',
-                  description:
-                      'Estilo do texto de erro exibido quando a validação falha.',
+                  description: 'Estilo do texto de erro exibido quando a validação falha.',
                 ),
               ],
             ),

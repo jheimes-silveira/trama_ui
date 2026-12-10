@@ -152,11 +152,7 @@ class TrTileGroup extends StatelessWidget {
           );
 
     if (semanticsLabel != null) {
-      return Semantics(
-        container: true,
-        label: semanticsLabel,
-        child: result,
-      );
+      return Semantics(container: true, label: semanticsLabel, child: result);
     }
 
     return result;

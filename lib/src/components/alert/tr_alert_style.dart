@@ -166,10 +166,8 @@ final class TrAlertStyle {
       backgroundColor:
           Color.lerp(a.backgroundColor, b.backgroundColor, t) ??
           a.backgroundColor,
-      borderColor:
-          Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
-      borderWidth:
-          lerpDouble(a.borderWidth, b.borderWidth, t) ?? a.borderWidth,
+      borderColor: Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
+      borderWidth: lerpDouble(a.borderWidth, b.borderWidth, t) ?? a.borderWidth,
       borderRadius:
           BorderRadiusGeometry.lerp(a.borderRadius, b.borderRadius, t) ??
           a.borderRadius,

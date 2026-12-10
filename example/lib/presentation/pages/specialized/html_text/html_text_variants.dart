@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,8 +15,7 @@ class HtmlTextVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrHtmlText — Variantes',
-      description:
-          'Conteúdo com tags, texto puro, entidades HTML e helpers utilitários.',
+      description: 'Conteúdo com tags, texto puro, entidades HTML e helpers utilitários.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -25,7 +24,8 @@ class HtmlTextVariantsPage extends StatelessWidget {
             description: 'Negrito, itálico, lista e link derivados do TrTheme.',
             child: TrCard(
               child: TrHtmlText(
-                data: '<p>O <strong>frete</strong> é '
+                data:
+                    '<p>O <strong>frete</strong> é '
                     '<em>gratuito</em> acima de R\$ 199.</p>'
                     '<ul><li>Entrega em 3 dias úteis</li>'
                     '<li>Troca em até 30 dias</li></ul>',
@@ -53,7 +53,8 @@ class HtmlTextVariantsPage extends StatelessWidget {
                 'Campos com &lt;p&gt; são decodificados antes da renderização.',
             child: TrCard(
               child: TrHtmlText(
-                data: '&lt;p&gt;Conteúdo &lt;strong&gt;escapado&lt;/strong&gt; '
+                data:
+                    '&lt;p&gt;Conteúdo &lt;strong&gt;escapado&lt;/strong&gt; '
                     'vindo da API.&lt;/p&gt;',
                 style: ds.typography.bodyMedium.copyWith(
                   color: ds.colors.onSurface,
@@ -66,7 +67,8 @@ class HtmlTextVariantsPage extends StatelessWidget {
             description: 'Ideal para prévias curtas em cards e grades.',
             child: TrCard(
               child: TrHtmlText(
-                data: '<p>Texto longo que precisa ser truncado após algumas '
+                data:
+                    '<p>Texto longo que precisa ser truncado após algumas '
                     'linhas para preservar a altura do card na grade de '
                     'produtos sem quebrar o layout.</p>',
                 style: ds.typography.bodyMedium.copyWith(
@@ -83,7 +85,8 @@ class HtmlTextVariantsPage extends StatelessWidget {
               variants: <VariantItem>[
                 VariantItem(
                   name: 'HTML com tags',
-                  description: 'Renderizado via flutter_html.',
+                  description:
+                      'Renderizado pelo parser interno (package:html).',
                 ),
                 VariantItem(
                   name: 'Texto puro',

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -50,23 +50,19 @@ enum ResizableStylePreset {
 enum ResizablePresentationContext {
   codeWorkspace(
     label: 'Workspace IDE',
-    caption:
-        'Divide árvore de arquivos, editor de código e saída de logs em painéis ajustáveis.',
+    caption: 'Divide árvore de arquivos, editor de código e saída de logs em painéis ajustáveis.',
   ),
   inboxSplit(
     label: 'Caixa de entrada',
-    caption:
-        'Permite ajustar a largura entre a lista de conversas, a leitura e os detalhes.',
+    caption: 'Permite ajustar a largura entre a lista de conversas, a leitura e os detalhes.',
   ),
   analyticsBoard(
     label: 'Painel de dados',
-    caption:
-        'Organiza métricas, resumo operacional e eventos recentes com redimensionamento fluido.',
+    caption: 'Organiza métricas, resumo operacional e eventos recentes com redimensionamento fluido.',
   ),
   standalone(
     label: 'Isolado',
-    caption:
-        'Visualização focada das alças divisoras, proporções e limites mínimos.',
+    caption: 'Visualização focada das alças divisoras, proporções e limites mínimos.',
   );
 
   const ResizablePresentationContext({
@@ -175,15 +171,15 @@ List<AttributeModel> _buildResizableAttributes() {
     ),
     AttributeModel.enumType(
       name: 'panelCount',
-      description: 'Quantidade de painéis (2 ou 3) gerenciados pelo componente.',
+      description:
+          'Quantidade de painéis (2 ou 3) gerenciados pelo componente.',
       selectedValue: ResizablePanelCount.two,
       values: ResizablePanelCount.values,
       builders: _resizableBuildersAll,
     ),
     AttributeModel.enumType(
       name: 'stylePreset',
-      description:
-          'Sobrescrita opcional de TrResizableStyle derivada dos tokens de TrTheme.',
+      description: 'Sobrescrita opcional de TrResizableStyle derivada dos tokens de TrTheme.',
       selectedValue: ResizableStylePreset.inherited,
       values: ResizableStylePreset.values,
       builders: _resizableBuildersAll,
@@ -199,8 +195,7 @@ List<AttributeModel> _buildResizableAttributes() {
     ),
     AttributeModel.rangeDoubleInterval(
       name: 'dividerThickness',
-      description:
-          'Espessura opcional da linha divisória (TrResizableStyle.dividerThickness).',
+      description: 'Espessura opcional da linha divisória (TrResizableStyle.dividerThickness).',
       begin: 1.0,
       end: 6.0,
       canBeNull: true,
@@ -209,8 +204,7 @@ List<AttributeModel> _buildResizableAttributes() {
     ),
     AttributeModel.string(
       name: 'handleSemanticsPrefix',
-      description:
-          'Prefixo acessível aplicado via handleSemanticsLabelBuilder (vazio/nulo usa o padrão).',
+      description: 'Prefixo acessível aplicado via handleSemanticsLabelBuilder (vazio/nulo usa o padrão).',
       selectedValue: null,
       canBeNull: true,
       builders: _resizableBuildersAll,
@@ -277,10 +271,11 @@ Future<ResizableStorybookPayload> loadResizableStorybookPayload() async {
     );
   }
 
-  final pending = _inFlightThemesLoad ??= compute<
-    void,
-    ({ThemeData lightTheme, ThemeData darkTheme})
-  >(_prepareResizableThemes, null);
+  final pending = _inFlightThemesLoad ??=
+      compute<void, ({ThemeData lightTheme, ThemeData darkTheme})>(
+        _prepareResizableThemes,
+        null,
+      );
 
   try {
     final themes = await pending;
@@ -523,8 +518,8 @@ class _ResizableStorybookContentState
       selectableThemes: [
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: widget.payload.lightTheme,
-          dark: widget.payload.darkTheme,
+          light: trStorybookFmTheme(widget.payload.lightTheme),
+          dark: trStorybookFmTheme(widget.payload.darkTheme),
         ),
       ],
     );
@@ -560,7 +555,7 @@ class _ResizableStorybookContentState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 

@@ -109,7 +109,8 @@ final class TrComplianceAuditor {
         const TrComplianceViolation(
           code: TrComplianceViolation.missingLicense,
           path: 'LICENSE',
-          message: 'Arquivo LICENSE não contém o texto integral da MIT License.',
+          message:
+              'Arquivo LICENSE não contém o texto integral da MIT License.',
         ),
       );
     }
@@ -126,7 +127,8 @@ final class TrComplianceAuditor {
         const TrComplianceViolation(
           code: TrComplianceViolation.missingChangelog,
           path: 'CHANGELOG.md',
-          message: 'Arquivo CHANGELOG.md ausente ou vazio na raiz do workspace.',
+          message:
+              'Arquivo CHANGELOG.md ausente ou vazio na raiz do workspace.',
         ),
       );
     }
@@ -171,8 +173,7 @@ final class TrComplianceAuditor {
         TrComplianceViolation(
           code: TrComplianceViolation.missingRepository,
           path: relativePath,
-          message:
-              "Campo 'repository' ou 'homepage' ausente em $relativePath.",
+          message: "Campo 'repository' ou 'homepage' ausente em $relativePath.",
         ),
       );
     }

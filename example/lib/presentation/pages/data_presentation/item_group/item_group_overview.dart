@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -23,16 +23,14 @@ class _ItemGroupOverviewPageState extends State<ItemGroupOverviewPage> {
 
     return DocumentationPage(
       title: 'TrItemGroup',
-      description:
-          'Container agrupador de itens com borda unificada e inserção automática de exatamente N-1 divisores entre N filhos (e 0 quando vazio).',
+      description: 'Container agrupador de itens com borda unificada e inserção automática de exatamente N-1 divisores entre N filhos (e 0 quando vazio).',
       componentPath: 'lib/src/components/item_group/tr_item_group.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Toque nos itens agrupados ou alterne a exibição automática de divisores.',
+            description: 'Toque nos itens agrupados ou alterne a exibição automática de divisores.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,15 +75,13 @@ class _ItemGroupOverviewPageState extends State<ItemGroupOverviewPage> {
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para agrupar itens relacionados sob uma superfície unificada.',
+            description: 'Diretrizes para agrupar itens relacionados sob uma superfície unificada.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Agrupe itens que compartilham um mesmo contexto',
-                  description:
-                      'Seções de configuração, menus e listas de opções ganham borda unificada e divisores automáticos.',
+                  description: 'Seções de configuração, menus e listas de opções ganham borda unificada e divisores automáticos.',
                   example: TrItemGroup(
                     label: const Text('Preferências'),
                     children: <Widget>[
@@ -97,8 +93,7 @@ class _ItemGroupOverviewPageState extends State<ItemGroupOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use maxHeight em listas extensas',
-                  description:
-                      'Limita a altura e ativa virtualização via ListView.separated para muitos itens.',
+                  description: 'Limita a altura e ativa virtualização via ListView.separated para muitos itens.',
                   example: TrItemGroup(
                     maxHeight: 120,
                     children: <Widget>[
@@ -111,28 +106,24 @@ class _ItemGroupOverviewPageState extends State<ItemGroupOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use label e description para dar contexto ao grupo',
-                  description:
-                      'O rótulo acima e a descrição abaixo situam o usuário sobre o conjunto de itens.',
+                  description: 'O rótulo acima e a descrição abaixo situam o usuário sobre o conjunto de itens.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não insira TrDivider manualmente entre os filhos',
-                  description:
-                      'Deixe o TrItemGroup gerenciar os N-1 divisores automaticamente para manter a consistência.',
+                  description: 'Deixe o TrItemGroup gerenciar os N-1 divisores automaticamente para manter a consistência.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não misture itens não relacionados no mesmo grupo',
-                  description:
-                      'Agrupe apenas o que pertence ao mesmo contexto; para assuntos distintos, use grupos separados.',
+                  description: 'Agrupe apenas o que pertence ao mesmo contexto; para assuntos distintos, use grupos separados.',
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'Exemplos em Situações Reais',
-            description:
-                'Cenários comuns de produção mostrando o TrItemGroup em contexto.',
+            description: 'Cenários comuns de produção mostrando o TrItemGroup em contexto.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[

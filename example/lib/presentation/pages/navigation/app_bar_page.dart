@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../widgets/documentation_widgets.dart';
@@ -21,8 +21,7 @@ class AppBarPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Cabeçalho Raiz',
-            description:
-                'Título alinhado à esquerda com ações de sufixo (buscar, mais).',
+            description: 'Título alinhado à esquerda com ações de sufixo (buscar, mais).',
             child: _HeaderPreview(
               child: TrHeader(
                 title: const Text('Clientes'),

@@ -1,6 +1,6 @@
-﻿import 'package:trama_ui/src/iconography/tr_icon.dart';
+import 'package:trama_ui/src/iconography/tr_icon.dart';
 import 'package:trama_ui/src/iconography/tr_icon_data.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Botão de ícone do DS com hit target padrão do Material ([IconButton]).
 class TrIconButton extends StatelessWidget {
@@ -37,11 +37,7 @@ class TrIconButton extends StatelessWidget {
       style: style,
       visualDensity: visualDensity,
       padding: padding,
-      icon: TrIcon(
-        icon,
-        size: size,
-        color: color,
-      ),
+      icon: TrIcon(icon, size: size, color: color),
     );
   }
 }

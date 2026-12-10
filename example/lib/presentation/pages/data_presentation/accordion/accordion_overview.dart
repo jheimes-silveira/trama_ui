@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -46,16 +46,14 @@ class _AccordionOverviewPageState extends State<AccordionOverviewPage> {
 
     return DocumentationPage(
       title: 'TrAccordion',
-      description:
-          'Acordeão de seções expansíveis composto por TrCollapsible, TrTappable e TrDivider, com suporte a limites min/max e modo radio.',
+      description: 'Acordeão de seções expansíveis composto por TrCollapsible, TrTappable e TrDivider, com suporte a limites min/max e modo radio.',
       componentPath: 'lib/src/components/accordion/tr_accordion.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Alterne entre expansão múltipla livre e modo radio (máximo 1 item aberto simultaneamente).',
+            description: 'Alterne entre expansão múltipla livre e modo radio (máximo 1 item aberto simultaneamente).',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,7 +94,9 @@ class _AccordionOverviewPageState extends State<AccordionOverviewPage> {
                         ),
                       ),
                       TrAccordionItem(
-                        title: Text('Como limitar itens abertos simultaneamente?'),
+                        title: Text(
+                          'Como limitar itens abertos simultaneamente?',
+                        ),
                         child: Text(
                           'Use TrAccordionController(min: ..., max: ...) ou TrAccordionController.radio() para manter no máximo 1 seção expandida.',
                         ),
@@ -115,65 +115,73 @@ class _AccordionOverviewPageState extends State<AccordionOverviewPage> {
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para agrupar conteúdo secundário sem esconder informações essenciais.',
+            description: 'Diretrizes para agrupar conteúdo secundário sem esconder informações essenciais.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para revelar conteúdo secundário sob demanda',
-                  description:
-                      'FAQ, especificações técnicas e seções de configuração avançada são bons candidatos: o usuário decide quando expandir.',
+                  description: 'FAQ, especificações técnicas e seções de configuração avançada são bons candidatos: o usuário decide quando expandir.',
                   example: _ExampleAccordion(
                     items: const <(String, String)>[
-                      ('Como faço upgrade de plano?', 'Acesse Faturamento e escolha o novo plano.'),
-                      ('Posso cancelar a qualquer momento?', 'Sim, o cancelamento é imediato.'),
+                      (
+                        'Como faço upgrade de plano?',
+                        'Acesse Faturamento e escolha o novo plano.',
+                      ),
+                      (
+                        'Posso cancelar a qualquer momento?',
+                        'Sim, o cancelamento é imediato.',
+                      ),
                     ],
                   ),
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Mantenha os títulos descritivos e curtos',
-                  description:
-                      'O cabeçalho é a única pista de conteúdo quando recolhido. Um título claro evita que o usuário precise abrir todas as seções.',
+                  description: 'O cabeçalho é a única pista de conteúdo quando recolhido. Um título claro evita que o usuário precise abrir todas as seções.',
                   example: _ExampleAccordion(
                     items: const <(String, String)>[
-                      ('Dados de cobrança', 'Cartão final 4821, validade 09/28.'),
-                      ('Endereço de entrega', 'Rua Augusta, 1000 — São Paulo/SP.'),
+                      (
+                        'Dados de cobrança',
+                        'Cartão final 4821, validade 09/28.',
+                      ),
+                      (
+                        'Endereço de entrega',
+                        'Rua Augusta, 1000 — São Paulo/SP.',
+                      ),
                     ],
                   ),
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use modo radio quando só uma seção deve ficar aberta',
-                  description:
-                      'Em formulários longos ou passos de configuração, TrAccordionController.radio() mantém o foco em uma seção por vez.',
+                  description: 'Em formulários longos ou passos de configuração, TrAccordionController.radio() mantém o foco em uma seção por vez.',
                   example: _ExampleAccordion(
                     items: const <(String, String)>[
                       ('Etapa 1 — Identificação', 'Dados básicos do titular.'),
-                      ('Etapa 2 — Pagamento', 'Forma de pagamento e nota fiscal.'),
+                      (
+                        'Etapa 2 — Pagamento',
+                        'Forma de pagamento e nota fiscal.',
+                      ),
                     ],
                   ),
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não esconda informação crítica no painel recolhido',
-                  description:
-                      'Alertas de erro, totais de pagamento ou ações destrutivas devem ficar visíveis, não atrás de uma expansão.',
+                  description: 'Alertas de erro, totais de pagamento ou ações destrutivas devem ficar visíveis, não atrás de uma expansão.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não aninhe botões interativos dentro do título',
-                  description:
-                      'O cabeçalho inteiro já atua como botão de alternância via TrTappable; controles internos competem pelo toque.',
+                  description: 'O cabeçalho inteiro já atua como botão de alternância via TrTappable; controles internos competem pelo toque.',
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'Exemplos em Situações Reais',
-            description:
-                'Cenários comuns de produção mostrando o TrAccordion organizando conteúdo secundário.',
+            description: 'Cenários comuns de produção mostrando o TrAccordion organizando conteúdo secundário.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -205,7 +213,9 @@ class _AccordionOverviewPageState extends State<AccordionOverviewPage> {
                             ),
                           ),
                           TrAccordionItem(
-                            title: Text('Quais formas de pagamento são aceitas?'),
+                            title: Text(
+                              'Quais formas de pagamento são aceitas?',
+                            ),
                             child: Text(
                               'Cartões de crédito, boleto e Pix para planos anuais.',
                             ),

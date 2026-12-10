@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -41,10 +41,7 @@ enum DataTablePresentationContext {
     label: 'Seleção múltipla',
     caption: 'Seleção de várias linhas para ações em lote.',
   ),
-  empty(
-    label: 'Vazio',
-    caption: 'Estado vazio quando não há registros.',
-  );
+  empty(label: 'Vazio', caption: 'Estado vazio quando não há registros.');
 
   const DataTablePresentationContext({
     required this.label,
@@ -124,8 +121,8 @@ class _DataTableStorybookPageState extends Storybook<DataTableStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -160,7 +157,7 @@ class _DataTableStorybookPageState extends Storybook<DataTableStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -190,11 +187,7 @@ class _DataTableStorybookPageState extends Storybook<DataTableStorybookPage>
     );
   }
 
-  static Widget _statusCell(
-    BuildContext context,
-    _Customer row,
-    TrTheme ds,
-  ) {
+  static Widget _statusCell(BuildContext context, _Customer row, TrTheme ds) {
     final color = switch (row.status) {
       'Ativo' => ds.colors.success,
       'Inativo' => ds.colors.error,
@@ -266,7 +259,8 @@ class _DataTableStorybookPageState extends Storybook<DataTableStorybookPage>
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
       maxWidth: 720,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

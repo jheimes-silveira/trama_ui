@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -53,7 +53,8 @@ onLoadMore: (request) async {
           ),
           ComponentSection(
             title: 'Descartando Requisições Obsoletas',
-            description: 'TrPaginationLoadDropped evita avançar a página errada.',
+            description:
+                'TrPaginationLoadDropped evita avançar a página errada.',
             child: _CopyableSnippet(code: _dropSnippet, ds: ds),
           ),
           const ComponentSection(

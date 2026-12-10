@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -13,8 +13,7 @@ class AvatarAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrAvatar — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para texto alternativo em imagens, contraste de iniciais e dimensões mínimas.',
+      description: 'Diretrizes WCAG 2.1 AA para texto alternativo em imagens, contraste de iniciais e dimensões mínimas.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -26,13 +25,11 @@ class AvatarAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '1.1.1 Conteúdo Não Textual',
-                  description:
-                      'Forneça semanticsLabel descritivo quando o avatar representar um usuário ou entidade relevante.',
+                  description: 'Forneça semanticsLabel descritivo quando o avatar representar um usuário ou entidade relevante.',
                 ),
                 UsageRule(
                   rule: '1.4.3 Contraste Mínimo',
-                  description:
-                      'Pares onSurface / surfaceContainerHighest garantem leitura nítida de iniciais em claro e escuro.',
+                  description: 'Pares onSurface / surfaceContainerHighest garantem leitura nítida de iniciais em claro e escuro.',
                 ),
               ],
             ),
@@ -45,8 +42,7 @@ class AvatarAccessibilityPage extends StatelessWidget {
                 const DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Sempre defina um fallback legível junto de imagens remotas',
-                  description:
-                      'Garante identidade visual mesmo offline ou durante falha de carregamento.',
+                  description: 'Garante identidade visual mesmo offline ou durante falha de carregamento.',
                   example: TrAvatar(
                     size: 40,
                     fallback: Text('JD'),
@@ -56,8 +52,7 @@ class AvatarAccessibilityPage extends StatelessWidget {
                 const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não coloque textos longos como fallback',
-                  description:
-                      'Limite o fallback textual a 1 ou 2 iniciais para evitar cortes em avatares pequenos.',
+                  description: 'Limite o fallback textual a 1 ou 2 iniciais para evitar cortes em avatares pequenos.',
                 ),
               ],
             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -12,8 +12,7 @@ class PersistentSheetAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrPersistentSheet — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para painéis não-modais com foco preservado no conteúdo principal.',
+      description: 'Diretrizes WCAG 2.1 AA para painéis não-modais com foco preservado no conteúdo principal.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -24,18 +23,15 @@ class PersistentSheetAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '2.4.3 Ordem de Foco Preservada',
-                  description:
-                      'Ao contrário de TrSheet modal, TrPersistentSheet não aplica trap de foco nem scrim, mantendo o body acessível por toque e Tab.',
+                  description: 'Ao contrário de TrSheet modal, TrPersistentSheet não aplica trap de foco nem scrim, mantendo o body acessível por toque e Tab.',
                 ),
                 UsageRule(
                   rule: '1.3.1 Contêiner Semântico Explícito',
-                  description:
-                      'Semantics(container: true, explicitChildNodes: true) agrupa logicamente o painel para leitores de tela.',
+                  description: 'Semantics(container: true, explicitChildNodes: true) agrupa logicamente o painel para leitores de tela.',
                 ),
                 UsageRule(
                   rule: '2.5.1 Alternativa ao Arraste',
-                  description:
-                      'Sempre permita fechar ou minimizar por botão conectado a controller.close().',
+                  description: 'Sempre permita fechar ou minimizar por botão conectado a controller.close().',
                 ),
               ],
             ),
@@ -48,14 +44,12 @@ class PersistentSheetAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para painéis auxiliares simultâneos',
-                  description:
-                      'Ideal para mini-players, resumos de carrinho ou inspetores que convivem com a tela principal.',
+                  description: 'Ideal para mini-players, resumos de carrinho ou inspetores que convivem com a tela principal.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não bloqueie ações críticas sem confirmação modal',
-                  description:
-                      'Para decisões destrutivas ou bloqueantes, prefira TrDialog ou TrSheet modal.',
+                  description: 'Para decisões destrutivas ou bloqueantes, prefira TrDialog ou TrSheet modal.',
                 ),
               ],
             ),

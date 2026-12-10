@@ -1,9 +1,9 @@
-﻿import 'dart:ui';
+import 'dart:ui';
 
 import 'package:trama_ui/src/components/scaffold/scaffold.dart' show TrScaffold;
 import 'package:trama_ui/src/tokens/tr_breakpoints.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum TrAppBarBehavior {
   /// Segue o fluxo do scroll (padrão do Material).
@@ -17,9 +17,7 @@ enum TrAppBarBehavior {
   pinned,
 }
 
-@Deprecated(
-  'Use TrHeader instead. Will be removed in a future major version.',
-)
+@Deprecated('Use TrHeader instead. Will be removed in a future major version.')
 class TrAppBar extends StatelessWidget implements PreferredSizeWidget {
   const TrAppBar({
     super.key,
@@ -192,17 +190,13 @@ class _AppBarContent extends StatelessWidget {
 
     return Container(
       height: height,
-      padding: EdgeInsets.symmetric(
-        horizontal: _getHorizontalPadding(ds),
-      ),
+      padding: EdgeInsets.symmetric(horizontal: _getHorizontalPadding(ds)),
       child: Row(
         children: [
           // Slot esquerdo (leading)
           _buildLeading(context),
           // Título + subtítulo ou breadcrumbs
-          Expanded(
-            child: _buildTitleSection(),
-          ),
+          Expanded(child: _buildTitleSection()),
           // Ações
           if (actions != null && actions!.isNotEmpty) _buildActions(ds),
         ],
@@ -228,11 +222,7 @@ class _AppBarContent extends StatelessWidget {
         width: 48,
         height: 48,
         child: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            color: ds.colors.onSurface,
-            size: 24,
-          ),
+          icon: Icon(Icons.arrow_back, color: ds.colors.onSurface, size: 24),
           onPressed: () => Navigator.maybePop(context),
           tooltip: 'Voltar',
         ),
@@ -409,10 +399,7 @@ class _BreadcrumbsSection extends StatelessWidget {
 
 /// Item de breadcrumb para navegação hierárquica na AppBar.
 class TrAppBarBreadcrumb {
-  const TrAppBarBreadcrumb({
-    required this.label,
-    this.onTap,
-  });
+  const TrAppBarBreadcrumb({required this.label, this.onTap});
 
   /// Texto do breadcrumb.
   final String label;

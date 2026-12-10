@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/_internal/tr_local_date.dart';
 import 'package:trama_ui/src/components/calendar/calendar.dart';
 import 'package:trama_ui/src/components/date_field/tr_date_field_controller.dart';

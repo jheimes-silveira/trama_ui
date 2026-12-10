@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -30,7 +30,8 @@ class _DocumentViewerOverviewPageState
           'documento (imagem ou PDF) e exibe o viewer apropriado com zoom. '
           'Depende de renderização nativa; em ambientes sem suporte é exibido '
           'um fallback visual seguro.',
-      componentPath: 'lib/src/components/document_viewer/tr_document_viewer.dart',
+      componentPath:
+          'lib/src/components/document_viewer/tr_document_viewer.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -78,32 +79,28 @@ class _DocumentViewerOverviewPageState
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use TrDocumentViewer.open para abrir em fullscreen',
-                  description:
-                      'O helper estático monta a rota com transição de fade e barreira escura.',
+                  description: 'O helper estático monta a rota com transição de fade e barreira escura.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Passe mimeType correto',
-                  description:
-                      'O componente decide entre PDF e imagem a partir do mimeType e da extensão.',
+                  description: 'O componente decide entre PDF e imagem a partir do mimeType e da extensão.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Ofereça fallback quando a plataforma não suporta',
-                  description:
-                      'MimeTypes desconhecidos mostram uma tela de não suportado com caminho de download.',
+                  description: 'MimeTypes desconhecidos mostram uma tela de não suportado com caminho de download.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para thumbnails de lista',
-                  description:
-                      'Para miniaturas, use imagens otimizadas; o viewer é para inspeção em tela cheia.',
+                  description: 'Para miniaturas, use imagens otimizadas; o viewer é para inspeção em tela cheia.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
-                  title: 'Não abra documentos remotos sem estado de carregamento',
-                  description:
-                      'PDFs por URL podem demorar; informe carregamento e erro ao usuário.',
+                  title:
+                      'Não abra documentos remotos sem estado de carregamento',
+                  description: 'PDFs por URL podem demorar; informe carregamento e erro ao usuário.',
                 ),
               ],
             ),

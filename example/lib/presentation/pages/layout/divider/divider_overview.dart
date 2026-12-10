@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -27,8 +27,8 @@ class _DividerOverviewPageState extends State<DividerOverviewPage> {
       padding: _compactPadding
           ? EdgeInsets.zero
           : (_axis == Axis.horizontal
-              ? EdgeInsets.symmetric(vertical: ds.spacing.sm)
-              : EdgeInsets.symmetric(horizontal: ds.spacing.sm)),
+                ? EdgeInsets.symmetric(vertical: ds.spacing.sm)
+                : EdgeInsets.symmetric(horizontal: ds.spacing.sm)),
     );
 
     return DocumentationPage(
@@ -42,8 +42,7 @@ class _DividerOverviewPageState extends State<DividerOverviewPage> {
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Alterne orientação, espessura e espaçamento ao redor da linha.',
+            description: 'Alterne orientação, espessura e espaçamento ao redor da linha.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -126,12 +125,18 @@ class _DividerOverviewPageState extends State<DividerOverviewPage> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: <Widget>[
-                                Text('Esquerda', style: ds.typography.bodyMedium),
+                                Text(
+                                  'Esquerda',
+                                  style: ds.typography.bodyMedium,
+                                ),
                                 TrDivider(
                                   axis: Axis.vertical,
                                   style: customStyle,
                                 ),
-                                Text('Direita', style: ds.typography.bodyMedium),
+                                Text(
+                                  'Direita',
+                                  style: ds.typography.bodyMedium,
+                                ),
                               ],
                             ),
                           ),
@@ -142,53 +147,45 @@ class _DividerOverviewPageState extends State<DividerOverviewPage> {
           ),
           const ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes práticas para aplicar divisores com clareza visual e sem excesso de linhas na interface.',
+            description: 'Diretrizes práticas para aplicar divisores com clareza visual e sem excesso de linhas na interface.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para separar grupos lógicos dentro de um mesmo container',
-                  description:
-                      'Ideal em cards de configurações, resumos financeiros, menus e painéis onde diferentes seções compartilham a mesma superfície.',
+                  description: 'Ideal em cards de configurações, resumos financeiros, menus e painéis onde diferentes seções compartilham a mesma superfície.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use TrDivider.vertical() com altura limitada ou IntrinsicHeight',
-                  description:
-                      'Em barras de métricas, cabeçalhos e grupos de ações inline, envolva a Row em SizedBox(height: ...) ou IntrinsicHeight para que o traço acompanhe o conteúdo.',
+                  description: 'Em barras de métricas, cabeçalhos e grupos de ações inline, envolva a Row em SizedBox(height: ...) ou IntrinsicHeight para que o traço acompanhe o conteúdo.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Prefira o estilo padrão (1px, outlineVariant) na maioria dos casos',
-                  description:
-                      'Divisores sutis mantêm o foco no conteúdo. Reserve espessuras maiores ou cores de destaque (primary, error) para quebras estruturais importantes, como o total de um pedido.',
+                  description: 'Divisores sutis mantêm o foco no conteúdo. Reserve espessuras maiores ou cores de destaque (primary, error) para quebras estruturais importantes, como o total de um pedido.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não adicione divisor entre todos os itens quando o espaçamento basta',
-                  description:
-                      'Em listas curtas ou layouts já separados por TrTheme.spacing ou cards individuais, linhas extras criam poluição visual e reduzem a escaneabilidade.',
+                  description: 'Em listas curtas ou layouts já separados por TrTheme.spacing ou cards individuais, linhas extras criam poluição visual e reduzem a escaneabilidade.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use como substituto de bordas ou container de destaque',
-                  description:
-                      'Para delimitar áreas inteiras ou elevar blocos independentes, prefira TrCard ou superfícies com borda/contraste de fundo em vez de cercar elementos com divisores.',
+                  description: 'Para delimitar áreas inteiras ou elevar blocos independentes, prefira TrCard ou superfícies com borda/contraste de fundo em vez de cercar elementos com divisores.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não coloque TrDivider.vertical() em Row sem restrição de altura',
-                  description:
-                      'Sem uma altura definida no ancestral, o divisor vertical aplica o fallback interno de 24px (LimitedBox) e pode ficar desalinhado em relação a textos ou ícones mais altos.',
+                  description: 'Sem uma altura definida no ancestral, o divisor vertical aplica o fallback interno de 24px (LimitedBox) e pode ficar desalinhado em relação a textos ou ícones mais altos.',
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'Exemplos em Situações Reais',
-            description:
-                'Cenários comuns de produção mostrando o TrDivider organizando informações horizontais e verticais.',
+            description: 'Cenários comuns de produção mostrando o TrDivider organizando informações horizontais e verticais.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -211,9 +208,15 @@ class _DividerOverviewPageState extends State<DividerOverviewPage> {
                         ),
                       ),
                       const TrDivider(),
-                      _SummaryRow(label: 'Plano Pro (mensal)', value: 'R\$ 199,00'),
+                      _SummaryRow(
+                        label: 'Plano Pro (mensal)',
+                        value: 'R\$ 199,00',
+                      ),
                       SizedBox(height: ds.spacing.xs),
-                      _SummaryRow(label: 'Usuários adicionais (2x)', value: 'R\$ 60,00'),
+                      _SummaryRow(
+                        label: 'Usuários adicionais (2x)',
+                        value: 'R\$ 60,00',
+                      ),
                       SizedBox(height: ds.spacing.xs),
                       _SummaryRow(
                         label: 'Desconto anual',
@@ -222,10 +225,8 @@ class _DividerOverviewPageState extends State<DividerOverviewPage> {
                       ),
                       TrDivider(
                         semanticsLabel: 'Separador do total do pedido',
-                        style: TrDividerStyle.inherit(ds).copyWith(
-                          color: ds.colors.outline,
-                          width: 1.5,
-                        ),
+                        style: TrDividerStyle.inherit(ds)
+                            .copyWith(color: ds.colors.outline, width: 1.5),
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -263,7 +264,8 @@ class _DividerOverviewPageState extends State<DividerOverviewPage> {
                       SizedBox(height: ds.spacing.xs),
                       _SettingRow(
                         title: 'Notificações por e-mail',
-                        subtitle: 'Receba resumos semanais de atividade da equipe.',
+                        subtitle:
+                            'Receba resumos semanais de atividade da equipe.',
                         status: 'Ativo',
                         statusColor: ds.colors.success,
                       ),

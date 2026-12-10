@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,15 +15,13 @@ class AvatarVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrAvatar — Variantes',
-      description:
-          'Exemplos de tamanhos, iniciais, ícones customizados via TrAvatar.raw e placeholder automático.',
+      description: 'Exemplos de tamanhos, iniciais, ícones customizados via TrAvatar.raw e placeholder automático.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Composição de Conteúdo',
-            description:
-                'Suporta iniciais, widgets arbitrários via TrAvatar.raw e placeholder sem crash quando vazio.',
+            description: 'Suporta iniciais, widgets arbitrários via TrAvatar.raw e placeholder sem crash quando vazio.',
             child: TrCard(
               child: Wrap(
                 spacing: ds.spacing.md,

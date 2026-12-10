@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -30,17 +30,22 @@ void main() {
     final lightColors = TrColors.light();
     final darkColors = TrColors.dark();
 
-    final lightStorybook = lightTheme.extension<StorybookTheme>();
-    final darkStorybook = darkTheme.extension<StorybookTheme>();
+    // O StorybookTheme (SDK) viaja dentro de TrStorybookThemeExtension,
+    // pois o ThemeData do material_ui não aceita extensões do SDK.
     final lightExt = lightTheme.extension<TrStorybookThemeExtension>();
     final darkExt = darkTheme.extension<TrStorybookThemeExtension>();
+    final lightStorybook = lightExt?.storybookTheme;
+    final darkStorybook = darkExt?.storybookTheme;
 
-    expect(lightStorybook, isNotNull);
-    expect(darkStorybook, isNotNull);
     expect(lightExt, isNotNull);
     expect(darkExt, isNotNull);
+    expect(lightStorybook, isNotNull);
+    expect(darkStorybook, isNotNull);
 
-    expect(lightStorybook!.panelBorderColor, equals(lightColors.outlineVariant));
+    expect(
+      lightStorybook!.panelBorderColor,
+      equals(lightColors.outlineVariant),
+    );
     expect(
       lightStorybook.chipSelectedBackgroundColor,
       equals(lightColors.primaryContainer),
@@ -71,25 +76,22 @@ void main() {
     );
   });
 
-  test(
-    'loadDividerStorybookPayload prepara temas em isolate, reutiliza cache e isola atributos',
-    () async {
-      resetDividerStorybookPayloadCache();
+  test('loadDividerStorybookPayload prepara temas em isolate, reutiliza cache e isola atributos', () async {
+    resetDividerStorybookPayloadCache();
 
-      final first = await loadDividerStorybookPayload();
-      final second = await loadDividerStorybookPayload();
+    final first = await loadDividerStorybookPayload();
+    final second = await loadDividerStorybookPayload();
 
-      expect(first.lightTheme.brightness, equals(Brightness.light));
-      expect(first.darkTheme.brightness, equals(Brightness.dark));
-      expect(identical(first.lightTheme, second.lightTheme), isTrue);
-      expect(identical(first.darkTheme, second.darkTheme), isTrue);
-      expect(identical(first.attributes, second.attributes), isFalse);
-      expect(
-        first.attributes.map((a) => a.name).toList(),
-        equals(['axis', 'stylePreset', 'thickness', 'semanticsLabel']),
-      );
-    },
-  );
+    expect(first.lightTheme.brightness, equals(Brightness.light));
+    expect(first.darkTheme.brightness, equals(Brightness.dark));
+    expect(identical(first.lightTheme, second.lightTheme), isTrue);
+    expect(identical(first.darkTheme, second.darkTheme), isTrue);
+    expect(identical(first.attributes, second.attributes), isFalse);
+    expect(
+      first.attributes.map((a) => a.name).toList(),
+      equals(['axis', 'stylePreset', 'thickness', 'semanticsLabel']),
+    );
+  });
 
   testWidgets(
     'DividerPage exibe loading antes de apresentar a aba Storybook com tema do TrTheme',
@@ -300,9 +302,7 @@ void main() {
         MaterialApp(
           theme: appTheme,
           darkTheme: TrStorybookThemeConfig.applyTo(TrTheme.dark()),
-          home: Scaffold(
-            body: DividerStorybookPage(payloadLoader: fakeLoader),
-          ),
+          home: Scaffold(body: DividerStorybookPage(payloadLoader: fakeLoader)),
         ),
       );
 

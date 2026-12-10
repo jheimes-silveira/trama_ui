@@ -1,9 +1,9 @@
-﻿import 'package:trama_ui/src/components/fading_network_product_image/tr_fading_network_product_image.dart';
+import 'package:trama_ui/src/components/fading_network_product_image/tr_fading_network_product_image.dart';
 import 'package:trama_ui/src/components/product_image_empty/tr_product_image_empty.dart';
 import 'package:trama_ui/src/iconography/tr_icon.dart';
 import 'package:trama_ui/src/iconography/tr_icons.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TrProductCard extends StatelessWidget {
   const TrProductCard({
@@ -194,7 +194,9 @@ class TrProductCard extends StatelessWidget {
                   return TrIcon(
                     TrIcons.star,
                     size: 14,
-                    color: filled ? ds.colors.warning : ds.colors.outlineVariant,
+                    color: filled
+                        ? ds.colors.warning
+                        : ds.colors.outlineVariant,
                   );
                 }),
               ],

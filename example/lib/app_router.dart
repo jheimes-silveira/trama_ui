@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'presentation/pages/introduction/home_page.dart';
@@ -693,17 +693,13 @@ GoRouter createAppRouter({
           // Overlay (Wave 2)
           GoRoute(
             path: '/${AppRoutes.dialog}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const DialogPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const DialogPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.sheet}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const SheetPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const SheetPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.persistentSheet}',
@@ -714,10 +710,8 @@ GoRouter createAppRouter({
           ),
           GoRoute(
             path: '/${AppRoutes.toast}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const ToastPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const ToastPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.popover}',
@@ -750,10 +744,8 @@ GoRouter createAppRouter({
           // Tile (Wave 2)
           GoRoute(
             path: '/${AppRoutes.tile}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const TilePage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const TilePage()),
           ),
           GoRoute(
             path: '/${AppRoutes.tileGroup}',
@@ -786,17 +778,13 @@ GoRouter createAppRouter({
           ),
           GoRoute(
             path: '/${AppRoutes.avatar}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const AvatarPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const AvatarPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.badge}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const BadgePage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const BadgePage()),
           ),
           GoRoute(
             path: '/${AppRoutes.calendar}',
@@ -812,10 +800,8 @@ GoRouter createAppRouter({
           ),
           GoRoute(
             path: '/${AppRoutes.item}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const ItemPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const ItemPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.itemGroup}',
@@ -869,10 +855,8 @@ GoRouter createAppRouter({
           ),
           GoRoute(
             path: '/${AppRoutes.button}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const ButtonPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const ButtonPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.checkbox}',
@@ -890,10 +874,8 @@ GoRouter createAppRouter({
           ),
           GoRoute(
             path: '/${AppRoutes.label}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const LabelPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const LabelPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.multiSelect}',
@@ -911,24 +893,18 @@ GoRouter createAppRouter({
           ),
           GoRoute(
             path: '/${AppRoutes.picker}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const PickerPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const PickerPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.radio}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const RadioPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const RadioPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.select}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const SelectPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const SelectPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.selectGroup}',
@@ -939,17 +915,13 @@ GoRouter createAppRouter({
           ),
           GoRoute(
             path: '/${AppRoutes.slider}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const SliderPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const SliderPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.trSwitch}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const SwitchPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const SwitchPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.textField}',
@@ -1020,10 +992,8 @@ GoRouter createAppRouter({
           ),
           GoRoute(
             path: '/${AppRoutes.header}',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const HeaderPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const HeaderPage()),
           ),
           GoRoute(
             path: '/${AppRoutes.pagination}',
@@ -1185,8 +1155,7 @@ GoRouter createAppRouter({
         () => DocumentationShellPage(
           themeMode: themeModeBuilder(),
           onThemeModeChanged: onThemeModeChanged,
-          selectedTheme:
-              themeIdBuilder?.call() ?? CatalogThemeId.tramaDefault,
+          selectedTheme: themeIdBuilder?.call() ?? CatalogThemeId.tramaDefault,
           onThemeSelected: onThemeSelected,
           child: const HomePage(),
         ),

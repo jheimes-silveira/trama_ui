@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -25,7 +25,8 @@ Form(
 
     return DocumentationPage(
       title: 'TrTextFormField — Código',
-      description: 'Exemplo de uso integrado ao Form e referência de parâmetros.',
+      description:
+          'Exemplo de uso integrado ao Form e referência de parâmetros.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -41,7 +42,9 @@ Form(
               ),
               child: SelectableText(
                 _snippet,
-                style: ds.typography.bodySmall.copyWith(fontFamily: 'monospace'),
+                style: ds.typography.bodySmall.copyWith(
+                  fontFamily: 'monospace',
+                ),
               ),
             ),
           ),
@@ -63,12 +66,14 @@ Form(
                 ParamRow(
                   param: 'validator',
                   type: 'FormFieldValidator<String>?',
-                  description: 'Retorna a mensagem de erro ou null quando válido.',
+                  description:
+                      'Retorna a mensagem de erro ou null quando válido.',
                 ),
                 ParamRow(
                   param: 'autovalidateMode',
                   type: 'AutovalidateMode?',
-                  description: 'Define quando a validação automática é executada.',
+                  description:
+                      'Define quando a validação automática é executada.',
                 ),
               ],
             ),

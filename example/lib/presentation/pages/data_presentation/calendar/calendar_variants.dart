@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -34,15 +34,13 @@ class _CalendarVariantsPageState extends State<CalendarVariantsPage> {
 
     return DocumentationPage(
       title: 'TrCalendar — Variantes',
-      description:
-          'Bloqueios por start/end e selectableDayPredicate, além dos três controllers nativos.',
+      description: 'Bloqueios por start/end e selectableDayPredicate, além dos três controllers nativos.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Com Limites e Predicado de Dias Bloqueados',
-            description:
-                'Intervalo [05..25/06/2026], domingos e dia 20 bloqueados via selectableDayPredicate.',
+            description: 'Intervalo [05..25/06/2026], domingos e dia 20 bloqueados via selectableDayPredicate.',
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 360),
               child: TrCalendar(

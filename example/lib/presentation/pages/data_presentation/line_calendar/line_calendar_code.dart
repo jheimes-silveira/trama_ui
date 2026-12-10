@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -36,7 +36,8 @@ TrLineCalendar(
           ),
           ComponentSection(
             title: 'Parâmetros',
-            description: 'Contrato público de TrLineCalendar e TrLineCalendarStyle.',
+            description:
+                'Contrato público de TrLineCalendar e TrLineCalendarStyle.',
             child: Column(
               children: const <Widget>[
                 ParamRow(
@@ -64,7 +65,8 @@ TrLineCalendar(
                   param: 'style',
                   type: 'TrLineCalendarStyle?',
                   defaultValue: 'inherit(TrTheme)',
-                  description: 'Customização de largura, altura, espaçamento e cores.',
+                  description:
+                      'Customização de largura, altura, espaçamento e cores.',
                 ),
               ],
             ),

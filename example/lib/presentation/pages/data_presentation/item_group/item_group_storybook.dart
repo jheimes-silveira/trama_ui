@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -15,8 +15,7 @@ enum ItemGroupPresentationContext {
   ),
   menu(
     label: 'Menu',
-    caption:
-        'Lista de navegação com ícones, chevrons e descrição auxiliar.',
+    caption: 'Lista de navegação com ícones, chevrons e descrição auxiliar.',
   ),
   standalone(
     label: 'Isolado',
@@ -182,8 +181,8 @@ class _ItemGroupStorybookPageState extends Storybook<ItemGroupStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -218,7 +217,7 @@ class _ItemGroupStorybookPageState extends Storybook<ItemGroupStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -279,7 +278,10 @@ class _ItemGroupStorybookPageState extends Storybook<ItemGroupStorybookPage>
     );
   }
 
-  List<Widget> _buildChildren(TrTheme ds, ItemGroupPresentationContext context) {
+  List<Widget> _buildChildren(
+    TrTheme ds,
+    ItemGroupPresentationContext context,
+  ) {
     final count = (_knob<int>('itemCount') ?? 3).clamp(1, 5);
     final isMenu = context == ItemGroupPresentationContext.menu;
 
@@ -386,7 +388,8 @@ class _ItemGroupStorybookPageState extends Storybook<ItemGroupStorybookPage>
           final showDescription = _knob<bool>('showDescription') ?? false;
           final scrollable = _knob<bool>('scrollable') ?? false;
           final rawSemantics = _knob<String>('semanticsLabel');
-          final semanticsLabel = (rawSemantics != null && rawSemantics.isNotEmpty)
+          final semanticsLabel =
+              (rawSemantics != null && rawSemantics.isNotEmpty)
               ? rawSemantics
               : null;
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -345,26 +345,22 @@ class _DesignSystemDocsPageState extends State<DesignSystemDocsPage> {
             _InfoItem(
               icon: TrIcons.palette,
               title: 'Design Consistente',
-              description:
-                  'Componentes padronizados que garantem visual uniforme em todas as plataformas.',
+              description: 'Componentes padronizados que garantem visual uniforme em todas as plataformas.',
             ),
             _InfoItem(
               icon: TrIcons.speed,
               title: 'Performance',
-              description:
-                  'Otimizado para renderização eficiente e carregamento rápido.',
+              description: 'Otimizado para renderização eficiente e carregamento rápido.',
             ),
             _InfoItem(
               icon: TrIcons.users,
               title: 'Acessibilidade',
-              description:
-                  'Construído seguindo as melhores práticas de WCAG para garantir uso por todos.',
+              description: 'Construído seguindo as melhores práticas de WCAG para garantir uso por todos.',
             ),
             _InfoItem(
               icon: TrIcons.briefcase,
               title: 'Código Limpo',
-              description:
-                  'API intuitiva e bem documentada para facilitar a implementação.',
+              description: 'API intuitiva e bem documentada para facilitar a implementação.',
             ),
           ],
           ds: ds,
@@ -405,8 +401,7 @@ class _DesignSystemDocsPageState extends State<DesignSystemDocsPage> {
         _PrincipleCard(
           number: '1',
           title: 'Clareza',
-          description:
-              'Interfaces limpas e objetivos claros. Cada elemento tem um propósito específico e comunica sua função de forma imediata.',
+          description: 'Interfaces limpas e objetivos claros. Cada elemento tem um propósito específico e comunica sua função de forma imediata.',
           icon: TrIcons.visibility,
           ds: ds,
         ),
@@ -414,8 +409,7 @@ class _DesignSystemDocsPageState extends State<DesignSystemDocsPage> {
         _PrincipleCard(
           number: '2',
           title: 'Consistência',
-          description:
-              'Padrões visuais e comportamentais mantidos em toda a aplicação. Usuários encontram familiaridade em cada interação.',
+          description: 'Padrões visuais e comportamentais mantidos em toda a aplicação. Usuários encontram familiaridade em cada interação.',
           icon: TrIcons.refresh,
           ds: ds,
         ),
@@ -423,8 +417,7 @@ class _DesignSystemDocsPageState extends State<DesignSystemDocsPage> {
         _PrincipleCard(
           number: '3',
           title: 'Eficiência',
-          description:
-              'Fluxos otimizados que economizam tempo. Cada interação é projetada para ser rápida e intuitiva.',
+          description: 'Fluxos otimizados que economizam tempo. Cada interação é projetada para ser rápida e intuitiva.',
           icon: TrIcons.speed,
           ds: ds,
         ),
@@ -432,8 +425,7 @@ class _DesignSystemDocsPageState extends State<DesignSystemDocsPage> {
         _PrincipleCard(
           number: '4',
           title: 'Acessibilidade',
-          description:
-              'Design inclusivo que funciona para todos. Cores, contraste e navegação pensados para diferentes necessidades.',
+          description: 'Design inclusivo que funciona para todos. Cores, contraste e navegação pensados para diferentes necessidades.',
           icon: TrIcons.users,
           ds: ds,
         ),

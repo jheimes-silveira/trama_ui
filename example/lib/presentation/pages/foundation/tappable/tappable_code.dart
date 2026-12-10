@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -43,7 +43,8 @@ TrTappable.animated(
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico',
-            description: 'Superfície acessível com clique, teclado e semântica.',
+            description:
+                'Superfície acessível com clique, teclado e semântica.',
             child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
           ComponentSection(
@@ -60,8 +61,7 @@ TrTappable.animated(
                 ParamRow(
                   param: 'onPress',
                   type: 'VoidCallback?',
-                  description:
-                      'Acionado por toque, Enter ou Space. Se null (e sem outros callbacks), desabilita.',
+                  description: 'Acionado por toque, Enter ou Space. Se null (e sem outros callbacks), desabilita.',
                 ),
                 ParamRow(
                   param: 'onLongPress',
@@ -78,8 +78,7 @@ TrTappable.animated(
                   param: 'style',
                   type: 'TrTappableStyle?',
                   defaultValue: 'inherit(TrTheme)',
-                  description:
-                      'Cursores, overlayColor, borderRadius e TrFocusedOutlineStyle.',
+                  description: 'Cursores, overlayColor, borderRadius e TrFocusedOutlineStyle.',
                 ),
                 ParamRow(
                   param: 'bounce',

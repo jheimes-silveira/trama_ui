@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
+
 import '../../widgets/documentation_widgets.dart';
 
 class ShadowsPage extends StatelessWidget {
@@ -11,8 +12,7 @@ class ShadowsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Sombras (TrShadows)',
-      description:
-          'Níveis de elevação e sombras. Use sempre TrTheme.of(context).shadows. Prefira elevation: 0 + border + surfaceVariant em mobile.',
+      description: 'Níveis de elevação e sombras. Use sempre TrTheme.of(context).shadows. Prefira elevation: 0 + border + surfaceVariant em mobile.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -60,8 +60,7 @@ class ShadowsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Alternativa Mobile (Recomendado)',
-            description:
-                'Em mobile, prefira border + surfaceVariant ao invés de sombras.',
+            description: 'Em mobile, prefira border + surfaceVariant ao invés de sombras.',
             child: Row(
               children: [
                 Expanded(

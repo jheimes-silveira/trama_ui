@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -81,14 +81,12 @@ class _TimePickerOverviewPageState extends State<TimePickerOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Configure intervalos coerentes',
-                  description:
-                      'Passos de 5, 15 ou 30 minutos reduzem esforço de seleção.',
+                  description: 'Passos de 5, 15 ou 30 minutos reduzem esforço de seleção.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para datas completas',
-                  description:
-                      'Para data e hora juntos, combine TrDateField com TrTimeField.',
+                  description: 'Para data e hora juntos, combine TrDateField com TrTimeField.',
                 ),
               ],
             ),

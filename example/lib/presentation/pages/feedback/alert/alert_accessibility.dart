@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -21,8 +21,7 @@ class AlertAccessibilityPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Critérios WCAG 2.1 AA Atendidos',
-            description:
-                'Garantias nativas do TrAlert para leitores de tela e baixa visão.',
+            description: 'Garantias nativas do TrAlert para leitores de tela e baixa visão.',
             child: Column(
               children: <Widget>[
                 UsageRule(
@@ -67,8 +66,7 @@ class AlertAccessibilityPage extends StatelessWidget {
                   example: TrAlert.warning(
                     title: Text('NF-e pendente'),
                     subtitle: Text('Certificado A1 expira em 5d.'),
-                    semanticsLabel:
-                        'Aviso: Nota Fiscal Eletrônica pendente. O certificado A1 expira em 5 dias.',
+                    semanticsLabel: 'Aviso: Nota Fiscal Eletrônica pendente. O certificado A1 expira em 5 dias.',
                   ),
                 ),
                 DoAndDontItem(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 import 'package:trama_ui_example/presentation/pages/containers/card_page.dart';
@@ -15,7 +15,10 @@ import 'package:trama_ui_example/presentation/pages/layout/scaffold_page.dart';
 import 'package:trama_ui_example/presentation/widgets/component_doc_tabs_scaffold.dart';
 
 /// Estados de construção das páginas documentais da Onda 1.
-typedef _Wave1Page = ({String name, Widget Function(String? initialTabId) build});
+typedef _Wave1Page = ({
+  String name,
+  Widget Function(String? initialTabId) build,
+});
 
 const List<String> _expectedTabIds = <String>[
   'overview',
@@ -43,10 +46,7 @@ List<_Wave1Page> _buildWave1Pages() {
     (name: 'ScaffoldPage', build: (id) => ScaffoldPage(initialTabId: id)),
     (name: 'AlertPage', build: (id) => AlertPage(initialTabId: id)),
     (name: 'ProgressPage', build: (id) => ProgressPage(initialTabId: id)),
-    (
-      name: 'TopSnackbarPage',
-      build: (id) => TopSnackbarPage(initialTabId: id),
-    ),
+    (name: 'TopSnackbarPage', build: (id) => TopSnackbarPage(initialTabId: id)),
     (name: 'EmptyStatePage', build: (id) => EmptyStatePage(initialTabId: id)),
     (name: 'SkeletonPage', build: (id) => SkeletonPage(initialTabId: id)),
   ];
@@ -56,8 +56,7 @@ Widget _wrap(Widget page, Brightness brightness) {
   return MaterialApp(
     theme: TrTheme.light(),
     darkTheme: TrTheme.dark(),
-    themeMode:
-        brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light,
+    themeMode: brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light,
     home: page,
   );
 }
@@ -76,27 +75,21 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 Finder _tabLabel(String label) {
-  return find.descendant(
-    of: find.byType(TabBar),
-    matching: find.text(label),
-  );
+  return find.descendant(of: find.byType(TabBar), matching: find.text(label));
 }
 
 void main() {
-  group('T1-CT-001 — Onda 1 renderiza as 5 abas padrão em tema claro e escuro', () {
-    testWidgets(
-      'wave1_pages_render_5_tabs_light_dark',
-      (tester) async {
+  group(
+    'T1-CT-001 — Onda 1 renderiza as 5 abas padrão em tema claro e escuro',
+    () {
+      testWidgets('wave1_pages_render_5_tabs_light_dark', (tester) async {
         tester.view.physicalSize = const Size(1440, 900);
         tester.view.devicePixelRatio = 1.0;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
 
         final pages = _buildWave1Pages();
-        final brightnesses = <Brightness>[
-          Brightness.light,
-          Brightness.dark,
-        ];
+        final brightnesses = <Brightness>[Brightness.light, Brightness.dark];
 
         for (final page in pages) {
           for (final brightness in brightnesses) {
@@ -106,14 +99,14 @@ void main() {
             expect(
               tester.takeException(),
               isNull,
-              reason:
-                  '${page.name} lançou exceção ao montar em $brightness',
+              reason: '${page.name} lançou exceção ao montar em $brightness',
             );
 
             expect(
               find.byType(ComponentDocTabsScaffold),
               findsOneWidget,
-              reason: '${page.name} deve ter exatamente 1 '
+              reason:
+                  '${page.name} deve ter exatamente 1 '
                   'ComponentDocTabsScaffold em $brightness',
             );
 
@@ -123,7 +116,8 @@ void main() {
             expect(
               scaffold.tabs.map((tab) => tab.id).toList(),
               equals(_expectedTabIds),
-              reason: 'IDs das abas de ${page.name} divergem do padrão '
+              reason:
+                  'IDs das abas de ${page.name} divergem do padrão '
                   'em $brightness',
             );
 
@@ -143,20 +137,23 @@ void main() {
               expect(
                 tester.takeException(),
                 isNull,
-                reason: '${page.name} lançou exceção ao abrir a aba '
+                reason:
+                    '${page.name} lançou exceção ao abrir a aba '
                     '"$label" em $brightness',
               );
             }
           }
         }
-      },
-    );
-  });
+      });
+    },
+  );
 
-  group('T1-CT-002 — Fallback determinístico para índice 0 com ?tab= inválido', () {
-    testWidgets(
-      'wave1_invalid_tab_query_falls_back_to_index_0',
-      (tester) async {
+  group(
+    'T1-CT-002 — Fallback determinístico para índice 0 com ?tab= inválido',
+    () {
+      testWidgets('wave1_invalid_tab_query_falls_back_to_index_0', (
+        tester,
+      ) async {
         tester.view.physicalSize = const Size(1440, 900);
         tester.view.devicePixelRatio = 1.0;
         addTearDown(tester.view.resetPhysicalSize);
@@ -182,22 +179,22 @@ void main() {
             expect(
               tester.takeException(),
               isNull,
-              reason: '${page.name} lançou exceção com '
+              reason:
+                  '${page.name} lançou exceção com '
                   'initialTabId="$invalidTabId"',
             );
 
-            final tabBar = tester.widget<TabBar>(
-              find.byType(TabBar).first,
-            );
+            final tabBar = tester.widget<TabBar>(find.byType(TabBar).first);
             expect(
               tabBar.controller?.index,
               equals(0),
-              reason: '${page.name} com initialTabId="$invalidTabId" deve '
+              reason:
+                  '${page.name} com initialTabId="$invalidTabId" deve '
                   'cair na aba 0 (Visão Geral)',
             );
           }
         }
-      },
-    );
-  });
+      });
+    },
+  );
 }

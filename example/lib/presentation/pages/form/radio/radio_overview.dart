@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -21,8 +21,7 @@ class _RadioOverviewPageState extends State<RadioOverviewPage> {
 
     return DocumentationPage(
       title: 'TrRadio',
-      description:
-          'Controle de seleção exclusiva tipado (TrRadio<T>) com composição opcional de TrLabel e Semantics.',
+      description: 'Controle de seleção exclusiva tipado (TrRadio<T>) com composição opcional de TrLabel e Semantics.',
       componentPath: 'lib/src/components/radio/tr_radio.dart',
       child: ComponentSection(
         title: 'Playground Interativo',

@@ -1,6 +1,6 @@
 import 'dart:ui' show SemanticsAction, Tristate;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -246,7 +246,10 @@ void main() {
               .getSemantics(find.byType(TrTappable))
               .getSemanticsData();
           expect(semanticsData.flagsCollection.isButton, isTrue);
-          expect(semanticsData.flagsCollection.isEnabled, equals(Tristate.isTrue));
+          expect(
+            semanticsData.flagsCollection.isEnabled,
+            equals(Tristate.isTrue),
+          );
           expect(semanticsData.hasAction(SemanticsAction.tap), isTrue);
 
           // Verifica TrTappableStyle.inherit derivando tokens do TrTheme.
@@ -269,7 +272,9 @@ void main() {
             equals(SystemMouseCursors.click),
           );
           expect(
-            lightStyle.cursor.resolve(const <WidgetState>{WidgetState.disabled}),
+            lightStyle.cursor.resolve(const <WidgetState>{
+              WidgetState.disabled,
+            }),
             equals(SystemMouseCursors.basic),
           );
         } finally {

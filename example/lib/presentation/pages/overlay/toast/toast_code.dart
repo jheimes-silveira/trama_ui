@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -45,8 +45,7 @@ TrToaster(
         children: <Widget>[
           ComponentSection(
             title: 'Disparo Rápido com showTrToast',
-            description:
-                'Funciona dentro de um TrToaster ou diretamente sobre o Overlay raiz.',
+            description: 'Funciona dentro de um TrToaster ou diretamente sobre o Overlay raiz.',
             child: _ToastCodeSnippet(code: _basicSnippet, ds: ds),
           ),
           ComponentSection(
@@ -80,13 +79,15 @@ TrToaster(
                   param: 'duration',
                   type: 'Duration?',
                   defaultValue: '4s',
-                  description: 'Tempo até o auto-dismiss; null mantém persistente.',
+                  description:
+                      'Tempo até o auto-dismiss; null mantém persistente.',
                 ),
                 ParamRow(
                   param: 'swipeToDismiss',
                   type: 'bool',
                   defaultValue: 'true',
-                  description: 'Habilita gesto horizontal de arraste para fechar.',
+                  description:
+                      'Habilita gesto horizontal de arraste para fechar.',
                 ),
                 ParamRow(
                   param: 'alignment',

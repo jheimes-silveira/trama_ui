@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/label/tr_label.dart';
 import 'package:trama_ui/src/components/popover/popover.dart';
 import 'package:trama_ui/src/components/select/tr_select_controller.dart';
@@ -42,10 +42,7 @@ class TrSelectOption<T> {
 @immutable
 class TrSelectSection<T> {
   /// Cria um [TrSelectSection].
-  const TrSelectSection({
-    required this.label,
-    required this.options,
-  });
+  const TrSelectSection({required this.label, required this.options});
 
   /// Texto de cabeçalho renderizado acima de [options].
   final String label;
@@ -507,7 +504,10 @@ class _TrSelectState<T> extends State<TrSelect<T>> {
         button: true,
         enabled: widget.enabled,
         expanded: isOpen,
-        label: widget.semanticsLabel ?? widget.placeholder ?? l10n.selectPlaceholder,
+        label:
+            widget.semanticsLabel ??
+            widget.placeholder ??
+            l10n.selectPlaceholder,
         value: selectedLabel ?? '',
         child: GestureDetector(
           onTap: widget.enabled ? _togglePopover : null,

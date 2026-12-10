@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -42,9 +42,8 @@ class _ProgressOverviewPageState extends State<ProgressOverviewPage> {
   @override
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
-    final customStyle = TrProgressStyle.inherit(ds).copyWith(
-      fillColor: _resolveFillColor(ds),
-    );
+    final customStyle = TrProgressStyle.inherit(ds)
+        .copyWith(fillColor: _resolveFillColor(ds));
 
     return DocumentationPage(
       title: 'TrProgress',
@@ -165,7 +164,8 @@ class _ProgressOverviewPageState extends State<ProgressOverviewPage> {
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
-                  title: 'Use modo determinado sempre que o total for conhecido',
+                  title:
+                      'Use modo determinado sempre que o total for conhecido',
                   description:
                       'Uploads, downloads, etapas de onboarding e cotas de uso '
                       'reduzem a ansiedade do usuário quando exibem percentual real.',
@@ -257,9 +257,8 @@ class _ProgressOverviewPageState extends State<ProgressOverviewPage> {
                       SizedBox(height: ds.spacing.xs),
                       TrProgress.linear(
                         value: 0.92,
-                        style: TrProgressStyle.inherit(ds).copyWith(
-                          fillColor: ds.colors.warning,
-                        ),
+                        style: TrProgressStyle.inherit(ds)
+                            .copyWith(fillColor: ds.colors.warning),
                         semanticsLabel: 'Armazenamento em 92%',
                       ),
                     ],
@@ -420,10 +419,8 @@ class _RealStorageQuotaCard extends StatelessWidget {
           SizedBox(height: ds.spacing.sm),
           TrProgress.linear(
             value: 0.88,
-            style: TrProgressStyle.inherit(ds).copyWith(
-              fillColor: ds.colors.warning,
-              height: 10,
-            ),
+            style: TrProgressStyle.inherit(ds)
+                .copyWith(fillColor: ds.colors.warning, height: 10),
             semanticsLabel: 'Cota de armazenamento em 88%',
           ),
           SizedBox(height: ds.spacing.xs),
@@ -453,9 +450,8 @@ class _RealOnboardingGoalCard extends StatelessWidget {
             value: 0.75,
             size: 44,
             strokeWidth: 4.5,
-            style: TrProgressStyle.inherit(ds).copyWith(
-              fillColor: ds.colors.success,
-            ),
+            style: TrProgressStyle.inherit(ds)
+                .copyWith(fillColor: ds.colors.success),
             semanticsLabel: 'Configuração da conta em 75%',
           ),
           SizedBox(width: ds.spacing.md),

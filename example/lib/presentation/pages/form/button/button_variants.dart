@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -25,7 +25,8 @@ class ButtonVariantsPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Variantes Semânticas',
-            description: 'primary, secondary, destructive, outline, ghost e text.',
+            description:
+                'primary, secondary, destructive, outline, ghost e text.',
             child: Wrap(
               spacing: ds.spacing.md,
               runSpacing: ds.spacing.md,
@@ -97,7 +98,11 @@ class ButtonVariantsPage extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: <Widget>[
                   TrButton(label: 'Normal', onPressed: () {}),
-                  TrButton(label: 'Salvando...', isLoading: true, onPressed: () {}),
+                  TrButton(
+                    label: 'Salvando...',
+                    isLoading: true,
+                    onPressed: () {},
+                  ),
                   const TrButton(label: 'Desabilitado', onPressed: null),
                 ],
               ),
@@ -134,7 +139,8 @@ class ButtonVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'TrButton.icon()',
-                  description: 'Botão apenas com ícone (requer semanticsLabel).',
+                  description:
+                      'Botão apenas com ícone (requer semanticsLabel).',
                 ),
               ],
             ),
@@ -147,20 +153,17 @@ class ButtonVariantsPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Reserve primary para a ação principal',
-                  description:
-                      'Use uma única ação primary por tela para não competir por atenção.',
+                  description: 'Use uma única ação primary por tela para não competir por atenção.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use isLoading em ações demoradas',
-                  description:
-                      'Troque para isLoading imediatamente após o clique para evitar clique duplo.',
+                  description: 'Troque para isLoading imediatamente após o clique para evitar clique duplo.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não aninhe botões com o mesmo peso',
-                  description:
-                      'Evite múltiplos botões primary competindo pela mesma hierarquia visual.',
+                  description: 'Evite múltiplos botões primary competindo pela mesma hierarquia visual.',
                 ),
               ],
             ),

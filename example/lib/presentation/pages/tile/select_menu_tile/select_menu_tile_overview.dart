@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -23,8 +23,7 @@ class _SelectMenuTileOverviewPageState
 
     return DocumentationPage(
       title: 'TrSelectMenuTile',
-      description:
-          'Tile interativo que compõe TrTile e TrPopoverMenu para abrir uma lista ancorada de opções e refletir a escolha atual em details.',
+      description: 'Tile interativo que compõe TrTile e TrPopoverMenu para abrir uma lista ancorada de opções e refletir a escolha atual em details.',
       componentPath:
           'lib/src/components/select_menu_tile/tr_select_menu_tile.dart',
       child: ComponentSection(

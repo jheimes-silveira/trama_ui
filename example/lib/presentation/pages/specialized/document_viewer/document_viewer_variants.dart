@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -16,8 +16,7 @@ class DocumentViewerVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrDocumentViewer — Variantes',
-      description:
-          'Detecção automática de tipo, viewer de imagem e tela de não suportado.',
+      description: 'Detecção automática de tipo, viewer de imagem e tela de não suportado.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -49,8 +48,7 @@ class DocumentViewerVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Tipo Não Suportado',
-            description:
-                'MimeTypes desconhecidos exibem uma tela com opção de download.',
+            description: 'MimeTypes desconhecidos exibem uma tela com opção de download.',
             child: TrCard(
               child: SizedBox(
                 height: 280,

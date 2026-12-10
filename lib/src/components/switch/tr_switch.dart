@@ -68,8 +68,9 @@ class TrSwitch extends StatelessWidget {
     final disableAnimations =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final hasError = error != null && enabled;
-    final duration =
-        disableAnimations ? Duration.zero : effectiveStyle.animationDuration;
+    final duration = disableAnimations
+        ? Duration.zero
+        : effectiveStyle.animationDuration;
 
     final trackColor = !enabled
         ? (value
@@ -99,10 +100,7 @@ class TrSwitch extends StatelessWidget {
         child: Container(
           width: effectiveStyle.thumbSize,
           height: effectiveStyle.thumbSize,
-          decoration: BoxDecoration(
-            color: thumbColor,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: thumbColor, shape: BoxShape.circle),
         ),
       ),
     );
@@ -113,8 +111,8 @@ class TrSwitch extends StatelessWidget {
             state: !enabled
                 ? TrLabelState.disabled
                 : hasError
-                    ? TrLabelState.error
-                    : TrLabelState.normal,
+                ? TrLabelState.error
+                : TrLabelState.normal,
             label: label,
             description: description,
             error: error,

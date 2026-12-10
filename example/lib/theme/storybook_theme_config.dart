@@ -1,6 +1,21 @@
-import 'package:flutter/material.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm;
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
+
+/// Converte um [ThemeData] do `material_ui` para o `ThemeData` do
+/// `package:flutter/material.dart` exigido pela API legada do `storybook_ds`
+/// (ainda não migrada para o `material_ui`).
+///
+/// Apenas o [Brightness] é preservado: as extensões (`material_ui`) não são
+/// compatíveis com o `ThemeData` legado. O preview dos componentes continua
+/// usando o tema ambiente do `material_ui` fornecido pelo app de exemplo,
+/// portanto a troca claro/escuro do painel do Storybook afeta somente o
+/// painel (via este tema), não o conteúdo pré-visualizado.
+fm.ThemeData trStorybookFmTheme(ThemeData theme) {
+  return fm.ThemeData(brightness: theme.brightness);
+}
 
 /// Extensão de [ThemeData] que transporta os temas de shell e de painéis do
 /// `storybook_ds` alinhados aos tokens de [TrTheme].
@@ -153,14 +168,12 @@ abstract final class TrStorybookThemeConfig {
     final storybookTheme = storybookThemeFrom(trTheme);
     final toolPanelTheme = toolPanelThemeFrom(trTheme);
 
-    final mergedExtensions = Map<Object, ThemeExtension<dynamic>>.of(
-      base.extensions,
-    )
-      ..[StorybookTheme] = storybookTheme
-      ..[TrStorybookThemeExtension] = TrStorybookThemeExtension(
-        storybookTheme: storybookTheme,
-        toolPanelTheme: toolPanelTheme,
-      );
+    final mergedExtensions =
+        Map<Object, ThemeExtension<dynamic>>.of(base.extensions)
+          ..[TrStorybookThemeExtension] = TrStorybookThemeExtension(
+            storybookTheme: storybookTheme,
+            toolPanelTheme: toolPanelTheme,
+          );
 
     return base.copyWith(extensions: mergedExtensions.values);
   }
@@ -168,7 +181,9 @@ abstract final class TrStorybookThemeConfig {
   /// Obtém o [StorybookTheme] ativo do [context], fazendo fallback automático
   /// a partir de [TrTheme.of] quando a página é montada fora do `main.dart`.
   static StorybookTheme storybookThemeOf(BuildContext context) {
-    return Theme.of(context).extension<StorybookTheme>() ??
+    return Theme.of(context)
+            .extension<TrStorybookThemeExtension>()
+            ?.storybookTheme ??
         storybookThemeFrom(TrTheme.of(context));
   }
 

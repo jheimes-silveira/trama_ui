@@ -1,7 +1,7 @@
-﻿import 'package:trama_ui/src/components/button/button.dart';
+import 'package:trama_ui/src/components/button/button.dart';
 import 'package:trama_ui/src/components/card/card.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Card de item de lista para exibição em mobile.
 ///
@@ -103,10 +103,7 @@ class TrListItemCard extends StatelessWidget {
                   ],
                 ),
               ),
-              if (badge != null) ...[
-                SizedBox(width: ds.spacing.sm),
-                badge!,
-              ],
+              if (badge != null) ...[SizedBox(width: ds.spacing.sm), badge!],
               if (trailing != null) ...[
                 SizedBox(width: ds.spacing.sm),
                 trailing!,

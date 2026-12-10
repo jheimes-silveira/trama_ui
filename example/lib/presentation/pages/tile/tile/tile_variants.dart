@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -14,7 +14,8 @@ class TileVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Variantes de TrTile',
-      description: 'Estados padrão, selecionado, desabilitado e somente leitura.',
+      description:
+          'Estados padrão, selecionado, desabilitado e somente leitura.',
       componentPath: 'lib/src/components/tile/tr_tile.dart',
       child: ComponentSection(
         title: 'Estados',

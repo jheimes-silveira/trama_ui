@@ -1,5 +1,5 @@
-﻿import 'package:trama_ui/trama_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TrTimelineItem {
   const TrTimelineItem({
@@ -67,10 +67,7 @@ class TrTimeline extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: accent,
-                  border: Border.all(
-                    color: ds.colors.surface,
-                    width: 2,
-                  ),
+                  border: Border.all(color: ds.colors.surface, width: 2),
                 ),
               ),
             );
@@ -125,13 +122,8 @@ class TrTimeline extends StatelessWidget {
                         children: [
                           for (final line in item.details)
                             Padding(
-                              padding: EdgeInsets.only(
-                                bottom: ds.spacing.xxs,
-                              ),
-                              child: Text(
-                                line,
-                                style: ds.typography.bodySmall,
-                              ),
+                              padding: EdgeInsets.only(bottom: ds.spacing.xxs),
+                              child: Text(line, style: ds.typography.bodySmall),
                             ),
                         ],
                       ),

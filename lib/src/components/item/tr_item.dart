@@ -147,10 +147,7 @@ class TrItem extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      DefaultTextStyle.merge(
-                        style: titleStyle,
-                        child: title,
-                      ),
+                      DefaultTextStyle.merge(style: titleStyle, child: title),
                       if (subtitle != null) ...<Widget>[
                         SizedBox(height: effectiveStyle.subtitleSpacing),
                         DefaultTextStyle.merge(

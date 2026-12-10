@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -66,26 +66,23 @@ class _CategoryChipOverviewPageState extends State<CategoryChipOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use em filtros de catálogo com poucas categorias',
-                  description:
-                      'Até cerca de 6 itens mantêm a barra escaneável; rótulos curtos facilitam a leitura sob o ícone.',
+                  description: 'Até cerca de 6 itens mantêm a barra escaneável; rótulos curtos facilitam a leitura sob o ícone.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
-                  title: 'Mantenha a seleção única quando o filtro for exclusivo',
-                  description:
-                      'Controle o estado selecionado no pai para refletir exatamente a categoria ativa.',
+                  title:
+                      'Mantenha a seleção única quando o filtro for exclusivo',
+                  description: 'Controle o estado selecionado no pai para refletir exatamente a categoria ativa.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para seleção múltipla de tags densas',
-                  description:
-                      'Para muitas tags, prefira chips compactos ou um campo de seleção para não estourar a largura.',
+                  description: 'Para muitas tags, prefira chips compactos ou um campo de seleção para não estourar a largura.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não oculte o rótulo em favor apenas do ícone',
-                  description:
-                      'Ícones ambíguos prejudicam a compreensão; mantenha sempre o texto da categoria.',
+                  description: 'Ícones ambíguos prejudicam a compreensão; mantenha sempre o texto da categoria.',
                 ),
               ],
             ),

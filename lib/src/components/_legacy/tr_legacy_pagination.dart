@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/pagination/pagination_state.dart';
 import 'package:trama_ui/src/iconography/tr_icons.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
@@ -7,11 +7,7 @@ import 'package:trama_ui/src/theme/tr_theme.dart';
 @Deprecated(
   'Use TrPagination instead. Will be removed in a future major version.',
 )
-enum TrLegacyPaginationVariant {
-  paginationDefault,
-  compact,
-  simple,
-}
+enum TrLegacyPaginationVariant { paginationDefault, compact, simple }
 
 /// Implementação legada da barra de paginação preservada para compatibilidade
 /// retroativa durante a transição do catálogo da Trama UI.
@@ -151,10 +147,7 @@ class TrLegacyPagination extends StatelessWidget {
               items: options.map((size) {
                 return DropdownMenuItem<int>(
                   value: size,
-                  child: Text(
-                    size.toString(),
-                    style: ds.typography.bodySmall,
-                  ),
+                  child: Text(size.toString(), style: ds.typography.bodySmall),
                 );
               }).toList(),
               onChanged: (value) {

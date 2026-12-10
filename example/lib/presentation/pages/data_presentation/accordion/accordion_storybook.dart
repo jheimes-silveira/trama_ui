@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -10,23 +10,19 @@ const _accordionBuildersAll = <String>[''];
 enum AccordionPresentationContext {
   faq(
     label: 'FAQ',
-    caption:
-        'Reúne perguntas frequentes e respostas longas em um único bloco de ajuda.',
+    caption: 'Reúne perguntas frequentes e respostas longas em um único bloco de ajuda.',
   ),
   settings(
     label: 'Configurações',
-    caption:
-        'Agrupa seções de preferências da conta que podem ser recolhidas individualmente.',
+    caption: 'Agrupa seções de preferências da conta que podem ser recolhidas individualmente.',
   ),
   productDetails(
     label: 'Detalhes do produto',
-    caption:
-        'Expõe especificações técnicas e políticas de compra sob demanda em uma ficha.',
+    caption: 'Expõe especificações técnicas e políticas de compra sob demanda em uma ficha.',
   ),
   standalone(
     label: 'Isolado',
-    caption:
-        'Visualização focada do acordeão sobre superfície neutra para inspeção.',
+    caption: 'Visualização focada do acordeão sobre superfície neutra para inspeção.',
   );
 
   const AccordionPresentationContext({
@@ -129,8 +125,7 @@ class AccordionStorybookPage extends StatefulWidget {
       _AccordionStorybookPageState();
 }
 
-class _AccordionStorybookPageState
-    extends Storybook<AccordionStorybookPage>
+class _AccordionStorybookPageState extends Storybook<AccordionStorybookPage>
     with TrStorybookThemeMixin<AccordionStorybookPage> {
   ThemeData? _previewTheme;
   TrAccordionController? _controller;
@@ -148,8 +143,8 @@ class _AccordionStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -186,7 +181,7 @@ class _AccordionStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -268,9 +263,7 @@ class _AccordionStorybookPageState
           title: const Text('Respeita movimento reduzido?'),
           enabled: !disabled,
           child: Text(
-            disabled
-                ? 'Seção indisponível neste cenário (enabled: false).'
-                : 'Sim. TrCollapsible e a rotação do indicador verificam MediaQuery.disableAnimationsOf(context).',
+            disabled ? 'Seção indisponível neste cenário (enabled: false).' : 'Sim. TrCollapsible e a rotação do indicador verificam MediaQuery.disableAnimationsOf(context).',
           ),
         ),
       ],
@@ -291,9 +284,7 @@ class _AccordionStorybookPageState
           title: const Text('Segurança avançada'),
           enabled: !disabled,
           child: Text(
-            disabled
-                ? 'Disponível apenas no plano Enterprise.'
-                : 'Verificação em duas etapas, chaves de acesso e sessões ativas.',
+            disabled ? 'Disponível apenas no plano Enterprise.' : 'Verificação em duas etapas, chaves de acesso e sessões ativas.',
           ),
         ),
       ],
@@ -449,7 +440,8 @@ class _AccordionStorybookPageState
           final ds = TrTheme.of(previewContext);
           final showDividers = _knob<bool>('showDividers') ?? true;
           final rawSemantics = _knob<String>('semanticsLabel');
-          final semanticsLabel = (rawSemantics != null && rawSemantics.isNotEmpty)
+          final semanticsLabel =
+              (rawSemantics != null && rawSemantics.isNotEmpty)
               ? rawSemantics
               : null;
 
@@ -460,9 +452,8 @@ class _AccordionStorybookPageState
               builder: (context, scenario, _) {
                 final accordion = TrAccordion(
                   controller: _controller,
-                  style: TrAccordionStyle.inherit(
-                    ds,
-                  ).copyWith(showDividers: showDividers),
+                  style: TrAccordionStyle.inherit(ds)
+                      .copyWith(showDividers: showDividers),
                   semanticsLabel: semanticsLabel,
                   children: _buildItems(ds, scenario),
                 );

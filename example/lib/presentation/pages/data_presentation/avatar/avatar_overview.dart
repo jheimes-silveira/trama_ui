@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -23,16 +23,14 @@ class _AvatarOverviewPageState extends State<AvatarOverviewPage> {
 
     return DocumentationPage(
       title: 'TrAvatar',
-      description:
-          'Representação circular de usuário ou entidade com suporte a ImageProvider, fallback de iniciais/widget e placeholder seguro quando ambos estiverem ausentes.',
+      description: 'Representação circular de usuário ou entidade com suporte a ImageProvider, fallback de iniciais/widget e placeholder seguro quando ambos estiverem ausentes.',
       componentPath: 'lib/src/components/avatar/tr_avatar.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Ajuste o diâmetro e alterne entre iniciais de fallback e placeholder padrão.',
+            description: 'Ajuste o diâmetro e alterne entre iniciais de fallback e placeholder padrão.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,8 +54,7 @@ class _AvatarOverviewPageState extends State<AvatarOverviewPage> {
                     contentPadding: EdgeInsets.zero,
                     title: const Text('Exibir iniciais de fallback ("JD")'),
                     value: _withInitials,
-                    onChanged: (value) =>
-                        setState(() => _withInitials = value),
+                    onChanged: (value) => setState(() => _withInitials = value),
                   ),
                   SizedBox(height: ds.spacing.md),
                   Row(
@@ -84,15 +81,13 @@ class _AvatarOverviewPageState extends State<AvatarOverviewPage> {
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para representar pessoas e entidades com clareza e acessibilidade.',
+            description: 'Diretrizes para representar pessoas e entidades com clareza e acessibilidade.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use fallback de iniciais em listas de pessoas',
-                  description:
-                      'Quando a foto é opcional, as iniciais mantêm a identidade visual mesmo offline ou durante o carregamento.',
+                  description: 'Quando a foto é opcional, as iniciais mantêm a identidade visual mesmo offline ou durante o carregamento.',
                   example: const TrAvatar(
                     size: 40,
                     fallback: Text('MA'),
@@ -102,8 +97,7 @@ class _AvatarOverviewPageState extends State<AvatarOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Forneça semanticsLabel em avatares com significado',
-                  description:
-                      'Leitores de tela precisam identificar a pessoa ou entidade representada pelo avatar.',
+                  description: 'Leitores de tela precisam identificar a pessoa ou entidade representada pelo avatar.',
                   example: const TrAvatar(
                     size: 48,
                     fallback: Text('JD'),
@@ -113,8 +107,7 @@ class _AvatarOverviewPageState extends State<AvatarOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use TrAvatar.raw para logos e ícones',
-                  description:
-                      'Quando não há imagem de usuário, o construtor raw permite renderizar qualquer widget com o mesmo tratamento circular.',
+                  description: 'Quando não há imagem de usuário, o construtor raw permite renderizar qualquer widget com o mesmo tratamento circular.',
                   example: const TrAvatar.raw(
                     size: 48,
                     semanticsLabel: 'Conta da organização',
@@ -124,14 +117,12 @@ class _AvatarOverviewPageState extends State<AvatarOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use textos longos como fallback',
-                  description:
-                      'Limite o fallback a 1 ou 2 caracteres; nomes completos são cortados em avatares pequenos.',
+                  description: 'Limite o fallback a 1 ou 2 caracteres; nomes completos são cortados em avatares pequenos.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não omita rótulo em avatares informativos',
-                  description:
-                      'Um avatar decorativo ao lado do nome pode ficar sem rótulo, mas o avatar que substitui o nome precisa de semanticsLabel.',
+                  description: 'Um avatar decorativo ao lado do nome pode ficar sem rótulo, mas o avatar que substitui o nome precisa de semanticsLabel.',
                 ),
               ],
             ),

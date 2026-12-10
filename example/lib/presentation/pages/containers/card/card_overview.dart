@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -26,10 +26,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
     final ds = TrTheme.of(context);
     final baseStyle = TrCardStyle.inherit(ds);
     final customStyle = _accentStyle
-        ? baseStyle.copyWith(
-            borderColor: ds.colors.primary,
-            borderWidth: 1.5,
-          )
+        ? baseStyle.copyWith(borderColor: ds.colors.primary, borderWidth: 1.5)
         : null;
 
     return DocumentationPage(
@@ -44,8 +41,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Combine construtor, elevação, mídia, interatividade e estilo customizado para testar o comportamento do TrCard.',
+            description: 'Combine construtor, elevação, mídia, interatividade e estilo customizado para testar o comportamento do TrCard.',
             child: TrCard(
               elevation: 0,
               child: Column(
@@ -163,9 +159,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
-                                const TrBadge(
-                                  child: Text('Ativo'),
-                                ),
+                                const TrBadge(child: Text('Ativo')),
                               ],
                             ),
                           ),
@@ -187,15 +181,13 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes práticas para manter clareza visual e boa hierarquia de informação com TrCard.',
+            description: 'Diretrizes práticas para manter clareza visual e boa hierarquia de informação com TrCard.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Agrupe informações coesas em uma unidade visual',
-                  description:
-                      'Use TrCard para reunir título, metadados e ações de um mesmo item (ex.: pedido, plano, tarefa ou métrica).',
+                  description: 'Use TrCard para reunir título, metadados e ações de um mesmo item (ex.: pedido, plano, tarefa ou métrica).',
                   example: TrCard(
                     title: const Text('Pedido #4821'),
                     subtitle: const Text('Enviado • Previsão: amanhã'),
@@ -212,8 +204,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use TrCard.raw para composições personalizadas',
-                  description:
-                      'Quando o layout interno não precisa de title/subtitle/image padrão (ex.: KPIs ou listas horizontais), prefira TrCard.raw.',
+                  description: 'Quando o layout interno não precisa de title/subtitle/image padrão (ex.: KPIs ou listas horizontais), prefira TrCard.raw.',
                   example: TrCard.raw(
                     padding: EdgeInsets.all(ds.spacing.md),
                     child: Row(
@@ -247,8 +238,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Prefira elevation: 0 em cards aninhados ou densos',
-                  description:
-                      'Remover sombras em superfícies secundárias evita poluição visual e mantém o contraste focado na borda.',
+                  description: 'Remover sombras em superfícies secundárias evita poluição visual e mantém o contraste focado na borda.',
                   example: TrCard(
                     title: const Text('Resumo da conta'),
                     child: TrCard.raw(
@@ -266,8 +256,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não aninhe múltiplos cards elevados sem necessidade',
-                  description:
-                      'Empilhar sombras e bordas em vários níveis reduz a área útil e dificulta a leitura da hierarquia.',
+                  description: 'Empilhar sombras e bordas em vários níveis reduz a área útil e dificulta a leitura da hierarquia.',
                   example: TrCard(
                     child: TrCard(
                       child: TrCard.raw(
@@ -285,8 +274,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não combine onTap no card com muitos botões concorrentes',
-                  description:
-                      'Se o card inteiro é clicável, evite múltiplas ações independentes dentro dele que confundam foco e toque.',
+                  description: 'Se o card inteiro é clicável, evite múltiplas ações independentes dentro dele que confundam foco e toque.',
                   example: TrCard(
                     onTap: () {},
                     title: const Text('Card clicável com ações demais'),
@@ -294,10 +282,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                       spacing: ds.spacing.xs,
                       runSpacing: ds.spacing.xs,
                       children: <Widget>[
-                        TrButton(
-                          label: 'Editar',
-                          onPressed: () {},
-                        ),
+                        TrButton(label: 'Editar', onPressed: () {}),
                         TrButton(
                           label: 'Duplicar',
                           variant: TrButtonVariant.outline,
@@ -315,8 +300,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use TrCard como substituto de telas inteiras',
-                  description:
-                      'Para conteúdo principal contínuo de página, use o fundo do TrScaffold diretamente e reserve cards para blocos destacáveis.',
+                  description: 'Para conteúdo principal contínuo de página, use o fundo do TrScaffold diretamente e reserve cards para blocos destacáveis.',
                   example: Container(
                     padding: EdgeInsets.all(ds.spacing.sm),
                     decoration: BoxDecoration(
@@ -344,7 +328,9 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
               children: <Widget>[
                 TrCard(
                   title: const Text('Fatura de Setembro'),
-                  subtitle: const Text('Vencimento em 10/10/2026 • Cartão final 4821'),
+                  subtitle: const Text(
+                    'Vencimento em 10/10/2026 • Cartão final 4821',
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
@@ -451,9 +437,8 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                 SizedBox(height: ds.spacing.md),
                 TrCard.raw(
                   elevation: 0,
-                  style: TrCardStyle.inherit(ds).copyWith(
-                    backgroundColor: ds.colors.surfaceVariant,
-                  ),
+                  style: TrCardStyle.inherit(ds)
+                      .copyWith(backgroundColor: ds.colors.surfaceVariant),
                   child: Row(
                     children: <Widget>[
                       Expanded(
@@ -463,10 +448,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                           ds: ds,
                         ),
                       ),
-                      SizedBox(
-                        height: 40,
-                        child: const TrDivider.vertical(),
-                      ),
+                      SizedBox(height: 40, child: const TrDivider.vertical()),
                       Expanded(
                         child: _KpiTile(
                           label: 'Taxa de conversão',
@@ -474,10 +456,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
                           ds: ds,
                         ),
                       ),
-                      SizedBox(
-                        height: 40,
-                        child: const TrDivider.vertical(),
-                      ),
+                      SizedBox(height: 40, child: const TrDivider.vertical()),
                       Expanded(
                         child: _KpiTile(
                           label: 'Ticket médio',
@@ -513,11 +492,7 @@ class _CardOverviewPageState extends State<CardOverviewPage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          TrIcon(
-            TrIcons.image,
-            size: 28,
-            color: ds.colors.onPrimaryContainer,
-          ),
+          TrIcon(TrIcons.image, size: 28, color: ds.colors.onPrimaryContainer),
           SizedBox(width: ds.spacing.sm),
           Text(
             'Mídia de cabeçalho (full-bleed)',
@@ -562,11 +537,7 @@ class _SummaryRow extends StatelessWidget {
 }
 
 class _KpiTile extends StatelessWidget {
-  const _KpiTile({
-    required this.label,
-    required this.value,
-    required this.ds,
-  });
+  const _KpiTile({required this.label, required this.value, required this.ds});
 
   final String label;
   final String value;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -13,10 +13,7 @@ enum HtmlTextPresentationContext {
     label: 'Produto',
     caption: 'Descrição de produto com destaque e link.',
   ),
-  legal(
-    label: 'Termos',
-    caption: 'Termos legais com lista de condições.',
-  ),
+  legal(label: 'Termos', caption: 'Termos legais com lista de condições.'),
   feature(
     label: 'Recursos',
     caption: 'Lista de recursos do produto em um card.',
@@ -127,8 +124,8 @@ class _HtmlTextStorybookPageState extends Storybook<HtmlTextStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -163,7 +160,7 @@ class _HtmlTextStorybookPageState extends Storybook<HtmlTextStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -217,7 +214,8 @@ class _HtmlTextStorybookPageState extends Storybook<HtmlTextStorybookPage>
       contexts: HtmlTextPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

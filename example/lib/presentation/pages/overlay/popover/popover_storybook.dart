@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -26,7 +26,10 @@ enum PopoverPresentationContext {
     caption: 'Visualização focada do gatilho sobre uma superfície neutra.',
   );
 
-  const PopoverPresentationContext({required this.label, required this.caption});
+  const PopoverPresentationContext({
+    required this.label,
+    required this.caption,
+  });
 
   final String label;
   final String caption;
@@ -109,16 +112,16 @@ class PopoverStorybookPage extends StatefulWidget {
   const PopoverStorybookPage({super.key});
 
   @override
-  Storybook<PopoverStorybookPage> createState() =>
-      _PopoverStorybookPageState();
+  Storybook<PopoverStorybookPage> createState() => _PopoverStorybookPageState();
 }
 
 class _PopoverStorybookPageState extends Storybook<PopoverStorybookPage>
     with TrStorybookThemeMixin<PopoverStorybookPage> {
   ThemeData? _previewTheme;
 
-  final TrPopoverController _controller =
-      TrPopoverController(initialShowing: true);
+  final TrPopoverController _controller = TrPopoverController(
+    initialShowing: true,
+  );
 
   final ValueNotifier<PopoverPresentationContext> _presentationContext =
       ValueNotifier<PopoverPresentationContext>(
@@ -132,8 +135,8 @@ class _PopoverStorybookPageState extends Storybook<PopoverStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -169,7 +172,7 @@ class _PopoverStorybookPageState extends Storybook<PopoverStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 

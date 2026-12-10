@@ -63,11 +63,7 @@ final class TrScaffoldStyle {
   }
 
   /// Interpola linearmente entre duas instâncias de [TrScaffoldStyle].
-  static TrScaffoldStyle lerp(
-    TrScaffoldStyle a,
-    TrScaffoldStyle b,
-    double t,
-  ) {
+  static TrScaffoldStyle lerp(TrScaffoldStyle a, TrScaffoldStyle b, double t) {
     return TrScaffoldStyle(
       backgroundColor:
           Color.lerp(a.backgroundColor, b.backgroundColor, t) ??

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -23,18 +23,15 @@ class SelectionGroupAccessibilityPage extends StatelessWidget {
               children: <Widget>[
                 UsageRule(
                   rule: '1.3.1 Informações e Relações',
-                  description:
-                      'O grupo é exposto como container semântico com rótulo próprio.',
+                  description: 'O grupo é exposto como container semântico com rótulo próprio.',
                 ),
                 UsageRule(
                   rule: '4.1.2 Nome, Papel, Valor',
-                  description:
-                      'No modo rádio usa inMutuallyExclusiveGroup; no modo checkbox anuncia o estado marcado.',
+                  description: 'No modo rádio usa inMutuallyExclusiveGroup; no modo checkbox anuncia o estado marcado.',
                 ),
                 UsageRule(
                   rule: '3.3.1 Identificação do Erro',
-                  description:
-                      'Mensagens de validação são exibidas via TrLabel e anunciadas por região viva.',
+                  description: 'Mensagens de validação são exibidas via TrLabel e anunciadas por região viva.',
                 ),
               ],
             ),
@@ -47,14 +44,12 @@ class SelectionGroupAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Rotule o grupo e cada item',
-                  description:
-                      'Forneça label no grupo e rótulos claros nos itens para leitores de tela.',
+                  description: 'Forneça label no grupo e rótulos claros nos itens para leitores de tela.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não dependa apenas do visual',
-                  description:
-                      'O estado selecionado é anunciado semanticamente, não apenas por cor.',
+                  description: 'O estado selecionado é anunciado semanticamente, não apenas por cor.',
                 ),
               ],
             ),

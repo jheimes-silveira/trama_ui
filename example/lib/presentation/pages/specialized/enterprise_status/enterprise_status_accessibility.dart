@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -24,18 +24,15 @@ class EnterpriseStatusAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '1.4.1 Uso de Cor',
-                  description:
-                      'Cada status traz rótulo textual, então a informação não depende apenas da cor.',
+                  description: 'Cada status traz rótulo textual, então a informação não depende apenas da cor.',
                 ),
                 UsageRule(
                   rule: '1.4.3 Contraste (Mínimo)',
-                  description:
-                      'Cores de texto e container vêm dos tokens do TrTheme para os dois temas.',
+                  description: 'Cores de texto e container vêm dos tokens do TrTheme para os dois temas.',
                 ),
                 UsageRule(
                   rule: '4.1.2 Nome, Papel, Valor',
-                  description:
-                      'Badges e banners expõem texto legível para leitores de tela.',
+                  description: 'Badges e banners expõem texto legível para leitores de tela.',
                 ),
               ],
             ),
@@ -48,14 +45,12 @@ class EnterpriseStatusAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Sempre acompanhe a cor com texto',
-                  description:
-                      'O rótulo do status garante leitura para pessoas com daltonismo.',
+                  description: 'O rótulo do status garante leitura para pessoas com daltonismo.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não exiba bloqueios apenas como aviso visual',
-                  description:
-                      'O banner descreve a consequência do bloqueio em texto claro.',
+                  description: 'O banner descreve a consequência do bloqueio em texto claro.',
                 ),
               ],
             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -14,7 +14,8 @@ class OtpFieldVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrOtpField — Variantes',
-      description: 'Comprimentos diferentes, modo obscurecido e estado de erro.',
+      description:
+          'Comprimentos diferentes, modo obscurecido e estado de erro.',
       child: ComponentSection(
         title: 'Configurações',
         description: 'Exemplos de TrOtpField.',

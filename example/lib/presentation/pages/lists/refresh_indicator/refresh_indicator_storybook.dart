@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -13,10 +13,7 @@ enum RefreshIndicatorPresentationContext {
     label: 'Lista',
     caption: 'Pull-to-refresh sobre uma lista vertical de registros.',
   ),
-  grid(
-    label: 'Grade',
-    caption: 'Pull-to-refresh sobre uma grade de cards.',
-  ),
+  grid(label: 'Grade', caption: 'Pull-to-refresh sobre uma grade de cards.'),
   standalone(
     label: 'Isolado',
     caption: 'Visualização focada do gesto sobre superfície neutra.',
@@ -90,10 +87,9 @@ class _RefreshIndicatorStorybookPageState
   ThemeData? _previewTheme;
 
   final ValueNotifier<RefreshIndicatorPresentationContext>
-  _presentationContext =
-      ValueNotifier<RefreshIndicatorPresentationContext>(
-        RefreshIndicatorPresentationContext.list,
-      );
+  _presentationContext = ValueNotifier<RefreshIndicatorPresentationContext>(
+    RefreshIndicatorPresentationContext.list,
+  );
 
   @override
   void initState() {
@@ -102,8 +98,8 @@ class _RefreshIndicatorStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -139,7 +135,7 @@ class _RefreshIndicatorStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -189,7 +185,10 @@ class _RefreshIndicatorStorybookPageState
         itemBuilder: (context, index) {
           return Padding(
             padding: EdgeInsets.only(bottom: ds.spacing.sm),
-            child: Text('Registro ${index + 1}', style: ds.typography.bodyMedium),
+            child: Text(
+              'Registro ${index + 1}',
+              style: ds.typography.bodyMedium,
+            ),
           );
         },
       ),

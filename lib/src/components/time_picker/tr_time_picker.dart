@@ -61,13 +61,9 @@ class _TrTimePickerState extends State<TrTimePicker> {
 
   List<int> get _hours {
     if (widget.hour24) {
-      return <int>[
-        for (var h = 0; h < 24; h += widget.hourInterval) h,
-      ];
+      return <int>[for (var h = 0; h < 24; h += widget.hourInterval) h];
     }
-    return <int>[
-      for (var h = 1; h <= 12; h += widget.hourInterval) h,
-    ];
+    return <int>[for (var h = 1; h <= 12; h += widget.hourInterval) h];
   }
 
   List<int> get _minutes => <int>[
@@ -202,23 +198,16 @@ class _TrTimePickerState extends State<TrTimePicker> {
     final wheels = <TrPickerWheel>[
       TrPickerWheel.builder(
         itemCount: hours.length,
-        builder: (context, index) => Text(
-          hours[index].toString().padLeft(2, '0'),
-        ),
+        builder: (context, index) =>
+            Text(hours[index].toString().padLeft(2, '0')),
       ),
       TrPickerWheel.builder(
         itemCount: minutes.length,
-        builder: (context, index) => Text(
-          minutes[index].toString().padLeft(2, '0'),
-        ),
+        builder: (context, index) =>
+            Text(minutes[index].toString().padLeft(2, '0')),
       ),
       if (!widget.hour24)
-        const TrPickerWheel(
-          children: <Widget>[
-            Text('AM'),
-            Text('PM'),
-          ],
-        ),
+        const TrPickerWheel(children: <Widget>[Text('AM'), Text('PM')]),
     ];
 
     return Padding(

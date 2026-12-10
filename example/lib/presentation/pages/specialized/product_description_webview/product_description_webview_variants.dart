@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -24,8 +24,7 @@ class ProductDescriptionWebViewVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrProductDescriptionWebView — Variantes',
-      description:
-          'Conteúdo HTML, texto simples, descrição vazia e alturas de viewport.',
+      description: 'Conteúdo HTML, texto simples, descrição vazia e alturas de viewport.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[

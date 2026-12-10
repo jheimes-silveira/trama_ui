@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -63,7 +63,8 @@ TrScaffold(
                   param: 'body / child',
                   type: 'Widget?',
                   isRequired: true,
-                  description: 'Conteúdo principal da tela (ao menos um obrigatório).',
+                  description:
+                      'Conteúdo principal da tela (ao menos um obrigatório).',
                 ),
                 ParamRow(
                   param: 'header',
@@ -73,7 +74,8 @@ TrScaffold(
                 ParamRow(
                   param: 'sidebar',
                   type: 'Widget?',
-                  description: 'Painel lateral persistente ao lado da área principal.',
+                  description:
+                      'Painel lateral persistente ao lado da área principal.',
                 ),
                 ParamRow(
                   param: 'footer',
@@ -83,7 +85,8 @@ TrScaffold(
                 ParamRow(
                   param: 'fixedBottomBar',
                   type: 'TrFixedBottomBar?',
-                  description: 'Barra de ações fixa acima da bottomNavigationBar.',
+                  description:
+                      'Barra de ações fixa acima da bottomNavigationBar.',
                 ),
                 ParamRow(
                   param: 'style',

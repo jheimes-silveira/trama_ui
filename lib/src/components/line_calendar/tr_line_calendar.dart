@@ -89,7 +89,8 @@ class _TrLineCalendarState extends State<TrLineCalendar> {
     if (widget.scrollController == null) {
       _internalScrollController = ScrollController(
         initialScrollOffset: _computeInitialOffset(
-          itemExtent: (widget.style?.itemWidth ?? 52.0) +
+          itemExtent:
+              (widget.style?.itemWidth ?? 52.0) +
               (widget.style?.itemSpacing ?? 8.0),
         ),
       );
@@ -305,11 +306,7 @@ class _TrLineCalendarState extends State<TrLineCalendar> {
                 Flexible(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(
-                      '${date.day}',
-                      style: dayStyle,
-                      maxLines: 1,
-                    ),
+                    child: Text('${date.day}', style: dayStyle, maxLines: 1),
                   ),
                 ),
               ],

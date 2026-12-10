@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -12,8 +12,7 @@ class TimelineAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrTimeline — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para históricos cronológicos e destaque de cor.',
+      description: 'Diretrizes WCAG 2.1 AA para históricos cronológicos e destaque de cor.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -24,18 +23,15 @@ class TimelineAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '1.3.1 Informações e Relações',
-                  description:
-                      'Cada evento expõe título e horário como texto, permitindo leitura linear pela árvore semântica.',
+                  description: 'Cada evento expõe título e horário como texto, permitindo leitura linear pela árvore semântica.',
                 ),
                 UsageRule(
                   rule: '1.4.1 Uso de Cor',
-                  description:
-                      'O accentColor reforça, mas o status também é descrito por texto (título/subtítulo).',
+                  description: 'O accentColor reforça, mas o status também é descrito por texto (título/subtítulo).',
                 ),
                 UsageRule(
                   rule: '1.4.3 Contraste (Mínimo)',
-                  description:
-                      'Textos usam cores do TrTheme, garantindo contraste nos temas claro e escuro.',
+                  description: 'Textos usam cores do TrTheme, garantindo contraste nos temas claro e escuro.',
                 ),
               ],
             ),
@@ -48,14 +44,12 @@ class TimelineAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Descreva o evento em texto, não apenas por cor',
-                  description:
-                      'Título e subtítulo devem comunicar o que aconteceu sem depender do indicador colorido.',
+                  description: 'Título e subtítulo devem comunicar o que aconteceu sem depender do indicador colorido.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use cores de destaque conflitantes com o tema',
-                  description:
-                      'Prefira cores semânticas do TrTheme (success, warning, error).',
+                  description: 'Prefira cores semânticas do TrTheme (success, warning, error).',
                 ),
               ],
             ),

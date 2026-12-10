@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -14,8 +14,7 @@ class PopoverVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Variantes de TrPopover',
-      description:
-          'Exemplos de ancoragem direcional e customização via TrPopoverStyle.inherit(TrTheme).copyWith(...).',
+      description: 'Exemplos de ancoragem direcional e customização via TrPopoverStyle.inherit(TrTheme).copyWith(...).',
       componentPath: 'lib/src/components/popover/tr_popover_style.dart',
       child: ComponentSection(
         title: 'Ancoragem e Estilo Customizado',
@@ -26,9 +25,8 @@ class PopoverVariantsPage extends StatelessWidget {
             runSpacing: ds.spacing.md,
             children: <Widget>[
               TrPopover(
-                popoverBuilder: (context, _) => const Text(
-                  'Ancorado abaixo (bottomStart -> topStart).',
-                ),
+                popoverBuilder: (context, _) =>
+                    const Text('Ancorado abaixo (bottomStart -> topStart).'),
                 builder: (context, controller, _) => TrButton(
                   label: 'Abaixo (Padrão)',
                   onPressed: controller.toggle,
@@ -38,13 +36,10 @@ class PopoverVariantsPage extends StatelessWidget {
                 targetAnchor: AlignmentDirectional.topStart,
                 followerAnchor: AlignmentDirectional.bottomStart,
                 offset: const Offset(0, -6),
-                style: TrPopoverStyle.inherit(ds).copyWith(
-                  borderColor: ds.colors.primary,
-                  borderWidth: 1.5,
-                ),
-                popoverBuilder: (context, _) => const Text(
-                  'Ancorado acima com borda primária.',
-                ),
+                style: TrPopoverStyle.inherit(ds)
+                    .copyWith(borderColor: ds.colors.primary, borderWidth: 1.5),
+                popoverBuilder: (context, _) =>
+                    const Text('Ancorado acima com borda primária.'),
                 builder: (context, controller, _) => TrButton(
                   label: 'Acima (Customizado)',
                   variant: TrButtonVariant.outline,

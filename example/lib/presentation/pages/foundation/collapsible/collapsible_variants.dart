@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -23,20 +23,21 @@ class _CollapsibleVariantsPageState extends State<CollapsibleVariantsPage> {
 
     return DocumentationPage(
       title: 'TrCollapsible — Variantes',
-      description:
-          'Eixos de expansão, fatores intermediários e customização de duração/curva via TrCollapsibleStyle.',
+      description: 'Eixos de expansão, fatores intermediários e customização de duração/curva via TrCollapsibleStyle.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Eixo de Expansão',
-            description:
-                'Vertical anima altura; horizontal anima largura dentro de um contêiner limitado.',
+            description: 'Vertical anima altura; horizontal anima largura dentro de um contêiner limitado.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('Axis.vertical (padrão)', style: ds.typography.labelLarge),
+                  Text(
+                    'Axis.vertical (padrão)',
+                    style: ds.typography.labelLarge,
+                  ),
                   SizedBox(height: ds.spacing.xs),
                   TrCollapsible(
                     value: _expanded ? 1.0 : 0.0,
@@ -82,8 +83,7 @@ class _CollapsibleVariantsPageState extends State<CollapsibleVariantsPage> {
                       TrButton(
                         label: _expanded ? 'Recolher' : 'Expandir',
                         variant: TrButtonVariant.outline,
-                        onPressed: () =>
-                            setState(() => _expanded = !_expanded),
+                        onPressed: () => setState(() => _expanded = !_expanded),
                       ),
                     ],
                   ),
@@ -93,8 +93,7 @@ class _CollapsibleVariantsPageState extends State<CollapsibleVariantsPage> {
           ),
           ComponentSection(
             title: 'Fatores Intermediários',
-            description:
-                'Qualquer valor entre 0.0 e 1.0 é suportado; o conteúdo é recortado por ClipRect.',
+            description: 'Qualquer valor entre 0.0 e 1.0 é suportado; o conteúdo é recortado por ClipRect.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

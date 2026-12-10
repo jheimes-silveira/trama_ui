@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -34,8 +34,7 @@ class CarouselVariantsPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Item Único (sem auto-play)',
-            description:
-                'Com um item não há auto-play, dots nem rotação — apenas o banner estático.',
+            description: 'Com um item não há auto-play, dots nem rotação — apenas o banner estático.',
             child: TrCard(
               child: TrCarouselSlider(
                 items: <Widget>[
@@ -51,8 +50,7 @@ class CarouselVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Múltiplos Itens com Dots',
-            description:
-                'A partir de 2 itens o auto-play é habilitado e o indicador de dots aparece.',
+            description: 'A partir de 2 itens o auto-play é habilitado e o indicador de dots aparece.',
             child: TrCard(
               child: TrCarouselSlider(
                 items: <Widget>[
@@ -86,18 +84,8 @@ class CarouselVariantsPage extends StatelessWidget {
                 headline: 'Oferta da Semana',
                 subhead: 'Até 40% de desconto em serviços contábeis',
                 items: <Widget>[
-                  _banner(
-                    ds,
-                    '',
-                    ds.colors.primary,
-                    ds.colors.onPrimary,
-                  ),
-                  _banner(
-                    ds,
-                    '',
-                    ds.colors.secondary,
-                    ds.colors.onSecondary,
-                  ),
+                  _banner(ds, '', ds.colors.primary, ds.colors.onPrimary),
+                  _banner(ds, '', ds.colors.secondary, ds.colors.onSecondary),
                 ],
               ),
             ),

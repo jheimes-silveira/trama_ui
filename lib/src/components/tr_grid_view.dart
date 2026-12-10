@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 class TrGridView extends StatefulWidget {
@@ -152,10 +152,7 @@ class _DSGridStaggeredItem extends StatelessWidget {
           opacity: v,
           child: Transform.translate(
             offset: Offset(0, (1 - v) * _slidePx),
-            child: Transform.scale(
-              scale: 0.96 + (v * 0.04),
-              child: child,
-            ),
+            child: Transform.scale(scale: 0.96 + (v * 0.04), child: child),
           ),
         );
       },

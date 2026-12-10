@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -24,18 +24,15 @@ class ListHorizontalAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '2.1.1 Teclado',
-                  description:
-                      'A rolagem horizontal é acessível por teclado e leitores de tela ao percorrer a lista.',
+                  description: 'A rolagem horizontal é acessível por teclado e leitores de tela ao percorrer a lista.',
                 ),
                 UsageRule(
                   rule: '1.4.10 Refluxo',
-                  description:
-                      'O conteúdo interno deve se adaptar a larguras estreitas sem cortar informações essenciais.',
+                  description: 'O conteúdo interno deve se adaptar a larguras estreitas sem cortar informações essenciais.',
                 ),
                 UsageRule(
                   rule: '2.4.6 Cabeçalhos e Rótulos',
-                  description:
-                      'Forneça um título descritivo para orientar o usuário sobre o conjunto de itens.',
+                  description: 'Forneça um título descritivo para orientar o usuário sobre o conjunto de itens.',
                 ),
               ],
             ),
@@ -48,14 +45,12 @@ class ListHorizontalAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Descreva cada item com rótulo textual',
-                  description:
-                      'Itens baseados apenas em ícone devem trazer texto para leitores de tela.',
+                  description: 'Itens baseados apenas em ícone devem trazer texto para leitores de tela.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não dependa de rolagem para conteúdo essencial único',
-                  description:
-                      'O usuário pode não perceber que há mais itens; sinalize com "Ver tudo".',
+                  description: 'O usuário pode não perceber que há mais itens; sinalize com "Ver tudo".',
                 ),
               ],
             ),

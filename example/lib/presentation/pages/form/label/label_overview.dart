@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -22,8 +22,7 @@ class _LabelOverviewPageState extends State<LabelOverviewPage> {
 
     return DocumentationPage(
       title: 'TrLabel',
-      description:
-          'Primitiva de rótulo, descrição e mensagem de erro para controles de formulário em layout vertical ou horizontal.',
+      description: 'Primitiva de rótulo, descrição e mensagem de erro para controles de formulário em layout vertical ou horizontal.',
       componentPath: 'lib/src/components/label/tr_label.dart',
       child: ComponentSection(
         title: 'Playground Interativo',

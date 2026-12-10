@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -52,16 +52,14 @@ class _GridViewOverviewPageState extends State<GridViewOverviewPage> {
 
     return DocumentationPage(
       title: 'TrGridView',
-      description:
-          'Grade alinhada com animação de entrada escalonada (staggered reveal) baseada em AlignedGridView.count. Ajusta automaticamente a altura de cada linha ao conteúdo mais alto e integra-se a telas roláveis com shrinkWrap ativo e tokens de TrTheme.',
+      description: 'Grade alinhada com animação de entrada escalonada (staggered reveal) baseada em AlignedGridView.count. Ajusta automaticamente a altura de cada linha ao conteúdo mais alto e integra-se a telas roláveis com shrinkWrap ativo e tokens de TrTheme.',
       componentPath: 'lib/src/components/tr_grid_view.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Ajuste colunas, espaçamentos, quantidade de itens e ordem reversa para observar o comportamento da grade e da animação de entrada.',
+            description: 'Ajuste colunas, espaçamentos, quantidade de itens e ordem reversa para observar o comportamento da grade e da animação de entrada.',
             child: TrCard(
               padding: EdgeInsets.all(ds.spacing.md),
               child: Column(
@@ -171,15 +169,13 @@ class _GridViewOverviewPageState extends State<GridViewOverviewPage> {
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes práticas para escolher TrGridView em vez de listas ou grids paginados.',
+            description: 'Diretrizes práticas para escolher TrGridView em vez de listas ou grids paginados.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use em coleções finitas dentro de telas roláveis',
-                  description:
-                      'Ideal para vitrines de produtos, atalhos de categorias e painéis de KPIs dentro de SingleChildScrollView ou ListView, pois já opera com shrinkWrap interno.',
+                  description: 'Ideal para vitrines de produtos, atalhos de categorias e painéis de KPIs dentro de SingleChildScrollView ou ListView, pois já opera com shrinkWrap interno.',
                   example: TrGridView(
                     crossAxisCount: 2,
                     itemCount: 4,
@@ -200,8 +196,7 @@ class _GridViewOverviewPageState extends State<GridViewOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use quando os cards têm alturas variáveis por linha',
-                  description:
-                      'AlignedGridView alinha automaticamente a altura de todos os cards de uma mesma linha sem exigir childAspectRatio fixo.',
+                  description: 'AlignedGridView alinha automaticamente a altura de todos os cards de uma mesma linha sem exigir childAspectRatio fixo.',
                   example: TrGridView(
                     crossAxisCount: 2,
                     itemCount: 2,
@@ -210,9 +205,7 @@ class _GridViewOverviewPageState extends State<GridViewOverviewPage> {
                       elevation: 0,
                       padding: EdgeInsets.all(ds.spacing.sm),
                       child: Text(
-                        index == 0
-                            ? 'Card curto'
-                            : 'Card com texto mais longo em duas linhas para alinhar a linha',
+                        index == 0 ? 'Card curto' : 'Card com texto mais longo em duas linhas para alinhar a linha',
                         style: ds.typography.bodySmall.copyWith(
                           color: ds.colors.onSurface,
                         ),
@@ -223,8 +216,7 @@ class _GridViewOverviewPageState extends State<GridViewOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Combine com espaçamentos do TrTheme',
-                  description:
-                      'Passe ds.spacing.sm ou ds.spacing.md em crossAxisSpacing e mainAxisSpacing para manter ritmo visual consistente.',
+                  description: 'Passe ds.spacing.sm ou ds.spacing.md em crossAxisSpacing e mainAxisSpacing para manter ritmo visual consistente.',
                   example: TrGridView(
                     crossAxisCount: 3,
                     itemCount: 3,
@@ -250,16 +242,13 @@ class _GridViewOverviewPageState extends State<GridViewOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para listas infinitas com centenas de itens',
-                  description:
-                      'Como usa shrinkWrap: true e NeverScrollableScrollPhysics por padrão, renderiza todos os filhos de uma vez; prefira SliverGrid para grandes volumes.',
-                  code:
-                      '// Evite:\nTrGridView(itemCount: 5000, ...)\n\n// Prefira:\nSliverGrid.builder(childCount: 5000, ...)',
+                  description: 'Como usa shrinkWrap: true e NeverScrollableScrollPhysics por padrão, renderiza todos os filhos de uma vez; prefira SliverGrid para grandes volumes.',
+                  code: '// Evite:\nTrGridView(itemCount: 5000, ...)\n\n// Prefira:\nSliverGrid.builder(childCount: 5000, ...)',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não exceda 2–3 colunas em viewports mobile estreitas',
-                  description:
-                      'Colunas em excesso comprimem títulos e preços. Adapte crossAxisCount conforme a largura disponível (LayoutBuilder).',
+                  description: 'Colunas em excesso comprimem títulos e preços. Adapte crossAxisCount conforme a largura disponível (LayoutBuilder).',
                   example: TrGridView(
                     crossAxisCount: 5,
                     itemCount: 5,
@@ -285,8 +274,7 @@ class _GridViewOverviewPageState extends State<GridViewOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não misture conteúdos sem relação na mesma grade',
-                  description:
-                      'Cada item da grade deve compartilhar estrutura visual semelhante para facilitar a varredura ocular.',
+                  description: 'Cada item da grade deve compartilhar estrutura visual semelhante para facilitar a varredura ocular.',
                   example: TrGridView(
                     crossAxisCount: 2,
                     itemCount: 2,
@@ -299,10 +287,7 @@ class _GridViewOverviewPageState extends State<GridViewOverviewPage> {
                         border: Border.all(color: ds.colors.outlineVariant),
                       ),
                       child: index == 0
-                          ? TrButton(
-                              label: 'Ação solta',
-                              onPressed: () {},
-                            )
+                          ? TrButton(label: 'Ação solta', onPressed: () {})
                           : Text(
                               'Parágrafo de aviso sem relação com o botão ao lado.',
                               style: ds.typography.bodySmall.copyWith(
@@ -317,8 +302,7 @@ class _GridViewOverviewPageState extends State<GridViewOverviewPage> {
           ),
           ComponentSection(
             title: 'Exemplos em Situações Reais',
-            description:
-                'Cenários autênticos de produto usando TrGridView com tokens do TrTheme.',
+            description: 'Cenários autênticos de produto usando TrGridView com tokens do TrTheme.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[

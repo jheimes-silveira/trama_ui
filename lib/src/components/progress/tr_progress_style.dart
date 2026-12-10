@@ -72,11 +72,7 @@ final class TrProgressStyle {
   }
 
   /// Interpola linearmente entre duas instâncias de [TrProgressStyle].
-  static TrProgressStyle lerp(
-    TrProgressStyle a,
-    TrProgressStyle b,
-    double t,
-  ) {
+  static TrProgressStyle lerp(TrProgressStyle a, TrProgressStyle b, double t) {
     return TrProgressStyle(
       trackColor: Color.lerp(a.trackColor, b.trackColor, t) ?? a.trackColor,
       fillColor: Color.lerp(a.fillColor, b.fillColor, t) ?? a.fillColor,
@@ -86,8 +82,7 @@ final class TrProgressStyle {
       height: lerpDouble(a.height, b.height, t) ?? a.height,
       circularSize:
           lerpDouble(a.circularSize, b.circularSize, t) ?? a.circularSize,
-      strokeWidth:
-          lerpDouble(a.strokeWidth, b.strokeWidth, t) ?? a.strokeWidth,
+      strokeWidth: lerpDouble(a.strokeWidth, b.strokeWidth, t) ?? a.strokeWidth,
       indeterminateDuration: t < 0.5
           ? a.indeterminateDuration
           : b.indeterminateDuration,

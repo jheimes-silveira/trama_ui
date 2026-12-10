@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -118,13 +118,13 @@ class PopoverMenuStorybookPage extends StatefulWidget {
       _PopoverMenuStorybookPageState();
 }
 
-class _PopoverMenuStorybookPageState
-    extends Storybook<PopoverMenuStorybookPage>
+class _PopoverMenuStorybookPageState extends Storybook<PopoverMenuStorybookPage>
     with TrStorybookThemeMixin<PopoverMenuStorybookPage> {
   ThemeData? _previewTheme;
 
-  final TrPopoverController _controller =
-      TrPopoverController(initialShowing: true);
+  final TrPopoverController _controller = TrPopoverController(
+    initialShowing: true,
+  );
 
   final ValueNotifier<PopoverMenuPresentationContext> _presentationContext =
       ValueNotifier<PopoverMenuPresentationContext>(
@@ -138,8 +138,8 @@ class _PopoverMenuStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -175,7 +175,7 @@ class _PopoverMenuStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 

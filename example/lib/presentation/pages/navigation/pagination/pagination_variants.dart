@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 class PaginationVariantsPage extends StatefulWidget {
@@ -29,8 +29,10 @@ class _PaginationVariantsPageState extends State<PaginationVariantsPage> {
     return ListView(
       padding: EdgeInsets.all(ds.spacing.md),
       children: [
-        Text('Com elipses e controller externo',
-            style: ds.typography.titleMedium),
+        Text(
+          'Com elipses e controller externo',
+          style: ds.typography.titleMedium,
+        ),
         SizedBox(height: ds.spacing.sm),
         TrPagination(controller: _controller),
       ],

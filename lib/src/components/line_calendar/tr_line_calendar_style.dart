@@ -203,8 +203,7 @@ final class TrLineCalendarStyle {
       disabledBackgroundColor:
           Color.lerp(a.disabledBackgroundColor, b.disabledBackgroundColor, t) ??
           a.disabledBackgroundColor,
-      borderColor:
-          Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
+      borderColor: Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
       selectedBorderColor:
           Color.lerp(a.selectedBorderColor, b.selectedBorderColor, t) ??
           a.selectedBorderColor,

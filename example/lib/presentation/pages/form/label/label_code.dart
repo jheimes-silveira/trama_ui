@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -40,7 +40,9 @@ TrLabel(
               ),
               child: SelectableText(
                 _snippet,
-                style: ds.typography.bodySmall.copyWith(fontFamily: 'monospace'),
+                style: ds.typography.bodySmall.copyWith(
+                  fontFamily: 'monospace',
+                ),
               ),
             ),
           ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/src/components/autocomplete/tr_autocomplete_controller.dart';
 import 'package:trama_ui/src/components/autocomplete/tr_autocomplete_style.dart';
@@ -8,8 +8,10 @@ import 'package:trama_ui/src/localization/tr_localizations.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Assinatura para filtrar sugestões de autocompletar com base em [query].
-typedef TrAutocompleteFilter =
-    List<String> Function(String query, List<String> options);
+typedef TrAutocompleteFilter = List<String> Function(
+  String query,
+  List<String> options,
+);
 
 /// Campo de texto com sugestões filtradas em tempo real renderizadas em um
 /// [TrPopover] ancorado, com suporte a navegação por teclado (`ArrowDown`, `ArrowUp`,

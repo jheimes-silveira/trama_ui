@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -15,7 +15,8 @@ class PopoverMenuVariantsPage extends StatelessWidget {
     return DocumentationPage(
       title: 'Variantes de TrPopoverMenu',
       description: 'Menu com múltiplos grupos e menu persistente (closeOnSelect: false).',
-      componentPath: 'lib/src/components/popover_menu/tr_popover_menu_style.dart',
+      componentPath:
+          'lib/src/components/popover_menu/tr_popover_menu_style.dart',
       child: ComponentSection(
         title: 'Múltiplos Grupos',
         description: 'Agrupamento semântico de ações com TrItemGroup.',

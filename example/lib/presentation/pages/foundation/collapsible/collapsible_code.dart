@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -55,7 +55,8 @@ TrCollapsible(
           ),
           ComponentSection(
             title: 'Parâmetros',
-            description: 'Contrato público de TrCollapsible e TrCollapsibleStyle.',
+            description:
+                'Contrato público de TrCollapsible e TrCollapsibleStyle.',
             child: Column(
               children: const <Widget>[
                 ParamRow(

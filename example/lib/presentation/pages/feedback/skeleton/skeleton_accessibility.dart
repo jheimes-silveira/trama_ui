@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -21,24 +21,20 @@ class SkeletonAccessibilityPage extends StatelessWidget {
         children: <Widget>[
           ComponentSection(
             title: 'Critérios WCAG 2.1 AA Atendidos',
-            description:
-                'Skeleton pulsing via skeletonizer com suporte a movimento reduzido.',
+            description: 'Skeleton pulsing via skeletonizer com suporte a movimento reduzido.',
             child: Column(
               children: const <Widget>[
                 UsageRule(
                   rule: '2.3.3 Animações a partir de Interações',
-                  description:
-                      'Respeita MediaQuery.disableAnimations removendo o pulso quando movimento reduzido está ativo.',
+                  description: 'Respeita MediaQuery.disableAnimations removendo o pulso quando movimento reduzido está ativo.',
                 ),
                 UsageRule(
                   rule: '4.1.3 Mensagens de Status',
-                  description:
-                      'Combine o skeleton com Semantics(liveRegion: true, label: "Carregando…") para anunciadores de tela.',
+                  description: 'Combine o skeleton com Semantics(liveRegion: true, label: "Carregando…") para anunciadores de tela.',
                 ),
                 UsageRule(
                   rule: '1.4.11 Contraste Não Textual',
-                  description:
-                      'Usa tokens surfaceVariant/surfaceContainerHighest do TrTheme adaptados ao claro e escuro.',
+                  description: 'Usa tokens surfaceVariant/surfaceContainerHighest do TrTheme adaptados ao claro e escuro.',
                 ),
               ],
             ),

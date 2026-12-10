@@ -72,58 +72,51 @@ _canonicalLegacySymbols = [
 ];
 
 void main() {
-  group(
-    'CT-016 — Auditoria em filesystem de @Deprecated e substituto nos 12 legados',
-    () {
-      test('Todos os 12 símbolos legados possuem @Deprecated citando o substituto', () {
-        expect(_canonicalLegacySymbols, hasLength(12));
+  group('CT-016 — Auditoria em filesystem de @Deprecated e substituto nos 12 legados', () {
+    test('Todos os 12 símbolos legados possuem @Deprecated citando o substituto', () {
+      expect(_canonicalLegacySymbols, hasLength(12));
 
-        final failures = <String>[];
-        final rootPath = Directory.current.path;
+      final failures = <String>[];
+      final rootPath = Directory.current.path;
 
-        for (final entry in _canonicalLegacySymbols) {
-          final normalized = entry.relativePath.replaceAll(
-            '/',
-            Platform.pathSeparator,
+      for (final entry in _canonicalLegacySymbols) {
+        final normalized = entry.relativePath.replaceAll(
+          '/',
+          Platform.pathSeparator,
+        );
+        final file = File('$rootPath${Platform.pathSeparator}$normalized');
+
+        if (!file.existsSync()) {
+          failures.add(
+            'Arquivo ausente para ${entry.className}: ${entry.relativePath}',
           );
-          final file = File('$rootPath${Platform.pathSeparator}$normalized');
-
-          if (!file.existsSync()) {
-            failures.add(
-              'Arquivo ausente para ${entry.className}: ${entry.relativePath}',
-            );
-            continue;
-          }
-
-          final source = file.readAsStringSync();
-          final pattern = RegExp(
-            r'''@Deprecated\s*\(\s*([\s\S]*?)\s*\)\s*(?:(?:abstract|base|final|sealed|interface|mixin)\s+)*class\s+''' +
-                RegExp.escape(entry.className) +
-                r'\b',
-          );
-          final match = pattern.firstMatch(source);
-
-          if (match == null) {
-            failures.add(
-              '${entry.relativePath}: classe ${entry.className} não é precedida por @Deprecated(...).',
-            );
-            continue;
-          }
-
-          final deprecationText = match.group(1) ?? '';
-          if (!deprecationText.contains(entry.replacement)) {
-            failures.add(
-              '${entry.relativePath}: @Deprecated de ${entry.className} não menciona o substituto ${entry.replacement}.',
-            );
-          }
+          continue;
         }
 
-        expect(
-          failures,
-          isEmpty,
-          reason: failures.join('\n'),
+        final source = file.readAsStringSync();
+        final pattern = RegExp(
+          r'''@Deprecated\s*\(\s*([\s\S]*?)\s*\)\s*(?:(?:abstract|base|final|sealed|interface|mixin)\s+)*class\s+''' +
+              RegExp.escape(entry.className) +
+              r'\b',
         );
-      });
-    },
-  );
+        final match = pattern.firstMatch(source);
+
+        if (match == null) {
+          failures.add(
+            '${entry.relativePath}: classe ${entry.className} não é precedida por @Deprecated(...).',
+          );
+          continue;
+        }
+
+        final deprecationText = match.group(1) ?? '';
+        if (!deprecationText.contains(entry.replacement)) {
+          failures.add(
+            '${entry.relativePath}: @Deprecated de ${entry.className} não menciona o substituto ${entry.replacement}.',
+          );
+        }
+      }
+
+      expect(failures, isEmpty, reason: failures.join('\n'));
+    });
+  });
 }

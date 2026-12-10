@@ -91,8 +91,8 @@ class TrLabel extends StatelessWidget {
     };
 
     final descriptionStyle = switch (resolvedState) {
-      TrLabelState.normal || TrLabelState.error =>
-        effectiveStyle.descriptionTextStyle,
+      TrLabelState.normal ||
+      TrLabelState.error => effectiveStyle.descriptionTextStyle,
       TrLabelState.disabled => effectiveStyle.disabledDescriptionTextStyle,
     };
 
@@ -106,17 +106,18 @@ class TrLabel extends StatelessWidget {
 
     final Widget? styledError =
         error == null || resolvedState == TrLabelState.disabled
-            ? null
-            : DefaultTextStyle.merge(
-                style: effectiveStyle.errorTextStyle,
-                child: Semantics(liveRegion: true, child: error!),
-              );
+        ? null
+        : DefaultTextStyle.merge(
+            style: effectiveStyle.errorTextStyle,
+            child: Semantics(liveRegion: true, child: error!),
+          );
 
     return switch (axis) {
       TrLabelAxis.vertical => Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment:
-            expands ? CrossAxisAlignment.stretch : CrossAxisAlignment.start,
+        crossAxisAlignment: expands
+            ? CrossAxisAlignment.stretch
+            : CrossAxisAlignment.start,
         children: <Widget>[
           if (styledLabel != null) ...<Widget>[
             styledLabel,

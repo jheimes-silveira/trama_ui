@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -187,8 +187,7 @@ class GettingStartedPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Componentes principais',
-            description:
-                'As peças do dia a dia, com snippets reais prontos para copiar.',
+            description: 'As peças do dia a dia, com snippets reais prontos para copiar.',
             child: TrLayoutGrid(
               minColumnWidth: 320,
               children: [
@@ -213,8 +212,7 @@ class GettingStartedPage extends StatelessWidget {
           ),
           NextStepCard(
             title: 'Tokens de Design',
-            description:
-                'Cores, tipografia, espaçamento, bordas e sombras em um só lugar.',
+            description: 'Cores, tipografia, espaçamento, bordas e sombras em um só lugar.',
             nextRoute: '/${AppRoutes.tokens}',
           ),
         ],

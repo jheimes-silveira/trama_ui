@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,15 +15,13 @@ class ResizableVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrResizable — Variantes',
-      description:
-          'Suporte a 2 ou mais painéis nos eixos horizontal e vertical com restrições independentes.',
+      description: 'Suporte a 2 ou mais painéis nos eixos horizontal e vertical com restrições independentes.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: '3 Painéis Horizontais',
-            description:
-                'Múltiplos divisores sincronizados mantendo soma normalizada igual a 1.0.',
+            description: 'Múltiplos divisores sincronizados mantendo soma normalizada igual a 1.0.',
             child: Container(
               height: 160,
               decoration: BoxDecoration(
@@ -90,7 +88,8 @@ class ResizableVariantsPage extends StatelessWidget {
               variants: <VariantItem>[
                 VariantItem(
                   name: 'Axis.horizontal',
-                  description: 'Painéis lado a lado com cursor resizeLeftRight.',
+                  description:
+                      'Painéis lado a lado com cursor resizeLeftRight.',
                 ),
                 VariantItem(
                   name: 'Axis.vertical',

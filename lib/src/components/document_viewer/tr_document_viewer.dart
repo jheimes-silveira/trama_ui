@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:trama_ui/src/components/document_viewer/tr_image_viewer.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
@@ -30,8 +30,10 @@ class TrDocumentViewer extends StatelessWidget {
     required this.mimeType,
     this.fileName,
     this.heroTag,
-  }) : assert(documentUrl != null || documentBytes != null,
-            'Either documentUrl or documentBytes must be provided');
+  }) : assert(
+         documentUrl != null || documentBytes != null,
+         'Either documentUrl or documentBytes must be provided',
+       );
 
   /// URL do documento.
   final String? documentUrl;
@@ -57,7 +59,8 @@ class TrDocumentViewer extends StatelessWidget {
   bool get _isImage =>
       mimeType.toLowerCase().startsWith('image/') ||
       _imageExtensions.any(
-          (ext) => fileName?.toLowerCase().endsWith('.$ext') ?? false);
+        (ext) => fileName?.toLowerCase().endsWith('.$ext') ?? false,
+      );
 
   static const _imageExtensions = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp'];
 
@@ -91,10 +94,7 @@ class TrDocumentViewer extends StatelessWidget {
           );
         },
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(
-            opacity: animation,
-            child: child,
-          );
+          return FadeTransition(opacity: animation, child: child);
         },
       ),
     );
@@ -115,16 +115,10 @@ class TrDocumentViewer extends StatelessWidget {
 
   Widget _buildImageViewer(BuildContext context) {
     if (documentBytes != null) {
-      return TrImageViewer(
-        imageBytes: documentBytes,
-        heroTag: heroTag,
-      );
+      return TrImageViewer(imageBytes: documentBytes, heroTag: heroTag);
     }
 
-    return TrImageViewer(
-      imageUrl: documentUrl,
-      heroTag: heroTag,
-    );
+    return TrImageViewer(imageUrl: documentUrl, heroTag: heroTag);
   }
 
   Widget _buildPdfViewer(BuildContext context) {
@@ -269,9 +263,7 @@ class _PdfViewerContentState extends State<_PdfViewerContent> {
             return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError || snapshot.data == null) {
-            return Center(
-              child: Text('Erro ao baixar PDF: ${snapshot.error}'),
-            );
+            return Center(child: Text('Erro ao baixar PDF: ${snapshot.error}'));
           }
           return _buildPdfViewerWithBytes(snapshot.data!);
         },

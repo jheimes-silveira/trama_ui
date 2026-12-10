@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -32,24 +32,20 @@ class _LineCalendarVariantsPageState extends State<LineCalendarVariantsPage> {
 
     return DocumentationPage(
       title: 'TrLineCalendar — Variantes',
-      description:
-          'Bloqueio de datas específicas por selectableDayPredicate e customização dimensional.',
+      description: 'Bloqueio de datas específicas por selectableDayPredicate e customização dimensional.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Com Dia 20 Bloqueado por Predicado',
-            description:
-                'Datas onde selectableDayPredicate retorna false ficam desabilitadas e ignoram toques.',
+            description: 'Datas onde selectableDayPredicate retorna false ficam desabilitadas e ignoram toques.',
             child: TrCard(
               child: TrLineCalendar(
                 controller: _restrictedController,
                 initialScroll: TrLocalDate(2026, 6, 10),
                 today: TrLocalDate(2026, 6, 10),
-                style: TrLineCalendarStyle.inherit(ds).copyWith(
-                  itemWidth: 56,
-                  itemHeight: 74,
-                ),
+                style: TrLineCalendarStyle.inherit(ds)
+                    .copyWith(itemWidth: 56, itemHeight: 74),
               ),
             ),
           ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -13,10 +13,7 @@ enum CategoryChipPresentationContext {
     label: 'Filtro',
     caption: 'Barra de filtro de categoria com seleção única.',
   ),
-  catalog(
-    label: 'Catálogo',
-    caption: 'Categorias de um catálogo de produtos.',
-  ),
+  catalog(label: 'Catálogo', caption: 'Categorias de um catálogo de produtos.'),
   standalone(
     label: 'Isolado',
     caption: 'Visualização focada de um chip sobre superfície neutra.',
@@ -114,8 +111,8 @@ class _CategoryChipStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -150,7 +147,7 @@ class _CategoryChipStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -207,7 +204,8 @@ class _CategoryChipStorybookPageState
       contexts: CategoryChipPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -22,8 +22,7 @@ class _PopoverMenuOverviewPageState extends State<PopoverMenuOverviewPage> {
 
     return DocumentationPage(
       title: 'TrPopoverMenu',
-      description:
-          'Menu suspenso ancorado que compõe TrPopover com TrItemGroup e TrItem, fechando automaticamente ao selecionar um item, clicar fora ou pressionar Escape.',
+      description: 'Menu suspenso ancorado que compõe TrPopover com TrItemGroup e TrItem, fechando automaticamente ao selecionar um item, clicar fora ou pressionar Escape.',
       componentPath: 'lib/src/components/popover_menu/tr_popover_menu.dart',
       child: ComponentSection(
         title: 'Playground Interativo',
@@ -41,9 +40,8 @@ class _PopoverMenuOverviewPageState extends State<PopoverMenuOverviewPage> {
                       TrItem(
                         prefix: TrIcon(TrIcons.fileText),
                         title: const Text('Editar registro'),
-                        onPress: () => setState(
-                          () => _lastAction = 'Editar registro',
-                        ),
+                        onPress: () =>
+                            setState(() => _lastAction = 'Editar registro'),
                       ),
                       TrItem(
                         prefix: TrIcon(TrIcons.copy),
@@ -53,10 +51,8 @@ class _PopoverMenuOverviewPageState extends State<PopoverMenuOverviewPage> {
                     ],
                   ),
                 ],
-                builder: (context, controller, _) => TrButton(
-                  label: 'Abrir Menu',
-                  onPressed: controller.toggle,
-                ),
+                builder: (context, controller, _) =>
+                    TrButton(label: 'Abrir Menu', onPressed: controller.toggle),
               ),
               Text(
                 'Última ação: $_lastAction',

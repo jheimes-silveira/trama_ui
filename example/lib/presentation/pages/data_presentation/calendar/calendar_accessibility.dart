@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -13,30 +13,27 @@ class CalendarAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrCalendar — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para navegação por teclado, estados semânticos e rótulos localizados.',
+      description: 'Diretrizes WCAG 2.1 AA para navegação por teclado, estados semânticos e rótulos localizados.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Critérios WCAG 2.1 AA Atendidos',
-            description: 'Garantias automáticas para leitores de tela e teclado.',
+            description:
+                'Garantias automáticas para leitores de tela e teclado.',
             child: Column(
               children: const <Widget>[
                 UsageRule(
                   rule: '4.1.2 Nome, Papel, Valor',
-                  description:
-                      'Cada dia expõe Semantics(button: true, selected: isSelected, enabled: isSelectable), e dias bloqueados desativam ações de toque.',
+                  description: 'Cada dia expõe Semantics(button: true, selected: isSelected, enabled: isSelectable), e dias bloqueados desativam ações de toque.',
                 ),
                 UsageRule(
                   rule: '3.1.2 Idioma de Partes',
-                  description:
-                      'Meses, dias da semana e rótulos de navegação (Mês anterior/Próximo mês) vêm de TrLocalizations (pt_BR/en).',
+                  description: 'Meses, dias da semana e rótulos de navegação (Mês anterior/Próximo mês) vêm de TrLocalizations (pt_BR/en).',
                 ),
                 UsageRule(
                   rule: '2.1.1 Teclado',
-                  description:
-                      'Todos os dias habilitados e controles de cabeçalho aceitam foco e ativação por Enter/Space.',
+                  description: 'Todos os dias habilitados e controles de cabeçalho aceitam foco e ativação por Enter/Space.',
                 ),
               ],
             ),
@@ -49,8 +46,7 @@ class CalendarAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use selectableDayPredicate para bloquear datas indisponíveis',
-                  description:
-                      'O componente atualiza automaticamente a semântica para enabled == false e impede seleção.',
+                  description: 'O componente atualiza automaticamente a semântica para enabled == false e impede seleção.',
                   example: TrCalendar(
                     today: TrLocalDate(2026, 6, 10),
                     selectableDayPredicate: (date) =>
@@ -61,8 +57,7 @@ class CalendarAccessibilityPage extends StatelessWidget {
                 const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não ignore a limpeza do controller externo',
-                  description:
-                      'Sempre chame controller.dispose() no State pai quando instanciar TrCalendarController manualmente.',
+                  description: 'Sempre chame controller.dispose() no State pai quando instanciar TrCalendarController manualmente.',
                   code: '@override\nvoid dispose() {\n  controller.dispose();\n  super.dispose();\n}',
                 ),
               ],

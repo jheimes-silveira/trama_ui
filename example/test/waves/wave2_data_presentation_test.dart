@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 import 'package:trama_ui_example/app_router.dart';
@@ -14,7 +14,10 @@ import 'package:trama_ui_example/presentation/widgets/component_doc_tabs_scaffol
 import 'package:trama_ui_example/theme/storybook_theme_config.dart';
 
 /// Estados de construção das páginas documentais da Onda 2 (data_presentation).
-typedef _Wave2Page = ({String name, Widget Function(String? initialTabId) build});
+typedef _Wave2Page = ({
+  String name,
+  Widget Function(String? initialTabId) build,
+});
 
 const List<String> _expectedTabIds = <String>[
   'overview',
@@ -87,53 +90,52 @@ List<String> _duplicateSlugs(Iterable<String> entries) {
 
 void main() {
   group('T2-CT-001 — Onda 2 renderiza as 5 abas e o Storybook com Scaffold', () {
-    testWidgets(
-      'wave2_data_presentation_5_tabs_and_storybook_scaffold',
-      (tester) async {
-        tester.view.physicalSize = const Size(1440, 900);
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
+    testWidgets('wave2_data_presentation_5_tabs_and_storybook_scaffold', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1440, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-        final pages = _buildWave2Pages();
-        expect(pages, hasLength(7));
+      final pages = _buildWave2Pages();
+      expect(pages, hasLength(7));
 
-        for (final page in pages) {
-          await tester.pumpWidget(_wrap(page.build(null)));
-          await _settle(tester);
+      for (final page in pages) {
+        await tester.pumpWidget(_wrap(page.build(null)));
+        await _settle(tester);
 
-          expect(
-            tester.takeException(),
-            isNull,
-            reason: '${page.name} lançou exceção ao montar',
-          );
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: '${page.name} lançou exceção ao montar',
+        );
 
-          final scaffold = tester.widget<ComponentDocTabsScaffold>(
-            find.byType(ComponentDocTabsScaffold),
-          );
-          expect(
-            scaffold.tabs.map((tab) => tab.id).toList(),
-            equals(_expectedTabIds),
-            reason: 'IDs das abas de ${page.name} divergem do padrão',
-          );
+        final scaffold = tester.widget<ComponentDocTabsScaffold>(
+          find.byType(ComponentDocTabsScaffold),
+        );
+        expect(
+          scaffold.tabs.map((tab) => tab.id).toList(),
+          equals(_expectedTabIds),
+          reason: 'IDs das abas de ${page.name} divergem do padrão',
+        );
 
-          // Abre a aba Storybook e valida o Scaffold interno + ausência de erro.
-          await tester.tap(_tabLabel('Storybook'));
-          await _settle(tester);
+        // Abre a aba Storybook e valida o Scaffold interno + ausência de erro.
+        await tester.tap(_tabLabel('Storybook'));
+        await _settle(tester);
 
-          expect(
-            tester.takeException(),
-            isNull,
-            reason: '${page.name} lançou exceção ao abrir a aba Storybook',
-          );
-          expect(
-            find.byType(Scaffold),
-            findsWidgets,
-            reason: '${page.name} não exibiu Scaffold na aba Storybook',
-          );
-        }
-      },
-    );
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: '${page.name} lançou exceção ao abrir a aba Storybook',
+        );
+        expect(
+          find.byType(Scaffold),
+          findsWidgets,
+          reason: '${page.name} não exibiu Scaffold na aba Storybook',
+        );
+      }
+    });
   });
 
   group('T2-CT-002 — registro canônico único de `card`', () {
@@ -162,10 +164,7 @@ void main() {
       expect(_duplicateSlugs(realIds), isNot(contains('card')));
 
       // 2) Detector sensível a duplicata na fixture.
-      const fixture = <String>[
-        '/containers/card',
-        '/data-presentation/card',
-      ];
+      const fixture = <String>['/containers/card', '/data-presentation/card'];
       expect(_duplicateSlugs(fixture), equals(<String>['card']));
       expect(_duplicateSlugs(fixture), hasLength(1));
     });

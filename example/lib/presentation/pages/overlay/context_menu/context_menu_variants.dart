@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -15,7 +15,8 @@ class ContextMenuVariantsPage extends StatelessWidget {
     return DocumentationPage(
       title: 'Variantes de TrContextMenu',
       description: 'Controle individual de gatilhos (apenas botão direito ou apenas long-press).',
-      componentPath: 'lib/src/components/context_menu/tr_context_menu_style.dart',
+      componentPath:
+          'lib/src/components/context_menu/tr_context_menu_style.dart',
       child: ComponentSection(
         title: 'Gatilhos Configuráveis',
         description: 'Habilite ou desabilite enableSecondaryTap e enableLongPress conforme a plataforma.',

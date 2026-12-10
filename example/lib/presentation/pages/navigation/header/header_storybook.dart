@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -22,10 +22,7 @@ enum HeaderPresentationContext {
     caption: 'Visualização focada do cabeçalho sobre superfície neutra.',
   );
 
-  const HeaderPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const HeaderPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -115,9 +112,7 @@ class _HeaderStorybookPageState extends Storybook<HeaderStorybookPage>
   ThemeData? _previewTheme;
 
   final ValueNotifier<HeaderPresentationContext> _presentationContext =
-      ValueNotifier<HeaderPresentationContext>(
-        HeaderPresentationContext.root,
-      );
+      ValueNotifier<HeaderPresentationContext>(HeaderPresentationContext.root);
 
   @override
   void initState() {
@@ -126,8 +121,8 @@ class _HeaderStorybookPageState extends Storybook<HeaderStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -162,7 +157,7 @@ class _HeaderStorybookPageState extends Storybook<HeaderStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -202,7 +197,11 @@ class _HeaderStorybookPageState extends Storybook<HeaderStorybookPage>
 
     final suffixes = <Widget>[
       if (showActions) ...<Widget>[
-        TrHeaderAction(icon: TrIcons.search, onPress: () {}, semanticsLabel: 'Buscar'),
+        TrHeaderAction(
+          icon: TrIcons.search,
+          onPress: () {},
+          semanticsLabel: 'Buscar',
+        ),
         TrHeaderAction(
           icon: TrIcons.moreVertical,
           onPress: () {},
@@ -214,10 +213,7 @@ class _HeaderStorybookPageState extends Storybook<HeaderStorybookPage>
     if (selectedConstructor == 'nested') {
       return TrHeader.nested(
         title: Text(title),
-        prefixes: <Widget>[
-          if (showBack)
-            TrHeaderAction.back(onPress: () {}),
-        ],
+        prefixes: <Widget>[if (showBack) TrHeaderAction.back(onPress: () {})],
         suffixes: suffixes,
       );
     }
@@ -259,7 +255,8 @@ class _HeaderStorybookPageState extends Storybook<HeaderStorybookPage>
       contexts: HeaderPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

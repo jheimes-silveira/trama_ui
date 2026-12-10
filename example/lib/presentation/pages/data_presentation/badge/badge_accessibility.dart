@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -13,8 +13,7 @@ class BadgeAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrBadge — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para contraste de texto em pílulas compactas e clareza semântica.',
+      description: 'Diretrizes WCAG 2.1 AA para contraste de texto em pílulas compactas e clareza semântica.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -26,13 +25,11 @@ class BadgeAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '1.4.3 Contraste Mínimo',
-                  description:
-                      'Todas as variantes utilizam pares validados (onPrimary/primary, onSecondaryContainer/secondaryContainer, onErrorContainer/errorContainer).',
+                  description: 'Todas as variantes utilizam pares validados (onPrimary/primary, onSecondaryContainer/secondaryContainer, onErrorContainer/errorContainer).',
                 ),
                 UsageRule(
                   rule: '1.4.4 Redimensionamento de Texto',
-                  description:
-                      'Texto em Flexible adapta-se a TextScaler até 2.0x sem cortes abruptos.',
+                  description: 'Texto em Flexible adapta-se a TextScaler até 2.0x sem cortes abruptos.',
                 ),
               ],
             ),
@@ -45,8 +42,7 @@ class BadgeAccessibilityPage extends StatelessWidget {
                 const DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use texto curto e objetivo na badge',
-                  description:
-                      'Se a badge exibe apenas um número, forneça semanticsLabel contextual (ex.: "3 notificações").',
+                  description: 'Se a badge exibe apenas um número, forneça semanticsLabel contextual (ex.: "3 notificações").',
                   example: TrBadge(
                     semanticsLabel: '3 notificações não lidas',
                     child: Text('3'),
@@ -55,8 +51,7 @@ class BadgeAccessibilityPage extends StatelessWidget {
                 const DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não confie apenas na cor para indicar erro crítico',
-                  description:
-                      'Combine variante destructive com texto claro ou ícone descritivo.',
+                  description: 'Combine variante destructive com texto claro ou ícone descritivo.',
                   example: TrBadge.destructive(
                     leading: Icon(Icons.error),
                     child: Text('Crítico'),

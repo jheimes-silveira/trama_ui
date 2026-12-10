@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,8 +15,7 @@ class TimeFieldVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrTimeField — Variantes',
-      description:
-          'Formatos 24h/12h, intervalos de minutos, somente leitura e desabilitado.',
+      description: 'Formatos 24h/12h, intervalos de minutos, somente leitura e desabilitado.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -69,7 +68,8 @@ class TimeFieldVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'hour24: false',
-                  description: 'Exibe horário no formato de 12 horas com AM/PM.',
+                  description:
+                      'Exibe horário no formato de 12 horas com AM/PM.',
                 ),
                 VariantItem(
                   name: 'minuteInterval',

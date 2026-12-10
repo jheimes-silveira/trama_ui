@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -25,7 +25,8 @@ TrOtpField(
       description: 'Exemplo de uso de TrOtpField.',
       child: ComponentSection(
         title: 'Uso Básico',
-        description: 'Distribui automaticamente códigos colados e dispara onCompleted.',
+        description:
+            'Distribui automaticamente códigos colados e dispara onCompleted.',
         child: Container(
           width: double.infinity,
           padding: EdgeInsets.all(ds.spacing.md),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -21,9 +21,17 @@ class CheckboxVariantsPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            TrCheckbox(value: false, label: const Text('Desmarcado'), onChanged: (_) {}),
+            TrCheckbox(
+              value: false,
+              label: const Text('Desmarcado'),
+              onChanged: (_) {},
+            ),
             SizedBox(height: ds.spacing.sm),
-            TrCheckbox(value: true, label: const Text('Marcado'), onChanged: (_) {}),
+            TrCheckbox(
+              value: true,
+              label: const Text('Marcado'),
+              onChanged: (_) {},
+            ),
             SizedBox(height: ds.spacing.sm),
             TrCheckbox(
               value: false,

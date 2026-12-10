@@ -1,5 +1,5 @@
-﻿import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_layout_grid/flutter_layout_grid.dart';
 
 class TrLayoutGrid extends StatelessWidget {

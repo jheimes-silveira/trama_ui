@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -74,8 +74,7 @@ class EnterpriseStatusVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Capacidade: Normal, Alerta e Crítico',
-            description:
-                'A barra muda de cor automaticamente em 75% e 90%.',
+            description: 'A barra muda de cor automaticamente em 75% e 90%.',
             child: TrCard(
               child: Column(
                 children: const <Widget>[
@@ -135,10 +134,7 @@ class EnterpriseStatusVariantsPage extends StatelessWidget {
             child: TrCard(
               child: Column(
                 children: <Widget>[
-                  TrTrialExpirationWarning(
-                    daysRemaining: 3,
-                    onActivate: () {},
-                  ),
+                  TrTrialExpirationWarning(daysRemaining: 3, onActivate: () {}),
                   const SizedBox(height: 12),
                   const TrTrialExpirationWarning(daysRemaining: 0),
                 ],
@@ -160,7 +156,8 @@ class EnterpriseStatusVariantsPage extends StatelessWidget {
                 ),
                 StateItem(
                   name: 'suspended',
-                  description: 'Bloqueia ações de escrita (blocksWriteActions).',
+                  description:
+                      'Bloqueia ações de escrita (blocksWriteActions).',
                 ),
                 StateItem(
                   name: 'cancelled',

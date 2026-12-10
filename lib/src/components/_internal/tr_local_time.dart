@@ -60,7 +60,7 @@ final class TrLocalTime implements Comparable<TrLocalTime> {
     const minutesPerDay = 24 * 60;
     final wrapped =
         ((totalMinutes + minutes) % minutesPerDay + minutesPerDay) %
-            minutesPerDay;
+        minutesPerDay;
     return TrLocalTime(wrapped ~/ 60, wrapped % 60, second);
   }
 

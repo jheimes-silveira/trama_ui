@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
+
 import '../../widgets/documentation_widgets.dart';
 
 class ScaffoldPage extends StatelessWidget {
@@ -11,8 +12,7 @@ class ScaffoldPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrScaffold',
-      description:
-          'Scaffold estendido com suporte a múltiplos AppBars sincronizados com scroll e barra fixa inferior.',
+      description: 'Scaffold estendido com suporte a múltiplos AppBars sincronizados com scroll e barra fixa inferior.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -209,13 +209,11 @@ class ScaffoldPage extends StatelessWidget {
                 ),
                 UsageRule(
                   rule: 'FixedBottomBar',
-                  description:
-                      'Use em telas de formulário para manter ações acessíveis.',
+                  description: 'Use em telas de formulário para manter ações acessíveis.',
                 ),
                 UsageRule(
                   rule: 'SafeArea',
-                  description:
-                      'Use SafeArea com top: false para sincronizar com appBars.',
+                  description: 'Use SafeArea com top: false para sincronizar com appBars.',
                 ),
               ],
             ),

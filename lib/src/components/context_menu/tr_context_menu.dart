@@ -139,7 +139,9 @@ class _TrContextMenuState extends State<TrContextMenu> {
   }
 
   bool _handleHardwareKey(KeyEvent event) {
-    if (!mounted || !widget.dismissOnEscape || !_effectiveController.isShowing) {
+    if (!mounted ||
+        !widget.dismissOnEscape ||
+        !_effectiveController.isShowing) {
       return false;
     }
     if (event is KeyDownEvent &&

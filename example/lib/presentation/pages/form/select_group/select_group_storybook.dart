@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -186,8 +186,7 @@ class SelectGroupStorybookPage extends StatefulWidget {
       _SelectGroupStorybookPageState();
 }
 
-class _SelectGroupStorybookPageState
-    extends Storybook<SelectGroupStorybookPage>
+class _SelectGroupStorybookPageState extends Storybook<SelectGroupStorybookPage>
     with TrStorybookThemeMixin<SelectGroupStorybookPage> {
   ThemeData? _previewTheme;
 
@@ -208,8 +207,8 @@ class _SelectGroupStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -246,7 +245,7 @@ class _SelectGroupStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -314,14 +313,16 @@ class _SelectGroupStorybookPageState
           TrSelectGroupItem<String>(
             value: 'mensal',
             label: const Text('Mensal'),
-            description:
-                showDescription ? const Text('Cobrança todo mês.') : null,
+            description: showDescription
+                ? const Text('Cobrança todo mês.')
+                : null,
           ),
           TrSelectGroupItem<String>(
             value: 'anual',
             label: const Text('Anual'),
-            description:
-                showDescription ? const Text('20% de desconto.') : null,
+            description: showDescription
+                ? const Text('20% de desconto.')
+                : null,
           ),
         ];
       case SelectGroupPresentationContext.channels:
@@ -330,14 +331,14 @@ class _SelectGroupStorybookPageState
           TrSelectGroupItem<String>(
             value: 'Email',
             label: const Text('E-mail'),
-            description:
-                showDescription ? const Text('Resumo diário no inbox.') : null,
+            description: showDescription
+                ? const Text('Resumo diário no inbox.')
+                : null,
           ),
           TrSelectGroupItem<String>(
             value: 'Push',
             label: const Text('Push'),
-            description:
-                showDescription ? const Text('Alertas no app.') : null,
+            description: showDescription ? const Text('Alertas no app.') : null,
           ),
           TrSelectGroupItem<String>(
             value: 'SMS',
@@ -354,13 +355,16 @@ class _SelectGroupStorybookPageState
           TrSelectGroupItem<String>(
             value: 'view',
             label: const Text('Visualizar'),
-            description: showDescription ? const Text('Acesso de leitura.') : null,
+            description: showDescription
+                ? const Text('Acesso de leitura.')
+                : null,
           ),
           TrSelectGroupItem<String>(
             value: 'edit',
             label: const Text('Editar'),
-            description:
-                showDescription ? const Text('Alterar configurações.') : null,
+            description: showDescription
+                ? const Text('Alterar configurações.')
+                : null,
           ),
           TrSelectGroupItem<String>(
             value: 'billing',
@@ -379,10 +383,7 @@ class _SelectGroupStorybookPageState
             label: const Text('Opção A'),
             enabled: !disabledItem,
           ),
-          TrSelectGroupItem<String>(
-            value: 'b',
-            label: const Text('Opção B'),
-          ),
+          TrSelectGroupItem<String>(value: 'b', label: const Text('Opção B')),
         ];
     }
 
@@ -390,8 +391,9 @@ class _SelectGroupStorybookPageState
     final Widget? resolvedDescription = showDescription
         ? const Text('Selecione as opções que se aplicam.')
         : null;
-    final Widget? resolvedError =
-        showError ? const Text('Selecione ao menos uma opção') : null;
+    final Widget? resolvedError = showError
+        ? const Text('Selecione ao menos uma opção')
+        : null;
 
     final Widget group = isRadio
         ? TrSelectGroup<String>.radio(
@@ -424,7 +426,8 @@ class _SelectGroupStorybookPageState
       contexts: SelectGroupPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

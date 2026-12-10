@@ -153,10 +153,8 @@ final class TrDialogStyle {
           a.backgroundColor,
       barrierColor:
           Color.lerp(a.barrierColor, b.barrierColor, t) ?? a.barrierColor,
-      borderColor:
-          Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
-      borderWidth:
-          lerpDouble(a.borderWidth, b.borderWidth, t) ?? a.borderWidth,
+      borderColor: Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
+      borderWidth: lerpDouble(a.borderWidth, b.borderWidth, t) ?? a.borderWidth,
       borderRadius:
           BorderRadiusGeometry.lerp(a.borderRadius, b.borderRadius, t) ??
           a.borderRadius,
@@ -179,9 +177,7 @@ final class TrDialogStyle {
       bodyTextStyle:
           TextStyle.lerp(a.bodyTextStyle, b.bodyTextStyle, t) ??
           a.bodyTextStyle,
-      transitionDuration: t < 0.5
-          ? a.transitionDuration
-          : b.transitionDuration,
+      transitionDuration: t < 0.5 ? a.transitionDuration : b.transitionDuration,
       transitionCurve: t < 0.5 ? a.transitionCurve : b.transitionCurve,
     );
   }

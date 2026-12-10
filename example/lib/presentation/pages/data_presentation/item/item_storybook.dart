@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -10,13 +10,11 @@ const _itemBuildersAll = <String>[''];
 enum ItemPresentationContext {
   settingsList(
     label: 'Configurações',
-    caption:
-        'Linha de navegação em uma lista de preferências da conta.',
+    caption: 'Linha de navegação em uma lista de preferências da conta.',
   ),
   inbox(
     label: 'Caixa de entrada',
-    caption:
-        'Item de lista com metadados à direita e ação de abrir detalhes.',
+    caption: 'Item de lista com metadados à direita e ação de abrir detalhes.',
   ),
   menu(
     label: 'Menu',
@@ -29,10 +27,7 @@ enum ItemPresentationContext {
         'Visualização focada do item sobre superfície neutra para inspeção.',
   );
 
-  const ItemPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const ItemPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -213,8 +208,8 @@ class _ItemStorybookPageState extends Storybook<ItemStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -249,7 +244,7 @@ class _ItemStorybookPageState extends Storybook<ItemStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -47,8 +47,7 @@ class _EmptyStateOverviewPageState extends State<EmptyStateOverviewPage> {
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Alterne ícone contextual, presença de ação e variante do botão.',
+            description: 'Alterne ícone contextual, presença de ação e variante do botão.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,41 +86,36 @@ class _EmptyStateOverviewPageState extends State<EmptyStateOverviewPage> {
                     }).toList(),
                   ),
                   SizedBox(height: ds.spacing.lg),
-                  Center(
-                    child: _buildPreview(ds),
-                  ),
+                  Center(child: _buildPreview(ds)),
                 ],
               ),
             ),
           ),
           ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes práticas para aplicar estados vazios com clareza e propósito.',
+            description: 'Diretrizes práticas para aplicar estados vazios com clareza e propósito.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use ícone ilustrativo relevante ao contexto vazio',
-                  description:
-                      'O ícone deve comunicar visualmente o tipo de conteúdo ausente (ex.: TrIcons.fileText para documentos, TrIcons.account para usuários, TrIcons.search para buscas sem resultado).',
+                  description: 'O ícone deve comunicar visualmente o tipo de conteúdo ausente (ex.: TrIcons.fileText para documentos, TrIcons.account para usuários, TrIcons.search para buscas sem resultado).',
                   example: _EmptyStateExample(
                     icon: TrIcons.fileText,
                     title: 'Nenhum documento encontrado',
-                    description: 'Adicione seu primeiro documento para começar.',
+                    description:
+                        'Adicione seu primeiro documento para começar.',
                     ds: ds,
                   ),
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Ofereça ação clara (CTA) quando houver próximo passo óbvio',
-                  description:
-                      'Se o usuário pode resolver o estado vazio com uma ação única, adicione botão primário com label imperativo ("Cadastrar cliente", "Nova busca", "Adicionar produto").',
+                  description: 'Se o usuário pode resolver o estado vazio com uma ação única, adicione botão primário com label imperativo ("Cadastrar cliente", "Nova busca", "Adicionar produto").',
                   example: _EmptyStateExample(
                     icon: TrIcons.account,
                     title: 'Nenhum cliente cadastrado',
-                    description:
-                        'Cadastre seu primeiro cliente para gerenciar suas informações.',
+                    description: 'Cadastre seu primeiro cliente para gerenciar suas informações.',
                     ds: ds,
                     action: TrButton(
                       label: 'Cadastrar cliente',
@@ -133,38 +127,31 @@ class _EmptyStateOverviewPageState extends State<EmptyStateOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use descrição orientativa, não apenas "lista vazia"',
-                  description:
-                      'Explique o porquê do vazio e o que o usuário ganha ao preencher. Ex.: "Suas faturas aparecerão aqui após o primeiro fechamento" é melhor que "Nenhuma fatura".',
+                  description: 'Explique o porquê do vazio e o que o usuário ganha ao preencher. Ex.: "Suas faturas aparecerão aqui após o primeiro fechamento" é melhor que "Nenhuma fatura".',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use ícone genérico (ex.: TrIcons.inbox) para todos os vazios',
-                  description:
-                      'Ícones genéricos não ajudam o usuário a entender o contexto. Prefira ícones semânticos por domínio.',
-                  code:
-                      '// Evite:\nTrEmptyState(icon: TrIcons.inbox, title: "Vazio", description: "...")\n\n// Prefira:\nTrEmptyState(icon: TrIcons.fileText, title: "Nenhum documento", description: "Adicione seu primeiro documento.")',
+                  description: 'Ícones genéricos não ajudam o usuário a entender o contexto. Prefira ícones semânticos por domínio.',
+                  code: '// Evite:\nTrEmptyState(icon: TrIcons.inbox, title: "Vazio", description: "...")\n\n// Prefira:\nTrEmptyState(icon: TrIcons.fileText, title: "Nenhum documento", description: "Adicione seu primeiro documento.")',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não adicione ação se não houver próximo passo real',
-                  description:
-                      'Botões que não levam a lugar algum geram frustração. Se o vazio depende de processo externo (ex.: sincronização), use apenas texto informativo.',
-                  code:
-                      '// Evite quando não há ação imediata:\nTrEmptyState(...)\nTrButton(label: "Aguardar sincronização", onPressed: null)',
+                  description: 'Botões que não levam a lugar algum geram frustração. Se o vazio depende de processo externo (ex.: sincronização), use apenas texto informativo.',
+                  code: '// Evite quando não há ação imediata:\nTrEmptyState(...)\nTrButton(label: "Aguardar sincronização", onPressed: null)',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não esconda estado vazio atrás de scroll ou abas',
-                  description:
-                      'O TrEmptyState deve ser o conteúdo principal da tela quando não há dados. Coloque-o centralizado (Center) ou como filho único de SliverFillRemaining.',
+                  description: 'O TrEmptyState deve ser o conteúdo principal da tela quando não há dados. Coloque-o centralizado (Center) ou como filho único de SliverFillRemaining.',
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'Exemplos em Situações Reais',
-            description:
-                'Cenários autênticos de produto demonstrando TrEmptyState em fluxos reais.',
+            description: 'Cenários autênticos de produto demonstrando TrEmptyState em fluxos reais.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -191,8 +178,7 @@ class _EmptyStateOverviewPageState extends State<EmptyStateOverviewPage> {
                         child: TrEmptyState(
                           icon: TrIcons.fileText,
                           title: 'Nenhuma fatura gerada',
-                          description:
-                              'As faturas aparecerão aqui após o primeiro fechamento mensal.',
+                          description: 'As faturas aparecerão aqui após o primeiro fechamento mensal.',
                         ),
                       ),
                     ],
@@ -226,8 +212,7 @@ class _EmptyStateOverviewPageState extends State<EmptyStateOverviewPage> {
                             TrEmptyState(
                               icon: TrIcons.search,
                               title: 'Nenhum cliente encontrado',
-                              description:
-                                  'Tente ajustar os filtros ou cadastre um novo cliente.',
+                              description: 'Tente ajustar os filtros ou cadastre um novo cliente.',
                             ),
                             SizedBox(height: ds.spacing.lg),
                             TrButton(
@@ -269,8 +254,7 @@ class _EmptyStateOverviewPageState extends State<EmptyStateOverviewPage> {
                             TrEmptyState(
                               icon: TrIcons.parcel,
                               title: 'Sem produtos no catálogo',
-                              description:
-                                  'Adicione produtos para começar a vender online.',
+                              description: 'Adicione produtos para começar a vender online.',
                             ),
                             SizedBox(height: ds.spacing.lg),
                             TrButton(
@@ -309,8 +293,7 @@ class _EmptyStateOverviewPageState extends State<EmptyStateOverviewPage> {
                         child: TrEmptyState(
                           icon: TrIcons.chartBar,
                           title: 'Nenhum dado no período',
-                          description:
-                              'Selecione outro intervalo ou aguarde novas movimentações.',
+                          description: 'Selecione outro intervalo ou aguarde novas movimentações.',
                         ),
                       ),
                     ],
@@ -371,7 +354,8 @@ class _EmptyStateOverviewPageState extends State<EmptyStateOverviewPage> {
 
   String _getDescriptionForIcon(_PlaygroundIcon icon) {
     return switch (icon) {
-      _PlaygroundIcon.fileText => 'Adicione seu primeiro documento para começar.',
+      _PlaygroundIcon.fileText =>
+        'Adicione seu primeiro documento para começar.',
       _PlaygroundIcon.account =>
         'Cadastre seu primeiro cliente para gerenciar suas informações.',
       _PlaygroundIcon.search => 'Tente ajustar sua busca ou filtros.',

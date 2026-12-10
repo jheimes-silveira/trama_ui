@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
+
 import '../../widgets/documentation_widgets.dart';
 
 class SpacingPage extends StatelessWidget {
@@ -11,8 +12,7 @@ class SpacingPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Espaçamento (TrSpacing)',
-      description:
-          'Sistema de espaçamento 4pt base. Use sempre TrTheme.of(context).spacing para valores consistentes.',
+      description: 'Sistema de espaçamento 4pt base. Use sempre TrTheme.of(context).spacing para valores consistentes.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

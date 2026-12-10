@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -15,7 +15,8 @@ enum SelectTileGroupPresentationContext {
   ),
   notificationChannels(
     label: 'Notificações',
-    caption: 'Seleção múltipla de canais de aviso por onde o usuário é notificado.',
+    caption:
+        'Seleção múltipla de canais de aviso por onde o usuário é notificado.',
   ),
   planPicker(
     label: 'Planos',
@@ -184,8 +185,8 @@ class _SelectTileGroupStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -200,7 +201,8 @@ class _SelectTileGroupStorybookPageState
   T? _knob<T>(String name) => getWhereAttribut(name) as T?;
 
   @override
-  late final List<AttributeModel> attributes = _buildSelectTileGroupAttributes();
+  late final List<AttributeModel> attributes =
+      _buildSelectTileGroupAttributes();
 
   @override
   String get title => 'TrSelectTileGroup';
@@ -220,7 +222,7 @@ class _SelectTileGroupStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -253,8 +255,7 @@ class _SelectTileGroupStorybookPageState
 
   Widget _buildExtraConfig(BuildContext context) {
     return StorybookQuickPresets(
-      description:
-          'Aplica seleção única/múltipla, rótulos, divisores e erro de validação.',
+      description: 'Aplica seleção única/múltipla, rótulos, divisores e erro de validação.',
       presets: <StorybookQuickPreset>[
         for (final preset in _quickPresets)
           StorybookQuickPreset(
@@ -298,7 +299,9 @@ class _SelectTileGroupStorybookPageState
       multiSelect: multiSelect,
       enabled: enabled,
       showDividers: showDividers,
-      initialValue: multiSelect ? const <String>{'standard'} : const <String>{'standard'},
+      initialValue: multiSelect
+          ? const <String>{'standard'}
+          : const <String>{'standard'},
       label: showLabel ? const Text('Forma de entrega') : null,
       description: showDescription
           ? const Text('Escolha aplicada ao endereço selecionado.')

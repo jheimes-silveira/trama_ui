@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -59,8 +59,7 @@ TrEmptyState(
           ),
           ComponentSection(
             title: 'Com Ação (CTA)',
-            description:
-                'Botão de ação renderizado separadamente abaixo do estado vazio.',
+            description: 'Botão de ação renderizado separadamente abaixo do estado vazio.',
             child: _CopyableSnippet(code: _withActionSnippet, ds: ds),
           ),
           ComponentSection(
@@ -77,7 +76,8 @@ TrEmptyState(
                   param: 'icon',
                   type: 'TrIconData',
                   defaultValue: 'obrigatório',
-                  description: 'Ícone ilustrativo exibido em container circular.',
+                  description:
+                      'Ícone ilustrativo exibido em container circular.',
                 ),
                 ParamRow(
                   param: 'title',

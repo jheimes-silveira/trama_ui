@@ -62,7 +62,9 @@ final class TrLocalizations {
     }
     final parts = normalized.split('_');
     final languageCode = parts.first;
-    final countryCode = parts.length > 1 && parts[1].isNotEmpty ? parts[1] : null;
+    final countryCode = parts.length > 1 && parts[1].isNotEmpty
+        ? parts[1]
+        : null;
     return TrLocalizations.fromLocale(Locale(languageCode, countryCode));
   }
 
@@ -121,15 +123,7 @@ final class TrLocalizations {
       'Sábado',
       'Domingo',
     ],
-    shortWeekdays: <String>[
-      'Seg',
-      'Ter',
-      'Qua',
-      'Qui',
-      'Sex',
-      'Sáb',
-      'Dom',
-    ],
+    shortWeekdays: <String>['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
     narrowWeekdays: <String>['S', 'T', 'Q', 'Q', 'S', 'S', 'D'],
     firstDayOfWeek: DateTime.sunday,
     dateFormatPattern: 'dd/MM/yyyy',
@@ -193,15 +187,7 @@ final class TrLocalizations {
       'Saturday',
       'Sunday',
     ],
-    shortWeekdays: <String>[
-      'Mon',
-      'Tue',
-      'Wed',
-      'Thu',
-      'Fri',
-      'Sat',
-      'Sun',
-    ],
+    shortWeekdays: <String>['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     narrowWeekdays: <String>['M', 'T', 'W', 'T', 'F', 'S', 'S'],
     firstDayOfWeek: DateTime.sunday,
     dateFormatPattern: 'MM/dd/yyyy',

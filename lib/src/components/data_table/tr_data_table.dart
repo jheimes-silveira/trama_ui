@@ -1,16 +1,15 @@
-﻿import 'package:trama_ui/src/components/card/card.dart';
+import 'package:trama_ui/src/components/card/card.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 
 /// Tipo de callback para quando uma linha é tocada.
 typedef TrDataTableRowTapCallback<T extends Object> = void Function(T row);
 
 /// Tipo de callback para quando a seleção muda.
-typedef TrDataTableSelectionCallback<T extends Object> =
-    void Function(
-      List<T> selectedRows,
-    );
+typedef TrDataTableSelectionCallback<T extends Object> = void Function(
+  List<T> selectedRows,
+);
 
 /// Definição de coluna para [TrDataTable].
 class TrDataTableColumn<T extends Object> {
@@ -43,12 +42,7 @@ class TrDataTableColumn<T extends Object> {
   final bool enableSorting;
 
   /// Construtor de célula personalizado opcional.
-  final Widget Function(
-    BuildContext context,
-    T row,
-    TrTheme ds,
-  )?
-  cellBuilder;
+  final Widget Function(BuildContext context, T row, TrTheme ds)? cellBuilder;
 }
 
 /// Configuração de botão de ação para ações de célula.

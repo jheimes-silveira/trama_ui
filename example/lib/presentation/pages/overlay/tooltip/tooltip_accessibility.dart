@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
 
@@ -21,9 +21,13 @@ class TooltipAccessibilityPage extends StatelessWidget {
           children: <Widget>[
             Text('• Expõe Semantics(tooltip: ...) para leitores de tela.'),
             SizedBox(height: 8),
-            Text('• Suporta hover em desktop/web e long-press em dispositivos de toque.'),
+            Text(
+              '• Suporta hover em desktop/web e long-press em dispositivos de toque.',
+            ),
             SizedBox(height: 8),
-            Text('• Cancela obrigatoriamente todos os timers pendentes no dispose().'),
+            Text(
+              '• Cancela obrigatoriamente todos os timers pendentes no dispose().',
+            ),
           ],
         ),
       ),

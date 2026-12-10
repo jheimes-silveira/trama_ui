@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -131,13 +131,13 @@ class ContextMenuStorybookPage extends StatefulWidget {
       _ContextMenuStorybookPageState();
 }
 
-class _ContextMenuStorybookPageState
-    extends Storybook<ContextMenuStorybookPage>
+class _ContextMenuStorybookPageState extends Storybook<ContextMenuStorybookPage>
     with TrStorybookThemeMixin<ContextMenuStorybookPage> {
   ThemeData? _previewTheme;
 
-  final TrPopoverController _controller =
-      TrPopoverController(initialShowing: true);
+  final TrPopoverController _controller = TrPopoverController(
+    initialShowing: true,
+  );
 
   final ValueNotifier<ContextMenuPresentationContext> _presentationContext =
       ValueNotifier<ContextMenuPresentationContext>(
@@ -151,8 +151,8 @@ class _ContextMenuStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -188,7 +188,7 @@ class _ContextMenuStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -219,7 +219,8 @@ class _ContextMenuStorybookPageState
 
   Widget _buildExtraConfig(BuildContext context) {
     return StorybookQuickPresets(
-      description: 'Aplica gatilhos de mouse/toque e comportamento de fechamento.',
+      description:
+          'Aplica gatilhos de mouse/toque e comportamento de fechamento.',
       presets: <StorybookQuickPreset>[
         for (final preset in _quickPresets)
           StorybookQuickPreset(

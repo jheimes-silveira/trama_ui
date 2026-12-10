@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 import 'package:trama_ui_example/app_router.dart';
 import 'package:trama_ui_example/presentation/pages/introduction/introduction_widgets.dart';
@@ -55,14 +55,18 @@ class TokensPage extends StatelessWidget {
       children: [
         Text(
           'Conceito: Token Estático vs Token Semântico',
-          style: ds.typography.titleMedium.copyWith(fontWeight: FontWeight.bold),
+          style: ds.typography.titleMedium.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         SizedBox(height: ds.spacing.md),
         Text(
           'Tokens estáticos (ex.: TrTokens.spaceMd) são valores fixos que não reagem à troca de tema. '
           'Tokens semânticos (ex.: TrTheme.of(context).colors.primary) são reativos: '
           'adaptam-se automaticamente ao tema claro/escuro e a presets globais.',
-          style: ds.typography.bodyMedium.copyWith(color: ds.colors.onSurfaceVariant),
+          style: ds.typography.bodyMedium.copyWith(
+            color: ds.colors.onSurfaceVariant,
+          ),
         ),
         SizedBox(height: ds.spacing.lg),
         const IntroCodeBlock(
@@ -89,10 +93,7 @@ TrTheme.of(context).borderRadius.md // adapta ao preset''',
           'Alterne o tema e observe o bloco da esquerda quebrar.',
       child: TrLayoutGrid(
         minColumnWidth: 280,
-        children: [
-          _HardcodedBlock(),
-          _SemanticBlock(),
-        ],
+        children: [_HardcodedBlock(), _SemanticBlock()],
       ),
     );
   }
@@ -109,7 +110,9 @@ TrTheme.of(context).borderRadius.md // adapta ao preset''',
         children: [
           Text(
             'alterne o tema e observe o bloco da esquerda quebrar',
-            style: ds.typography.labelLarge.copyWith(color: ds.colors.onSurfaceVariant),
+            style: ds.typography.labelLarge.copyWith(
+              color: ds.colors.onSurfaceVariant,
+            ),
           ),
           for (final preset in catalogThemePresets)
             _ThemeShortcutChip(
@@ -128,12 +131,16 @@ TrTheme.of(context).borderRadius.md // adapta ao preset''',
       children: [
         Text(
           'Fundamentos',
-          style: ds.typography.titleMedium.copyWith(fontWeight: FontWeight.bold),
+          style: ds.typography.titleMedium.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         SizedBox(height: ds.spacing.md),
         Text(
           'Navegue para as páginas de referência detalhada de cada fundamento.',
-          style: ds.typography.bodyMedium.copyWith(color: ds.colors.onSurfaceVariant),
+          style: ds.typography.bodyMedium.copyWith(
+            color: ds.colors.onSurfaceVariant,
+          ),
         ),
         SizedBox(height: ds.spacing.lg),
         TrLayoutGrid(
@@ -142,7 +149,8 @@ TrTheme.of(context).borderRadius.md // adapta ao preset''',
             IntroNavCard(
               icon: TrIcons.palette,
               title: 'Cores',
-              description: 'Tokens de cor para superfícies, estados e hierarquia',
+              description:
+                  'Tokens de cor para superfícies, estados e hierarquia',
               route: '/${AppRoutes.colors}',
             ),
             IntroNavCard(
@@ -193,7 +201,10 @@ class _HardcodedBlock extends StatelessWidget {
       children: [
         Text(
           'Valor fixo (hardcoded)',
-          style: const TextStyle(fontWeight: FontWeight.bold, color: hardcodedText),
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            color: hardcodedText,
+          ),
         ),
         const SizedBox(height: 8),
         Container(
@@ -230,7 +241,9 @@ class _HardcodedBlock extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(hardcodedRadius),
                     ),
-                    padding: EdgeInsets.symmetric(vertical: hardcodedSpacing / 2),
+                    padding: EdgeInsets.symmetric(
+                      vertical: hardcodedSpacing / 2,
+                    ),
                   ),
                   onPressed: () {},
                   child: const Text('Botão Primário'),
@@ -255,7 +268,9 @@ class _SemanticBlock extends StatelessWidget {
       children: [
         Text(
           'Token semântico',
-          style: ds.typography.titleMedium.copyWith(fontWeight: FontWeight.bold),
+          style: ds.typography.titleMedium.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         SizedBox(height: ds.spacing.xs),
         Container(
@@ -286,10 +301,7 @@ class _SemanticBlock extends StatelessWidget {
               SizedBox(height: ds.spacing.md),
               SizedBox(
                 width: double.infinity,
-                child: TrButton(
-                  label: 'Botão Primário',
-                  onPressed: () {},
-                ),
+                child: TrButton(label: 'Botão Primário', onPressed: () {}),
               ),
             ],
           ),
@@ -323,7 +335,9 @@ class _ThemeShortcutChip extends StatelessWidget {
           vertical: ds.spacing.sm,
         ),
         decoration: BoxDecoration(
-          color: isSelected ? ds.colors.primaryContainer : ds.colors.surfaceContainerHighest,
+          color: isSelected
+              ? ds.colors.primaryContainer
+              : ds.colors.surfaceContainerHighest,
           borderRadius: ds.borderRadius.md,
           border: Border.all(
             color: isSelected
@@ -365,7 +379,9 @@ class _ThemeShortcutChip extends StatelessWidget {
             Text(
               preset.name,
               style: ds.typography.labelLarge.copyWith(
-                color: isSelected ? ds.colors.onPrimaryContainer : ds.colors.onSurface,
+                color: isSelected
+                    ? ds.colors.onPrimaryContainer
+                    : ds.colors.onSurface,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
               ),
             ),

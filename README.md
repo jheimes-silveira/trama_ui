@@ -39,10 +39,17 @@ Ou adicione manualmente ao seu `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  trama_ui: ^0.1.1
+  trama_ui: ^0.2.0
 ```
 
-> Requer Dart SDK `^3.11.4` e Flutter.
+> Requer Dart SDK `^3.13.0` e Flutter `>=3.47.0`.
+
+### Notas de migração para a 0.2.0
+
+- **Imports Material/Cupertino modulares:** a partir do Flutter 3.47, `Material` e `Cupertino` foram extraídos do SDK. Substitua `package:flutter/material.dart` por `package:material_ui/material_ui.dart` e `package:flutter/cupertino.dart` por `package:cupertino_ui/cupertino_ui.dart` (já são dependências diretas do pacote).
+- **`TrFilePicker` sem arrastar e soltar:** o suporte a drag-and-drop foi removido por incompatibilidade das versões atuais de `syncfusion_flutter_pdfviewer`/`file_picker` com `super_drag_and_drop`/`desktop_drop`. A seleção por clique/toque permanece inalterada.
+- **`TrHtmlText` com renderer interno:** a dependência `flutter_html` foi removida (incompatível com `html 0.15.7+`). O componente agora usa um renderer interno sobre `package:html` para um subconjunto (parágrafos, ênfase, listas, títulos, citações, blocos de código, links estilizados e imagens); as APIs auxiliares (`trHtmlDecodeEntities`, `trHtmlLooksLikeHtml` etc.) foram mantidas.
+- **`TrSideMenu`:** a renderização dos itens passou a ser interna (o widget `SideMenu` do `easy_sidemenu` ainda depende do `Material` do SDK); os tipos públicos (`SideMenuController`, `SideMenuItem`) foram mantidos.
 
 ---
 
@@ -51,7 +58,7 @@ dependencies:
 ### 1. Configure o tema e a localização no `MaterialApp`
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 void main() => runApp(const MyApp());
@@ -80,7 +87,7 @@ class MyApp extends StatelessWidget {
 ### 2. Monte sua tela com tokens e componentes
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 class HomePage extends StatelessWidget {
@@ -208,7 +215,7 @@ MaterialApp(
 
 ### Aplicativo de Exemplo (`example/`)
 
-O repositório inclui um catálogo visual completo na pasta [`example/`](https://github.com/jheimes-silveira/trama_ui/tree/main/example) com exemplos interativos, variações, código, alternância claro/escuro e um **seletor multi-temas no AppBar** com 4 arquétipos contrastantes (*Trama Padrão*, *Corporativo*, *Orgânico* e *Editorial* — 8 combinações validadas em WCAG 2.1 AA):
+O repositório inclui um catálogo visual completo na pasta [`example/`](https://github.com/jheimes-silveira/trama_ui/tree/master/example) com exemplos interativos, variações, código, alternância claro/escuro e um **seletor multi-temas no AppBar** com 4 arquétipos contrastantes (*Trama Padrão*, *Corporativo*, *Orgânico* e *Editorial* — 8 combinações validadas em WCAG 2.1 AA):
 
 ```bash
 cd example
@@ -260,8 +267,8 @@ Todas as classes públicas seguem o prefixo **`Tr`** e são exportadas a partir 
 
 ## Contribuindo
 
-Contribuições são bem-vindas! Leia o [guia de contribuição](https://github.com/jheimes-silveira/trama_ui/blob/main/CONTRIBUTING.md) e o [Código de Conduta](https://github.com/jheimes-silveira/trama_ui/blob/main/CODE_OF_CONDUCT.md) antes de abrir uma issue ou pull request.
+Contribuições são bem-vindas! Leia o [guia de contribuição](https://github.com/jheimes-silveira/trama_ui/blob/master/CONTRIBUTING.md) e o [Código de Conduta](https://github.com/jheimes-silveira/trama_ui/blob/master/CODE_OF_CONDUCT.md) antes de abrir uma issue ou pull request.
 
 ## Licença
 
-Distribuído sob a licença **MIT** — veja [LICENSE](https://github.com/jheimes-silveira/trama_ui/blob/main/LICENSE) para mais detalhes.
+Distribuído sob a licença **MIT** — veja [LICENSE](https://github.com/jheimes-silveira/trama_ui/blob/master/LICENSE) para mais detalhes.

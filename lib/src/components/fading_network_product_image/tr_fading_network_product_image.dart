@@ -1,6 +1,6 @@
-﻿import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:trama_ui/src/components/product_image_empty/tr_product_image_empty.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TrFadingNetworkProductImage extends StatelessWidget {
   const TrFadingNetworkProductImage({
@@ -45,14 +45,10 @@ class TrFadingNetworkProductImage extends StatelessWidget {
       maxHeightDiskCache: cacheHeight != null ? cacheHeight! * 2 : null,
       fadeInDuration: _fadeDuration,
       fadeOutDuration: _fadeDuration,
-      placeholder: (context, url) => TrProductImageEmpty(
-        width: width,
-        height: height,
-      ),
-      errorWidget: (context, url, error) => TrProductImageEmpty(
-        width: width,
-        height: height,
-      ),
+      placeholder: (context, url) =>
+          TrProductImageEmpty(width: width, height: height),
+      errorWidget: (context, url, error) =>
+          TrProductImageEmpty(width: width, height: height),
     );
   }
 }

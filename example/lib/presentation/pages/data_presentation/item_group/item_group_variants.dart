@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,30 +15,24 @@ class ItemGroupVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrItemGroup — Variantes',
-      description:
-          'Grupos com scroll lazy (maxHeight), sem divisores e estado vazio seguro.',
+      description: 'Grupos com scroll lazy (maxHeight), sem divisores e estado vazio seguro.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Grupo Scrollável (maxHeight: 160)',
-            description:
-                'Quando maxHeight é definido, utiliza ListView.separated internamente.',
+            description: 'Quando maxHeight é definido, utiliza ListView.separated internamente.',
             child: TrItemGroup(
               maxHeight: 160,
               children: <Widget>[
                 for (var i = 1; i <= 6; i++)
-                  TrItem(
-                    title: Text('Opção $i'),
-                    onPress: () {},
-                  ),
+                  TrItem(title: Text('Opção $i'), onPress: () {}),
               ],
             ),
           ),
           ComponentSection(
             title: 'Grupo Vazio (0 divisores)',
-            description:
-                'TrItemGroup(children: const []) renderiza sem divisores órfãos nem erros de layout.',
+            description: 'TrItemGroup(children: const []) renderiza sem divisores órfãos nem erros de layout.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[

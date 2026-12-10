@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -158,7 +158,8 @@ List<AttributeModel> _buildProgressAttributes() {
   return <AttributeModel>[
     AttributeModel.enumType(
       name: 'variant',
-      description: 'Formato de renderização no construtor padrão TrProgress(...).',
+      description:
+          'Formato de renderização no construtor padrão TrProgress(...).',
       selectedValue: TrProgressVariant.linear,
       values: TrProgressVariant.values,
       builders: _progressBuilderDefaultOnly,
@@ -166,8 +167,7 @@ List<AttributeModel> _buildProgressAttributes() {
     AttributeModel(
       name: 'indeterminate',
       type: 'bool',
-      description:
-          'Quando verdadeiro, envia value: null para ativar o modo indeterminado.',
+      description: 'Quando verdadeiro, envia value: null para ativar o modo indeterminado.',
       selectedValue: VariableOption(value: false),
       builders: _progressBuildersAll,
     ),
@@ -182,23 +182,20 @@ List<AttributeModel> _buildProgressAttributes() {
     AttributeModel(
       name: 'size',
       type: 'double',
-      description:
-          'Diâmetro em pixels na variante circular (null usa style.circularSize).',
+      description: 'Diâmetro em pixels na variante circular (null usa style.circularSize).',
       selectedValue: VariableOption(value: 36.0),
       builders: _progressBuildersCircular,
     ),
     AttributeModel(
       name: 'strokeWidth',
       type: 'double',
-      description:
-          'Espessura do traço na variante circular (null usa style.strokeWidth).',
+      description: 'Espessura do traço na variante circular (null usa style.strokeWidth).',
       selectedValue: VariableOption(value: 3.5),
       builders: _progressBuildersCircular,
     ),
     AttributeModel.enumType(
       name: 'stylePreset',
-      description:
-          'Sobrescrita opcional de TrProgressStyle derivada dos tokens de TrTheme.',
+      description: 'Sobrescrita opcional de TrProgressStyle derivada dos tokens de TrTheme.',
       selectedValue: ProgressStylePreset.inherited,
       values: ProgressStylePreset.values,
       builders: _progressBuildersAll,
@@ -265,10 +262,11 @@ Future<ProgressStorybookPayload> loadProgressStorybookPayload() async {
     );
   }
 
-  final pending = _inFlightThemesLoad ??= compute<
-    void,
-    ({ThemeData lightTheme, ThemeData darkTheme})
-  >(_prepareProgressThemes, null);
+  final pending = _inFlightThemesLoad ??=
+      compute<void, ({ThemeData lightTheme, ThemeData darkTheme})>(
+        _prepareProgressThemes,
+        null,
+      );
 
   try {
     final themes = await pending;
@@ -449,8 +447,8 @@ class _ProgressStorybookContentState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: widget.payload.lightTheme,
-          dark: widget.payload.darkTheme,
+          light: trStorybookFmTheme(widget.payload.lightTheme),
+          dark: trStorybookFmTheme(widget.payload.darkTheme),
         ),
       ],
     );
@@ -485,26 +483,25 @@ class _ProgressStorybookContentState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
   TrProgressStyle? _resolveStyle(TrTheme ds, ProgressStylePreset preset) {
     return switch (preset) {
       ProgressStylePreset.inherited => null,
-      ProgressStylePreset.success => TrProgressStyle.inherit(ds).copyWith(
-        fillColor: ds.colors.success,
-      ),
-      ProgressStylePreset.warning => TrProgressStyle.inherit(ds).copyWith(
-        fillColor: ds.colors.warning,
-      ),
-      ProgressStylePreset.error => TrProgressStyle.inherit(ds).copyWith(
-        fillColor: ds.colors.error,
-      ),
-      ProgressStylePreset.thickSharp => TrProgressStyle.inherit(ds).copyWith(
-        height: 12,
-        borderRadius: ds.borderRadius.xs,
-      ),
+      ProgressStylePreset.success => TrProgressStyle.inherit(
+        ds,
+      ).copyWith(fillColor: ds.colors.success),
+      ProgressStylePreset.warning => TrProgressStyle.inherit(
+        ds,
+      ).copyWith(fillColor: ds.colors.warning),
+      ProgressStylePreset.error => TrProgressStyle.inherit(
+        ds,
+      ).copyWith(fillColor: ds.colors.error),
+      ProgressStylePreset.thickSharp => TrProgressStyle.inherit(
+        ds,
+      ).copyWith(height: 12, borderRadius: ds.borderRadius.xs),
     };
   }
 
@@ -597,7 +594,9 @@ class _ProgressStorybookContentState
               _knob<TrProgressVariant>('variant') ?? TrProgressVariant.linear;
           final indeterminate = _knob<bool>('indeterminate') ?? false;
           final rawValue = _knob<double>('value') ?? 0.65;
-          final effectiveValue = indeterminate ? null : rawValue.clamp(0.0, 1.0);
+          final effectiveValue = indeterminate
+              ? null
+              : rawValue.clamp(0.0, 1.0);
           final rawSize = _knob<double>('size');
           final safeSize = (rawSize != null && rawSize > 0) ? rawSize : null;
           final rawStroke = _knob<double>('strokeWidth');

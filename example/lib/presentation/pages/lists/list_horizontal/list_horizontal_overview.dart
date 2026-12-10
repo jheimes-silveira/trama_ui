@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -103,33 +103,29 @@ class _ListHorizontalOverviewPageState
           ),
           const ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para listas horizontais escaneáveis e sem scroll excessivo.',
+            description: 'Diretrizes para listas horizontais escaneáveis e sem scroll excessivo.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para destaques e atalhos com poucos itens',
-                  description:
-                      'Listas de 4 a 8 itens funcionam bem para categorias, produtos em destaque e atalhos.',
+                  description: 'Listas de 4 a 8 itens funcionam bem para categorias, produtos em destaque e atalhos.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Inclua o botão "Ver tudo" quando houver mais itens',
-                  description:
-                      'onPressedShowAll leva o usuário à listagem completa sem sobrecarregar a tela inicial.',
+                  description: 'onPressedShowAll leva o usuário à listagem completa sem sobrecarregar a tela inicial.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
-                  title: 'Não use para conteúdo que exige comparação lado a lado',
-                  description:
-                      'Listas horizontais rolam; para comparar dados prefira tabelas ou grids visíveis.',
+                  title:
+                      'Não use para conteúdo que exige comparação lado a lado',
+                  description: 'Listas horizontais rolam; para comparar dados prefira tabelas ou grids visíveis.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não misture tamanhos na mesma lista',
-                  description:
-                      'Mantenha um CardSize uniforme para preservar o alinhamento e o ritmo visual.',
+                  description: 'Mantenha um CardSize uniforme para preservar o alinhamento e o ritmo visual.',
                 ),
               ],
             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -63,7 +63,11 @@ class StorybookOptionChip extends StatelessWidget {
 /// do painel, independentemente do tema do preview.
 class StorybookPresetChip extends StatelessWidget {
   /// Cria um [StorybookPresetChip].
-  const StorybookPresetChip({super.key, required this.label, required this.onTap});
+  const StorybookPresetChip({
+    super.key,
+    required this.label,
+    required this.onTap,
+  });
 
   /// Rótulo curto do cenário.
   final String label;
@@ -229,6 +233,53 @@ class StorybookContextSelector<T> extends StatelessWidget {
   }
 }
 
+/// Delegate do `MaterialLocalizations` do `material_ui` para o preview.
+///
+/// O `storybook_ds` envolve o preview em um `MaterialApp` do SDK, cujos
+/// delegates fornecem apenas o `MaterialLocalizations` do SDK. Os widgets
+/// do `material_ui` (ex.: `TextField` dentro de `TrTextField`) exigem o tipo
+/// do próprio `material_ui`, por isso o preview injeta este delegate.
+class _PreviewMaterialLocalizationsDelegate
+    extends LocalizationsDelegate<MaterialLocalizations> {
+  const _PreviewMaterialLocalizationsDelegate();
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<MaterialLocalizations> load(Locale locale) =>
+      DefaultMaterialLocalizations.load(locale);
+
+  @override
+  bool shouldReload(covariant _PreviewMaterialLocalizationsDelegate old) =>
+      false;
+}
+
+/// Cara de superfície neutra do preview do Storybook com delegates próprios.
+///
+/// Envolve [child] em um [Localizations] que expõe o
+/// `MaterialLocalizations` do `material_ui` (ver
+/// [_PreviewMaterialLocalizationsDelegate]).
+class StorybookPreviewLocalizations extends StatelessWidget {
+  /// Cria um [StorybookPreviewLocalizations].
+  const StorybookPreviewLocalizations({super.key, required this.child});
+
+  /// Conteúdo do preview.
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Localizations(
+      locale: Localizations.localeOf(context),
+      delegates: const <LocalizationsDelegate<dynamic>>[
+        _PreviewMaterialLocalizationsDelegate(),
+        DefaultWidgetsLocalizations.delegate,
+      ],
+      child: child,
+    );
+  }
+}
+
 /// Andaime padrão do preview do Storybook.
 ///
 /// Aplica o tema do preview, um [Scaffold] com `backgroundColor` do
@@ -271,51 +322,53 @@ class StorybookPreviewScaffold<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Theme(
-      data: previewTheme,
-      child: Builder(
-        builder: (previewContext) {
-          final ds = TrTheme.of(previewContext);
+    return StorybookPreviewLocalizations(
+      child: Theme(
+        data: previewTheme,
+        child: Builder(
+          builder: (previewContext) {
+            final ds = TrTheme.of(previewContext);
 
-          return Scaffold(
-            backgroundColor: ds.colors.background,
-            body: ValueListenableBuilder<T>(
-              valueListenable: presentationContext,
-              builder: (context, scenario, _) {
-                return Center(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.all(ds.spacing.md),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: maxWidth),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: <Widget>[
-                          StorybookContextSelector<T>(
-                            values: contexts,
-                            selected: scenario,
-                            labelOf: labelOf,
-                            onSelected: (value) =>
-                                presentationContext.value = value,
-                          ),
-                          SizedBox(height: ds.spacing.sm),
-                          builder(context, scenario),
-                          SizedBox(height: ds.spacing.xs),
-                          Text(
-                            captionOf(scenario),
-                            style: ds.typography.bodySmall.copyWith(
-                              color: ds.colors.onSurfaceVariant,
+            return Scaffold(
+              backgroundColor: ds.colors.background,
+              body: ValueListenableBuilder<T>(
+                valueListenable: presentationContext,
+                builder: (context, scenario, _) {
+                  return Center(
+                    child: SingleChildScrollView(
+                      padding: EdgeInsets.all(ds.spacing.md),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: maxWidth),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            StorybookContextSelector<T>(
+                              values: contexts,
+                              selected: scenario,
+                              labelOf: labelOf,
+                              onSelected: (value) =>
+                                  presentationContext.value = value,
                             ),
-                          ),
-                        ],
+                            SizedBox(height: ds.spacing.sm),
+                            builder(context, scenario),
+                            SizedBox(height: ds.spacing.xs),
+                            Text(
+                              captionOf(scenario),
+                              style: ds.typography.bodySmall.copyWith(
+                                color: ds.colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                );
-              },
-            ),
-          );
-        },
+                  );
+                },
+              ),
+            );
+          },
+        ),
       ),
     );
   }

@@ -1,5 +1,5 @@
-﻿import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TrMonthNavigation extends StatelessWidget {
   const TrMonthNavigation({
@@ -35,10 +35,7 @@ class TrMonthNavigation extends StatelessWidget {
             onPressed: onPrevious,
             iconSize: 28,
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(
-              minWidth: 44,
-              minHeight: 44,
-            ),
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
           ),
           SizedBox(width: ds.spacing.md),
           Text(
@@ -54,10 +51,7 @@ class TrMonthNavigation extends StatelessWidget {
             onPressed: onNext,
             iconSize: 28,
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(
-              minWidth: 44,
-              minHeight: 44,
-            ),
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
           ),
         ],
       ),

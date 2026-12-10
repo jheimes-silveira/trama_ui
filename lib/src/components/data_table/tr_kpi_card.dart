@@ -1,5 +1,5 @@
-﻿import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Card de KPI (Key Performance Indicator) para dashboards.
 ///
@@ -52,9 +52,7 @@ class TrKpiCard extends StatelessWidget {
         color: ds.colors.surface,
         borderRadius: ds.borderRadius.sm,
         border: leftBorderAccent
-            ? Border(
-                left: BorderSide(color: effectiveColor, width: 4),
-              )
+            ? Border(left: BorderSide(color: effectiveColor, width: 4))
             : null,
         boxShadow: [
           BoxShadow(
@@ -78,11 +76,7 @@ class TrKpiCard extends StatelessWidget {
                 Row(
                   children: [
                     if (icon != null) ...[
-                      Icon(
-                        icon,
-                        size: 16,
-                        color: effectiveColor,
-                      ),
+                      Icon(icon, size: 16, color: effectiveColor),
                       SizedBox(width: ds.spacing.xs),
                     ],
                     Expanded(
@@ -125,10 +119,7 @@ class TrKpiCard extends StatelessWidget {
   Widget _buildTrend(String trend, Color color, TrTheme ds) {
     final isPositive = !trend.startsWith('-');
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: ds.spacing.xs,
-        vertical: 2,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: ds.spacing.xs, vertical: 2),
       decoration: BoxDecoration(
         color: (isPositive ? ds.colors.success : ds.colors.error).withValues(
           alpha: 0.15,

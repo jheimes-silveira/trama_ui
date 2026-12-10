@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -49,19 +49,22 @@ TrCalendar(controller: rangeController)''';
           ),
           ComponentSection(
             title: 'Parâmetros',
-            description: 'Contrato público de TrCalendar e TrCalendarController.',
+            description:
+                'Contrato público de TrCalendar e TrCalendarController.',
             child: Column(
               children: const <Widget>[
                 ParamRow(
                   param: 'controller',
                   type: 'TrCalendarController?',
                   defaultValue: 'interno',
-                  description: 'Controla seleção (date/dates/range) e mês exibido.',
+                  description:
+                      'Controla seleção (date/dates/range) e mês exibido.',
                 ),
                 ParamRow(
                   param: 'selectableDayPredicate',
                   type: 'bool Function(TrLocalDate)?',
-                  description: 'Desabilita dias específicos quando retorna false.',
+                  description:
+                      'Desabilita dias específicos quando retorna false.',
                 ),
                 ParamRow(
                   param: 'start / end',
@@ -72,7 +75,8 @@ TrCalendar(controller: rangeController)''';
                   param: 'style',
                   type: 'TrCalendarStyle?',
                   defaultValue: 'inherit(TrTheme)',
-                  description: 'Override completo de cores, tipografia e raios.',
+                  description:
+                      'Override completo de cores, tipografia e raios.',
                 ),
               ],
             ),

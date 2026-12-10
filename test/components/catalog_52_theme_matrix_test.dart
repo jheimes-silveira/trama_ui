@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -17,20 +17,15 @@ List<_CatalogEntry> _buildCatalog52() {
     (
       wave: 'Onda 1',
       name: 'TrCollapsible',
-      builder: (_) => const TrCollapsible(
-        value: 1.0,
-        child: Text('Conteúdo expansível'),
-      ),
+      builder: (_) =>
+          const TrCollapsible(value: 1.0, child: Text('Conteúdo expansível')),
     ),
     (
       wave: 'Onda 1',
       name: 'TrFocusedOutline',
       builder: (_) => const TrFocusedOutline(
         focused: true,
-        child: Padding(
-          padding: EdgeInsets.all(8),
-          child: Text('Foco'),
-        ),
+        child: Padding(padding: EdgeInsets.all(8), child: Text('Foco')),
       ),
     ),
     (
@@ -52,21 +47,14 @@ List<_CatalogEntry> _buildCatalog52() {
         ),
       ),
     ),
-    (
-      wave: 'Onda 1',
-      name: 'TrDivider',
-      builder: (_) => const TrDivider(),
-    ),
+    (wave: 'Onda 1', name: 'TrDivider', builder: (_) => const TrDivider()),
     (
       wave: 'Onda 1',
       name: 'TrResizable',
       builder: (_) => SizedBox(
         height: 120,
         child: TrResizable(
-          children: const [
-            Text('Painel A'),
-            Text('Painel B'),
-          ],
+          children: const [Text('Painel A'), Text('Painel B')],
         ),
       ),
     ),
@@ -75,10 +63,7 @@ List<_CatalogEntry> _buildCatalog52() {
       name: 'TrScaffold',
       builder: (_) => const SizedBox(
         height: 200,
-        child: TrScaffold(
-          header: Text('Cabeçalho'),
-          child: Text('Corpo'),
-        ),
+        child: TrScaffold(header: Text('Cabeçalho'), child: Text('Corpo')),
       ),
     ),
     (
@@ -102,12 +87,7 @@ List<_CatalogEntry> _buildCatalog52() {
       builder: (_) => TrContextMenu(
         menu: [
           TrItemGroup(
-            children: [
-              TrItem(
-                title: const Text('Copiar'),
-                onPress: () {},
-              ),
-            ],
+            children: [TrItem(title: const Text('Copiar'), onPress: () {})],
           ),
         ],
         child: const Text('Alvo ContextMenu'),
@@ -119,9 +99,7 @@ List<_CatalogEntry> _buildCatalog52() {
       builder: (_) => TrDialog(
         title: const Text('Título Dialog'),
         body: const Text('Corpo do diálogo'),
-        actions: [
-          TrButton(label: 'OK', onPressed: () {}),
-        ],
+        actions: [TrButton(label: 'OK', onPressed: () {})],
       ),
     ),
     (
@@ -129,9 +107,7 @@ List<_CatalogEntry> _buildCatalog52() {
       name: 'TrPersistentSheet',
       builder: (_) => const SizedBox(
         height: 160,
-        child: TrPersistentSheet(
-          child: Text('Conteúdo PersistentSheet'),
-        ),
+        child: TrPersistentSheet(child: Text('Conteúdo PersistentSheet')),
       ),
     ),
     (
@@ -148,12 +124,7 @@ List<_CatalogEntry> _buildCatalog52() {
       builder: (_) => TrPopoverMenu(
         menu: [
           TrItemGroup(
-            children: [
-              TrItem(
-                title: const Text('Editar'),
-                onPress: () {},
-              ),
-            ],
+            children: [TrItem(title: const Text('Editar'), onPress: () {})],
           ),
         ],
         child: const Text('Âncora PopoverMenu'),
@@ -164,9 +135,7 @@ List<_CatalogEntry> _buildCatalog52() {
       name: 'TrSheet',
       builder: (_) => const SizedBox(
         height: 160,
-        child: TrSheet(
-          child: Text('Conteúdo Sheet'),
-        ),
+        child: TrSheet(child: Text('Conteúdo Sheet')),
       ),
     ),
     (
@@ -224,14 +193,8 @@ List<_CatalogEntry> _buildCatalog52() {
         value: 'pt',
         onChange: (_) {},
         options: const [
-          TrSelectMenuTileOption<String>(
-            value: 'pt',
-            title: Text('Português'),
-          ),
-          TrSelectMenuTileOption<String>(
-            value: 'en',
-            title: Text('English'),
-          ),
+          TrSelectMenuTileOption<String>(value: 'pt', title: Text('Português')),
+          TrSelectMenuTileOption<String>(value: 'en', title: Text('English')),
         ],
       ),
     ),
@@ -240,10 +203,7 @@ List<_CatalogEntry> _buildCatalog52() {
       name: 'TrAccordion',
       builder: (_) => const TrAccordion(
         children: [
-          TrAccordionItem(
-            title: Text('Pergunta 1'),
-            child: Text('Resposta 1'),
-          ),
+          TrAccordionItem(title: Text('Pergunta 1'), child: Text('Resposta 1')),
         ],
       ),
     ),
@@ -260,9 +220,7 @@ List<_CatalogEntry> _buildCatalog52() {
     (
       wave: 'Onda 2',
       name: 'TrCalendar',
-      builder: (_) => TrCalendar(
-        initialMonth: today,
-      ),
+      builder: (_) => TrCalendar(initialMonth: today),
     ),
     (
       wave: 'Onda 2',
@@ -295,18 +253,15 @@ List<_CatalogEntry> _buildCatalog52() {
     (
       wave: 'Onda 2',
       name: 'TrLineCalendar',
-      builder: (_) => TrLineCalendar(
-        today: today,
-      ),
+      builder: (_) => TrLineCalendar(today: today),
     ),
 
     // Onda 3 — Form (17)
     (
       wave: 'Onda 3',
       name: 'TrAutocomplete',
-      builder: (_) => const TrAutocomplete(
-        options: ['Flutter', 'Dart', 'Trama'],
-      ),
+      builder: (_) =>
+          const TrAutocomplete(options: ['Flutter', 'Dart', 'Trama']),
     ),
     (
       wave: 'Onda 3',
@@ -330,10 +285,7 @@ List<_CatalogEntry> _buildCatalog52() {
     (
       wave: 'Onda 3',
       name: 'TrLabel',
-      builder: (_) => const TrLabel(
-        label: Text('Campo'),
-        child: Text('Valor'),
-      ),
+      builder: (_) => const TrLabel(label: Text('Campo'), child: Text('Valor')),
     ),
     (
       wave: 'Onda 3',
@@ -404,11 +356,8 @@ List<_CatalogEntry> _buildCatalog52() {
     (
       wave: 'Onda 3',
       name: 'TrSwitch',
-      builder: (_) => TrSwitch(
-        value: true,
-        label: const Text('Ativo'),
-        onChanged: (_) {},
-      ),
+      builder: (_) =>
+          TrSwitch(value: true, label: const Text('Ativo'), onChanged: (_) {}),
     ),
     (
       wave: 'Onda 3',
@@ -428,10 +377,7 @@ List<_CatalogEntry> _buildCatalog52() {
     (
       wave: 'Onda 3',
       name: 'TrTimePicker',
-      builder: (_) => const SizedBox(
-        height: 160,
-        child: TrTimePicker(),
-      ),
+      builder: (_) => const SizedBox(height: 160, child: TrTimePicker()),
     ),
 
     // Onda 4 — Navigation (6)
@@ -442,14 +388,8 @@ List<_CatalogEntry> _buildCatalog52() {
         index: 0,
         onChange: (_) {},
         children: [
-          TrBottomNavigationBarItem(
-            icon: TrIcons.home,
-            label: 'Início',
-          ),
-          TrBottomNavigationBarItem(
-            icon: TrIcons.search,
-            label: 'Busca',
-          ),
+          TrBottomNavigationBarItem(icon: TrIcons.home, label: 'Início'),
+          TrBottomNavigationBarItem(icon: TrIcons.search, label: 'Busca'),
         ],
       ),
     ),
@@ -471,11 +411,8 @@ List<_CatalogEntry> _buildCatalog52() {
     (
       wave: 'Onda 4',
       name: 'TrPagination',
-      builder: (_) => TrPagination(
-        totalPages: 5,
-        initialPage: 1,
-        onPageChanged: (_) {},
-      ),
+      builder: (_) =>
+          TrPagination(totalPages: 5, initialPage: 1, onPageChanged: (_) {}),
     ),
     (
       wave: 'Onda 4',
@@ -488,11 +425,7 @@ List<_CatalogEntry> _buildCatalog52() {
               id: 'menu',
               label: 'Menu',
               children: [
-                TrSidebarItem(
-                  label: 'Início',
-                  selected: true,
-                  onPress: () {},
-                ),
+                TrSidebarItem(label: 'Início', selected: true, onPress: () {}),
               ],
             ),
           ],
@@ -512,427 +445,392 @@ List<_CatalogEntry> _buildCatalog52() {
   ];
 }
 
-Widget _tooltipTipBuilder(BuildContext context, TrTooltipController controller) {
+Widget _tooltipTipBuilder(
+  BuildContext context,
+  TrTooltipController controller,
+) {
   return const Text('Dica');
 }
 
 void main() {
-  group(
-    'CT-007 — Matriz parametrizada dos 52 componentes das 4 ondas (light, dark e custom)',
-    () {
-      testWidgets(
-        'Todos os 52 componentes (9+20+17+6) montam sem exceção em light, dark e custom primary',
-        (tester) async {
-          final catalog = _buildCatalog52();
-          expect(catalog, hasLength(52));
-          expect(
-            catalog.where((e) => e.wave == 'Onda 1').length,
-            equals(9),
-          );
-          expect(
-            catalog.where((e) => e.wave == 'Onda 2').length,
-            equals(20),
-          );
-          expect(
-            catalog.where((e) => e.wave == 'Onda 3').length,
-            equals(17),
-          );
-          expect(
-            catalog.where((e) => e.wave == 'Onda 4').length,
-            equals(6),
-          );
+  group('CT-007 — Matriz parametrizada dos 52 componentes das 4 ondas (light, dark e custom)', () {
+    testWidgets(
+      'Todos os 52 componentes (9+20+17+6) montam sem exceção em light, dark e custom primary',
+      (tester) async {
+        final catalog = _buildCatalog52();
+        expect(catalog, hasLength(52));
+        expect(catalog.where((e) => e.wave == 'Onda 1').length, equals(9));
+        expect(catalog.where((e) => e.wave == 'Onda 2').length, equals(20));
+        expect(catalog.where((e) => e.wave == 'Onda 3').length, equals(17));
+        expect(catalog.where((e) => e.wave == 'Onda 4').length, equals(6));
 
-          const customPrimary = Color(0xFFE11D48);
-          final customTheme = buildCustomTrTheme(primary: customPrimary);
-          final themes = <({String label, ThemeData theme})>[
-            (label: 'light', theme: TrTheme.light()),
-            (label: 'dark', theme: TrTheme.dark()),
-            (label: 'custom', theme: customTheme),
-          ];
+        const customPrimary = Color(0xFFE11D48);
+        final customTheme = buildCustomTrTheme(primary: customPrimary);
+        final themes = <({String label, ThemeData theme})>[
+          (label: 'light', theme: TrTheme.light()),
+          (label: 'dark', theme: TrTheme.dark()),
+          (label: 'custom', theme: customTheme),
+        ];
 
-          for (final entry in catalog) {
-            for (final config in themes) {
-              await tester.pumpWidget(
-                buildTestApp(
-                  theme: config.theme,
-                  child: SingleChildScrollView(
-                    child: Builder(builder: entry.builder),
-                  ),
-                ),
-              );
-              await tester.pump();
-              expect(
-                tester.takeException(),
-                isNull,
-                reason:
-                    'Falha ao montar ${entry.name} (${entry.wave}) em tema ${config.label}.',
-              );
-            }
-          }
-
-          // Verifica troca dinâmica light -> dark -> custom no mesmo subárvore.
-          final themeNotifier = ValueNotifier<ThemeData>(TrTheme.light());
-          addTearDown(themeNotifier.dispose);
-
-          late Color resolvedSurface;
-          late Color resolvedPrimary;
-
-          await tester.pumpWidget(
-            ValueListenableBuilder<ThemeData>(
-              valueListenable: themeNotifier,
-              builder: (_, activeTheme, _) => buildTestApp(
-                theme: activeTheme,
-                child: Builder(
-                  builder: (context) {
-                    final tr = TrTheme.of(context);
-                    resolvedSurface = tr.colors.surface;
-                    resolvedPrimary = tr.colors.primary;
-                    return TrButton(label: 'Ação', onPressed: () {});
-                  },
+        for (final entry in catalog) {
+          for (final config in themes) {
+            await tester.pumpWidget(
+              buildTestApp(
+                theme: config.theme,
+                child: SingleChildScrollView(
+                  child: Builder(builder: entry.builder),
                 ),
               ),
-            ),
-          );
-          await tester.pumpAndSettle();
-          expect(resolvedSurface, equals(TrColors.light().surface));
+            );
+            await tester.pump();
+            expect(
+              tester.takeException(),
+              isNull,
+              reason:
+                  'Falha ao montar ${entry.name} (${entry.wave}) em tema ${config.label}.',
+            );
+          }
+        }
 
-          themeNotifier.value = TrTheme.dark();
-          await tester.pumpAndSettle();
-          expect(resolvedSurface, equals(TrColors.dark().surface));
-          expect(resolvedSurface, isNot(equals(TrColors.light().surface)));
+        // Verifica troca dinâmica light -> dark -> custom no mesmo subárvore.
+        final themeNotifier = ValueNotifier<ThemeData>(TrTheme.light());
+        addTearDown(themeNotifier.dispose);
 
-          themeNotifier.value = customTheme;
-          await tester.pumpAndSettle();
-          expect(resolvedPrimary, equals(customPrimary));
-        },
-      );
-    },
-  );
+        late Color resolvedSurface;
+        late Color resolvedPrimary;
 
-  group(
-    'CT-008 — Resiliência de layout dos componentes compostos sob 320px e TextScaler 2.0x',
-    () {
-      testWidgets(
-        'Componentes compostos não sofrem RenderFlex overflow em 320x568 com TextScaler 2.0x (light/dark)',
-        (tester) async {
-          tester.view.physicalSize = const Size(320, 568);
-          tester.view.devicePixelRatio = 1.0;
-          addTearDown(() {
-            tester.view.resetPhysicalSize();
-            tester.view.resetDevicePixelRatio();
-          });
-
-          final errors = <FlutterErrorDetails>[];
-          final originalOnError = FlutterError.onError;
-          FlutterError.onError = errors.add;
-          addTearDown(() => FlutterError.onError = originalOnError);
-
-          const longTitle =
-              'Configurações Avançadas de Notificações e Permissões do Sistema';
-
-          final widgets = <Widget>[
-            const TrHeader(title: Text(longTitle)),
-            const TrCard(
-              title: Text(longTitle),
-              subtitle: Text('Descrição detalhada do cartão'),
-              child: Text('Conteúdo principal'),
-            ),
-            TrTile(
-              title: const Text(longTitle),
-              subtitle: const Text('Subtítulo'),
-              onPress: () {},
-            ),
-            TrTileGroup(
-              children: [
-                TrTile(title: const Text(longTitle), onPress: () {}),
-              ],
-            ),
-            TrItem(
-              title: const Text(longTitle),
-              subtitle: const Text('Detalhe'),
-              onPress: () {},
-            ),
-            TrBottomNavigationBar(
-              index: 0,
-              onChange: (_) {},
-              children: [
-                TrBottomNavigationBarItem(
-                  icon: TrIcons.home,
-                  label: 'Início',
-                ),
-                TrBottomNavigationBarItem(
-                  icon: TrIcons.search,
-                  label: 'Ajustes',
-                ),
-              ],
-            ),
-            TrBreadcrumb(
-              children: [
-                TrBreadcrumbItem(onPress: () {}, child: const Text('Início')),
-                const TrBreadcrumbItem(current: true, child: Text(longTitle)),
-              ],
-            ),
-            TrDialog(
-              title: const Text(longTitle),
-              body: const Text('Corpo do diálogo'),
-              actions: [TrButton(label: 'OK', onPressed: () {})],
-            ),
-            const SizedBox(
-              height: 160,
-              child: TrSheet(child: Text(longTitle)),
-            ),
-            const TrAlert(
-              title: Text(longTitle),
-              subtitle: Text('Mensagem de aviso'),
-            ),
-            const SizedBox(
-              height: 220,
-              child: TrScaffold(
-                header: TrHeader(title: Text(longTitle)),
-                child: Text('Corpo'),
+        await tester.pumpWidget(
+          ValueListenableBuilder<ThemeData>(
+            valueListenable: themeNotifier,
+            builder: (_, activeTheme, _) => buildTestApp(
+              theme: activeTheme,
+              child: Builder(
+                builder: (context) {
+                  final tr = TrTheme.of(context);
+                  resolvedSurface = tr.colors.surface;
+                  resolvedPrimary = tr.colors.primary;
+                  return TrButton(label: 'Ação', onPressed: () {});
+                },
               ),
             ),
-          ];
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(resolvedSurface, equals(TrColors.light().surface));
 
-          for (final mode in <ThemeMode>[ThemeMode.light, ThemeMode.dark]) {
-            for (final widget in widgets) {
-              await tester.pumpWidget(
-                buildTestApp(
-                  themeMode: mode,
-                  textScaler: const TextScaler.linear(2.0),
-                  child: SingleChildScrollView(child: widget),
-                ),
-              );
-              await tester.pump();
-            }
+        themeNotifier.value = TrTheme.dark();
+        await tester.pumpAndSettle();
+        expect(resolvedSurface, equals(TrColors.dark().surface));
+        expect(resolvedSurface, isNot(equals(TrColors.light().surface)));
+
+        themeNotifier.value = customTheme;
+        await tester.pumpAndSettle();
+        expect(resolvedPrimary, equals(customPrimary));
+      },
+    );
+  });
+
+  group('CT-008 — Resiliência de layout dos componentes compostos sob 320px e TextScaler 2.0x', () {
+    testWidgets(
+      'Componentes compostos não sofrem RenderFlex overflow em 320x568 com TextScaler 2.0x (light/dark)',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 568);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        final errors = <FlutterErrorDetails>[];
+        final originalOnError = FlutterError.onError;
+        FlutterError.onError = errors.add;
+        addTearDown(() => FlutterError.onError = originalOnError);
+
+        const longTitle =
+            'Configurações Avançadas de Notificações e Permissões do Sistema';
+
+        final widgets = <Widget>[
+          const TrHeader(title: Text(longTitle)),
+          const TrCard(
+            title: Text(longTitle),
+            subtitle: Text('Descrição detalhada do cartão'),
+            child: Text('Conteúdo principal'),
+          ),
+          TrTile(
+            title: const Text(longTitle),
+            subtitle: const Text('Subtítulo'),
+            onPress: () {},
+          ),
+          TrTileGroup(
+            children: [TrTile(title: const Text(longTitle), onPress: () {})],
+          ),
+          TrItem(
+            title: const Text(longTitle),
+            subtitle: const Text('Detalhe'),
+            onPress: () {},
+          ),
+          TrBottomNavigationBar(
+            index: 0,
+            onChange: (_) {},
+            children: [
+              TrBottomNavigationBarItem(icon: TrIcons.home, label: 'Início'),
+              TrBottomNavigationBarItem(icon: TrIcons.search, label: 'Ajustes'),
+            ],
+          ),
+          TrBreadcrumb(
+            children: [
+              TrBreadcrumbItem(onPress: () {}, child: const Text('Início')),
+              const TrBreadcrumbItem(current: true, child: Text(longTitle)),
+            ],
+          ),
+          TrDialog(
+            title: const Text(longTitle),
+            body: const Text('Corpo do diálogo'),
+            actions: [TrButton(label: 'OK', onPressed: () {})],
+          ),
+          const SizedBox(height: 160, child: TrSheet(child: Text(longTitle))),
+          const TrAlert(
+            title: Text(longTitle),
+            subtitle: Text('Mensagem de aviso'),
+          ),
+          const SizedBox(
+            height: 220,
+            child: TrScaffold(
+              header: TrHeader(title: Text(longTitle)),
+              child: Text('Corpo'),
+            ),
+          ),
+        ];
+
+        for (final mode in <ThemeMode>[ThemeMode.light, ThemeMode.dark]) {
+          for (final widget in widgets) {
+            await tester.pumpWidget(
+              buildTestApp(
+                themeMode: mode,
+                textScaler: const TextScaler.linear(2.0),
+                child: SingleChildScrollView(child: widget),
+              ),
+            );
+            await tester.pump();
           }
+        }
 
-          final overflowErrors = errors.where(
-            (e) => e.exceptionAsString().contains('RenderFlex overflowed'),
-          );
-          expect(
-            overflowErrors,
-            isEmpty,
-            reason: overflowErrors.map((e) => e.exceptionAsString()).join('\n'),
-          );
-          expect(tester.takeException(), isNull);
-        },
-      );
-    },
-  );
+        final overflowErrors = errors.where(
+          (e) => e.exceptionAsString().contains('RenderFlex overflowed'),
+        );
+        expect(
+          overflowErrors,
+          isEmpty,
+          reason: overflowErrors.map((e) => e.exceptionAsString()).join('\n'),
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+  });
 
-  group(
-    'CT-003 — Renderização dos 52 componentes do catálogo sob TrTheme.light(...) e TrTheme.dark(...) fortemente customizados',
-    () {
-      const zeroRadii = TrBorderRadius(
-        zero: BorderRadius.zero,
-        xs: BorderRadius.zero,
-        sm: BorderRadius.zero,
-        md: BorderRadius.zero,
-        lg: BorderRadius.zero,
-        xl: BorderRadius.zero,
-        full: BorderRadius.zero,
-      );
-      const compactSpacing = TrSpacing(
-        xxs: 2,
-        xs: 4,
-        sm: 6,
-        md: 8,
-        lg: 12,
-        xl: 16,
-        xxl: 24,
-        xxxl: 28,
-        xxxxl: 32,
-      );
-      const airySpacing = TrSpacing(
-        xxs: 6,
-        xs: 12,
-        sm: 18,
-        md: 24,
-        lg: 36,
-        xl: 48,
-        xxl: 64,
-        xxxl: 72,
-        xxxxl: 84,
-      );
+  group('CT-003 — Renderização dos 52 componentes do catálogo sob TrTheme.light(...) e TrTheme.dark(...) fortemente customizados', () {
+    const zeroRadii = TrBorderRadius(
+      zero: BorderRadius.zero,
+      xs: BorderRadius.zero,
+      sm: BorderRadius.zero,
+      md: BorderRadius.zero,
+      lg: BorderRadius.zero,
+      xl: BorderRadius.zero,
+      full: BorderRadius.zero,
+    );
+    const compactSpacing = TrSpacing(
+      xxs: 2,
+      xs: 4,
+      sm: 6,
+      md: 8,
+      lg: 12,
+      xl: 16,
+      xxl: 24,
+      xxxl: 28,
+      xxxxl: 32,
+    );
+    const airySpacing = TrSpacing(
+      xxs: 6,
+      xs: 12,
+      sm: 18,
+      md: 24,
+      lg: 36,
+      xl: 48,
+      xxl: 64,
+      xxxl: 72,
+      xxxxl: 84,
+    );
 
-      testWidgets(
-        'Todos os 52 componentes montam sem exceção em customLight (reto/compacto) e customDark (reto/arejado) com borderWidth 2.0',
-        (tester) async {
-          final catalog = _buildCatalog52();
-          expect(catalog, hasLength(52));
+    testWidgets(
+      'Todos os 52 componentes montam sem exceção em customLight (reto/compacto) e customDark (reto/arejado) com borderWidth 2.0',
+      (tester) async {
+        final catalog = _buildCatalog52();
+        expect(catalog, hasLength(52));
 
-          final customLight = TrTheme.light(
-            borderWidth: 2.0,
-            borderRadius: zeroRadii,
-            spacing: compactSpacing,
-          );
-          final customDark = TrTheme.dark(
-            borderWidth: 2.0,
-            borderRadius: zeroRadii,
-            spacing: airySpacing,
-          );
+        final customLight = TrTheme.light(
+          borderWidth: 2.0,
+          borderRadius: zeroRadii,
+          spacing: compactSpacing,
+        );
+        final customDark = TrTheme.dark(
+          borderWidth: 2.0,
+          borderRadius: zeroRadii,
+          spacing: airySpacing,
+        );
 
-          final configs = <({String label, ThemeData theme})>[
-            (label: 'customLight', theme: customLight),
-            (label: 'customDark', theme: customDark),
-          ];
+        final configs = <({String label, ThemeData theme})>[
+          (label: 'customLight', theme: customLight),
+          (label: 'customDark', theme: customDark),
+        ];
 
-          for (final entry in catalog) {
-            for (final config in configs) {
-              await tester.pumpWidget(
-                buildTestApp(
-                  theme: config.theme,
-                  child: SingleChildScrollView(
-                    child: Builder(builder: entry.builder),
-                  ),
-                ),
-              );
-              await tester.pump();
-              expect(
-                tester.takeException(),
-                isNull,
-                reason:
-                    'Falha ao montar ${entry.name} (${entry.wave}) em ${config.label}.',
-              );
-            }
-          }
-
-          final themeNotifier = ValueNotifier<ThemeData>(customLight);
-          addTearDown(themeNotifier.dispose);
-
-          late double resolvedBorderWidth;
-          late BorderRadius resolvedRadiusMd;
-          late double resolvedSpacingMd;
-
-          await tester.pumpWidget(
-            ValueListenableBuilder<ThemeData>(
-              valueListenable: themeNotifier,
-              builder: (_, activeTheme, _) => buildTestApp(
-                theme: activeTheme,
-                child: Builder(
-                  builder: (context) {
-                    final tr = TrTheme.of(context);
-                    resolvedBorderWidth = tr.borderWidth;
-                    resolvedRadiusMd = tr.borderRadius.md;
-                    resolvedSpacingMd = tr.spacing.md;
-                    return TrCard(
-                      title: const Text('Card'),
-                      child: TrButton(label: 'Ação', onPressed: () {}),
-                    );
-                  },
+        for (final entry in catalog) {
+          for (final config in configs) {
+            await tester.pumpWidget(
+              buildTestApp(
+                theme: config.theme,
+                child: SingleChildScrollView(
+                  child: Builder(builder: entry.builder),
                 ),
               ),
-            ),
-          );
-          await tester.pumpAndSettle();
-          expect(resolvedBorderWidth, equals(2.0));
-          expect(resolvedRadiusMd, equals(BorderRadius.zero));
-          expect(resolvedSpacingMd, equals(8.0));
+            );
+            await tester.pump();
+            expect(
+              tester.takeException(),
+              isNull,
+              reason:
+                  'Falha ao montar ${entry.name} (${entry.wave}) em ${config.label}.',
+            );
+          }
+        }
 
-          themeNotifier.value = customDark;
-          await tester.pumpAndSettle();
-          expect(resolvedBorderWidth, equals(2.0));
-          expect(resolvedRadiusMd, equals(BorderRadius.zero));
-          expect(resolvedSpacingMd, equals(24.0));
-        },
-      );
-    },
-  );
+        final themeNotifier = ValueNotifier<ThemeData>(customLight);
+        addTearDown(themeNotifier.dispose);
 
-  group(
-    'CT-005 — Resiliência de layout sem RenderFlex overflow sob tema customizado extremo (borderWidth 2.0 + espaçamento arejado + TextScaler 2.0x em 320px)',
-    () {
-      testWidgets(
-        'TrHeader, TrCard, TrTile, TrDialog, TrSheet, TrAlert, TrScaffold e TrButton não sofrem RenderFlex overflow em 320x568',
-        (tester) async {
-          tester.view.physicalSize = const Size(320, 568);
-          tester.view.devicePixelRatio = 1.0;
-          addTearDown(() {
-            tester.view.resetPhysicalSize();
-            tester.view.resetDevicePixelRatio();
-          });
+        late double resolvedBorderWidth;
+        late BorderRadius resolvedRadiusMd;
+        late double resolvedSpacingMd;
 
-          final errors = <FlutterErrorDetails>[];
-          final originalOnError = FlutterError.onError;
-          FlutterError.onError = errors.add;
-          addTearDown(() => FlutterError.onError = originalOnError);
-
-          final extremeSpacing = TrSpacing.regular().copyWith(md: 24.0);
-          final extremeLight = TrTheme.light(
-            borderWidth: 2.0,
-            spacing: extremeSpacing,
-          );
-          final extremeDark = TrTheme.dark(
-            borderWidth: 2.0,
-            spacing: extremeSpacing,
-          );
-
-          const longTitle =
-              'Configurações Avançadas de Notificações e Permissões';
-
-          final widgets = <Widget>[
-            const TrHeader(title: Text(longTitle)),
-            const TrCard(
-              title: Text(longTitle),
-              subtitle: Text('Descrição detalhada do cartão'),
-              child: Text('Conteúdo principal'),
-            ),
-            TrTile(
-              title: const Text(longTitle),
-              subtitle: const Text('Subtítulo'),
-              onPress: () {},
-            ),
-            TrDialog(
-              title: const Text(longTitle),
-              body: const Text('Corpo do diálogo'),
-              actions: [TrButton(label: 'Confirmar', onPressed: () {})],
-            ),
-            const SizedBox(
-              height: 180,
-              child: TrSheet(child: Text(longTitle)),
-            ),
-            const TrAlert(
-              title: Text(longTitle),
-              subtitle: Text('Mensagem de alerta importante'),
-            ),
-            const SizedBox(
-              height: 240,
-              child: TrScaffold(
-                header: TrHeader(title: Text(longTitle)),
-                child: Text('Corpo'),
+        await tester.pumpWidget(
+          ValueListenableBuilder<ThemeData>(
+            valueListenable: themeNotifier,
+            builder: (_, activeTheme, _) => buildTestApp(
+              theme: activeTheme,
+              child: Builder(
+                builder: (context) {
+                  final tr = TrTheme.of(context);
+                  resolvedBorderWidth = tr.borderWidth;
+                  resolvedRadiusMd = tr.borderRadius.md;
+                  resolvedSpacingMd = tr.spacing.md;
+                  return TrCard(
+                    title: const Text('Card'),
+                    child: TrButton(label: 'Ação', onPressed: () {}),
+                  );
+                },
               ),
             ),
-            TrButton(
-              label: 'Ação Principal Muito Longa em Viewport Estreita',
-              onPressed: () {},
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(resolvedBorderWidth, equals(2.0));
+        expect(resolvedRadiusMd, equals(BorderRadius.zero));
+        expect(resolvedSpacingMd, equals(8.0));
+
+        themeNotifier.value = customDark;
+        await tester.pumpAndSettle();
+        expect(resolvedBorderWidth, equals(2.0));
+        expect(resolvedRadiusMd, equals(BorderRadius.zero));
+        expect(resolvedSpacingMd, equals(24.0));
+      },
+    );
+  });
+
+  group('CT-005 — Resiliência de layout sem RenderFlex overflow sob tema customizado extremo (borderWidth 2.0 + espaçamento arejado + TextScaler 2.0x em 320px)', () {
+    testWidgets(
+      'TrHeader, TrCard, TrTile, TrDialog, TrSheet, TrAlert, TrScaffold e TrButton não sofrem RenderFlex overflow em 320x568',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 568);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        final errors = <FlutterErrorDetails>[];
+        final originalOnError = FlutterError.onError;
+        FlutterError.onError = errors.add;
+        addTearDown(() => FlutterError.onError = originalOnError);
+
+        final extremeSpacing = TrSpacing.regular().copyWith(md: 24.0);
+        final extremeLight = TrTheme.light(
+          borderWidth: 2.0,
+          spacing: extremeSpacing,
+        );
+        final extremeDark = TrTheme.dark(
+          borderWidth: 2.0,
+          spacing: extremeSpacing,
+        );
+
+        const longTitle =
+            'Configurações Avançadas de Notificações e Permissões';
+
+        final widgets = <Widget>[
+          const TrHeader(title: Text(longTitle)),
+          const TrCard(
+            title: Text(longTitle),
+            subtitle: Text('Descrição detalhada do cartão'),
+            child: Text('Conteúdo principal'),
+          ),
+          TrTile(
+            title: const Text(longTitle),
+            subtitle: const Text('Subtítulo'),
+            onPress: () {},
+          ),
+          TrDialog(
+            title: const Text(longTitle),
+            body: const Text('Corpo do diálogo'),
+            actions: [TrButton(label: 'Confirmar', onPressed: () {})],
+          ),
+          const SizedBox(height: 180, child: TrSheet(child: Text(longTitle))),
+          const TrAlert(
+            title: Text(longTitle),
+            subtitle: Text('Mensagem de alerta importante'),
+          ),
+          const SizedBox(
+            height: 240,
+            child: TrScaffold(
+              header: TrHeader(title: Text(longTitle)),
+              child: Text('Corpo'),
             ),
-          ];
+          ),
+          TrButton(
+            label: 'Ação Principal Muito Longa em Viewport Estreita',
+            onPressed: () {},
+          ),
+        ];
 
-          for (final theme in <ThemeData>[extremeLight, extremeDark]) {
-            for (final widget in widgets) {
-              await tester.pumpWidget(
-                buildTestApp(
-                  theme: theme,
-                  textScaler: const TextScaler.linear(2.0),
-                  child: SingleChildScrollView(child: widget),
-                ),
-              );
-              await tester.pump();
-            }
+        for (final theme in <ThemeData>[extremeLight, extremeDark]) {
+          for (final widget in widgets) {
+            await tester.pumpWidget(
+              buildTestApp(
+                theme: theme,
+                textScaler: const TextScaler.linear(2.0),
+                child: SingleChildScrollView(child: widget),
+              ),
+            );
+            await tester.pump();
           }
+        }
 
-          final overflowErrors = errors.where(
-            (e) => e.exceptionAsString().contains('RenderFlex overflowed'),
-          );
-          expect(
-            overflowErrors,
-            isEmpty,
-            reason: overflowErrors.map((e) => e.exceptionAsString()).join('\n'),
-          );
-          expect(tester.takeException(), isNull);
-        },
-      );
-    },
-  );
+        final overflowErrors = errors.where(
+          (e) => e.exceptionAsString().contains('RenderFlex overflowed'),
+        );
+        expect(
+          overflowErrors,
+          isEmpty,
+          reason: overflowErrors.map((e) => e.exceptionAsString()).join('\n'),
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+  });
 }

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -126,9 +126,7 @@ class _IntroCodeBlockState extends State<IntroCodeBlock> {
           SizedBox(width: ds.spacing.xxs),
           Text(
             'Copiado!',
-            style: ds.typography.labelSmall.copyWith(
-              color: ds.colors.success,
-            ),
+            style: ds.typography.labelSmall.copyWith(color: ds.colors.success),
           ),
         ],
       );

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -71,20 +71,17 @@ TrGridView(
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico',
-            description:
-                'Grade de 2 colunas com espaçamento derivado dos tokens de TrTheme.',
+            description: 'Grade de 2 colunas com espaçamento derivado dos tokens de TrTheme.',
             child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Grade Responsiva com LayoutBuilder',
-            description:
-                'Adapte crossAxisCount conforme a largura disponível do container.',
+            description: 'Adapte crossAxisCount conforme a largura disponível do container.',
             child: _CopyableSnippet(code: _responsiveSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Configuração Avançada e Semântica',
-            description:
-                'Personalize padding, reverse, clipBehavior e rótulos semânticos nos itens.',
+            description: 'Personalize padding, reverse, clipBehavior e rótulos semânticos nos itens.',
             child: _CopyableSnippet(code: _advancedSnippet, ds: ds),
           ),
           ComponentSection(
@@ -95,20 +92,19 @@ TrGridView(
                 ParamRow(
                   param: 'itemCount',
                   type: 'int',
-                  description:
-                      'Obrigatório. Quantidade total de itens renderizados na grade.',
+                  description: 'Obrigatório. Quantidade total de itens renderizados na grade.',
                 ),
                 ParamRow(
                   param: 'itemBuilder',
                   type: 'IndexedWidgetBuilder',
-                  description:
-                      'Obrigatório. Construtor chamado para cada índice da grade.',
+                  description: 'Obrigatório. Construtor chamado para cada índice da grade.',
                 ),
                 ParamRow(
                   param: 'padding',
                   type: 'EdgeInsetsGeometry?',
                   defaultValue: 'null',
-                  description: 'Espaçamento interno aplicado ao redor da grade.',
+                  description:
+                      'Espaçamento interno aplicado ao redor da grade.',
                 ),
                 ParamRow(
                   param: 'crossAxisCount',
@@ -132,43 +128,37 @@ TrGridView(
                   param: 'controller',
                   type: 'ScrollController?',
                   defaultValue: 'null',
-                  description:
-                      'Controlador de rolagem opcional repassado ao AlignedGridView.',
+                  description: 'Controlador de rolagem opcional repassado ao AlignedGridView.',
                 ),
                 ParamRow(
                   param: 'physics',
                   type: 'ScrollPhysics?',
                   defaultValue: 'NeverScrollableScrollPhysics()',
-                  description:
-                      'Física de rolagem; quando null, desabilita rolagem própria para compor com o pai.',
+                  description: 'Física de rolagem; quando null, desabilita rolagem própria para compor com o pai.',
                 ),
                 ParamRow(
                   param: 'shrinkWrap',
                   type: 'bool',
                   defaultValue: 'false (interno: true)',
-                  description:
-                      'Parâmetro exposto na API; internamente o AlignedGridView usa shrinkWrap: true.',
+                  description: 'Parâmetro exposto na API; internamente o AlignedGridView usa shrinkWrap: true.',
                 ),
                 ParamRow(
                   param: 'primary',
                   type: 'bool?',
                   defaultValue: 'null (interno: false)',
-                  description:
-                      'Parâmetro exposto na API; internamente o AlignedGridView usa primary: false.',
+                  description: 'Parâmetro exposto na API; internamente o AlignedGridView usa primary: false.',
                 ),
                 ParamRow(
                   param: 'reverse',
                   type: 'bool',
                   defaultValue: 'false',
-                  description:
-                      'Inverte a ordem de exibição das linhas no eixo principal.',
+                  description: 'Inverte a ordem de exibição das linhas no eixo principal.',
                 ),
                 ParamRow(
                   param: 'clipBehavior',
                   type: 'Clip',
                   defaultValue: 'Clip.hardEdge',
-                  description:
-                      'Comportamento de recorte para conteúdo que ultrapasse os limites da grade.',
+                  description: 'Comportamento de recorte para conteúdo que ultrapasse os limites da grade.',
                 ),
               ],
             ),
@@ -217,7 +207,9 @@ class _CopyableSnippet extends StatelessWidget {
                 Clipboard.setData(ClipboardData(text: code));
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('Código copiado para a área de transferência.'),
+                    content: Text(
+                      'Código copiado para a área de transferência.',
+                    ),
                     duration: Duration(seconds: 2),
                   ),
                 );

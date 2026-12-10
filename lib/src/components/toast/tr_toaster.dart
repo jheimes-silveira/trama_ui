@@ -7,17 +7,18 @@ import 'package:trama_ui/src/components/toast/tr_toast_style.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Assinatura de builder para ações finais dentro de um toast gerenciado por [TrToaster].
-typedef TrToastSuffixBuilder =
-    Widget Function(BuildContext context, TrToastEntry entry);
+typedef TrToastSuffixBuilder = Widget Function(
+  BuildContext context,
+  TrToastEntry entry,
+);
 
 /// Referência de controle para um toast ativo exibido por [TrToaster] ou [showTrToast].
 final class TrToastEntry {
   const TrToastEntry._({
     required this.id,
-    required VoidCallback onDismiss,
-    required bool Function() isActiveCheck,
-  }) : _onDismiss = onDismiss,
-       _isActiveCheck = isActiveCheck;
+    required this._onDismiss,
+    required this._isActiveCheck,
+  });
 
   const TrToastEntry._inactive()
     : id = -1,
@@ -200,7 +201,8 @@ class TrToasterState extends State<TrToaster> {
       id: id,
       onDismiss: () => dismiss(id),
       isActiveCheck: () =>
-          mounted && _records.any((record) => record.id == id && !record.closing),
+          mounted &&
+          _records.any((record) => record.id == id && !record.closing),
     );
 
     final record = _ToastRecord(
@@ -525,8 +527,7 @@ class _TrToastStackLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textDirection =
-        Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
     final resolvedAlignment = alignment.resolve(textDirection);
     final isTop = resolvedAlignment.y < 0;
 

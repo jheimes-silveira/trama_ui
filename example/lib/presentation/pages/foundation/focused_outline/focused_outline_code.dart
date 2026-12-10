@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -44,7 +44,8 @@ TrFocusedOutline(
         children: <Widget>[
           ComponentSection(
             title: 'Uso Básico',
-            description: 'Envolve qualquer widget mantendo seu tamanho intacto.',
+            description:
+                'Envolve qualquer widget mantendo seu tamanho intacto.',
             child: _CopyableSnippet(code: _basicSnippet, ds: ds),
           ),
           ComponentSection(
@@ -84,8 +85,7 @@ TrFocusedOutline(
                   param: 'respectHighlightMode',
                   type: 'bool',
                   defaultValue: 'false',
-                  description:
-                      'Quando true, exibe somente em FocusHighlightMode.traditional.',
+                  description: 'Quando true, exibe somente em FocusHighlightMode.traditional.',
                 ),
               ],
             ),

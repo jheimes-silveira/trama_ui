@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
 
@@ -11,8 +11,7 @@ class TileAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return const DocumentationPage(
       title: 'Acessibilidade — TrTile',
-      description:
-          'Semântica, foco por teclado e estado desabilitado do componente TrTile.',
+      description: 'Semântica, foco por teclado e estado desabilitado do componente TrTile.',
       componentPath: 'lib/src/components/tile/tr_tile.dart',
       child: ComponentSection(
         title: 'Diretrizes',

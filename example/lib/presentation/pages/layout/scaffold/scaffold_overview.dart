@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -33,16 +33,14 @@ class _ScaffoldOverviewPageState extends State<ScaffoldOverviewPage> {
 
     return DocumentationPage(
       title: 'TrScaffold',
-      description:
-          'Estrutura base de página com slots header/content/sidebar/footer, AppBars sincronizados via TrScrollController e TrFixedBottomBar integrada.',
+      description: 'Estrutura base de página com slots header/content/sidebar/footer, AppBars sincronizados via TrScrollController e TrFixedBottomBar integrada.',
       componentPath: 'lib/src/components/scaffold/tr_scaffold.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Alterne sidebar, slots header/footer, orientação da barra fixa e estado de loading bloqueante.',
+            description: 'Alterne sidebar, slots header/footer, orientação da barra fixa e estado de loading bloqueante.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

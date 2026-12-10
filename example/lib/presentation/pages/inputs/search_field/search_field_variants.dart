@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -57,7 +57,8 @@ class SearchFieldVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'readOnly: true',
-                  description: 'Bloqueia digitação; use onTap para abrir um modal.',
+                  description:
+                      'Bloqueia digitação; use onTap para abrir um modal.',
                 ),
                 VariantItem(
                   name: 'onSubmitted',

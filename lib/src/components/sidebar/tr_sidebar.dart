@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/collapsible/collapsible.dart';
 import 'package:trama_ui/src/components/divider/divider.dart';
 import 'package:trama_ui/src/components/sidebar/tr_sidebar_controller.dart';
@@ -193,10 +193,7 @@ class _TrSidebarState extends State<TrSidebar> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (widget.header != null) ...[
-              Padding(
-                padding: effectiveStyle.padding,
-                child: widget.header,
-              ),
+              Padding(padding: effectiveStyle.padding, child: widget.header),
               const TrDivider(),
             ],
             Expanded(
@@ -216,10 +213,7 @@ class _TrSidebarState extends State<TrSidebar> {
             ),
             if (widget.footer != null) ...[
               const TrDivider(),
-              Padding(
-                padding: effectiveStyle.padding,
-                child: widget.footer,
-              ),
+              Padding(padding: effectiveStyle.padding, child: widget.footer),
             ],
           ],
         ),
@@ -335,11 +329,7 @@ class _TrSidebarItemTile extends StatelessWidget {
                 : MainAxisAlignment.center,
             children: [
               if (item.icon != null)
-                TrIcon(
-                  item.icon!,
-                  size: 18,
-                  color: iconColor,
-                ),
+                TrIcon(item.icon!, size: 18, color: iconColor),
               if (sidebarExpanded) ...[
                 if (item.icon != null) const SizedBox(width: 8),
                 Expanded(

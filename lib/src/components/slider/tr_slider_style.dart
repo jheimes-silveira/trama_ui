@@ -1,6 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/focused_outline/tr_focused_outline_style.dart';
 import 'package:trama_ui/src/components/label/tr_label_style.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
@@ -44,9 +44,8 @@ final class TrSliderStyle {
       markColor: colors.outline,
       activeMarkColor: colors.onPrimary.withValues(alpha: 0.8),
       labelStyle: TrLabelStyle.inherit(theme),
-      focusedOutlineStyle: TrFocusedOutlineStyle.inherit(theme).copyWith(
-        borderRadius: theme.borderRadius.full,
-      ),
+      focusedOutlineStyle: TrFocusedOutlineStyle.inherit(theme)
+          .copyWith(borderRadius: theme.borderRadius.full),
     );
   }
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/_internal/tr_local_time.dart';
 import 'package:trama_ui/src/components/popover/popover.dart';
 import 'package:trama_ui/src/components/text_field/tr_text_field.dart';
@@ -122,10 +122,8 @@ class _TrTimeFieldState extends State<TrTimeField> {
       _didInitializeText = true;
       final current = _effectiveController.value;
       if (current != null) {
-        _textController.text = TrLocalizations.of(context).formatTime(
-          current,
-          use24HourFormat: widget.hour24,
-        );
+        _textController.text = TrLocalizations.of(context)
+            .formatTime(current, use24HourFormat: widget.hour24);
       }
     }
   }
@@ -172,10 +170,8 @@ class _TrTimeFieldState extends State<TrTimeField> {
       }
       return;
     }
-    final formatted = TrLocalizations.of(context).formatTime(
-      current,
-      use24HourFormat: widget.hour24,
-    );
+    final formatted = TrLocalizations.of(context)
+        .formatTime(current, use24HourFormat: widget.hour24);
     if (_textController.text != formatted) {
       _textController.text = formatted;
     }
@@ -199,9 +195,8 @@ class _TrTimeFieldState extends State<TrTimeField> {
       }
     }
 
-    final match12 = RegExp(
-      r'^(\d{1,2}):(\d{2})\s*(AM|PM)$',
-    ).firstMatch(trimmed);
+    final match12 = RegExp(r'^(\d{1,2}):(\d{2})\s*(AM|PM)$')
+        .firstMatch(trimmed);
     if (match12 == null) return null;
     final hour12 = int.tryParse(match12.group(1)!);
     final minute = int.tryParse(match12.group(2)!);
@@ -245,10 +240,8 @@ class _TrTimeFieldState extends State<TrTimeField> {
   void _handlePickerChanged(TrLocalTime time) {
     setState(() => _hasParseError = false);
     _effectiveController.select(time);
-    _textController.text = TrLocalizations.of(context).formatTime(
-      time,
-      use24HourFormat: widget.hour24,
-    );
+    _textController.text = TrLocalizations.of(context)
+        .formatTime(time, use24HourFormat: widget.hour24);
     _formFieldKey.currentState?.didChange(time);
     widget.onChanged?.call(time);
   }

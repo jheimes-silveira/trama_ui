@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -31,15 +31,13 @@ class _PersistentSheetVariantsPageState
 
     return DocumentationPage(
       title: 'TrPersistentSheet — Variantes',
-      description:
-          'Uso declarativo via TrScaffold.bottomSheet ou imperativo via showTrPersistentSheet em qualquer borda.',
+      description: 'Uso declarativo via TrScaffold.bottomSheet ou imperativo via showTrPersistentSheet em qualquer borda.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Abertura Imperativa (showTrPersistentSheet)',
-            description:
-                'Permite abrir um painel não modal ancorado em qualquer borda sobre o Overlay sem scrim bloqueante.',
+            description: 'Permite abrir um painel não modal ancorado em qualquer borda sobre o Overlay sem scrim bloqueante.',
             child: Wrap(
               spacing: ds.spacing.sm,
               runSpacing: ds.spacing.sm,
@@ -108,20 +106,24 @@ class _PersistentSheetVariantsPageState
           ),
           const ComponentSection(
             title: 'Modos de Integração',
-            description: 'Opções de ciclo de vida com TrPersistentSheetController.',
+            description:
+                'Opções de ciclo de vida com TrPersistentSheetController.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
                   name: 'Declarativo (TrScaffold.bottomSheet)',
-                  description: 'Controlado diretamente via TrPersistentSheetController.',
+                  description:
+                      'Controlado diretamente via TrPersistentSheetController.',
                 ),
                 VariantItem(
                   name: 'Imperativo (showTrPersistentSheet)',
-                  description: 'Anexa automaticamente ao Scaffold ou Overlay sem scrim.',
+                  description:
+                      'Anexa automaticamente ao Scaffold ou Overlay sem scrim.',
                 ),
                 VariantItem(
                   name: 'close() Idempotente',
-                  description: 'Chamadas repetidas a close() são no-ops seguros.',
+                  description:
+                      'Chamadas repetidas a close() são no-ops seguros.',
                 ),
               ],
             ),

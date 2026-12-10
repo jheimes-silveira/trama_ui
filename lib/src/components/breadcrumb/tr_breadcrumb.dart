@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/breadcrumb/tr_breadcrumb_style.dart';
 import 'package:trama_ui/src/components/popover/popover.dart';
 import 'package:trama_ui/src/components/tappable/tappable.dart';
@@ -175,10 +175,7 @@ class _TrBreadcrumbItemWidget extends StatelessWidget {
 
     final content = Padding(
       padding: style.itemPadding,
-      child: DefaultTextStyle(
-        style: textStyle,
-        child: item.child,
-      ),
+      child: DefaultTextStyle(style: textStyle, child: item.child),
     );
 
     if (item.onPress == null || isCurrent) {
@@ -192,10 +189,7 @@ class _TrBreadcrumbItemWidget extends StatelessWidget {
     return Semantics(
       button: true,
       label: item.semanticsLabel,
-      child: TrTappable(
-        onPress: item.onPress,
-        child: content,
-      ),
+      child: TrTappable(onPress: item.onPress, child: content),
     );
   }
 }

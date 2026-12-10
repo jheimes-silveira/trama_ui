@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -41,7 +41,9 @@ TrDateField(
               ),
               child: SelectableText(
                 _snippet,
-                style: ds.typography.bodySmall.copyWith(fontFamily: 'monospace'),
+                style: ds.typography.bodySmall.copyWith(
+                  fontFamily: 'monospace',
+                ),
               ),
             ),
           ),
@@ -63,7 +65,8 @@ TrDateField(
                 ParamRow(
                   param: 'start / end',
                   type: 'TrLocalDate?',
-                  description: 'Limites mínimo e máximo do intervalo selecionável.',
+                  description:
+                      'Limites mínimo e máximo do intervalo selecionável.',
                 ),
                 ParamRow(
                   param: 'clearable',
@@ -75,7 +78,8 @@ TrDateField(
                   param: 'readOnly',
                   type: 'bool',
                   defaultValue: 'false',
-                  description: 'Bloqueia digitação, permitindo apenas o calendário.',
+                  description:
+                      'Bloqueia digitação, permitindo apenas o calendário.',
                 ),
               ],
             ),

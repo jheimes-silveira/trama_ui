@@ -1,6 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -17,16 +17,14 @@ class TopSnackbarVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrTopSnackbar — Variantes',
-      description:
-          'Todos os métodos estáticos semânticos (showSuccess, showInfo, showError), o modo livre (showCustom) e as opções de posicionamento e dispensa.',
+      description: 'Todos os métodos estáticos semânticos (showSuccess, showInfo, showError), o modo livre (showCustom) e as opções de posicionamento e dispensa.',
       componentPath: 'lib/src/components/top_snackbar/tr_top_snackbar.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Variantes Semânticas',
-            description:
-                'Cada método aplica automaticamente cor de fundo, cor de texto, ícone e duração padrão do TrTheme.',
+            description: 'Cada método aplica automaticamente cor de fundo, cor de texto, ícone e duração padrão do TrTheme.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,7 +44,8 @@ class TopSnackbarVariantsPage extends StatelessWidget {
                   SizedBox(height: ds.spacing.md),
                   _VariantPreviewRow(
                     label: 'showInfo',
-                    tokens: 'secondaryContainer / onSecondaryContainer • 3000ms',
+                    tokens:
+                        'secondaryContainer / onSecondaryContainer • 3000ms',
                     background: ds.colors.secondaryContainer,
                     foreground: ds.colors.onSecondaryContainer,
                     icon: TrIcons.info,
@@ -75,8 +74,7 @@ class TopSnackbarVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Custom (showCustom)',
-            description:
-                'Aceita qualquer Widget customizado renderizado no rootOverlay, ideal para alertas de atenção (warningContainer) ou layouts próprios.',
+            description: 'Aceita qualquer Widget customizado renderizado no rootOverlay, ideal para alertas de atenção (warningContainer) ou layouts próprios.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,8 +149,7 @@ class TopSnackbarVariantsPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Posição e Dispensa',
-            description:
-                'Controle onde o snackbar aparece (SnackBarPosition) e como o usuário pode fechá-lo (DismissType).',
+            description: 'Controle onde o snackbar aparece (SnackBarPosition) e como o usuário pode fechá-lo (DismissType).',
             child: TrCard(
               child: Wrap(
                 spacing: ds.spacing.sm,
@@ -192,8 +189,7 @@ class TopSnackbarVariantsPage extends StatelessWidget {
           ),
           const ComponentSection(
             title: 'Catálogo de Variantes',
-            description:
-                'Resumo dos métodos estáticos e enums reexportados por TrTopSnackbar.',
+            description: 'Resumo dos métodos estáticos e enums reexportados por TrTopSnackbar.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
@@ -202,8 +198,7 @@ class TopSnackbarVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'showInfo',
-                  description:
-                      'Avisos neutros e progresso (3000ms, secondaryContainer).',
+                  description: 'Avisos neutros e progresso (3000ms, secondaryContainer).',
                 ),
                 VariantItem(
                   name: 'showError',

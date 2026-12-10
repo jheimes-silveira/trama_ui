@@ -5,6 +5,25 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## 0.2.0
+
+### Alterado
+- **Elevação de requisitos e dependências**: SDK para Dart `^3.13.0` / Flutter `>=3.47.0`, com atualização de todas as dependências para suas majors atuais — incluindo `material_ui`/`cupertino_ui` (Material e Cupertino modulares a partir do Flutter 3.47), `flutter_appbar` 1.11 com `flutter_nested_scroll`, `file_picker` 13 e `syncfusion_flutter_pdfviewer` 35.
+- **Migração para imports modulares**: código interno e exemplos migrados de `package:flutter/material.dart`/`package:flutter/cupertino.dart` (deprecados no Flutter 3.47) para `material_ui`/`cupertino_ui`.
+- **`TrFilePicker`**: adaptado à API do `file_picker` 13 (`List<PlatformFile>` e `readAsBytes()`); seleção por clique/toque mantida.
+- **`TrSideMenu`**: renderização dos itens feita internamente com widgets do `material_ui`, sem o widget `SideMenu` do `easy_sidemenu` (que depende do `Material` do SDK); tipos públicos (`SideMenuController`, `SideMenuItem`) preservados.
+- **`TrCard`**: conteúdo envolvido em `Material` transparente para que `ListTile`/`InkWell` filhos pintem fundo e ink splashes corretamente sobre a superfície do card.
+
+### Removido
+- **Drag-and-drop do `TrFilePicker`**: removido por incompatibilidade das versões atuais de `syncfusion_flutter_pdfviewer`/`file_picker` com `super_drag_and_drop`/`desktop_drop`.
+- **`flutter_html`**: removido por incompatibilidade com `html 0.15.7+` (a remoção de `matches(Element, String)` interno). O `TrHtmlText` passou a usar um renderer interno sobre `package:html` para um subconjunto de HTML (parágrafos, ênfase, listas, títulos, citações, blocos de código, links estilizados e imagens), mantendo as APIs auxiliares (`trHtmlDecodeEntities`, `trHtmlLooksLikeHtml`, `trHtmlResolveMarkupSource`, `trHtmlStripTags`).
+- **Dependências diretas não utilizadas**: `cupertino_icons`, `flutter_screenutil`, `image_picker`, `path_provider`, `pdf`, `pdfx` e `web`.
+
+### Notas de migração
+- Requer Dart `^3.13.0` e Flutter `>=3.47.0`.
+- Substitua imports de `package:flutter/material.dart` por `package:material_ui/material_ui.dart` e de `package:flutter/cupertino.dart` por `package:cupertino_ui/cupertino_ui.dart`.
+- Não há mais exportação de `flutter_html` pelo barrel do pacote; quem dependia desses tipos deve migrá-los para o renderer interno do `TrHtmlText`.
+
 ## 0.1.1
 
 ### Adicionado

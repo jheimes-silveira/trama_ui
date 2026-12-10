@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,8 +15,7 @@ class TimePickerVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrTimePicker — Variantes',
-      description:
-          'Formatos 24h/12h, intervalos de hora e minuto e estado desabilitado.',
+      description: 'Formatos 24h/12h, intervalos de hora e minuto e estado desabilitado.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -29,24 +28,15 @@ class TimePickerVariantsPage extends StatelessWidget {
                 children: <Widget>[
                   Text('Modo 24h', style: ds.typography.labelLarge),
                   SizedBox(height: ds.spacing.sm),
-                  TrTimePicker(
-                    hour24: true,
-                    onChanged: (_) {},
-                  ),
+                  TrTimePicker(hour24: true, onChanged: (_) {}),
                   SizedBox(height: ds.spacing.lg),
                   Text('Modo 12h (AM/PM)', style: ds.typography.labelLarge),
                   SizedBox(height: ds.spacing.sm),
-                  TrTimePicker(
-                    hour24: false,
-                    onChanged: (_) {},
-                  ),
+                  TrTimePicker(hour24: false, onChanged: (_) {}),
                   SizedBox(height: ds.spacing.lg),
                   Text('Intervalo de 30 min', style: ds.typography.labelLarge),
                   SizedBox(height: ds.spacing.sm),
-                  TrTimePicker(
-                    minuteInterval: 30,
-                    onChanged: (_) {},
-                  ),
+                  TrTimePicker(minuteInterval: 30, onChanged: (_) {}),
                   SizedBox(height: ds.spacing.lg),
                   Text('Desabilitado', style: ds.typography.labelLarge),
                   SizedBox(height: ds.spacing.sm),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -24,18 +24,15 @@ class TextFormFieldAccessibilityPage extends StatelessWidget {
               children: <Widget>[
                 UsageRule(
                   rule: '3.3.1 Identificação do Erro',
-                  description:
-                      'Mensagens de validação são exibidas via TrLabel com liveRegion para leitores de tela.',
+                  description: 'Mensagens de validação são exibidas via TrLabel com liveRegion para leitores de tela.',
                 ),
                 UsageRule(
                   rule: '1.4.3 Contraste Mínimo',
-                  description:
-                      'Texto, rótulo e erro usam cores de TrTheme com contraste mínimo 4.5:1 em claro e escuro.',
+                  description: 'Texto, rótulo e erro usam cores de TrTheme com contraste mínimo 4.5:1 em claro e escuro.',
                 ),
                 UsageRule(
                   rule: '2.1.1 Teclado',
-                  description:
-                      'Foco navegável por teclado com rótulo persistente e indicador de foco visível.',
+                  description: 'Foco navegável por teclado com rótulo persistente e indicador de foco visível.',
                 ),
               ],
             ),
@@ -48,14 +45,12 @@ class TextFormFieldAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Vincule cada campo ao seu rótulo',
-                  description:
-                      'Sempre forneça label para que o controle seja anunciado corretamente.',
+                  description: 'Sempre forneça label para que o controle seja anunciado corretamente.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não valide apenas ao submeter sem avisar',
-                  description:
-                      'Combine autovalidateMode com feedback claro para guiar a correção.',
+                  description: 'Combine autovalidateMode com feedback claro para guiar a correção.',
                 ),
               ],
             ),

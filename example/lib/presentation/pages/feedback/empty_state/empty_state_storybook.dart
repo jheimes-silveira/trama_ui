@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -33,8 +33,7 @@ enum EmptyStateIconPreset {
 enum EmptyStatePresentationContext {
   dashboard(
     label: 'Dashboard',
-    caption:
-        'Primeiro acesso ao painel: nenhum dado foi gerado ainda.',
+    caption: 'Primeiro acesso ao painel: nenhum dado foi gerado ainda.',
   ),
   clientList(
     label: 'Busca',
@@ -50,8 +49,7 @@ enum EmptyStatePresentationContext {
   ),
   standalone(
     label: 'Isolado',
-    caption:
-        'Visualização focada do estado vazio sobre superfície neutra.',
+    caption: 'Visualização focada do estado vazio sobre superfície neutra.',
   );
 
   const EmptyStatePresentationContext({
@@ -340,8 +338,8 @@ class _EmptyStateStorybookContentState
 
   final ValueNotifier<EmptyStatePresentationContext> _presentationContext =
       ValueNotifier<EmptyStatePresentationContext>(
-    EmptyStatePresentationContext.dashboard,
-  );
+        EmptyStatePresentationContext.dashboard,
+      );
 
   @override
   void initState() {
@@ -350,8 +348,8 @@ class _EmptyStateStorybookContentState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: widget.payload.lightTheme,
-          dark: widget.payload.darkTheme,
+          light: trStorybookFmTheme(widget.payload.lightTheme),
+          dark: trStorybookFmTheme(widget.payload.darkTheme),
         ),
       ],
     );
@@ -387,7 +385,7 @@ class _EmptyStateStorybookContentState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -525,10 +523,10 @@ class _EmptyStateStorybookContentState
         builder: (previewContext) {
           final ds = TrTheme.of(previewContext);
 
-          final iconPreset = _knob<EmptyStateIconPreset>('iconPreset') ??
+          final iconPreset =
+              _knob<EmptyStateIconPreset>('iconPreset') ??
               EmptyStateIconPreset.fileText;
-          final title =
-              _knob<String>('title') ?? 'Nenhum documento encontrado';
+          final title = _knob<String>('title') ?? 'Nenhum documento encontrado';
           final description =
               _knob<String>('description') ??
               'Adicione seu primeiro documento para começar.';

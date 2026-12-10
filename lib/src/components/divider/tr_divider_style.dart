@@ -14,10 +14,7 @@ final class TrDividerStyle {
   }) : assert(width >= 0.0, 'width must not be negative');
 
   /// Deriva um [TrDividerStyle] a partir de [theme] para o [axis] informado.
-  factory TrDividerStyle.inherit(
-    TrTheme theme, {
-    Axis axis = Axis.horizontal,
-  }) {
+  factory TrDividerStyle.inherit(TrTheme theme, {Axis axis = Axis.horizontal}) {
     return TrDividerStyle(
       color: theme.colors.outlineVariant,
       padding: axis == Axis.horizontal
@@ -49,11 +46,7 @@ final class TrDividerStyle {
   }
 
   /// Interpola linearmente entre duas instâncias de [TrDividerStyle].
-  static TrDividerStyle lerp(
-    TrDividerStyle a,
-    TrDividerStyle b,
-    double t,
-  ) {
+  static TrDividerStyle lerp(TrDividerStyle a, TrDividerStyle b, double t) {
     return TrDividerStyle(
       color: Color.lerp(a.color, b.color, t) ?? a.color,
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t) ?? a.padding,

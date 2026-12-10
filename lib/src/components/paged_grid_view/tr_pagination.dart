@@ -1,4 +1,4 @@
-﻿import 'package:trama_ui/trama_ui.dart' show TrPagedGridView;
+import 'package:trama_ui/trama_ui.dart' show TrPagedGridView;
 import 'package:trama_ui/src/components/components.dart' show TrPagedGridView;
 import 'package:trama_ui/src/components/paged_grid_view/tr_paged_grid_view.dart'
     show TrPagedGridView;
@@ -8,8 +8,8 @@ import 'package:trama_ui/src/components/paged_grid_view/tr_paged_grid_view.dart'
 /// Alinhado a metadados comuns da API Nuvemshop/Tiendanube
 /// ([paginação](https://tiendanube.github.io/api-documentation/intro#pagination)):
 /// `page` (base 1), `per_page` (até 200), cabeçalho `x-total-count` e `Link`
-  /// (`rel="next"`, `rel="last"`, etc.).
-  /// Preencha [totalCount] e [hasNextPage] a partir da resposta HTTP.
+/// (`rel="next"`, `rel="last"`, etc.).
+/// Preencha [totalCount] e [hasNextPage] a partir da resposta HTTP.
 class TrPaginationState {
   const TrPaginationState({
     required this.page,

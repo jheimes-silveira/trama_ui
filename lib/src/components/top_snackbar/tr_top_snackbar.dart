@@ -1,5 +1,5 @@
-﻿import 'package:trama_ui/trama_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 export 'package:top_snackbar_flutter/top_snack_bar.dart'
     show ControllerCallback, DismissType, SnackBarPosition;
@@ -161,11 +161,7 @@ abstract final class TrTopSnackbar {
     });
   }
 
-  static Widget _customSnackBar(
-    TrTheme ds,
-    String message,
-    _SnackKind kind,
-  ) {
+  static Widget _customSnackBar(TrTheme ds, String message, _SnackKind kind) {
     final (Color bg, Color fg, TrIconData iconData) = switch (kind) {
       _SnackKind.success => (
         ds.colors.primary,

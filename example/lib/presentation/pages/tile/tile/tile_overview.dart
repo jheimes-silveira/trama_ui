@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -21,8 +21,7 @@ class _TileOverviewPageState extends State<TileOverviewPage> {
 
     return DocumentationPage(
       title: 'TrTile',
-      description:
-          'Linha interativa reutilizável com prefix, title, subtitle, details e suffix, construída sobre TrTappable com suporte a teclado, foco e tema claro/escuro.',
+      description: 'Linha interativa reutilizável com prefix, title, subtitle, details e suffix, construída sobre TrTappable com suporte a teclado, foco e tema claro/escuro.',
       componentPath: 'lib/src/components/tile/tr_tile.dart',
       child: ComponentSection(
         title: 'Playground Interativo',

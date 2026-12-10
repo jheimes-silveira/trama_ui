@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -13,10 +13,7 @@ enum SliderPresentationContext {
     label: 'Volume',
     caption: 'Controle de volume de áudio com passos definidos.',
   ),
-  brightness(
-    label: 'Brilho',
-    caption: 'Ajuste contínuo de brilho de tela.',
-  ),
+  brightness(label: 'Brilho', caption: 'Ajuste contínuo de brilho de tela.'),
   budget(
     label: 'Orçamento',
     caption: 'Seleção de faixa de valor em um filtro.',
@@ -26,10 +23,7 @@ enum SliderPresentationContext {
     caption: 'Visualização focada do controle sobre superfície neutra.',
   );
 
-  const SliderPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const SliderPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -114,8 +108,8 @@ class _SliderStorybookPageState extends Storybook<SliderStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -150,7 +144,7 @@ class _SliderStorybookPageState extends Storybook<SliderStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -211,7 +205,8 @@ class _SliderStorybookPageState extends Storybook<SliderStorybookPage>
       contexts: SliderPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

@@ -1,6 +1,6 @@
 import 'dart:ui' show SemanticsRole;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/dialog/tr_dialog_style.dart';
 import 'package:trama_ui/src/localization/tr_localizations.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
@@ -22,7 +22,8 @@ Future<T?> showTrDialog<T>({
   final theme = TrTheme.of(context);
   final effectiveStyle = style ?? TrDialogStyle.inherit(theme);
   final l10n = TrLocalizations.of(context);
-  final disableAnimations = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  final disableAnimations =
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   return Navigator.of(context, rootNavigator: useRootNavigator).push<T>(
     RawDialogRoute<T>(
@@ -276,9 +277,7 @@ class TrDialog extends StatelessWidget {
         );
 
         final scrollableHeaderAndBody = boxConstraints.hasBoundedHeight
-            ? Flexible(
-                child: SingleChildScrollView(child: headerAndBody),
-              )
+            ? Flexible(child: SingleChildScrollView(child: headerAndBody))
             : headerAndBody;
 
         return Column(

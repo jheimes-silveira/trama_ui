@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/src/components/tabs/tr_tabs_controller.dart';
 import 'package:trama_ui/src/components/tabs/tr_tabs_style.dart';

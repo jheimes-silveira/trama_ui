@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/card/tr_card_style.dart';
 import 'package:trama_ui/src/components/tappable/tappable.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
@@ -71,8 +71,7 @@ class TrCard extends StatelessWidget {
     final theme = TrTheme.of(context);
     final effectiveStyle = style ?? TrCardStyle.inherit(theme);
     final effectivePadding = padding ?? effectiveStyle.padding;
-    final textDirection =
-        Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
     final resolvedRadius = effectiveStyle.borderRadius.resolve(textDirection);
 
     final hasHeader = title != null || subtitle != null;
@@ -108,10 +107,7 @@ class TrCard extends StatelessWidget {
     final Widget content = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        ?image,
-        ?paddedBody,
-      ],
+      children: <Widget>[?image, ?paddedBody],
     );
 
     final shadows = elevation == 0.0
@@ -133,7 +129,10 @@ class TrCard extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: resolvedRadius,
-          child: content,
+          // Material intermediário: permite que ListTile/InkWell filhos
+          // pintem fundo e ink splashes sobre a superfície do card (o
+          // DecoratedBox colorido acima esconderia esses efeitos).
+          child: Material(color: Colors.transparent, child: content),
         ),
       );
     }

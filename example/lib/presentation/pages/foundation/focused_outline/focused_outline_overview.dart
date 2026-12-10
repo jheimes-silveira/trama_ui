@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -23,15 +23,12 @@ class _FocusedOutlineOverviewPageState
   @override
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
-    final style = TrFocusedOutlineStyle.inherit(ds).copyWith(
-      width: _width,
-      spacing: _spacing,
-    );
+    final style = TrFocusedOutlineStyle.inherit(ds)
+        .copyWith(width: _width, spacing: _spacing);
 
     return DocumentationPage(
       title: 'TrFocusedOutline',
-      description:
-          'Desenha um anel de foco acessível derivado de TrTheme.colors.primary e TrTheme.borderRadius sem deslocar o layout do elemento envolvido.',
+      description: 'Desenha um anel de foco acessível derivado de TrTheme.colors.primary e TrTheme.borderRadius sem deslocar o layout do elemento envolvido.',
       componentPath:
           'lib/src/components/focused_outline/tr_focused_outline.dart',
       child: Column(
@@ -39,8 +36,7 @@ class _FocusedOutlineOverviewPageState
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Simule o estado focado e ajuste espessura e espaçamento externo do anel.',
+            description: 'Simule o estado focado e ajuste espessura e espaçamento externo do anel.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

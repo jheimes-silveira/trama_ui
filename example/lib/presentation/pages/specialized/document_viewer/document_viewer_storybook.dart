@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -14,10 +14,7 @@ enum DocumentViewerPresentationContext {
     label: 'Contrato',
     caption: 'Documento PDF contratual aberto em fullscreen.',
   ),
-  image(
-    label: 'Imagem',
-    caption: 'Foto de produto com zoom e pan.',
-  ),
+  image(label: 'Imagem', caption: 'Foto de produto com zoom e pan.'),
   unsupported(
     label: 'Não suportado',
     caption: 'Arquivo sem viewer nativo, com caminho de download.',
@@ -119,8 +116,8 @@ class _DocumentViewerStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -155,7 +152,7 @@ class _DocumentViewerStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -194,11 +191,11 @@ class _DocumentViewerStorybookPageState
   }
 
   Widget _buildStage(TrTheme ds, DocumentViewerPresentationContext context) {
-    final kind =
-        _knob<DocumentViewerKind>('kind') ?? DocumentViewerKind.pdf;
+    final kind = _knob<DocumentViewerKind>('kind') ?? DocumentViewerKind.pdf;
     final rawName = _knob<String>('fileName');
-    final fileName =
-        (rawName == null || rawName.trim().isEmpty) ? 'documento' : rawName;
+    final fileName = (rawName == null || rawName.trim().isEmpty)
+        ? 'documento'
+        : rawName;
 
     return StorybookSurfaceCard(
       child: SizedBox(
@@ -217,7 +214,8 @@ class _DocumentViewerStorybookPageState
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
       maxWidth: 560,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

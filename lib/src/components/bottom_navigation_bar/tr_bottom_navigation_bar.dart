@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/bottom_navigation_bar/tr_bottom_navigation_bar_style.dart';
 import 'package:trama_ui/src/components/tappable/tappable.dart';
 import 'package:trama_ui/src/iconography/tr_icon.dart';

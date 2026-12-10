@@ -1,5 +1,5 @@
-﻿import 'package:trama_ui/trama_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/trama_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TrEmptyState extends StatelessWidget {
   const TrEmptyState({

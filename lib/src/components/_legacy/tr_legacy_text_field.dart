@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/src/helps/helps.dart';
 import 'package:trama_ui/src/iconography/tr_icon_button.dart';
@@ -66,9 +66,7 @@ class TrLegacyTextField extends StatelessWidget {
       autofocus: autofocus,
       readOnly: readOnly,
       enabled: enabled,
-      inputFormatters: [
-        TrBrazilDocumentMasks.cpf(),
-      ],
+      inputFormatters: [TrBrazilDocumentMasks.cpf()],
     );
   }
 
@@ -323,7 +321,8 @@ class _TrLegacyTextFieldPassword extends StatefulWidget {
       _TrLegacyTextFieldPasswordState();
 }
 
-class _TrLegacyTextFieldPasswordState extends State<_TrLegacyTextFieldPassword> {
+class _TrLegacyTextFieldPasswordState
+    extends State<_TrLegacyTextFieldPassword> {
   late bool _obscure;
 
   @override
@@ -391,10 +390,7 @@ InputDecoration? _mergeLegacyPasswordSuffix(
   final existing = decoration?.suffixIcon;
   final combined = existing == null
       ? suffix
-      : Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [existing, suffix],
-        );
+      : Row(mainAxisSize: MainAxisSize.min, children: [existing, suffix]);
 
   if (decoration == null) {
     return InputDecoration(

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show SemanticsRole;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/sheet/tr_sheet_style.dart';
 import 'package:trama_ui/src/localization/tr_localizations.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
@@ -22,10 +22,7 @@ enum TrSheetSide {
 }
 
 class _TrSheetRouteScope extends InheritedWidget {
-  const _TrSheetRouteScope({
-    required this.onClose,
-    required super.child,
-  });
+  const _TrSheetRouteScope({required this.onClose, required super.child});
 
   final VoidCallback onClose;
 
@@ -62,7 +59,8 @@ Future<T?> showTrSheet<T>({
   final theme = TrTheme.of(context);
   final effectiveStyle = style ?? TrSheetStyle.inherit(theme);
   final l10n = TrLocalizations.of(context);
-  final disableAnimations = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  final disableAnimations =
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   return Navigator.of(context, rootNavigator: useRootNavigator).push<T>(
     RawDialogRoute<T>(
@@ -299,8 +297,7 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
     final effectiveLabel = widget.semanticsLabel ?? l10n.sheetLabel;
     final effectiveOnClose =
         widget.onClose ?? _TrSheetRouteScope.maybeOnClose(context);
-    final textDirection =
-        Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
 
     final resolvedRadius = _resolveEdgeBorderRadius(
       effectiveStyle.borderRadius.resolve(textDirection),
@@ -419,9 +416,7 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
     final hasBoundedHeight = viewportConstraints.hasBoundedHeight;
 
     final bodyContent = hasBoundedHeight
-        ? Flexible(
-            child: SingleChildScrollView(child: widget.child),
-          )
+        ? Flexible(child: SingleChildScrollView(child: widget.child))
         : widget.child;
 
     Widget content = Padding(
@@ -431,12 +426,14 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                if (widget.side == TrSheetSide.bottom && handle != null) ...<Widget>[
+                if (widget.side == TrSheetSide.bottom &&
+                    handle != null) ...<Widget>[
                   Center(child: handle),
                   SizedBox(height: effectiveStyle.dragHandleGap),
                 ],
                 bodyContent,
-                if (widget.side == TrSheetSide.top && handle != null) ...<Widget>[
+                if (widget.side == TrSheetSide.top &&
+                    handle != null) ...<Widget>[
                   SizedBox(height: effectiveStyle.dragHandleGap),
                   Center(child: handle),
                 ],
@@ -448,7 +445,8 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
                   ? CrossAxisAlignment.stretch
                   : CrossAxisAlignment.start,
               children: <Widget>[
-                if (widget.side == TrSheetSide.right && handle != null) ...<Widget>[
+                if (widget.side == TrSheetSide.right &&
+                    handle != null) ...<Widget>[
                   Center(child: handle),
                   SizedBox(width: effectiveStyle.dragHandleGap),
                 ],
@@ -457,7 +455,8 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
                       ? SingleChildScrollView(child: widget.child)
                       : widget.child,
                 ),
-                if (widget.side == TrSheetSide.left && handle != null) ...<Widget>[
+                if (widget.side == TrSheetSide.left &&
+                    handle != null) ...<Widget>[
                   SizedBox(width: effectiveStyle.dragHandleGap),
                   Center(child: handle),
                 ],
@@ -515,7 +514,9 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
           : double.infinity;
       return BoxConstraints(
         minWidth: hasBoundedWidth ? viewportConstraints.maxWidth : 0.0,
-        maxWidth: hasBoundedWidth ? viewportConstraints.maxWidth : double.infinity,
+        maxWidth: hasBoundedWidth
+            ? viewportConstraints.maxWidth
+            : double.infinity,
         maxHeight: maxHeight,
       );
     }
@@ -536,10 +537,7 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
     );
   }
 
-  BorderRadius _resolveEdgeBorderRadius(
-    BorderRadius base,
-    TrSheetSide side,
-  ) {
+  BorderRadius _resolveEdgeBorderRadius(BorderRadius base, TrSheetSide side) {
     return switch (side) {
       TrSheetSide.bottom => BorderRadius.only(
         topLeft: base.topLeft,
@@ -560,11 +558,7 @@ class _TrSheetState extends State<TrSheet> with SingleTickerProviderStateMixin {
     };
   }
 
-  Border? _resolveEdgeBorder(
-    Color color,
-    double width,
-    TrSheetSide side,
-  ) {
+  Border? _resolveEdgeBorder(Color color, double width, TrSheetSide side) {
     if (width <= 0.0) {
       return null;
     }

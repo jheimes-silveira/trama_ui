@@ -63,8 +63,7 @@ class TrAvatar extends StatelessWidget {
     final theme = TrTheme.of(context);
     final effectiveStyle = style ?? TrAvatarStyle.inherit(theme);
     final resolvedSize = size ?? effectiveStyle.size;
-    final textDirection =
-        Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
     final resolvedRadius = effectiveStyle.borderRadius.resolve(textDirection);
 
     final Widget placeholderOrFallback = Center(
@@ -108,10 +107,7 @@ class TrAvatar extends StatelessWidget {
                 )
               : null,
         ),
-        child: ClipRRect(
-          borderRadius: resolvedRadius,
-          child: content,
-        ),
+        child: ClipRRect(borderRadius: resolvedRadius, child: content),
       ),
     );
 
@@ -120,10 +116,7 @@ class TrAvatar extends StatelessWidget {
         container: true,
         image: image != null,
         label: semanticsLabel,
-        child: ExcludeSemantics(
-          excluding: image != null,
-          child: avatarBox,
-        ),
+        child: ExcludeSemantics(excluding: image != null, child: avatarBox),
       );
     }
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -12,8 +12,7 @@ class PagedGridViewAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrPagedGridView — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para grades roláveis e carregamento incremental.',
+      description: 'Diretrizes WCAG 2.1 AA para grades roláveis e carregamento incremental.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -24,18 +23,15 @@ class PagedGridViewAccessibilityPage extends StatelessWidget {
               children: const <Widget>[
                 UsageRule(
                   rule: '2.1.1 Teclado',
-                  description:
-                      'A rolagem e o carregamento incremental funcionam por teclado e leitores de tela, não apenas por gesto.',
+                  description: 'A rolagem e o carregamento incremental funcionam por teclado e leitores de tela, não apenas por gesto.',
                 ),
                 UsageRule(
                   rule: '4.1.3 Mensagens de Status',
-                  description:
-                      'Os esqueletos sinalizam visualmente que mais conteúdo está sendo carregado.',
+                  description: 'Os esqueletos sinalizam visualmente que mais conteúdo está sendo carregado.',
                 ),
                 UsageRule(
                   rule: '1.4.11 Contraste Não Textual',
-                  description:
-                      'Esqueletos e bordas derivam do TrTheme, mantendo contraste nos dois temas.',
+                  description: 'Esqueletos e bordas derivam do TrTheme, mantendo contraste nos dois temas.',
                 ),
               ],
             ),
@@ -48,14 +44,12 @@ class PagedGridViewAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Garanta um alvo de toque adequado em cada item',
-                  description:
-                      'Itens da grade devem ter área tocável confortável em telas pequenas.',
+                  description: 'Itens da grade devem ter área tocável confortável em telas pequenas.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não dependa apenas do scroll infinito',
-                  description:
-                      'Ofereça alternativa de carregar mais quando o gesto não estiver disponível.',
+                  description: 'Ofereça alternativa de carregar mais quando o gesto não estiver disponível.',
                 ),
               ],
             ),

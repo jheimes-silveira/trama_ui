@@ -85,10 +85,10 @@ class TrRadio<T> extends StatelessWidget {
     final borderColor = !enabled
         ? effectiveStyle.disabledBorderColor
         : hasError
-            ? effectiveStyle.errorBorderColor
-            : selected
-                ? effectiveStyle.selectedBorderColor
-                : effectiveStyle.unselectedBorderColor;
+        ? effectiveStyle.errorBorderColor
+        : selected
+        ? effectiveStyle.selectedBorderColor
+        : effectiveStyle.unselectedBorderColor;
 
     final dotColor = enabled
         ? effectiveStyle.dotColor
@@ -104,10 +104,7 @@ class TrRadio<T> extends StatelessWidget {
         color: backgroundColor,
         shape: BoxShape.circle,
         border: effectiveStyle.borderWidth > 0
-            ? Border.all(
-                color: borderColor,
-                width: effectiveStyle.borderWidth,
-              )
+            ? Border.all(color: borderColor, width: effectiveStyle.borderWidth)
             : null,
       ),
       child: Center(
@@ -119,10 +116,7 @@ class TrRadio<T> extends StatelessWidget {
           child: Container(
             width: effectiveStyle.dotSize,
             height: effectiveStyle.dotSize,
-            decoration: BoxDecoration(
-              color: dotColor,
-              shape: BoxShape.circle,
-            ),
+            decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
           ),
         ),
       ),
@@ -134,8 +128,8 @@ class TrRadio<T> extends StatelessWidget {
             state: !enabled
                 ? TrLabelState.disabled
                 : hasError
-                    ? TrLabelState.error
-                    : TrLabelState.normal,
+                ? TrLabelState.error
+                : TrLabelState.normal,
             label: label,
             description: description,
             error: error,

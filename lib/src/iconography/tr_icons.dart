@@ -9,18 +9,12 @@ abstract final class TrIcons {
   TrIcons._();
 
   // Navegação e núcleo de e-commerce
-  static const home = TrIconData(
-    PhosphorIcons.house,
-    semanticLabel: 'Início',
-  );
+  static const home = TrIconData(PhosphorIcons.house, semanticLabel: 'Início');
   static const favorite = TrIconData(
     PhosphorIcons.heart,
     semanticLabel: 'Favoritos',
   );
-  static const account = TrIconData(
-    PhosphorIcons.user,
-    semanticLabel: 'Conta',
-  );
+  static const account = TrIconData(PhosphorIcons.user, semanticLabel: 'Conta');
   static const bag = TrIconData(
     PhosphorIcons.shoppingBag,
     semanticLabel: 'Sacola',
@@ -95,10 +89,7 @@ abstract final class TrIcons {
     semanticLabel: 'Filtros',
   );
   static const add = TrIconData(PhosphorIcons.plus, semanticLabel: 'Mais');
-  static const remove = TrIconData(
-    PhosphorIcons.minus,
-    semanticLabel: 'Menos',
-  );
+  static const remove = TrIconData(PhosphorIcons.minus, semanticLabel: 'Menos');
   static const radioOff = TrIconData(
     PhosphorIcons.circle,
     semanticLabel: 'Não selecionado',
@@ -143,10 +134,7 @@ abstract final class TrIcons {
     PhosphorIcons.warningCircle,
     semanticLabel: 'Erro',
   );
-  static const sun = TrIconData(
-    PhosphorIcons.sun,
-    semanticLabel: 'Tema claro',
-  );
+  static const sun = TrIconData(PhosphorIcons.sun, semanticLabel: 'Tema claro');
   static const moon = TrIconData(
     PhosphorIcons.moon,
     semanticLabel: 'Tema escuro',
@@ -179,10 +167,7 @@ abstract final class TrIcons {
     PhosphorIcons.eyeSlash,
     semanticLabel: 'Ocultar senha',
   );
-  static const copy = TrIconData(
-    PhosphorIcons.copy,
-    semanticLabel: 'Copiar',
-  );
+  static const copy = TrIconData(PhosphorIcons.copy, semanticLabel: 'Copiar');
   static const paperPlane = TrIconData(
     PhosphorIcons.paperPlaneTilt,
     semanticLabel: 'Enviar',
@@ -225,20 +210,14 @@ abstract final class TrIcons {
     semanticLabel: 'Calendário',
   );
 
-  static const bank = TrIconData(
-    PhosphorIcons.bank,
-    semanticLabel: 'Banco',
-  );
+  static const bank = TrIconData(PhosphorIcons.bank, semanticLabel: 'Banco');
 
   static const currencyCircleDollar = TrIconData(
     PhosphorIcons.currencyCircleDollar,
     semanticLabel: 'Dinheiro',
   );
 
-  static const check = TrIconData(
-    PhosphorIcons.check,
-    semanticLabel: 'Check',
-  );
+  static const check = TrIconData(PhosphorIcons.check, semanticLabel: 'Check');
 
   static const warning = TrIconData(
     PhosphorIcons.warning,
@@ -260,10 +239,7 @@ abstract final class TrIcons {
     semanticLabel: 'Upload',
   );
 
-  static const list = TrIconData(
-    PhosphorIcons.list,
-    semanticLabel: 'Lista',
-  );
+  static const list = TrIconData(PhosphorIcons.list, semanticLabel: 'Lista');
 
   static const receipt = TrIconData(
     PhosphorIcons.receipt,
@@ -309,10 +285,7 @@ abstract final class TrIcons {
     PhosphorIcons.shoppingBag,
     semanticLabel: 'Shopify',
   );
-  static const vtex = TrIconData(
-    PhosphorIcons.cube,
-    semanticLabel: 'VTEX',
-  );
+  static const vtex = TrIconData(PhosphorIcons.cube, semanticLabel: 'VTEX');
   static const woocommerce = TrIconData(
     PhosphorIcons.shoppingBag,
     semanticLabel: 'WooCommerce',
@@ -333,14 +306,8 @@ abstract final class TrIcons {
     PhosphorIcons.buildings,
     semanticLabel: 'Empresa',
   );
-  static const person = TrIconData(
-    PhosphorIcons.user,
-    semanticLabel: 'Pessoa',
-  );
-  static const group = TrIconData(
-    PhosphorIcons.users,
-    semanticLabel: 'Grupo',
-  );
+  static const person = TrIconData(PhosphorIcons.user, semanticLabel: 'Pessoa');
+  static const group = TrIconData(PhosphorIcons.users, semanticLabel: 'Grupo');
 
   // Paginação
   static const firstPage = TrIconData(
@@ -357,10 +324,7 @@ abstract final class TrIcons {
   );
 
   // Imagens e mídia
-  static const image = TrIconData(
-    PhosphorIcons.image,
-    semanticLabel: 'Imagem',
-  );
+  static const image = TrIconData(PhosphorIcons.image, semanticLabel: 'Imagem');
   static const images = TrIconData(
     PhosphorIcons.images,
     semanticLabel: 'Imagens',
@@ -369,18 +333,12 @@ abstract final class TrIcons {
     PhosphorIcons.slideshow,
     semanticLabel: 'Apresentação',
   );
-  static const file = TrIconData(
-    PhosphorIcons.file,
-    semanticLabel: 'Arquivo',
-  );
+  static const file = TrIconData(PhosphorIcons.file, semanticLabel: 'Arquivo');
   static const folder = TrIconData(
     PhosphorIcons.folder,
     semanticLabel: 'Pasta',
   );
-  static const link = TrIconData(
-    PhosphorIcons.link,
-    semanticLabel: 'Link',
-  );
+  static const link = TrIconData(PhosphorIcons.link, semanticLabel: 'Link');
   static const bookmark = TrIconData(
     PhosphorIcons.bookmark,
     semanticLabel: 'Marcador',
@@ -389,20 +347,14 @@ abstract final class TrIcons {
     PhosphorIcons.heart,
     semanticLabel: 'Favorito',
   );
-  static const flag = TrIconData(
-    PhosphorIcons.flag,
-    semanticLabel: 'Bandeira',
-  );
+  static const flag = TrIconData(PhosphorIcons.flag, semanticLabel: 'Bandeira');
   static const gear = TrIconData(
     PhosphorIcons.gear,
     semanticLabel: 'Configuração',
   );
 
   // Negócios e trabalho
-  static const user = TrIconData(
-    PhosphorIcons.user,
-    semanticLabel: 'Usuário',
-  );
+  static const user = TrIconData(PhosphorIcons.user, semanticLabel: 'Usuário');
   static const briefcase = TrIconData(
     PhosphorIcons.briefcase,
     semanticLabel: 'Maleta',
@@ -425,10 +377,7 @@ abstract final class TrIcons {
     PhosphorIcons.tShirt,
     semanticLabel: 'Camisa',
   );
-  static const coffee = TrIconData(
-    PhosphorIcons.coffee,
-    semanticLabel: 'Café',
-  );
+  static const coffee = TrIconData(PhosphorIcons.coffee, semanticLabel: 'Café');
   static const armchair = TrIconData(
     PhosphorIcons.armchair,
     semanticLabel: 'Poltrona',
@@ -437,10 +386,7 @@ abstract final class TrIcons {
     PhosphorIcons.soccerBall,
     semanticLabel: 'Futebol',
   );
-  static const plant = TrIconData(
-    PhosphorIcons.plant,
-    semanticLabel: 'Planta',
-  );
+  static const plant = TrIconData(PhosphorIcons.plant, semanticLabel: 'Planta');
   static const storefront = TrIconData(
     PhosphorIcons.storefront,
     semanticLabel: 'Loja',
@@ -455,10 +401,7 @@ abstract final class TrIcons {
     PhosphorIcons.circle,
     semanticLabel: 'Círculo',
   );
-  static const plus = TrIconData(
-    PhosphorIcons.plus,
-    semanticLabel: 'Mais',
-  );
+  static const plus = TrIconData(PhosphorIcons.plus, semanticLabel: 'Mais');
   static const pencil = TrIconData(
     PhosphorIcons.pencil,
     semanticLabel: 'Editar',
@@ -578,18 +521,9 @@ abstract final class TrIcons {
     PhosphorIcons.bookOpen,
     semanticLabel: 'Documentação',
   );
-  static const play = TrIconData(
-    PhosphorIcons.play,
-    semanticLabel: 'Play',
-  );
-  static const cube = TrIconData(
-    PhosphorIcons.cube,
-    semanticLabel: 'Cubo',
-  );
-  static const shadow = TrIconData(
-    PhosphorIcons.drop,
-    semanticLabel: 'Sombra',
-  );
+  static const play = TrIconData(PhosphorIcons.play, semanticLabel: 'Play');
+  static const cube = TrIconData(PhosphorIcons.cube, semanticLabel: 'Cubo');
+  static const shadow = TrIconData(PhosphorIcons.drop, semanticLabel: 'Sombra');
   static const accessibility = TrIconData(
     PhosphorIcons.handPalm,
     semanticLabel: 'Acessibilidade',
@@ -620,10 +554,7 @@ abstract final class TrIcons {
     PhosphorIcons.creditCard,
     semanticLabel: 'Card',
   );
-  static const table = TrIconData(
-    PhosphorIcons.table,
-    semanticLabel: 'Tabela',
-  );
+  static const table = TrIconData(PhosphorIcons.table, semanticLabel: 'Tabela');
   static const navigation = TrIconData(
     PhosphorIcons.navigationArrow,
     semanticLabel: 'Navegação',

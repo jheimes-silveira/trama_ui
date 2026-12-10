@@ -4,13 +4,10 @@ import 'package:flutter/foundation.dart';
 class TrMultiSelectController<T> extends ValueNotifier<Set<T>> {
   /// Cria um [TrMultiSelectController] com [value], [min] e [max] opcionais
   /// como limites de seleção.
-  TrMultiSelectController({
-    Set<T>? value,
-    this.min = 0,
-    this.max,
-  }) : assert(min >= 0, 'min must be >= 0'),
-       assert(max == null || max >= min, 'max must be >= min'),
-       super(Set<T>.unmodifiable(value ?? <T>{}));
+  TrMultiSelectController({Set<T>? value, this.min = 0, this.max})
+    : assert(min >= 0, 'min must be >= 0'),
+      assert(max == null || max >= min, 'max must be >= min'),
+      super(Set<T>.unmodifiable(value ?? <T>{}));
 
   /// Número mínimo de itens que devem permanecer selecionados.
   final int min;

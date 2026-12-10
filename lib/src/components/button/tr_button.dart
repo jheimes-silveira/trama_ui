@@ -134,14 +134,16 @@ class TrButton extends StatelessWidget {
       semanticsButton: true,
       semanticsLabel: semanticsLabel ?? label,
       builder: (context, states, _) {
-        final isDisabledVisual = !enabled || (onPressed == null && onLongPress == null && !isLoading);
+        final isDisabledVisual =
+            !enabled ||
+            (onPressed == null && onLongPress == null && !isLoading);
         final backgroundColor = isDisabledVisual
             ? effectiveStyle.disabledBackgroundColor
             : states.contains(WidgetState.pressed)
-                ? effectiveStyle.pressedBackgroundColor
-                : states.contains(WidgetState.hovered)
-                    ? effectiveStyle.hoverBackgroundColor
-                    : effectiveStyle.backgroundColor;
+            ? effectiveStyle.pressedBackgroundColor
+            : states.contains(WidgetState.hovered)
+            ? effectiveStyle.hoverBackgroundColor
+            : effectiveStyle.backgroundColor;
 
         final foregroundColor = isDisabledVisual
             ? effectiveStyle.disabledForegroundColor

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 class BreadcrumbOverviewPage extends StatefulWidget {
@@ -31,10 +31,7 @@ class _BreadcrumbOverviewPageState extends State<BreadcrumbOverviewPage> {
               child: const Text('Catálogo'),
               onPress: () => setState(() => _lastClicked = 'Catálogo'),
             ),
-            const TrBreadcrumbItem(
-              child: Text('Formulários'),
-              current: true,
-            ),
+            const TrBreadcrumbItem(child: Text('Formulários'), current: true),
           ],
         ),
       ],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -90,20 +90,17 @@ class _SelectionGroupOverviewPageState
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para poucas opções mutuamente exclusivas',
-                  description:
-                      'Filtros de status, período e tipo combinam com TrSelectGroup.radio.',
+                  description: 'Filtros de status, período e tipo combinam com TrSelectGroup.radio.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use checkbox para múltipla escolha',
-                  description:
-                      'Canais de notificação e permissões pedem TrSelectGroup.checkbox.',
+                  description: 'Canais de notificação e permissões pedem TrSelectGroup.checkbox.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para listas longas',
-                  description:
-                      'Com muitas opções, prefira dropdowns com busca (TrSelect).',
+                  description: 'Com muitas opções, prefira dropdowns com busca (TrSelect).',
                 ),
               ],
             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../data/models/menu_model.dart';
@@ -205,10 +205,7 @@ class _DocumentationSidebarState extends State<DocumentationSidebar> {
         horizontal: ds.spacing.sm,
         vertical: ds.spacing.sm,
       ),
-      itemPadding: EdgeInsets.symmetric(
-        horizontal: ds.spacing.sm,
-        vertical: 6,
-      ),
+      itemPadding: EdgeInsets.symmetric(horizontal: ds.spacing.sm, vertical: 6),
       borderRadius: ds.borderRadius.sm,
     );
   }
@@ -348,10 +345,7 @@ class _SidebarHeader extends StatelessWidget {
 }
 
 class _BrandBadge extends StatelessWidget {
-  const _BrandBadge({
-    required this.colors,
-    required this.radius,
-  });
+  const _BrandBadge({required this.colors, required this.radius});
 
   final TrColors colors;
   final BorderRadius radius;
@@ -364,16 +358,10 @@ class _BrandBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.primary.withValues(alpha: 0.12),
         borderRadius: radius,
-        border: Border.all(
-          color: colors.primary.withValues(alpha: 0.24),
-        ),
+        border: Border.all(color: colors.primary.withValues(alpha: 0.24)),
       ),
       alignment: Alignment.center,
-      child: TrIcon(
-        TrIcons.cube,
-        size: 14,
-        color: colors.primary,
-      ),
+      child: TrIcon(TrIcons.cube, size: 14, color: colors.primary),
     );
   }
 }
@@ -402,25 +390,17 @@ class _InlineSearchField extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.withValues(alpha: 0.4),
         borderRadius: ds.borderRadius.sm,
-        border: Border.all(
-          color: colors.outlineVariant.withValues(alpha: 0.6),
-        ),
+        border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.6)),
       ),
       child: Row(
         children: [
-          TrIcon(
-            TrIcons.search,
-            size: 15,
-            color: colors.onSurfaceVariant,
-          ),
+          TrIcon(TrIcons.search, size: 15, color: colors.onSurfaceVariant),
           SizedBox(width: ds.spacing.xs),
           Expanded(
             child: TextField(
               controller: controller,
               focusNode: focusNode,
-              style: ds.typography.bodySmall.copyWith(
-                color: colors.onSurface,
-              ),
+              style: ds.typography.bodySmall.copyWith(color: colors.onSurface),
               decoration: InputDecoration(
                 hintText: 'Buscar...',
                 hintStyle: ds.typography.bodySmall.copyWith(

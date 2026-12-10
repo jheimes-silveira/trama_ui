@@ -224,10 +224,9 @@ class TrResizableController extends ChangeNotifier {
     required double? minExtentOverride,
   }) {
     final controllerPixelMin = minExtentFor(index);
-    final widgetPixelMin =
-        (minExtents != null && index < minExtents.length)
-            ? minExtents[index]
-            : (minExtentOverride ?? 0.0);
+    final widgetPixelMin = (minExtents != null && index < minExtents.length)
+        ? minExtents[index]
+        : (minExtentOverride ?? 0.0);
     final resolvedPixelMin = math.max(controllerPixelMin, widgetPixelMin);
 
     if (totalExtent != null && totalExtent > 0) {

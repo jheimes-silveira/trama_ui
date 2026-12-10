@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -155,6 +155,9 @@ class _SideMenuExamplePageState extends State<SideMenuExamplePage> {
       }
     }
 
+    // Página de demonstração do componente legado TrSideMenu (substituído
+    // por TrSidebar); o uso depreciado é intencional para fins de demo.
+    // ignore: deprecated_member_use
     return TrSideMenu(
       controller: _controller,
       items: items,

@@ -1,6 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/src/components/tappable/tr_tappable_style.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
@@ -54,7 +54,10 @@ final class TrButtonStyle {
        assert(minHeight > 0.0, 'minHeight must be positive'),
        assert(iconSize > 0.0, 'iconSize must be positive'),
        assert(progressSize > 0.0, 'progressSize must be positive'),
-       assert(progressStrokeWidth > 0.0, 'progressStrokeWidth must be positive');
+       assert(
+         progressStrokeWidth > 0.0,
+         'progressStrokeWidth must be positive',
+       );
 
   /// Deriva um [TrButtonStyle] a partir de [theme] para a [variant] informada.
   factory TrButtonStyle.inherit(
@@ -68,9 +71,8 @@ final class TrButtonStyle {
     final baseTextStyle = typography.labelLarge.copyWith(
       fontWeight: FontWeight.w600,
     );
-    final tappable = TrTappableStyle.inherit(theme).copyWith(
-      borderRadius: radius,
-    );
+    final tappable = TrTappableStyle.inherit(theme)
+        .copyWith(borderRadius: radius);
 
     final disabledBg = colors.surfaceContainerHighest;
     final disabledFg = colors.disabled;
@@ -328,8 +330,7 @@ final class TrButtonStyle {
       disabledForegroundColor:
           Color.lerp(a.disabledForegroundColor, b.disabledForegroundColor, t) ??
           a.disabledForegroundColor,
-      borderColor:
-          Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
+      borderColor: Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
       disabledBorderColor:
           Color.lerp(a.disabledBorderColor, b.disabledBorderColor, t) ??
           a.disabledBorderColor,
@@ -337,8 +338,7 @@ final class TrButtonStyle {
       borderRadius:
           BorderRadiusGeometry.lerp(a.borderRadius, b.borderRadius, t) ??
           a.borderRadius,
-      padding:
-          EdgeInsetsGeometry.lerp(a.padding, b.padding, t) ?? a.padding,
+      padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t) ?? a.padding,
       iconPadding:
           EdgeInsetsGeometry.lerp(a.iconPadding, b.iconPadding, t) ??
           a.iconPadding,

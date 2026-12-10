@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -23,12 +23,12 @@ class _ButtonOverviewPageState extends State<ButtonOverviewPage> {
 
     return DocumentationPage(
       title: 'TrButton',
-      description:
-          'Botão interativo com 6 variantes semânticas, modo ícone (TrButton.icon) e estado isLoading com TrProgress.',
+      description: 'Botão interativo com 6 variantes semânticas, modo ícone (TrButton.icon) e estado isLoading com TrProgress.',
       componentPath: 'lib/src/components/button/tr_button.dart',
       child: ComponentSection(
         title: 'Playground Interativo',
-        description: 'Teste variantes e o bloqueio de cliques durante isLoading.',
+        description:
+            'Teste variantes e o bloqueio de cliques durante isLoading.',
         child: TrCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

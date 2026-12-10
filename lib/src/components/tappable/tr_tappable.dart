@@ -6,12 +6,11 @@ import 'package:trama_ui/src/components/tappable/tr_tappable_style.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Assinatura de builder para renderização personalizada sensível ao estado dentro de [TrTappable].
-typedef TrTappableWidgetBuilder =
-    Widget Function(
-      BuildContext context,
-      Set<WidgetState> states,
-      Widget? child,
-    );
+typedef TrTappableWidgetBuilder = Widget Function(
+  BuildContext context,
+  Set<WidgetState> states,
+  Widget? child,
+);
 
 /// Uma superfície primitiva interativa que gerencia os estados `hovered`,
 /// `pressed`, `focused` e `disabled` com [TrFocusedOutline] integrado,

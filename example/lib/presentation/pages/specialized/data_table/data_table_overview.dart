@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -29,10 +29,30 @@ class _Customer {
 }
 
 const _customers = <_Customer>[
-  _Customer(id: '1', name: 'João Silva', document: '123.456.789-00', status: 'Ativo'),
-  _Customer(id: '2', name: 'Maria Santos', document: '987.654.321-00', status: 'Ativo'),
-  _Customer(id: '3', name: 'Pedro Oliveira', document: '456.789.012-00', status: 'Inativo'),
-  _Customer(id: '4', name: 'Ana Costa', document: '789.012.345-00', status: 'Pendente'),
+  _Customer(
+    id: '1',
+    name: 'João Silva',
+    document: '123.456.789-00',
+    status: 'Ativo',
+  ),
+  _Customer(
+    id: '2',
+    name: 'Maria Santos',
+    document: '987.654.321-00',
+    status: 'Ativo',
+  ),
+  _Customer(
+    id: '3',
+    name: 'Pedro Oliveira',
+    document: '456.789.012-00',
+    status: 'Inativo',
+  ),
+  _Customer(
+    id: '4',
+    name: 'Ana Costa',
+    document: '789.012.345-00',
+    status: 'Pendente',
+  ),
 ];
 
 /// Overview and interactive playground for [TrDataTable].
@@ -47,11 +67,7 @@ class DataTableOverviewPage extends StatefulWidget {
 class _DataTableOverviewPageState extends State<DataTableOverviewPage> {
   TrDataTableSelectionMode _selectionMode = TrDataTableSelectionMode.none;
 
-  static Widget _statusCell(
-    BuildContext context,
-    _Customer row,
-    TrTheme ds,
-  ) {
+  static Widget _statusCell(BuildContext context, _Customer row, TrTheme ds) {
     final color = switch (row.status) {
       'Ativo' => ds.colors.success,
       'Inativo' => ds.colors.error,
@@ -117,7 +133,11 @@ class _DataTableOverviewPageState extends State<DataTableOverviewPage> {
                     height: 320,
                     child: TrDataTable<_Customer>(
                       columns: const <TrDataTableColumn<_Customer>>[
-                        TrDataTableColumn(field: 'name', title: 'Nome', flex: 2),
+                        TrDataTableColumn(
+                          field: 'name',
+                          title: 'Nome',
+                          flex: 2,
+                        ),
                         TrDataTableColumn(
                           field: 'document',
                           title: 'CPF',
@@ -148,32 +168,27 @@ class _DataTableOverviewPageState extends State<DataTableOverviewPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para conjuntos de dados comparáveis por coluna',
-                  description:
-                      'Tabelas brilham quando o usuário precisa comparar muitos registros com os mesmos atributos.',
+                  description: 'Tabelas brilham quando o usuário precisa comparar muitos registros com os mesmos atributos.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Reserve larguras/flex por coluna e limite a altura',
-                  description:
-                      'Envolva a tabela em um SizedBox com altura definida para controlar a rolagem vertical.',
+                  description: 'Envolva a tabela em um SizedBox com altura definida para controlar a rolagem vertical.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use cellBuilder para status, valores e badges',
-                  description:
-                      'Personalize células que exigem cor ou formatação em vez de texto puro.',
+                  description: 'Personalize células que exigem cor ou formatação em vez de texto puro.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use tabela para poucos registros simples',
-                  description:
-                      'Para 1–3 itens, listas de tiles ou cards são mais leves e legíveis.',
+                  description: 'Para 1–3 itens, listas de tiles ou cards são mais leves e legíveis.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não esconda ações críticas apenas atrás de hover',
-                  description:
-                      'Garanta que ações essenciais sejam acessíveis por toque e teclado, não só por mouse.',
+                  description: 'Garanta que ações essenciais sejam acessíveis por toque e teclado, não só por mouse.',
                 ),
               ],
             ),
@@ -196,7 +211,11 @@ class _DataTableOverviewPageState extends State<DataTableOverviewPage> {
                     height: 300,
                     child: TrDataTable<_Customer>(
                       columns: const <TrDataTableColumn<_Customer>>[
-                        TrDataTableColumn(field: 'name', title: 'Nome', flex: 2),
+                        TrDataTableColumn(
+                          field: 'name',
+                          title: 'Nome',
+                          flex: 2,
+                        ),
                         TrDataTableColumn(
                           field: 'document',
                           title: 'CPF',

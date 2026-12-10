@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -80,8 +80,9 @@ e costuras reforçadas.</p>
                   ),
                   SizedBox(height: ds.spacing.md),
                   ProductDescriptionWebViewSafePreview(
-                    description:
-                        _withHtml ? _htmlDescription : _plainDescription,
+                    description: _withHtml
+                        ? _htmlDescription
+                        : _plainDescription,
                     viewportHeight: 300,
                   ),
                 ],
@@ -90,39 +91,33 @@ e costuras reforçadas.</p>
           ),
           const ComponentSection(
             title: 'Onde usar e onde não usar',
-            description:
-                'Diretrizes para descrições ricas vindas da API.',
+            description: 'Diretrizes para descrições ricas vindas da API.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use para descrições longas com imagens',
-                  description:
-                      'O WebView renderiza HTML completo, incluindo imagens e tabelas da API.',
+                  description: 'O WebView renderiza HTML completo, incluindo imagens e tabelas da API.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Defina baseUrl para resolver URLs relativas',
-                  description:
-                      'Imagens e links relativos do HTML precisam de uma base para carregar.',
+                  description: 'Imagens e links relativos do HTML precisam de uma base para carregar.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Respeite a altura fixa em listas',
-                  description:
-                      'A rolagem acontece dentro do WebView; a altura do quadro permanece estável.',
+                  description: 'A rolagem acontece dentro do WebView; a altura do quadro permanece estável.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para textos curtos e simples',
-                  description:
-                      'Para descrições curtas sem HTML, prefira Text ou TrHtmlText (mais leve).',
+                  description: 'Para descrições curtas sem HTML, prefira Text ou TrHtmlText (mais leve).',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use vários WebViews em uma mesma lista longa',
-                  description:
-                      'Cada WebView é custoso; evite montar dezenas simultaneamente.',
+                  description: 'Cada WebView é custoso; evite montar dezenas simultaneamente.',
                 ),
               ],
             ),

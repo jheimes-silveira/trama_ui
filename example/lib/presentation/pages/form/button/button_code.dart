@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -38,7 +38,9 @@ TrButton(
               ),
               child: SelectableText(
                 _snippet,
-                style: ds.typography.bodySmall.copyWith(fontFamily: 'monospace'),
+                style: ds.typography.bodySmall.copyWith(
+                  fontFamily: 'monospace',
+                ),
               ),
             ),
           ),
@@ -63,7 +65,8 @@ TrButton(
                   param: 'isLoading',
                   type: 'bool',
                   defaultValue: 'false',
-                  description: 'Exibe TrProgress.circular e bloqueia onPressed.',
+                  description:
+                      'Exibe TrProgress.circular e bloqueia onPressed.',
                 ),
               ],
             ),

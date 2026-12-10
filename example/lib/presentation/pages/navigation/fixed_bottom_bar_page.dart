@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
+
 import '../../widgets/documentation_widgets.dart';
 
 class FixedBottomBarPage extends StatelessWidget {
@@ -268,13 +269,11 @@ class FixedBottomBarPage extends StatelessWidget {
               children: [
                 UsageRule(
                   rule: 'Sempre visível',
-                  description:
-                      'Mantenha ações acessíveis sem scroll para formulários curtos.',
+                  description: 'Mantenha ações acessíveis sem scroll para formulários curtos.',
                 ),
                 UsageRule(
                   rule: 'Validação visual',
-                  description:
-                      'Desabilite botão positivo quando formulário for inválido.',
+                  description: 'Desabilite botão positivo quando formulário for inválido.',
                 ),
                 UsageRule(
                   rule: 'Loading state',

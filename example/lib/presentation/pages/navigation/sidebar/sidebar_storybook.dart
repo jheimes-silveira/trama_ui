@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -98,8 +98,8 @@ class _SidebarStorybookPageState extends Storybook<SidebarStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -134,7 +134,7 @@ class _SidebarStorybookPageState extends Storybook<SidebarStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -188,7 +188,10 @@ class _SidebarStorybookPageState extends Storybook<SidebarStorybookPage>
           label: 'Gestão',
           children: <TrSidebarItem>[
             TrSidebarItem(label: 'Clientes', icon: TrIcons.users),
-            TrSidebarItem(label: 'Faturamento', icon: TrIcons.currencyCircleDollar),
+            TrSidebarItem(
+              label: 'Faturamento',
+              icon: TrIcons.currencyCircleDollar,
+            ),
           ],
         ),
       ];
@@ -198,11 +201,7 @@ class _SidebarStorybookPageState extends Storybook<SidebarStorybookPage>
         id: 'fundamentos',
         label: 'Fundamentos',
         children: <TrSidebarItem>[
-          TrSidebarItem(
-            label: 'Cores',
-            icon: TrIcons.palette,
-            selected: true,
-          ),
+          TrSidebarItem(label: 'Cores', icon: TrIcons.palette, selected: true),
           TrSidebarItem(label: 'Tipografia', icon: TrIcons.typography),
           TrSidebarItem(label: 'Espaçamento', icon: TrIcons.ruler),
         ],
@@ -278,7 +277,8 @@ class _SidebarStorybookPageState extends Storybook<SidebarStorybookPage>
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
       maxWidth: 640,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

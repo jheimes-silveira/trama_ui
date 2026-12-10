@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
 
@@ -14,15 +14,20 @@ class ButtonAccessibilityPage extends StatelessWidget {
       description: 'Teclado, foco visível e Semantics.',
       child: ComponentSection(
         title: 'Boas Práticas',
-        description: 'Construído sobre TrTappable com suporte completo a teclado.',
+        description:
+            'Construído sobre TrTappable com suporte completo a teclado.',
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text('• Ativável via Enter e Space quando focado.'),
             SizedBox(height: 8),
-            Text('• Em TrButton.icon, forneça sempre semanticsLabel descritivo.'),
+            Text(
+              '• Em TrButton.icon, forneça sempre semanticsLabel descritivo.',
+            ),
             SizedBox(height: 8),
-            Text('• Quando isLoading é true, cliques são bloqueados automaticamente.'),
+            Text(
+              '• Quando isLoading é true, cliques são bloqueados automaticamente.',
+            ),
           ],
         ),
       ),

@@ -153,8 +153,7 @@ final class TrBadgeStyle {
       foregroundColor:
           Color.lerp(a.foregroundColor, b.foregroundColor, t) ??
           a.foregroundColor,
-      borderColor:
-          Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
+      borderColor: Color.lerp(a.borderColor, b.borderColor, t) ?? a.borderColor,
       borderWidth: lerpDouble(a.borderWidth, b.borderWidth, t) ?? a.borderWidth,
       borderRadius:
           BorderRadiusGeometry.lerp(a.borderRadius, b.borderRadius, t) ??

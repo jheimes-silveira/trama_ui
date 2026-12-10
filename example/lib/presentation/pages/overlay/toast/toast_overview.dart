@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -26,16 +26,14 @@ class _ToastOverviewPageState extends State<ToastOverviewPage> {
         builder: (toasterContext) {
           return DocumentationPage(
             title: 'TrToast / TrToaster',
-            description:
-                'Sistema de notificações empilháveis estilo Sonner substituindo o legado TrTopSnackbar, com alinhamento configurável, auto-dismiss seguro, swipe-to-dismiss e Semantics(liveRegion: true).',
+            description: 'Sistema de notificações empilháveis estilo Sonner substituindo o legado TrTopSnackbar, com alinhamento configurável, auto-dismiss seguro, swipe-to-dismiss e Semantics(liveRegion: true).',
             componentPath: 'lib/src/components/toast/tr_toaster.dart',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 ComponentSection(
                   title: 'Playground Interativo',
-                  description:
-                      'Dispare múltiplos toasts empilhados e altere o alinhamento na viewport.',
+                  description: 'Dispare múltiplos toasts empilhados e altere o alinhamento na viewport.',
                   child: TrCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,8 +58,8 @@ class _ToastOverviewPageState extends State<ToastOverviewPage> {
                                   ? TrButtonVariant.primary
                                   : TrButtonVariant.outline,
                               onPressed: () => setState(
-                                () => _alignment =
-                                    AlignmentDirectional.bottomEnd,
+                                () =>
+                                    _alignment = AlignmentDirectional.bottomEnd,
                               ),
                             ),
                             TrButton(

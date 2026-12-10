@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -29,8 +29,7 @@ class _EnterpriseStatusOverviewPageState
           'TrEnterpriseStatusBadge, TrCapacityProgressBar, '
           'TrBlockedEnterpriseBanner e TrTrialExpirationWarning. Todos derivam '
           'cores semânticas do TrTheme e funcionam nos temas claro e escuro.',
-      componentPath:
-          'lib/src/components/enterprise_status/tr_enterprise_status_badge.dart',
+      componentPath: 'lib/src/components/enterprise_status/tr_enterprise_status_badge.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -96,14 +95,12 @@ class _EnterpriseStatusOverviewPageState
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Combine com o banner quando houver bloqueio',
-                  description:
-                      'O banner explica a consequência; o badge apenas rotula o status.',
+                  description: 'O banner explica a consequência; o badge apenas rotula o status.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use TrCapacityProgressBar para limites do plano',
-                  description:
-                      'Cores mudam automaticamente em 75% e 90% para alertar o usuário.',
+                  description: 'Cores mudam automaticamente em 75% e 90% para alertar o usuário.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
@@ -114,8 +111,7 @@ class _EnterpriseStatusOverviewPageState
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não empilhe vários banners de bloqueio',
-                  description:
-                      'Exiba apenas o bloqueio mais severo para não saturar a tela.',
+                  description: 'Exiba apenas o bloqueio mais severo para não saturar a tela.',
                 ),
               ],
             ),
@@ -157,10 +153,7 @@ class _EnterpriseStatusOverviewPageState
                     maxBytes: 10 * 1024 * 1024 * 1024,
                   ),
                   SizedBox(height: ds.spacing.md),
-                  TrTrialExpirationWarning(
-                    daysRemaining: 5,
-                    onActivate: () {},
-                  ),
+                  TrTrialExpirationWarning(daysRemaining: 5, onActivate: () {}),
                 ],
               ),
             ),

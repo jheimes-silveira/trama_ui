@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -62,7 +62,8 @@ TrDocumentViewer(
                   param: 'mimeType',
                   type: 'String',
                   isRequired: true,
-                  description: 'MIME type que define PDF, imagem ou não suportado.',
+                  description:
+                      'MIME type que define PDF, imagem ou não suportado.',
                 ),
                 ParamRow(
                   param: 'documentUrl',

@@ -1,5 +1,5 @@
-﻿import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum TrStepState { completed, active, pending }
 
@@ -32,9 +32,10 @@ class _DSStepIndicatorState extends State<TrStepIndicator>
       duration: const Duration(milliseconds: 300),
       vsync: this,
     );
-    _scaleAnimation = Tween<double>(begin: 1, end: 1).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 1,
+      end: 1,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
   }
 
   @override
@@ -246,11 +247,7 @@ class _AnimatedStepCircle extends StatelessWidget {
                   ? FontWeight.bold
                   : FontWeight.normal,
             ),
-            child: Text(
-              label!,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: Text(label!, maxLines: 1, overflow: TextOverflow.ellipsis),
           ),
         ],
       ],

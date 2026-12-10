@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -64,11 +64,13 @@ class ItemVariantsPage extends StatelessWidget {
                 ),
                 StateItem(
                   name: 'hovered / pressed',
-                  description: 'Fundo surfaceVariant / surfaceContainerHighest.',
+                  description:
+                      'Fundo surfaceVariant / surfaceContainerHighest.',
                 ),
                 StateItem(
                   name: 'selected',
-                  description: 'Fundo primaryContainer e conteúdo onPrimaryContainer.',
+                  description:
+                      'Fundo primaryContainer e conteúdo onPrimaryContainer.',
                 ),
                 StateItem(
                   name: 'disabled',

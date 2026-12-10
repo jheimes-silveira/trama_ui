@@ -1,6 +1,6 @@
-﻿import 'package:carousel_slider/carousel_slider.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TrCarouselSlider extends StatefulWidget {
   const TrCarouselSlider({super.key, this.items, this.headline, this.subhead});

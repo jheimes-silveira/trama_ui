@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_appbar/flutter_appbar.dart' as fa;
 import 'package:trama_ui/src/components/scaffold/scaffold.dart';
 import 'package:trama_ui/src/components/tr_app_bar.dart';
@@ -6,7 +6,9 @@ import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Implementação legada do scaffold de tela preservada para compatibilidade
 /// retroativa durante a transição do catálogo da Trama UI.
-@Deprecated('Use TrScaffold instead. Will be removed in a future major version.')
+@Deprecated(
+  'Use TrScaffold instead. Will be removed in a future major version.',
+)
 class TrLegacyScaffold extends StatelessWidget {
   /// Cria um [TrLegacyScaffold].
   const TrLegacyScaffold({
@@ -133,10 +135,7 @@ class TrLegacyScaffold extends StatelessWidget {
 
     final Widget child = Column(
       mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        ?fixedBottomBar,
-        ?bottomNavigationBar,
-      ],
+      children: <Widget>[?fixedBottomBar, ?bottomNavigationBar],
     );
 
     if (isBottomBarScrollable && controller != null) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -10,23 +10,19 @@ const _lineCalendarBuildersAll = <String>[''];
 enum LineCalendarPresentationContext {
   deliverySlots(
     label: 'Entrega',
-    caption:
-        'Faixa horizontal para escolher rapidamente uma data de entrega.',
+    caption: 'Faixa horizontal para escolher rapidamente uma data de entrega.',
   ),
   booking(
     label: 'Agendamento',
-    caption:
-        'Seleção de dia em uma barra compacta de agendamento de serviços.',
+    caption: 'Seleção de dia em uma barra compacta de agendamento de serviços.',
   ),
   availability(
     label: 'Disponibilidade',
-    caption:
-        'Dias indisponíveis bloqueados por predicado em um calendário de vagas.',
+    caption: 'Dias indisponíveis bloqueados por predicado em um calendário de vagas.',
   ),
   standalone(
     label: 'Isolado',
-    caption:
-        'Visualização focada da faixa de datas sobre superfície neutra para inspeção.',
+    caption: 'Visualização focada da faixa de datas sobre superfície neutra para inspeção.',
   );
 
   const LineCalendarPresentationContext({
@@ -151,8 +147,8 @@ class _LineCalendarStorybookPageState
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -210,7 +206,7 @@ class _LineCalendarStorybookPageState
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -275,8 +271,7 @@ class _LineCalendarStorybookPageState
       return null;
     }
     return (TrLocalDate date) =>
-        date.weekday != DateTime.saturday &&
-        date.weekday != DateTime.sunday;
+        date.weekday != DateTime.saturday && date.weekday != DateTime.sunday;
   }
 
   Widget _buildFrame({
@@ -385,7 +380,8 @@ class _LineCalendarStorybookPageState
         builder: (previewContext) {
           final ds = TrTheme.of(previewContext);
           final rawSemantics = _knob<String>('semanticsLabel');
-          final semanticsLabel = (rawSemantics != null && rawSemantics.isNotEmpty)
+          final semanticsLabel =
+              (rawSemantics != null && rawSemantics.isNotEmpty)
               ? rawSemantics
               : null;
 
@@ -458,8 +454,7 @@ class _LineCalendarStorybookPageState
     final lines = <String>[
       'TrLineCalendar(',
       '  controller: TrLineCalendarController(${selected ? 'initialDate: today' : ''}),',
-      if (blockWeekends)
-        '  selectableDayPredicate: (d) => d.weekday != DateTime.saturday && d.weekday != DateTime.sunday,',
+      if (blockWeekends) '  selectableDayPredicate: (d) => d.weekday != DateTime.saturday && d.weekday != DateTime.sunday,',
       if (semantics != null && semantics.isNotEmpty)
         "  semanticsLabel: '$semantics',",
       ')',

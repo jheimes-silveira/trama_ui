@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -296,9 +296,9 @@ class _DataTableExamplePageState extends State<DataTableExamplePage> {
               ],
               rows: _customers,
               rowTap: (customer) {
-                TrTopSnackbar.showInfo(
-                  context,
-                  'Navegando para: ${customer.name}',
+                showTrToast(
+                  context: context,
+                  title: Text('Navegando para: ${customer.name}'),
                 );
               },
             ),
@@ -387,7 +387,10 @@ class _DataTableExamplePageState extends State<DataTableExamplePage> {
               ],
               rows: _products,
               rowTap: (product) {
-                TrTopSnackbar.showInfo(context, 'Produto: ${product.name}');
+                showTrToast(
+                  context: context,
+                  title: Text('Produto: ${product.name}'),
+                );
               },
             ),
           ),
@@ -458,7 +461,10 @@ class _DataTableExamplePageState extends State<DataTableExamplePage> {
                 ],
               ),
               rowTap: (customer) {
-                TrTopSnackbar.showInfo(context, 'Ação em: ${customer.name}');
+                showTrToast(
+                  context: context,
+                  title: Text('Ação em: ${customer.name}'),
+                );
               },
             ),
           ),
@@ -506,9 +512,12 @@ class _DataTableExamplePageState extends State<DataTableExamplePage> {
                       onPressed: selectedIds.isEmpty
                           ? null
                           : () {
-                              TrTopSnackbar.showSuccess(
-                                context,
-                                '${selectedIds.length} registros exportados!',
+                              showTrToast(
+                                context: context,
+                                title: Text(
+                                  '${selectedIds.length} registros exportados!',
+                                ),
+                                variant: TrToastVariant.success,
                               );
                             },
                     ),
@@ -538,7 +547,10 @@ class _DataTableExamplePageState extends State<DataTableExamplePage> {
                 selectedIds = selectedRows.map((c) => c.id).toSet();
               },
               rowTap: (customer) {
-                TrTopSnackbar.showInfo(context, 'Registro: ${customer.name}');
+                showTrToast(
+                  context: context,
+                  title: Text('Registro: ${customer.name}'),
+                );
               },
             ),
           ),

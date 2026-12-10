@@ -3,16 +3,14 @@ import 'package:flutter/foundation.dart';
 /// Controlador para [TrTabs] que gerencia o índice da aba ativa dentro de `0..length-1`.
 class TrTabsController extends ChangeNotifier {
   /// Cria um [TrTabsController].
-  TrTabsController({
-    required int length,
-    int initialIndex = 0,
-  }) : assert(length >= 1, 'TrTabsController requires length >= 1.'),
-       assert(
-         initialIndex >= 0 && initialIndex < length,
-         'initialIndex must be within 0..length-1.',
-       ),
-       _length = length,
-       _index = initialIndex;
+  TrTabsController({required int length, int initialIndex = 0})
+    : assert(length >= 1, 'TrTabsController requires length >= 1.'),
+      assert(
+        initialIndex >= 0 && initialIndex < length,
+        'initialIndex must be within 0..length-1.',
+      ),
+      _length = length,
+      _index = initialIndex;
 
   int _length;
   int _index;

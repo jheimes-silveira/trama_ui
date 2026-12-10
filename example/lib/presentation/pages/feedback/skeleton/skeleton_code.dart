@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -52,14 +52,12 @@ switch (state) {
           ),
           ComponentSection(
             title: 'Versão Sliver',
-            description:
-                'Use TrSkeleton.sliver dentro de CustomScrollView.',
+            description: 'Use TrSkeleton.sliver dentro de CustomScrollView.',
             child: _CopyableSnippet(code: _sliverSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'Máquina de Estados',
-            description:
-                'Combine skeleton com empty e loaded na mesma tela.',
+            description: 'Combine skeleton com empty e loaded na mesma tela.',
             child: _CopyableSnippet(code: _stateMachineSnippet, ds: ds),
           ),
           ComponentSection(
@@ -71,15 +69,13 @@ switch (state) {
                   param: 'child',
                   type: 'Widget',
                   defaultValue: 'obrigatório',
-                  description:
-                      'Conteúdo exibido em modo skeleton quando enabled é verdadeiro.',
+                  description: 'Conteúdo exibido em modo skeleton quando enabled é verdadeiro.',
                 ),
                 ParamRow(
                   param: 'enabled',
                   type: 'bool',
                   defaultValue: 'true',
-                  description:
-                      'Quando verdadeiro, ativa o efeito pulsante do skeletonizer.',
+                  description: 'Quando verdadeiro, ativa o efeito pulsante do skeletonizer.',
                 ),
                 ParamRow(
                   param: 'isSliver',

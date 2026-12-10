@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
+
 import '../../widgets/documentation_widgets.dart';
 
 class IconButtonPage extends StatelessWidget {
@@ -37,8 +38,7 @@ class IconButtonPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Tooltip Personalizado',
-            description:
-                'Forneça um tooltip customizado para melhor experiência do usuário.',
+            description: 'Forneça um tooltip customizado para melhor experiência do usuário.',
             child: Row(
               children: [
                 TrIconButton(
@@ -134,8 +134,7 @@ class IconButtonPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Tamanhos Customizados',
-            description:
-                'Passe um valor double para size para obter um ícone do tamanho específico.',
+            description: 'Passe um valor double para size para obter um ícone do tamanho específico.',
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -211,8 +210,7 @@ class IconButtonPage extends StatelessWidget {
           ),
           ComponentSection(
             title: 'Ações de CRUD',
-            description:
-                'Exemplo de botões para operações de criação, edição e exclusão.',
+            description: 'Exemplo de botões para operações de criação, edição e exclusão.',
             child: Row(
               children: [
                 TrIconButton(

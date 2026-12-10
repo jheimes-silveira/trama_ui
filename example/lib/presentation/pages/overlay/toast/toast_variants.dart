@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,14 +15,14 @@ class ToastVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrToast — Variantes',
-      description:
-          'Todas as variantes semânticas de TrToast derivadas de TrToastStyle.inherit(TrTheme).',
+      description: 'Todas as variantes semânticas de TrToast derivadas de TrToastStyle.inherit(TrTheme).',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Variantes Semânticas',
-            description: 'Default, success, warning e destructive em claro e escuro.',
+            description:
+                'Default, success, warning e destructive em claro e escuro.',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -43,7 +43,9 @@ class ToastVariantsPage extends StatelessWidget {
                 SizedBox(height: ds.spacing.md),
                 TrToast.destructive(
                   title: const Text('Erro ao enviar'),
-                  description: const Text('Verifique as credenciais informadas.'),
+                  description: const Text(
+                    'Verifique as credenciais informadas.',
+                  ),
                   showCloseButton: true,
                   onDismiss: () {},
                 ),
@@ -65,7 +67,8 @@ class ToastVariantsPage extends StatelessWidget {
                 ),
                 VariantItem(
                   name: 'warning',
-                  description: 'Container warningContainer para alertas preventivos.',
+                  description:
+                      'Container warningContainer para alertas preventivos.',
                 ),
                 VariantItem(
                   name: 'destructive',

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -11,8 +11,7 @@ const _avatarBuilderDefaultOnly = <String>[''];
 enum AvatarPresentationContext {
   teamList(
     label: 'Equipe',
-    caption:
-        'Representa membros de um time em uma lista de colaboradores ou menções.',
+    caption: 'Representa membros de um time em uma lista de colaboradores ou menções.',
   ),
   comment(
     label: 'Comentário',
@@ -21,8 +20,7 @@ enum AvatarPresentationContext {
   ),
   profileHeader(
     label: 'Perfil',
-    caption:
-        'Cabeçalho de perfil com avatar ampliado e dados do usuário.',
+    caption: 'Cabeçalho de perfil com avatar ampliado e dados do usuário.',
   ),
   standalone(
     label: 'Isolado',
@@ -30,10 +28,7 @@ enum AvatarPresentationContext {
         'Visualização focada do avatar sobre superfície neutra para inspeção.',
   );
 
-  const AvatarPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const AvatarPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -153,8 +148,8 @@ class _AvatarStorybookPageState extends Storybook<AvatarStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -189,7 +184,7 @@ class _AvatarStorybookPageState extends Storybook<AvatarStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -446,7 +441,11 @@ class _AvatarStorybookPageState extends Storybook<AvatarStorybookPage>
                         children: <Widget>[
                           _buildContextSelector(ds, scenario),
                           SizedBox(height: ds.spacing.sm),
-                          _buildFrame(ds: ds, context: scenario, avatar: avatar),
+                          _buildFrame(
+                            ds: ds,
+                            context: scenario,
+                            avatar: avatar,
+                          ),
                           SizedBox(height: ds.spacing.xs),
                           Text(
                             scenario.caption,

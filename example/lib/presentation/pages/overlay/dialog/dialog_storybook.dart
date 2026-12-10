@@ -1,11 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../../theme/storybook_theme_config.dart';
 import '../../../widgets/storybook_preview_support.dart';
 
-const _dialogBuildersAll = <String>['', 'horizontal', 'vertical', 'adaptive', 'raw'];
+const _dialogBuildersAll = <String>[
+  '',
+  'horizontal',
+  'vertical',
+  'adaptive',
+  'raw',
+];
 
 /// Contextos reais de apresentação do [TrDialog] no preview interativo.
 enum DialogPresentationContext {
@@ -157,8 +163,8 @@ class _DialogStorybookPageState extends Storybook<DialogStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -193,7 +199,7 @@ class _DialogStorybookPageState extends Storybook<DialogStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -256,9 +262,7 @@ class _DialogStorybookPageState extends Storybook<DialogStorybookPage>
           children: <Widget>[
             const TrProgress.circular(size: 24),
             SizedBox(width: ds.spacing.md),
-            Flexible(
-              child: Text(body ?? 'Processando...'),
-            ),
+            Flexible(child: Text(body ?? 'Processando...')),
           ],
         ),
       );

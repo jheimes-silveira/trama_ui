@@ -1,6 +1,6 @@
-﻿import 'package:trama_ui/src/components/card/card.dart';
+import 'package:trama_ui/src/components/card/card.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum CardSize { small, medium, large, productTile }
 

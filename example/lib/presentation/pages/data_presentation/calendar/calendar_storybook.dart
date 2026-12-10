@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -18,18 +18,15 @@ enum CalendarPresentationContext {
   ),
   reportRange(
     label: 'Período',
-    caption:
-        'Seleção de intervalo para relatórios, filtros e comparações de período.',
+    caption: 'Seleção de intervalo para relatórios, filtros e comparações de período.',
   ),
   multipleDays(
     label: 'Múltiplos dias',
-    caption:
-        'Seleção de várias datas avulsas, como dias de folga ou turnos.',
+    caption: 'Seleção de várias datas avulsas, como dias de folga ou turnos.',
   ),
   standalone(
     label: 'Isolado',
-    caption:
-        'Visualização focada do calendário sobre superfície neutra para inspeção.',
+    caption: 'Visualização focada do calendário sobre superfície neutra para inspeção.',
   );
 
   const CalendarPresentationContext({
@@ -166,8 +163,8 @@ class _CalendarStorybookPageState extends Storybook<CalendarStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -204,8 +201,8 @@ class _CalendarStorybookPageState extends Storybook<CalendarStorybookPage>
   }
 
   void _syncControllerFromMode() {
-    final mode = _knob<CalendarSelectionMode>('mode') ??
-        CalendarSelectionMode.single;
+    final mode =
+        _knob<CalendarSelectionMode>('mode') ?? CalendarSelectionMode.single;
     if (mode == _mode) {
       return;
     }
@@ -243,7 +240,7 @@ class _CalendarStorybookPageState extends Storybook<CalendarStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -315,8 +312,7 @@ class _CalendarStorybookPageState extends Storybook<CalendarStorybookPage>
       return null;
     }
     return (TrLocalDate date) =>
-        date.weekday != DateTime.saturday &&
-        date.weekday != DateTime.sunday;
+        date.weekday != DateTime.saturday && date.weekday != DateTime.sunday;
   }
 
   Widget _buildFrame({
@@ -433,7 +429,8 @@ class _CalendarStorybookPageState extends Storybook<CalendarStorybookPage>
               _knob<TrCalendarViewMode>('initialView') ??
               TrCalendarViewMode.days;
           final rawSemantics = _knob<String>('semanticsLabel');
-          final semanticsLabel = (rawSemantics != null && rawSemantics.isNotEmpty)
+          final semanticsLabel =
+              (rawSemantics != null && rawSemantics.isNotEmpty)
               ? rawSemantics
               : null;
 
@@ -517,8 +514,7 @@ class _CalendarStorybookPageState extends Storybook<CalendarStorybookPage>
       '  controller: $controllerLine',
       if (view != TrCalendarViewMode.days)
         '  initialView: TrCalendarViewMode.${view.name},',
-      if (blockWeekends)
-        '  selectableDayPredicate: (d) => d.weekday != DateTime.saturday && d.weekday != DateTime.sunday,',
+      if (blockWeekends) '  selectableDayPredicate: (d) => d.weekday != DateTime.saturday && d.weekday != DateTime.sunday,',
       if (semantics != null && semantics.isNotEmpty)
         "  semanticsLabel: '$semantics',",
       ')',

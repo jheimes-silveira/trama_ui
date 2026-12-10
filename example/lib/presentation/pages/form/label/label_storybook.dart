@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -26,10 +26,7 @@ enum LabelPresentationContext {
     caption: 'Visualização focada do rótulo sobre superfície neutra.',
   );
 
-  const LabelPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const LabelPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -103,9 +100,7 @@ class _LabelStorybookPageState extends Storybook<LabelStorybookPage>
   ThemeData? _previewTheme;
 
   final ValueNotifier<LabelPresentationContext> _presentationContext =
-      ValueNotifier<LabelPresentationContext>(
-        LabelPresentationContext.form,
-      );
+      ValueNotifier<LabelPresentationContext>(LabelPresentationContext.form);
 
   @override
   void initState() {
@@ -114,8 +109,8 @@ class _LabelStorybookPageState extends Storybook<LabelStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -150,7 +145,7 @@ class _LabelStorybookPageState extends Storybook<LabelStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -213,7 +208,8 @@ class _LabelStorybookPageState extends Storybook<LabelStorybookPage>
       contexts: LabelPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

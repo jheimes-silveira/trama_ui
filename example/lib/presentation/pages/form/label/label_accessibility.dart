@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
 
@@ -18,9 +18,13 @@ class LabelAccessibilityPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('• Mensagens de erro são anunciadas dinamicamente como live region.'),
+            Text(
+              '• Mensagens de erro são anunciadas dinamicamente como live region.',
+            ),
             SizedBox(height: 8),
-            Text('• Cores de erro e desabilitado respeitam os tokens de TrTheme.light() e TrTheme.dark().'),
+            Text(
+              '• Cores de erro e desabilitado respeitam os tokens de TrTheme.light() e TrTheme.dark().',
+            ),
           ],
         ),
       ),

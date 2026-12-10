@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -17,19 +17,13 @@ enum ChosenPresentationContext {
     label: 'Seleção múltipla',
     caption: 'Seleção de tecnologias com limite de itens.',
   ),
-  grouped(
-    label: 'Grupos',
-    caption: 'Opções agrupadas por categoria.',
-  ),
+  grouped(label: 'Grupos', caption: 'Opções agrupadas por categoria.'),
   standalone(
     label: 'Isolado',
     caption: 'Visualização focada do componente sobre superfície neutra.',
   );
 
-  const ChosenPresentationContext({
-    required this.label,
-    required this.caption,
-  });
+  const ChosenPresentationContext({required this.label, required this.caption});
 
   final String label;
   final String caption;
@@ -151,8 +145,8 @@ class _ChosenStorybookPageState extends Storybook<ChosenStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -187,7 +181,7 @@ class _ChosenStorybookPageState extends Storybook<ChosenStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -269,7 +263,8 @@ class _ChosenStorybookPageState extends Storybook<ChosenStorybookPage>
       contexts: ChosenPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

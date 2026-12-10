@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -30,7 +30,9 @@ class DateFieldVariantsPage extends StatelessWidget {
                 children: <Widget>[
                   TrDateField(
                     label: const Text('Data com limpeza'),
-                    description: const Text('Digite dd/MM/yyyy ou use o calendário.'),
+                    description: const Text(
+                      'Digite dd/MM/yyyy ou use o calendário.',
+                    ),
                     initialDate: TrLocalDate(2026, 1, 15),
                     clearable: true,
                     onChanged: (_) {},
@@ -45,7 +47,9 @@ class DateFieldVariantsPage extends StatelessWidget {
                   SizedBox(height: ds.spacing.lg),
                   TrDateField(
                     label: const Text('Intervalo restrito'),
-                    description: const Text('Apenas de 01/01/2026 a 31/03/2026.'),
+                    description: const Text(
+                      'Apenas de 01/01/2026 a 31/03/2026.',
+                    ),
                     start: TrLocalDate(2026, 1, 1),
                     end: TrLocalDate(2026, 3, 31),
                     onChanged: (_) {},
@@ -67,19 +71,23 @@ class DateFieldVariantsPage extends StatelessWidget {
               variants: <VariantItem>[
                 VariantItem(
                   name: 'TrDateField()',
-                  description: 'Campo padrão com digitação mascarada e calendário.',
+                  description:
+                      'Campo padrão com digitação mascarada e calendário.',
                 ),
                 VariantItem(
                   name: 'clearable: true',
-                  description: 'Exibe botão de limpar quando há valor selecionado.',
+                  description:
+                      'Exibe botão de limpar quando há valor selecionado.',
                 ),
                 VariantItem(
                   name: 'readOnly: true',
-                  description: 'Permite seleção apenas pelo calendário, sem digitação.',
+                  description:
+                      'Permite seleção apenas pelo calendário, sem digitação.',
                 ),
                 VariantItem(
                   name: 'start / end',
-                  description: 'Restringe as datas selecionáveis a um intervalo.',
+                  description:
+                      'Restringe as datas selecionáveis a um intervalo.',
                 ),
                 VariantItem(
                   name: 'enabled: false',

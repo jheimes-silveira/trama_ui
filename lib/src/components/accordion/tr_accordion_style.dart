@@ -57,9 +57,8 @@ final class TrAccordionStyle {
         bottom: theme.spacing.md,
       ),
       borderRadius: theme.borderRadius.sm,
-      dividerStyle: TrDividerStyle.inherit(theme).copyWith(
-        padding: EdgeInsets.zero,
-      ),
+      dividerStyle: TrDividerStyle.inherit(theme)
+          .copyWith(padding: EdgeInsets.zero),
       collapsibleStyle: TrCollapsibleStyle.inherit(theme),
       tappableStyle: TrTappableStyle.inherit(theme),
     );

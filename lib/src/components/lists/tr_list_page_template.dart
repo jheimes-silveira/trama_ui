@@ -1,4 +1,4 @@
-﻿import 'package:trama_ui/src/components/data_table/tr_kpi_card.dart';
+import 'package:trama_ui/src/components/data_table/tr_kpi_card.dart';
 import 'package:trama_ui/src/components/tr_app_bar.dart';
 import 'package:trama_ui/src/components/button/button.dart';
 import 'package:trama_ui/src/components/card/card.dart';
@@ -10,7 +10,7 @@ import 'package:trama_ui/src/iconography/tr_icon_data.dart';
 import 'package:trama_ui/src/iconography/tr_icons.dart';
 import 'package:trama_ui/src/tokens/tr_breakpoints.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget de alto nível para telas de lista.
 ///
@@ -235,9 +235,7 @@ class _DSListPageTemplateState<T> extends State<TrListPageTemplate<T>> {
                 ),
               ),
               if (widget.pagination != null)
-                SliverToBoxAdapter(
-                  child: _buildPagination(ds),
-                ),
+                SliverToBoxAdapter(child: _buildPagination(ds)),
             ],
           ),
         ),
@@ -250,9 +248,7 @@ class _DSListPageTemplateState<T> extends State<TrListPageTemplate<T>> {
       padding: EdgeInsets.all(isMobile ? ds.spacing.md : ds.spacing.lg),
       decoration: BoxDecoration(
         color: ds.colors.surface,
-        border: Border(
-          bottom: BorderSide(color: ds.colors.outlineVariant),
-        ),
+        border: Border(bottom: BorderSide(color: ds.colors.outlineVariant)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -316,10 +312,7 @@ class _DSListPageTemplateState<T> extends State<TrListPageTemplate<T>> {
       );
     }
 
-    return TrLayoutGrid(
-      minColumnWidth: 160,
-      children: widget.kpis!,
-    );
+    return TrLayoutGrid(minColumnWidth: 160, children: widget.kpis!);
   }
 
   Widget _buildFilters(TrTheme ds, bool isMobile) {
@@ -463,9 +456,7 @@ class _DSListPageTemplateState<T> extends State<TrListPageTemplate<T>> {
       padding: EdgeInsets.all(ds.spacing.md),
       decoration: BoxDecoration(
         color: ds.colors.surface,
-        border: Border(
-          top: BorderSide(color: ds.colors.outlineVariant),
-        ),
+        border: Border(top: BorderSide(color: ds.colors.outlineVariant)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 import 'package:trama_ui_example/presentation/pages/foundation/collapsible_page.dart';
@@ -27,7 +27,10 @@ import 'package:trama_ui_example/presentation/widgets/component_doc_tabs_scaffol
 import 'package:trama_ui_example/theme/storybook_theme_config.dart';
 
 /// Estado de construção das páginas documentais da Onda 5.
-typedef _Wave5Page = ({String name, Widget Function(String? initialTabId) build});
+typedef _Wave5Page = ({
+  String name,
+  Widget Function(String? initialTabId) build,
+});
 
 const List<String> _expectedTabIds = <String>[
   'overview',
@@ -53,7 +56,10 @@ List<_Wave5Page> _buildWave5Pages() {
     (name: 'CollapsiblePage', build: (id) => CollapsiblePage(initialTabId: id)),
     // lists (4)
     (name: 'CarouselPage', build: (id) => CarouselPage(initialTabId: id)),
-    (name: 'CategoryChipPage', build: (id) => CategoryChipPage(initialTabId: id)),
+    (
+      name: 'CategoryChipPage',
+      build: (id) => CategoryChipPage(initialTabId: id),
+    ),
     (
       name: 'ListHorizontalPage',
       build: (id) => ListHorizontalPage(initialTabId: id),
@@ -165,7 +171,8 @@ void main() {
             expect(
               find.byType(ComponentDocTabsScaffold),
               findsOneWidget,
-              reason: '${page.name} deve ter exatamente 1 '
+              reason:
+                  '${page.name} deve ter exatamente 1 '
                   'ComponentDocTabsScaffold na aba "$tabId"',
             );
 
@@ -185,40 +192,38 @@ void main() {
     },
   );
 
-  group(
-    'T5-CT-002 — Fallback seguro em specialized sem WebView/PDF/rede',
-    () {
-      testWidgets('wave5_specialized_fallback_without_webview_pdf_network', (
-        tester,
-      ) async {
-        tester.view.physicalSize = const Size(1440, 900);
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
+  group('T5-CT-002 — Fallback seguro em specialized sem WebView/PDF/rede', () {
+    testWidgets('wave5_specialized_fallback_without_webview_pdf_network', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1440, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-        final specialized = _buildWave5Pages()
-            .where((page) => _specializedNames.contains(page.name))
-            .toList();
-        expect(specialized, hasLength(11));
+      final specialized = _buildWave5Pages()
+          .where((page) => _specializedNames.contains(page.name))
+          .toList();
+      expect(specialized, hasLength(11));
 
-        for (final page in specialized) {
-          for (final tabId in <String>['overview', 'storybook']) {
-            await tester.pumpWidget(_wrap(page.build(tabId)));
-            await tester.pump(const Duration(milliseconds: 500));
-            await _settle(tester);
+      for (final page in specialized) {
+        for (final tabId in <String>['overview', 'storybook']) {
+          await tester.pumpWidget(_wrap(page.build(tabId)));
+          await tester.pump(const Duration(milliseconds: 500));
+          await _settle(tester);
 
-            final exception = tester.takeException();
-            expect(
-              exception,
-              isNull,
-              reason: '${page.name} lançou exceção de plataforma na aba '
-                  '"$tabId": $exception',
-            );
+          final exception = tester.takeException();
+          expect(
+            exception,
+            isNull,
+            reason:
+                '${page.name} lançou exceção de plataforma na aba '
+                '"$tabId": $exception',
+          );
 
-            await _disposePage(tester);
-          }
+          await _disposePage(tester);
         }
-      });
-    },
-  );
+      }
+    });
+  });
 }

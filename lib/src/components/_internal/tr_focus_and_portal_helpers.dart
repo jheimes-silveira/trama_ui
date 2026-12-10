@@ -137,8 +137,16 @@ TrPortalPlacementResult computeTrPortalPlacement({
         candidateFollower,
         candidateOffset,
       );
-      if (_verticalOverflowAmount(candidatePos.dy, followerSize.height, safeBounds) <
-          _verticalOverflowAmount(topLeft.dy, followerSize.height, safeBounds)) {
+      if (_verticalOverflowAmount(
+            candidatePos.dy,
+            followerSize.height,
+            safeBounds,
+          ) <
+          _verticalOverflowAmount(
+            topLeft.dy,
+            followerSize.height,
+            safeBounds,
+          )) {
         effectiveTargetAnchor = candidateTarget;
         effectiveFollowerAnchor = candidateFollower;
         effectiveOffset = candidateOffset;
@@ -165,8 +173,16 @@ TrPortalPlacementResult computeTrPortalPlacement({
         candidateFollower,
         candidateOffset,
       );
-      if (_horizontalOverflowAmount(candidatePos.dx, followerSize.width, safeBounds) <
-          _horizontalOverflowAmount(topLeft.dx, followerSize.width, safeBounds)) {
+      if (_horizontalOverflowAmount(
+            candidatePos.dx,
+            followerSize.width,
+            safeBounds,
+          ) <
+          _horizontalOverflowAmount(
+            topLeft.dx,
+            followerSize.width,
+            safeBounds,
+          )) {
         effectiveTargetAnchor = candidateTarget;
         effectiveFollowerAnchor = candidateFollower;
         effectiveOffset = candidateOffset;

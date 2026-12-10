@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -63,14 +63,12 @@ TrCard.raw(
           ),
           ComponentSection(
             title: 'Card Interativo com Mídia',
-            description:
-                'Combine image, onTap e semanticsLabel para cartões clicáveis com capa.',
+            description: 'Combine image, onTap e semanticsLabel para cartões clicáveis com capa.',
             child: _CopyableSnippet(code: _interactiveMediaSnippet, ds: ds),
           ),
           ComponentSection(
             title: 'TrCard.raw e Estilo Customizado',
-            description:
-                'Use TrCard.raw para layout livre e sobrescreva tokens via TrCardStyle.inherit(ds).copyWith(...).',
+            description: 'Use TrCard.raw para layout livre e sobrescreva tokens via TrCardStyle.inherit(ds).copyWith(...).',
             child: _CopyableSnippet(code: _rawAndStyleSnippet, ds: ds),
           ),
           ComponentSection(
@@ -81,67 +79,57 @@ TrCard.raw(
                 ParamRow(
                   param: 'title',
                   type: 'Widget?',
-                  description:
-                      'Título principal opcional no topo do corpo (apenas no construtor padrão).',
+                  description: 'Título principal opcional no topo do corpo (apenas no construtor padrão).',
                 ),
                 ParamRow(
                   param: 'subtitle',
                   type: 'Widget?',
-                  description:
-                      'Texto complementar opcional abaixo de title (apenas no construtor padrão).',
+                  description: 'Texto complementar opcional abaixo de title (apenas no construtor padrão).',
                 ),
                 ParamRow(
                   param: 'image',
                   type: 'Widget?',
-                  description:
-                      'Mídia de cabeçalho full-bleed acima do conteúdo com padding (apenas no construtor padrão).',
+                  description: 'Mídia de cabeçalho full-bleed acima do conteúdo com padding (apenas no construtor padrão).',
                 ),
                 ParamRow(
                   param: 'child',
                   type: 'Widget?',
-                  description:
-                      'Conteúdo principal do corpo (obrigatório em TrCard.raw).',
+                  description: 'Conteúdo principal do corpo (obrigatório em TrCard.raw).',
                 ),
                 ParamRow(
                   param: 'onTap',
                   type: 'VoidCallback?',
-                  description:
-                      'Torna o card inteiro interativo por ponteiro e teclado via TrTappable.',
+                  description: 'Torna o card inteiro interativo por ponteiro e teclado via TrTappable.',
                 ),
                 ParamRow(
                   param: 'padding',
                   type: 'EdgeInsetsGeometry?',
                   defaultValue: 'style.padding',
-                  description:
-                      'Sobrescreve o preenchimento interno ao redor de cabeçalho e corpo.',
+                  description: 'Sobrescreve o preenchimento interno ao redor de cabeçalho e corpo.',
                 ),
                 ParamRow(
                   param: 'elevation',
                   type: 'double?',
                   defaultValue: 'null',
-                  description:
-                      'Sobrescrita opcional de elevação; passar 0 suprime as sombras.',
+                  description: 'Sobrescrita opcional de elevação; passar 0 suprime as sombras.',
                 ),
                 ParamRow(
                   param: 'style',
                   type: 'TrCardStyle?',
                   defaultValue: 'inherit(TrTheme)',
-                  description:
-                      'Configuração completa de cores, bordas, sombras, tipografia e espaçamentos.',
+                  description: 'Configuração completa de cores, bordas, sombras, tipografia e espaçamentos.',
                 ),
                 ParamRow(
                   param: 'semanticsLabel',
                   type: 'String?',
-                  description:
-                      'Rótulo acessível opcional aplicado ao TrTappable ou Semantics(container: true).',
+                  description: 'Rótulo acessível opcional aplicado ao TrTappable ou Semantics(container: true).',
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'Propriedades de TrCardStyle',
-            description:
-                'Tokens customizáveis via TrCardStyle.inherit(theme).copyWith(...).',
+            description: 'Tokens customizáveis via TrCardStyle.inherit(theme).copyWith(...).',
             child: Column(
               children: const <Widget>[
                 ParamRow(
@@ -178,7 +166,8 @@ TrCard.raw(
                   param: 'shadows',
                   type: 'List<BoxShadow>',
                   defaultValue: '[shadows.sm]',
-                  description: 'Sombras de elevação aplicadas quando elevation != 0.',
+                  description:
+                      'Sombras de elevação aplicadas quando elevation != 0.',
                 ),
                 ParamRow(
                   param: 'titleTextStyle',
@@ -208,7 +197,8 @@ TrCard.raw(
                   param: 'tappableStyle',
                   type: 'TrTappableStyle',
                   defaultValue: 'TrTappableStyle.inherit',
-                  description: 'Estados de overlay e foco quando onTap é fornecido.',
+                  description:
+                      'Estados de overlay e foco quando onTap é fornecido.',
                 ),
               ],
             ),
@@ -249,7 +239,9 @@ class _CopyableSnippet extends StatelessWidget {
                   Clipboard.setData(ClipboardData(text: code));
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('Código copiado para a área de transferência.'),
+                      content: Text(
+                        'Código copiado para a área de transferência.',
+                      ),
                     ),
                   );
                 },

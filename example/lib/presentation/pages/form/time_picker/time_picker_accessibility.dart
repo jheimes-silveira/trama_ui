@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
 import '../../../widgets/documentation_widgets.dart';
@@ -12,8 +12,7 @@ class TimePickerAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrTimePicker — Acessibilidade',
-      description:
-          'Diretrizes WCAG 2.1 AA para seleção de horário por rodas.',
+      description: 'Diretrizes WCAG 2.1 AA para seleção de horário por rodas.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: const <Widget>[
@@ -24,18 +23,15 @@ class TimePickerAccessibilityPage extends StatelessWidget {
               children: <Widget>[
                 UsageRule(
                   rule: '4.1.2 Nome, Papel, Valor',
-                  description:
-                      'Cada coluna expõe rótulo semântico localizado (hora, minuto e AM/PM quando aplicável).',
+                  description: 'Cada coluna expõe rótulo semântico localizado (hora, minuto e AM/PM quando aplicável).',
                 ),
                 UsageRule(
                   rule: '1.4.11 Contraste Não Textual',
-                  description:
-                      'Indicador central e itens usam cores de TrTheme com contraste mínimo AA em claro e escuro.',
+                  description: 'Indicador central e itens usam cores de TrTheme com contraste mínimo AA em claro e escuro.',
                 ),
                 UsageRule(
                   rule: '2.5.1 Gestos de Ponteiro',
-                  description:
-                      'Rolagem com ajuste assistivo e seleção por incremento/decremento.',
+                  description: 'Rolagem com ajuste assistivo e seleção por incremento/decremento.',
                 ),
               ],
             ),
@@ -54,8 +50,7 @@ class TimePickerAccessibilityPage extends StatelessWidget {
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
                   title: 'Não use para intervalos de tempo',
-                  description:
-                      'Para durações, combine hora inicial e final em campos separados.',
+                  description: 'Para durações, combine hora inicial e final em campos separados.',
                 ),
               ],
             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -130,10 +130,7 @@ void main() {
                           controller: multiSelectController,
                           placeholder: 'Tags',
                           options: const <TrSelectOption<String>>[
-                            TrSelectOption<String>(
-                              value: 'ui',
-                              label: 'UI',
-                            ),
+                            TrSelectOption<String>(value: 'ui', label: 'UI'),
                           ],
                         ),
                         TrCalendar(

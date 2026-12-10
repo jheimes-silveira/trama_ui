@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:trama_ui/trama_ui.dart';
@@ -71,9 +71,8 @@ void main() {
         expectedDarkTrTheme.colors.primary,
       );
       expect(
-        TrStorybookThemeConfig.storybookThemeOf(
-          restoredContext,
-        ).panelBorderWidth,
+        TrStorybookThemeConfig.storybookThemeOf(restoredContext)
+            .panelBorderWidth,
         expectedDarkTrTheme.borderWidth,
       );
     },

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -15,10 +15,12 @@ class MultiSelectVariantsPage extends StatefulWidget {
 }
 
 class _MultiSelectVariantsPageState extends State<MultiSelectVariantsPage> {
-  final TrMultiSelectController<String> _flat =
-      TrMultiSelectController<String>(value: const <String>{'Dart'});
-  final TrMultiSelectController<String> _max =
-      TrMultiSelectController<String>(max: 2);
+  final TrMultiSelectController<String> _flat = TrMultiSelectController<String>(
+    value: const <String>{'Dart'},
+  );
+  final TrMultiSelectController<String> _max = TrMultiSelectController<String>(
+    max: 2,
+  );
   final TrMultiSelectController<String> _search =
       TrMultiSelectController<String>();
 
@@ -127,8 +129,7 @@ class _MultiSelectVariantsPageState extends State<MultiSelectVariantsPage> {
                 DoAndDontItem(
                   type: DoAndDontType.do_,
                   title: 'Use quando várias escolhas são válidas',
-                  description:
-                      'Tags, categorias e habilidades combinam bem com múltipla seleção.',
+                  description: 'Tags, categorias e habilidades combinam bem com múltipla seleção.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -60,14 +60,16 @@ TrResizable(
           ),
           ComponentSection(
             title: 'Parâmetros',
-            description: 'Contrato público de TrResizable e TrResizableController.',
+            description:
+                'Contrato público de TrResizable e TrResizableController.',
             child: Column(
               children: const <Widget>[
                 ParamRow(
                   param: 'children',
                   type: 'List<Widget>',
                   isRequired: true,
-                  description: 'Lista de pelo menos 2 painéis redimensionáveis.',
+                  description:
+                      'Lista de pelo menos 2 painéis redimensionáveis.',
                 ),
                 ParamRow(
                   param: 'axis',
@@ -84,7 +86,8 @@ TrResizable(
                 ParamRow(
                   param: 'minExtents',
                   type: 'List<double>?',
-                  description: 'Extensão mínima em pixels por índice de painel.',
+                  description:
+                      'Extensão mínima em pixels por índice de painel.',
                 ),
                 ParamRow(
                   param: 'minExtent',

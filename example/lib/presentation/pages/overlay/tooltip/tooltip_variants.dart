@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -14,11 +14,13 @@ class TooltipVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'Variantes de TrTooltip',
-      description: 'Posicionamento acima/abaixo e customização de delays e estilo.',
+      description:
+          'Posicionamento acima/abaixo e customização de delays e estilo.',
       componentPath: 'lib/src/components/tooltip/tr_tooltip_style.dart',
       child: ComponentSection(
         title: 'Ancoragem e Delay',
-        description: 'Tooltip instantâneo acima e tooltip abaixo com estilo primário.',
+        description:
+            'Tooltip instantâneo acima e tooltip abaixo com estilo primário.',
         child: TrCard(
           child: Wrap(
             spacing: ds.spacing.md,
@@ -27,10 +29,7 @@ class TooltipVariantsPage extends StatelessWidget {
               TrTooltip(
                 hoverEnterDuration: Duration.zero,
                 tip: const Text('Exibição imediata (0ms)'),
-                child: TrButton(
-                  label: 'Instantâneo',
-                  onPressed: () {},
-                ),
+                child: TrButton(label: 'Instantâneo', onPressed: () {}),
               ),
               TrTooltip(
                 targetAnchor: AlignmentDirectional.bottomCenter,

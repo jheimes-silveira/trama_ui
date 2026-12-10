@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/documentation_widgets.dart';
@@ -57,16 +57,14 @@ class _SheetOverviewPageState extends State<SheetOverviewPage> {
 
     return DocumentationPage(
       title: 'TrSheet',
-      description:
-          'Folha modal ancorada nas 4 bordas da viewport (top, bottom, left, right) com TrColors.scrim, gesto de arraste para fechar e FocusScope.',
+      description: 'Folha modal ancorada nas 4 bordas da viewport (top, bottom, left, right) com TrColors.scrim, gesto de arraste para fechar e FocusScope.',
       componentPath: 'lib/src/components/sheet/tr_sheet.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Escolha o lado de ancoragem, habilite arraste e bloqueio de scrim antes de abrir.',
+            description: 'Escolha o lado de ancoragem, habilite arraste e bloqueio de scrim antes de abrir.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

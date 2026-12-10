@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
@@ -90,9 +90,7 @@ class _TabsStorybookPageState extends Storybook<TabsStorybookPage>
   int _initialIndex = 0;
 
   final ValueNotifier<TabsPresentationContext> _presentationContext =
-      ValueNotifier<TabsPresentationContext>(
-        TabsPresentationContext.settings,
-      );
+      ValueNotifier<TabsPresentationContext>(TabsPresentationContext.settings);
 
   @override
   void initState() {
@@ -101,8 +99,8 @@ class _TabsStorybookPageState extends Storybook<TabsStorybookPage>
       selectableThemes: <ThemeSettings>[
         ThemeSettings(
           title: 'Trama UI (claro / escuro)',
-          light: TrTheme.light(),
-          dark: TrTheme.dark(),
+          light: trStorybookFmTheme(TrTheme.light()),
+          dark: trStorybookFmTheme(TrTheme.dark()),
         ),
       ],
     );
@@ -137,7 +135,7 @@ class _TabsStorybookPageState extends Storybook<TabsStorybookPage>
   @override
   void onUpdateTheme(MultipleThemeSettings multipleThemeSettings) {
     setState(() {
-      _previewTheme = multipleThemeSettings.selectedThemes.currentTheme();
+      _previewTheme = null;
     });
   }
 
@@ -206,11 +204,7 @@ class _TabsStorybookPageState extends Storybook<TabsStorybookPage>
             TrTabEntry(
               label: Text(labels[i]),
               enabled: !(disableThird && i == 2),
-              child: _panel(
-                ds,
-                labels[i],
-                'Conteúdo da aba "${labels[i]}".',
-              ),
+              child: _panel(ds, labels[i], 'Conteúdo da aba "${labels[i]}".'),
             ),
         ],
       ),
@@ -225,7 +219,8 @@ class _TabsStorybookPageState extends Storybook<TabsStorybookPage>
       contexts: TabsPresentationContext.values,
       labelOf: (context) => context.label,
       captionOf: (context) => context.caption,
-      builder: (context, scenario) => _buildStage(TrTheme.of(context), scenario),
+      builder: (context, scenario) =>
+          _buildStage(TrTheme.of(context), scenario),
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 import '../../../widgets/do_and_dont_widgets.dart';
@@ -29,16 +29,14 @@ class _PortalOverviewPageState extends State<PortalOverviewPage> {
 
     return DocumentationPage(
       title: 'TrPortal',
-      description:
-          'Primitiva de sobreposição ancorada construída sobre OverlayPortal e LayerLink, com cálculo automático de flip/shift dentro dos limites seguros da viewport.',
+      description: 'Primitiva de sobreposição ancorada construída sobre OverlayPortal e LayerLink, com cálculo automático de flip/shift dentro dos limites seguros da viewport.',
       componentPath: 'lib/src/components/portal/tr_portal.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Playground Interativo',
-            description:
-                'Abra e feche o portal ancorado ao botão alvo e alterne a estratégia de overflow.',
+            description: 'Abra e feche o portal ancorado ao botão alvo e alterne a estratégia de overflow.',
             child: TrCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,8 +117,7 @@ class _PortalOverviewPageState extends State<PortalOverviewPage> {
           ),
           const ComponentSection(
             title: 'Estratégias de Posicionamento',
-            description:
-                'Controle como o TrPortal reage quando o conteúdo ultrapassa os limites da tela.',
+            description: 'Controle como o TrPortal reage quando o conteúdo ultrapassa os limites da tela.',
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
