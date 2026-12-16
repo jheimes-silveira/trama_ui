@@ -15,6 +15,8 @@ import '../../presentation/pages/data_presentation/calendar_page.dart';
 import '../../presentation/pages/data_presentation/item_group_page.dart';
 import '../../presentation/pages/data_presentation/item_page.dart';
 import '../../presentation/pages/data_presentation/line_calendar_page.dart';
+import '../../presentation/pages/data_presentation/tr_json_view_page.dart';
+import '../../presentation/pages/data_presentation/tr_scheduler_page.dart';
 import '../../presentation/pages/examples/examples_page.dart';
 import '../../presentation/pages/feedback/alert_page.dart';
 import '../../presentation/pages/feedback/empty_state_page.dart';
@@ -200,6 +202,8 @@ List<MenuSectionModel> getMenuSections({
   Widget Function()? itemPage,
   Widget Function()? itemGroupPage,
   Widget Function()? lineCalendarPage,
+  Widget Function()? schedulerPage,
+  Widget Function()? jsonViewPage,
   Widget Function()? carouselPage,
   Widget Function()? categoryChipPage,
   Widget Function()? listHorizontalPage,
@@ -608,6 +612,20 @@ List<MenuSectionModel> getMenuSections({
           icon: TrIcons.calendar,
           selectedIcon: TrIcons.calendar,
           pageBuilder: lineCalendarPage ?? () => const LineCalendarPage(),
+        ),
+        MenuItemModel(
+          id: 'tr-scheduler',
+          title: 'Scheduler',
+          icon: TrIcons.calendar,
+          selectedIcon: TrIcons.calendar,
+          pageBuilder: schedulerPage ?? () => const TrSchedulerPage(),
+        ),
+        MenuItemModel(
+          id: 'tr-json-view',
+          title: 'JsonView',
+          icon: TrIcons.fileText,
+          selectedIcon: TrIcons.fileText,
+          pageBuilder: jsonViewPage ?? () => const TrJsonViewPage(),
         ),
         MenuItemModel(
           id: 'carousel',

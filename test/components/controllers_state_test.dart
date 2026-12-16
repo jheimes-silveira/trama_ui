@@ -2,7 +2,141 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
 
 void main() {
-  group('CT-003 — Transições válidas e notificação reativa nos controllers nativos das 4 ondas', () {
+  group('CT-001 — toggle_notifica_1x_por_mudanca', () {
+    test('cada mudança efetiva de expanded notifica exatamente 1x', () {
+      final controller = TrSidebarController(initiallyExpanded: true);
+      addTearDown(controller.dispose);
+
+      var notifications = 0;
+      controller.addListener(() => notifications++);
+
+      // Sequência da spec: toggle, toggle, collapse, expand.
+      controller.toggle(); // true -> false
+      expect(controller.expanded, isFalse);
+      expect(notifications, equals(1));
+
+      controller.toggle(); // false -> true
+      expect(controller.expanded, isTrue);
+      expect(notifications, equals(2));
+
+      controller.collapse(); // true -> false
+      expect(controller.expanded, isFalse);
+      expect(notifications, equals(3));
+
+      controller.expand(); // false -> true
+      expect(controller.expanded, isTrue);
+      expect(notifications, equals(4));
+    });
+  });
+
+  group('CT-002 — sem_mudanca_nao_notifica', () {
+    test('escrita sem mudança (expanded e group) implica zero notificações', () {
+      // Pré-condições do card §6.6: controller expandido e grupo 'g' recolhido.
+      final controller = TrSidebarController(initiallyExpanded: true);
+      addTearDown(controller.dispose);
+      expect(controller.isGroupExpanded('g'), isFalse);
+
+      var notifications = 0;
+      controller.addListener(() => notifications++);
+
+      // Escritas sem efeito (card §6.6): já expandido / já recolhido.
+      controller.setExpanded(true);
+      controller.setGroupExpanded('g', false);
+
+      expect(notifications, equals(0));
+      expect(controller.expanded, isTrue);
+      expect(controller.isGroupExpanded('g'), isFalse);
+    });
+  });
+
+  group('CT-003 — paleta_e_drawer_group_id', () {
+    test('paletteOpen alterna e drawerGroupId null só na raiz', () {
+      final controller = TrSidebarController();
+      addTearDown(controller.dispose);
+
+      var notifications = 0;
+      controller.addListener(() => notifications++);
+
+      // togglePalette 2x (card §6.6): true -> false, 1 notificação cada.
+      expect(controller.paletteOpen, isFalse);
+      controller.togglePalette();
+      expect(controller.paletteOpen, isTrue);
+      expect(notifications, equals(1));
+      controller.togglePalette();
+      expect(controller.paletteOpen, isFalse);
+      expect(notifications, equals(2));
+
+      // openPalette/closePalette repetidos são no-op (sem notificação extra).
+      controller.openPalette();
+      expect(notifications, equals(3));
+      controller.openPalette();
+      expect(notifications, equals(3));
+      controller.closePalette();
+      expect(notifications, equals(4));
+      controller.closePalette();
+      expect(notifications, equals(4));
+
+      // openDrawer -> drawerOpen=true, drawerGroupId=null.
+      controller.openDrawer();
+      expect(controller.drawerOpen, isTrue);
+      expect(controller.drawerGroupId, isNull);
+      expect(notifications, equals(5));
+
+      // openDrawer repetido já na raiz é no-op.
+      controller.openDrawer();
+      expect(notifications, equals(5));
+
+      // drillIntoGroup -> drawerGroupId=grupo.
+      controller.drillIntoGroup('grupo1');
+      expect(controller.drawerGroupId, equals('grupo1'));
+      expect(notifications, equals(6));
+
+      // drillIntoGroup com o mesmo id já aberto é no-op.
+      controller.drillIntoGroup('grupo1');
+      expect(notifications, equals(6));
+
+      // openDrawer aberto num grupo reseta para a raiz (1 notificação).
+      controller.openDrawer();
+      expect(controller.drawerOpen, isTrue);
+      expect(controller.drawerGroupId, isNull);
+      expect(notifications, equals(7));
+
+      // backToDrawerRoot já na raiz é no-op.
+      controller.backToDrawerRoot();
+      expect(notifications, equals(7));
+
+      // drill + back: drawerGroupId null->grupo->null, voltar mantém aberta.
+      controller.drillIntoGroup('grupo1');
+      expect(notifications, equals(8));
+      controller.backToDrawerRoot();
+      expect(controller.drawerGroupId, isNull);
+      expect(controller.drawerOpen, isTrue);
+      expect(notifications, equals(9));
+
+      // closeDrawer -> drawerOpen=false, drawerGroupId=null; repetir é no-op.
+      controller.closeDrawer();
+      expect(controller.drawerOpen, isFalse);
+      expect(controller.drawerGroupId, isNull);
+      expect(notifications, equals(10));
+      controller.closeDrawer();
+      expect(notifications, equals(10));
+
+      // drillIntoGroup com a gaveta fechada abre direto no grupo.
+      controller.drillIntoGroup('grupo2');
+      expect(controller.drawerOpen, isTrue);
+      expect(controller.drawerGroupId, equals('grupo2'));
+      expect(notifications, equals(11));
+
+      // backToDrawerRoot com a gaveta fechada é no-op (não abre).
+      controller.closeDrawer();
+      expect(notifications, equals(12));
+      controller.backToDrawerRoot();
+      expect(controller.drawerOpen, isFalse);
+      expect(notifications, equals(12));
+    });
+  });
+
+  group('CT-003-Ondas — Transições válidas e notificação reativa nos controllers nativos das 4 ondas', () {
     test('TrAccordionController(max: 1) fecha índice 0 ao abrir índice 1', () {
       final controller = TrAccordionController(max: 1);
       addTearDown(controller.dispose);

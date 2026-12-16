@@ -5,6 +5,7 @@ import 'package:trama_ui_example/app_router.dart';
 import 'package:trama_ui_example/presentation/pages/introduction/introduction_widgets.dart';
 import 'package:trama_ui_example/presentation/widgets/documentation_widgets.dart';
 import 'package:trama_ui_example/theme/catalog_theme_preset.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Página inicial de boas-vindas do catálogo: proposta de valor do Design
 /// System, dupla porta de entrada (codar vs. avaliar), mini-cenário vivo
@@ -48,6 +49,7 @@ class HomePage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            _buildPubDevLink(context, ds),
             _buildHero(context, ds),
             _buildLiveScenario(context, ds),
             const BuiltWithChips(
@@ -199,6 +201,94 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  /// Banner em destaque no topo da página que abre o link do pub.dev no
+  /// navegador externo.
+  Widget _buildPubDevLink(BuildContext context, TrTheme ds) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TrTappable(
+          semanticsLabel:
+              'Explore o pacote completo no pub.dev, abre em nova aba',
+          borderRadius: ds.borderRadius.md,
+          onPress: () async {
+            final uri = Uri.parse('https://pub.dev/packages/trama_ui');
+            if (!await launchUrl(uri)) {
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Não foi possível abrir o link'),
+                  ),
+                );
+              }
+            }
+          },
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 72),
+            padding: EdgeInsets.symmetric(
+              horizontal: ds.spacing.lg,
+              vertical: ds.spacing.md,
+            ),
+            decoration: BoxDecoration(
+              color: ds.colors.primaryContainer,
+              borderRadius: ds.borderRadius.md,
+              border: Border.all(color: ds.colors.primary, width: 2),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: ds.colors.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: TrIcon(
+                    TrIcons.link,
+                    size: 22,
+                    color: ds.colors.onPrimary,
+                  ),
+                ),
+                SizedBox(width: ds.spacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Explore o pacote completo no pub.dev',
+                        style: ds.typography.titleMedium.copyWith(
+                          color: ds.colors.onPrimaryContainer,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      SizedBox(height: ds.spacing.xxs),
+                      Text(
+                        'pub.dev/packages/trama_ui',
+                        style: ds.typography.bodyMedium.copyWith(
+                          color: ds.colors.onPrimaryContainer
+                              .withValues(alpha: 0.75),
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(width: ds.spacing.sm),
+                TrIcon(
+                  TrIcons.arrowRight,
+                  size: 24,
+                  color: ds.colors.onPrimaryContainer,
+                ),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(height: ds.spacing.xl),
+      ],
     );
   }
 }

@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify:
-    name: Analyze & Test
+    name: Format, Analyze & Bundled Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -24,11 +24,62 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed lib test example/lib example/test
+      - name: Generate test bundles and run format, analyze & tests in parallel
+        shell: bash
+        run: |
+          set -u
+          VCPUS="$(nproc)"
+          TEST_JOBS="$VCPUS"
+          if [ "$TEST_JOBS" -gt 4 ]; then
+            TEST_JOBS=4
+          fi
+          echo "RUNNER vcpus=$VCPUS test_jobs=$TEST_JOBS"
 
-      - name: Analyze package
-        run: flutter analyze lib test
+          dart scripts/generate_test_bundles.dart "$TEST_JOBS"
 
-      - name: Run tests
-        run: flutter test
+          START="$(date +%s)"
+
+          (
+            dart format --output=none --set-exit-if-changed lib test example/lib example/test > format.log 2>&1
+            echo "$?" > format.status
+            echo "TIMING format=$(( $(date +%s) - START ))s" > format.timing
+          ) &
+
+          (
+            flutter analyze --no-pub lib test > analyze.log 2>&1
+            echo "$?" > analyze.status
+            echo "TIMING analyze=$(( $(date +%s) - START ))s" > analyze.timing
+          ) &
+
+          (
+            flutter test test/test_bundle --no-pub --concurrency="$TEST_JOBS" > test.log 2>&1
+            echo "$?" > test.status
+            echo "TIMING tests_bundled=$(( $(date +%s) - START ))s" > test.timing
+          ) &
+
+          wait
+
+          echo "=== TIMINGS ==="
+          cat format.timing analyze.timing test.timing
+          echo "TIMING total_parallel=$(( $(date +%s) - START ))s"
+
+          FORMAT_EXIT="$(cat format.status)"
+          ANALYZE_EXIT="$(cat analyze.status)"
+          TEST_EXIT="$(cat test.status)"
+
+          if [ "$FORMAT_EXIT" -ne 0 ]; then
+            echo "=== FORMAT FAILED ==="
+            cat format.log
+          fi
+          if [ "$ANALYZE_EXIT" -ne 0 ]; then
+            echo "=== ANALYZE FAILED ==="
+            cat analyze.log
+          fi
+          if [ "$TEST_EXIT" -ne 0 ]; then
+            echo "=== TESTS FAILED ==="
+            cat test.log
+          fi
+
+          if [ "$FORMAT_EXIT" -ne 0 ] || [ "$ANALYZE_EXIT" -ne 0 ] || [ "$TEST_EXIT" -ne 0 ]; then
+            exit 1
+          fi

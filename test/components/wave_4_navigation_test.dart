@@ -96,6 +96,9 @@ void main() {
                           children: [
                             TrSidebar(
                               controller: sidebarController,
+                              // Harness legado de 200px: sem o campo de busca
+                              // (spec T3) para manter o viewport da lista.
+                              searchEnabled: false,
                               header: const Text('Menu'),
                               footer: const Text('v1.0'),
                               groups: [
@@ -104,6 +107,7 @@ void main() {
                                   label: 'Principal',
                                   children: [
                                     TrSidebarItem(
+                                      id: 'dashboard',
                                       label: 'Dashboard',
                                       icon: TrIcons.home,
                                       selected: true,
@@ -352,6 +356,545 @@ void main() {
       final tabsB = TrTabsStyle.inherit(dark);
       expect(tabsA.copyWith(contentSpacing: 20).contentSpacing, 20);
       expect(TrTabsStyle.lerp(tabsA, tabsB, 0.5), isNotNull);
+    });
+  });
+
+  group('TrSidebar desktop T3 (CT-006..CT-009, CT-017, CT-018, CT-032)', () {
+    testWidgets('CT-006: grupo_expansivel_alterna_sem_navegar', (tester) async {
+      final selecoes = <String>[];
+      final controller = TrSidebarController(
+        initiallyExpanded: true,
+        expandedGroups: <String>{},
+      );
+      addTearDown(controller.dispose);
+
+      await tester.pumpWidget(
+        buildTestApp(
+          child: Scaffold(
+            body: Row(
+              children: [
+                TrSidebar(
+                  controller: controller,
+                  onDestinationSelected: selecoes.add,
+                  groups: const [
+                    TrSidebarGroup(
+                      id: 'atendimento',
+                      label: 'Atendimento',
+                      mode: TrSidebarGroupMode.expandable,
+                      initiallyExpanded: false,
+                      children: [
+                        TrSidebarItem(
+                          id: 'fila',
+                          label: 'Fila',
+                          icon: TrIcons.home,
+                        ),
+                        TrSidebarItem(
+                          id: 'conversas',
+                          label: 'Conversas',
+                          icon: TrIcons.chat,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Grupo inicia recolhido: folhas não visíveis.
+      // (TrCollapsible recolhido mantém os filhos na árvore clipados,
+      //  excluindo-os da semântica — verificamos a flag `excluding` do
+      //  ExcludeSemantics, pois bySemanticsLabel casa o widget Semantics
+      //  independentemente da exclusão.)
+      bool leafExcluded(String label) {
+        final finder = find.ancestor(
+          of: find.text(label),
+          matching: find.byType(ExcludeSemantics),
+        );
+        return tester
+            .widget<ExcludeSemantics>(finder.first)
+            .excluding;
+      }
+
+      expect(controller.isGroupExpanded('atendimento'), isFalse);
+      expect(leafExcluded('Fila'), isTrue);
+      expect(leafExcluded('Conversas'), isTrue);
+
+      // 1º tap: expande, sem navegar
+      await tester.tap(find.text('Atendimento'));
+      await tester.pumpAndSettle();
+
+      expect(controller.isGroupExpanded('atendimento'), isTrue);
+      expect(find.text('Fila'), findsOneWidget);
+      expect(find.text('Conversas'), findsOneWidget);
+      expect(leafExcluded('Fila'), isFalse);
+      expect(selecoes, isEmpty);
+
+      // 2º tap: recolhe, sem navegar
+      await tester.tap(find.text('Atendimento'));
+      await tester.pumpAndSettle();
+
+      expect(controller.isGroupExpanded('atendimento'), isFalse);
+      expect(leafExcluded('Fila'), isTrue);
+      expect(leafExcluded('Conversas'), isTrue);
+      expect(selecoes, isEmpty);
+    });
+
+    testWidgets('CT-007: grupo_navegavel_navega_sem_expandir', (tester) async {
+      final selecoes = <String>[];
+      final controller = TrSidebarController(
+        initiallyExpanded: true,
+        expandedGroups: <String>{},
+      );
+      addTearDown(controller.dispose);
+
+      await tester.pumpWidget(
+        buildTestApp(
+          child: Scaffold(
+            body: Row(
+              children: [
+                TrSidebar(
+                  controller: controller,
+                  onDestinationSelected: selecoes.add,
+                  groups: const [
+                    TrSidebarGroup(
+                      id: 'navegavel',
+                      label: 'Navegável',
+                      mode: TrSidebarGroupMode.navigable,
+                      destinationId: 'destino-navegavel',
+                      initiallyExpanded: false,
+                      children: [
+                        TrSidebarItem(
+                          id: 'item1',
+                          label: 'Item 1',
+                          icon: TrIcons.home,
+                        ),
+                      ],
+                    ),
+                    TrSidebarGroup(
+                      id: 'semDestino',
+                      label: 'Sem Destino',
+                      mode: TrSidebarGroupMode.navigable,
+                      initiallyExpanded: false,
+                      children: [
+                        TrSidebarItem(
+                          id: 'item2',
+                          label: 'Item 2',
+                          icon: TrIcons.home,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Tap no grupo navegável com destinationId
+      await tester.tap(find.text('Navegável'));
+      await tester.pumpAndSettle();
+
+      expect(selecoes, ['destino-navegavel']);
+      expect(controller.isGroupExpanded('navegavel'), isFalse);
+
+      // Tap no grupo navegável sem destinationId (inerte)
+      await tester.tap(find.text('Sem Destino'));
+      await tester.pumpAndSettle();
+
+      // Nenhuma nova seleção emitida
+      expect(selecoes, ['destino-navegavel']);
+      expect(controller.isGroupExpanded('semDestino'), isFalse);
+    });
+
+    testWidgets('CT-008: destino_corrente_destacado_e_migra', (tester) async {
+      final selecoes = <String>[];
+      var currentDestinationId = 'fila';
+
+      await tester.pumpWidget(
+        buildTestApp(
+          child: StatefulBuilder(
+            builder: (context, setState) {
+              return Scaffold(
+                body: Row(
+                  children: [
+                    TrSidebar(
+                      currentDestinationId: currentDestinationId,
+                      onDestinationSelected: (id) {
+                        selecoes.add(id);
+                        // Harness confirma o novo destino
+                        setState(() => currentDestinationId = id);
+                      },
+                      groups: const [
+                        TrSidebarGroup(
+                          id: 'main',
+                          label: 'Principal',
+                          children: [
+                            TrSidebarItem(
+                              id: 'fila',
+                              label: 'Fila',
+                              icon: TrIcons.home,
+                            ),
+                            TrSidebarItem(
+                              id: 'conversas',
+                              label: 'Conversas',
+                              icon: TrIcons.chat,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Nó de semântica do tile (o Semantics com o label), não o do Text.
+      nodeFor(String label) {
+        final finder = find.ancestor(
+          of: find.text(label),
+          matching: find.byWidgetPredicate(
+            (w) => w is Semantics && w.properties.label == label,
+          ),
+        );
+        return tester.getSemantics(finder.first);
+      }
+
+      // Verificar selected inicial: fila
+      expect(
+        nodeFor('Fila').flagsCollection.isSelected.toString(),
+        contains('isTrue'),
+      );
+      expect(
+        nodeFor('Conversas').flagsCollection.isSelected.toString(),
+        contains('isFalse'),
+      );
+
+      // Tap em conversas
+      await tester.tap(find.text('Conversas'));
+      await tester.pumpAndSettle();
+
+      expect(selecoes, ['conversas']);
+
+      // Verificar migração do destaque: conversas selected, fila não
+      expect(
+        nodeFor('Fila').flagsCollection.isSelected.toString(),
+        contains('isFalse'),
+      );
+      expect(
+        nodeFor('Conversas').flagsCollection.isSelected.toString(),
+        contains('isTrue'),
+      );
+    });
+
+    testWidgets('CT-009: recolhido_tooltip_expandido_sem', (tester) async {
+      final controller = TrSidebarController(initiallyExpanded: true);
+      addTearDown(controller.dispose);
+
+      await tester.pumpWidget(
+        buildTestApp(
+          child: Scaffold(
+            body: Row(
+              children: [
+                TrSidebar(
+                  controller: controller,
+                  groups: const [
+                    TrSidebarGroup(
+                      id: 'main',
+                      label: 'Principal',
+                      children: [
+                        TrSidebarItem(
+                          id: 'dashboard',
+                          label: 'Dashboard',
+                          icon: TrIcons.home,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Expandido: rótulo visível, sem Tooltip
+      expect(find.text('Dashboard'), findsOneWidget);
+      expect(find.byType(Tooltip), findsNothing);
+
+      // Recolher
+      controller.collapse();
+      await tester.pumpAndSettle();
+
+      // Recolhido: rótulo oculto, Tooltip deve existir
+      expect(find.text('Dashboard'), findsNothing);
+      expect(find.byType(Tooltip), findsOneWidget);
+
+      // Expandir novamente: rótulo restaurado, sem Tooltip
+      controller.expand();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Dashboard'), findsOneWidget);
+      expect(find.byType(Tooltip), findsNothing);
+    });
+
+    testWidgets('CT-017: utilitario_oculto_some_no_recolhido', (tester) async {
+      final callbacks = <String>[];
+      final controller = TrSidebarController(initiallyExpanded: true);
+      addTearDown(controller.dispose);
+
+      await tester.pumpWidget(
+        buildTestApp(
+          child: Scaffold(
+            body: Row(
+              children: [
+                TrSidebar(
+                  controller: controller,
+                  onUtilityPressed: callbacks.add,
+                  utilities: const [
+                    TrSidebarUtility(
+                      id: 'notificacoes',
+                      icon: TrIcons.bell,
+                      label: 'Notificações',
+                    ),
+                    TrSidebarUtility(
+                      id: 'telefone',
+                      icon: TrIcons.chat,
+                      label: 'Telefone',
+                      visibleWhenCollapsed: false,
+                    ),
+                  ],
+                  groups: const [
+                    TrSidebarGroup(
+                      id: 'main',
+                      label: 'Principal',
+                      children: [
+                        TrSidebarItem(
+                          id: 'dashboard',
+                          label: 'Dashboard',
+                          icon: TrIcons.home,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Ambos visíveis no expandido
+      expect(find.text('Notificações'), findsOneWidget);
+      expect(find.text('Telefone'), findsOneWidget);
+
+      // Tap nos dois
+      await tester.tap(find.text('Notificações'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Telefone'));
+      await tester.pumpAndSettle();
+
+      expect(callbacks, ['notificacoes', 'telefone']);
+      expect(callbacks.length, 2);
+
+      // Recolher
+      controller.collapse();
+      await tester.pumpAndSettle();
+
+      // No recolhido: notificações visível (ícone), telefone oculto
+      // Rótulos não aparecem no recolhido, mas ícones sim
+      expect(find.text('Notificações'), findsNothing);
+      expect(find.text('Telefone'), findsNothing);
+
+      // Verificar via Semantics: notificações existe, telefone não
+      final notificacoesFinder = find.bySemanticsLabel('Notificações');
+      final telefoneFinder = find.bySemanticsLabel('Telefone');
+      expect(notificacoesFinder, findsOneWidget);
+      expect(telefoneFinder, findsNothing);
+    });
+
+    testWidgets('CT-018: pausa_reflete_estado_no_rotulo', (tester) async {
+      final callbacks = <String>[];
+
+      // Montar com pausa ATIVA
+      await tester.pumpWidget(
+        buildTestApp(
+          child: Scaffold(
+            body: Row(
+              children: [
+                TrSidebar(
+                  onUtilityPressed: callbacks.add,
+                  utilities: const [
+                    TrSidebarUtility(
+                      id: 'pausa',
+                      icon: TrIcons.hourglass,
+                      label: 'Pausar',
+                      activeLabel: 'Pausa ativa',
+                      active: true,
+                    ),
+                  ],
+                  groups: const [
+                    TrSidebarGroup(
+                      id: 'main',
+                      label: 'Principal',
+                      children: [
+                        TrSidebarItem(
+                          id: 'dashboard',
+                          label: 'Dashboard',
+                          icon: TrIcons.home,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Ativo: rótulo "Pausa ativa" e selected=true
+      expect(find.text('Pausa ativa'), findsOneWidget);
+      expect(find.text('Pausar'), findsNothing);
+
+      // Nó do Semantics do tile (label == rótulo exibido).
+      String selectedOf(String label) {
+        final finder = find.ancestor(
+          of: find.text(label),
+          matching: find.byWidgetPredicate(
+            (w) => w is Semantics && w.properties.label == label,
+          ),
+        );
+        return tester
+            .getSemantics(finder.first)
+            .flagsCollection
+            .isSelected
+            .toString();
+      }
+
+      expect(selectedOf('Pausa ativa'), contains('isTrue'));
+
+      // Tap emite pausa 1x
+      await tester.tap(find.text('Pausa ativa'));
+      await tester.pumpAndSettle();
+      expect(callbacks, ['pausa']);
+
+      // Montar com pausa INATIVA
+      await tester.pumpWidget(
+        buildTestApp(
+          child: Scaffold(
+            body: Row(
+              children: [
+                TrSidebar(
+                  onUtilityPressed: callbacks.add,
+                  utilities: const [
+                    TrSidebarUtility(
+                      id: 'pausa',
+                      icon: TrIcons.hourglass,
+                      label: 'Pausar',
+                      activeLabel: 'Pausa ativa',
+                      active: false,
+                    ),
+                  ],
+                  groups: const [
+                    TrSidebarGroup(
+                      id: 'main',
+                      label: 'Principal',
+                      children: [
+                        TrSidebarItem(
+                          id: 'dashboard',
+                          label: 'Dashboard',
+                          icon: TrIcons.home,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Inativo: rótulo normal, selected=false
+      expect(find.text('Pausar'), findsOneWidget);
+      expect(find.text('Pausa ativa'), findsNothing);
+
+      expect(selectedOf('Pausar'), contains('isFalse'));
+    });
+
+    testWidgets('CT-032: apresenta_exatamente_a_lista', (tester) async {
+      await tester.pumpWidget(
+        buildTestApp(
+          child: const Scaffold(
+            body: Row(
+              children: [
+                TrSidebar(
+                  groups: [
+                    TrSidebarGroup(
+                      id: 'main',
+                      label: 'Principal',
+                      children: [
+                        TrSidebarItem(
+                          id: 'fila',
+                          label: 'Fila',
+                          icon: TrIcons.home,
+                        ),
+                        TrSidebarItem(
+                          id: 'conversas',
+                          label: 'Conversas',
+                          icon: TrIcons.chat,
+                          badgeText: '3',
+                        ),
+                        TrSidebarItem(
+                          id: 'relatorios',
+                          label: 'Relatórios',
+                          icon: TrIcons.fileText,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Células == 3 na ordem
+      expect(find.text('Fila'), findsOneWidget);
+      expect(find.text('Conversas'), findsOneWidget);
+      expect(find.text('Relatórios'), findsOneWidget);
+
+      // Badge "3" só onde fornecido
+      expect(find.text('3'), findsOneWidget);
+      expect(find.text('Novo'), findsNothing);
+
+      // Nenhum outro selo/contador inventado
+      expect(find.text('0'), findsNothing);
+      expect(find.text('99'), findsNothing);
     });
   });
 }

@@ -54,6 +54,8 @@ export 'pages/data_presentation/calendar_page.dart';
 export 'pages/data_presentation/item_group_page.dart';
 export 'pages/data_presentation/item_page.dart';
 export 'pages/data_presentation/line_calendar_page.dart';
+export 'pages/data_presentation/tr_json_view_page.dart';
+export 'pages/data_presentation/tr_scheduler_page.dart';
 export 'pages/lists/carousel_page.dart';
 export 'pages/lists/category_chip_page.dart';
 export 'pages/lists/list_horizontal_page.dart';

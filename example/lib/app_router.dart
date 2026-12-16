@@ -15,6 +15,8 @@ import 'presentation/pages/data_presentation/calendar_page.dart';
 import 'presentation/pages/data_presentation/item_group_page.dart';
 import 'presentation/pages/data_presentation/item_page.dart';
 import 'presentation/pages/data_presentation/line_calendar_page.dart';
+import 'presentation/pages/data_presentation/tr_json_view_page.dart';
+import 'presentation/pages/data_presentation/tr_scheduler_page.dart';
 import 'presentation/pages/examples/design_system_docs_page.dart';
 import 'presentation/pages/examples/example_list_page.dart';
 import 'presentation/pages/examples/examples_page.dart';
@@ -166,6 +168,8 @@ class AppRoutes {
   static const String itemGroup = 'components/data-presentation/item-group';
   static const String lineCalendar =
       'components/data-presentation/line-calendar';
+  static const String scheduler = 'components/data-presentation/scheduler';
+  static const String jsonView = 'components/data-presentation/json-view';
   static const String carousel = 'carrossel';
   static const String categoryChip = 'chip-categoria';
   static const String listHorizontal = 'lista-horizontal';
@@ -283,6 +287,8 @@ class RouteMapping {
     AppRoutes.item: 'item',
     AppRoutes.itemGroup: 'item-group',
     AppRoutes.lineCalendar: 'line-calendar',
+    AppRoutes.scheduler: 'tr-scheduler',
+    AppRoutes.jsonView: 'tr-json-view',
     AppRoutes.carousel: 'carousel',
     AppRoutes.categoryChip: 'category-chip',
     AppRoutes.listHorizontal: 'list-horizontal',
@@ -388,6 +394,8 @@ class RouteMapping {
     'item': AppRoutes.item,
     'item-group': AppRoutes.itemGroup,
     'line-calendar': AppRoutes.lineCalendar,
+    'tr-scheduler': AppRoutes.scheduler,
+    'tr-json-view': AppRoutes.jsonView,
     'carousel': AppRoutes.carousel,
     'category-chip': AppRoutes.categoryChip,
     'list-horizontal': AppRoutes.listHorizontal,
@@ -815,6 +823,20 @@ GoRouter createAppRouter({
             pageBuilder: (context, state) => NoTransitionPage(
               key: state.pageKey,
               child: const LineCalendarPage(),
+            ),
+          ),
+          GoRoute(
+            path: '/${AppRoutes.scheduler}',
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const TrSchedulerPage(),
+            ),
+          ),
+          GoRoute(
+            path: '/${AppRoutes.jsonView}',
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const TrJsonViewPage(),
             ),
           ),
           GoRoute(

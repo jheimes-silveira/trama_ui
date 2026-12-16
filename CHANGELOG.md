@@ -5,6 +5,21 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## 0.3.0
+
+### Adicionado
+- **`TrSidebar` — navegação multinível, API genérica e mobile autônomo**:
+  - Suporte a subníveis (`TrSidebarItem.subGroups`) com dois modos de apresentação no desktop/web via `TrSidebarSubMenuMode`: painel secundário externo recolhível (`panel`, `220px` ↔ `56px` mantendo os ícones com tooltip) e sublista interna indentada (`inline`).
+  - API genérica de CTA destacado (`TrSidebarAction` em `primaryAction`) e rótulos configuráveis para internacionalização (`TrSidebarLabels` em `labels`).
+  - Controle programático de subpainel e drill-down no `TrSidebarController` (`subPanelExpanded`, `toggleSubPanel()`, `setSubPanelExpanded()`, `drawerItemId`, `drillIntoItem()`).
+  - Paleta de busca (`TrSidebarCatalog.derive`/`filter` indexando níveis e subníveis), atalhos globais via `TrSidebarShortcuts` (`Ctrl+K`, `Ctrl+J`, `Escape`), botão integrado de recolher/expandir (`showCollapseButton`), barra compacta de utilitários (`compactUtilities`) e menu de perfil flutuante via `TrPortal` (funcional tanto expandido quanto recolhido).
+  - Apresentação mobile autônoma abaixo de `mobileBreakpoint`: barra inferior flutuante em pílula com FAB circular separado, gesto de borda esquerda, gaveta de tela cheia com cards agrupados, drill-down em `subGroups` e respeito automático a `SafeArea` (`MediaQuery.paddingOf`).
+- **`TrJsonView`**: novo componente de visualização interativa de JSON com expansão/recolhimento de nós e integração ao tema.
+- **`TrScheduler`**: novo componente de agendamento/calendário integrado ao Design System.
+
+### Melhorado
+- **Fidelidade visual e usabilidade Web no `TrSidebar`**: estados de hover via `MouseRegion`, borda destacada no item ativo (`itemSelectedBorderColor`), espaçamentos refinados, scroll único no painel de submenu e largura recolhida unificada (`56px`) sem overflows durante animações.
+
 ## 0.2.1
 
 ### Corrigido

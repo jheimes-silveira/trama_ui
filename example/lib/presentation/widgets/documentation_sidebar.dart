@@ -219,12 +219,11 @@ class _DocumentationSidebarState extends State<DocumentationSidebar> {
             children: _flattenMenuItems(section.items)
                 .map(
                   (item) => TrSidebarItem(
+                    id: item.id,
                     label: item.title,
                     icon: item.id == widget.selectedId
                         ? (item.selectedIcon ?? item.icon)
                         : item.icon,
-                    selected: item.id == widget.selectedId,
-                    onPress: () => widget.onItemSelected(item.id),
                   ),
                 )
                 .toList(growable: false),
@@ -243,6 +242,10 @@ class _DocumentationSidebarState extends State<DocumentationSidebar> {
 
     return TrSidebar(
       controller: widget.controller,
+      searchEnabled: false,
+      mobilePresentationEnabled: false,
+      currentDestinationId: widget.selectedId,
+      onDestinationSelected: widget.onItemSelected,
       style: _buildSidebarStyle(ds),
       header: _SidebarHeader(
         searchController: _effectiveSearchController,

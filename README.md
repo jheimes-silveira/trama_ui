@@ -39,10 +39,15 @@ Ou adicione manualmente ao seu `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  trama_ui: ^0.2.1
+  trama_ui: ^0.3.0
 ```
 
 > Requer Dart SDK `^3.13.0` e Flutter `>=3.47.0`. Suporta Android, iOS, macOS, **Web**, Windows e Linux.
+
+### Novidades da 0.3.0
+
+- **`TrSidebar` completo (Desktop/Web e Mobile):** navegação multinível (`subGroups`) com painel secundário recolhível ou sublista interna (`TrSidebarSubMenuMode`), busca com paleta (`Ctrl+K`), ação principal genérica (`TrSidebarAction`), internacionalização (`TrSidebarLabels`), menu de perfil flutuante (`TrPortal`) e modo mobile autônomo com barra flutuante em pílula, FAB separado e gaveta com drill-down em subníveis.
+- **Novos componentes:** `TrJsonView` (visualizador interativo de JSON) e `TrScheduler` (agenda/calendário).
 
 ### Notas de migração para a 0.2.0
 
@@ -212,6 +217,8 @@ MaterialApp(
 | **`typography` + `fontFamily`** | Escala tipográfica, pesos e família de fonte propagados para todo o `ThemeData` e widgets `Tr*` |
 | **`shadows`** | Elevação de cards, popovers, modais e menus (suave, difusa, dura ou plana) |
 | **`borderWidth`** | Espessura global de bordas (`0.0` sem hairline até contornos marcantes como `2.0`) herdada automaticamente pelos `Tr*Style.inherit(theme)` |
+| **`schedulerTheme`** | Tema dedicado do `TrScheduler` (`TrSchedulerTheme`/`TrSchedulerStyle`): fundos da grade, cores de hoje/agora, blocos de evento e alturas — registrado automaticamente e substituível por tema |
+| **`jsonViewTheme`** | Tema dedicado do `TrJsonView` (`TrJsonViewTheme`/`TrJsonViewStyle`): fundos, cores de sintaxe, erros/busca e métricas do editor — registrado automaticamente e substituível por tema |
 
 ### Aplicativo de Exemplo (`example/`)
 
@@ -233,7 +240,7 @@ Todas as classes públicas seguem o prefixo **`Tr`** e são exportadas a partir 
 
 | Classe / Função | Papel | Principais parâmetros / recursos |
 | :--- | :--- | :--- |
-| **`TrTheme`** | `ThemeExtension` central do Design System | `TrTheme.light(...)`, `TrTheme.dark(...)`, `TrTheme.of(context)` (`colors`, `typography`, `spacing`, `borderRadius`, `shadows`, `borderWidth`, `fontFamily`, `extensions`) |
+| **`TrTheme`** | `ThemeExtension` central do Design System | `TrTheme.light(...)`, `TrTheme.dark(...)`, `TrTheme.of(context)` (`colors`, `typography`, `spacing`, `borderRadius`, `shadows`, `borderWidth`, `fontFamily`, `schedulerTheme`, `jsonViewTheme`, `extensions`) |
 | **`TrTokens`** | Tokens estáticos de design | `colorPrimary`, `spaceXxs`..`spaceXxxxl`, `radiusXs`..`radiusFull`, tipografia, sombras e breakpoints |
 | **`TrLocalizations`** | Localização nativa (`pt_BR` e `en`) | `TrLocalizations.delegate`, `supportedLocales`, `TrLocalizations.of(context)` |
 | **`TrButton`** | Botão canônico e modo ícone (`TrButton.icon`) | `label`, `child`, `variant` (`primary`, `secondary`, `destructive`, `outline`, `ghost`, `text`), `prefix`, `suffix`, `isLoading`, `enabled`, `style` |
@@ -247,6 +254,8 @@ Todas as classes públicas seguem o prefixo **`Tr`** e são exportadas a partir 
 | **`TrAlert`** | Banner contextual com `liveRegion` | `title`, `subtitle`, `icon`, `variant`; construtores `.success()`, `.warning()`, `.destructive()` |
 | **`TrTabs`** | Abas com navegação por teclado | `children` (`TrTabEntry`), `controller` (`TrTabsController`), `initialIndex`, `onChange` |
 | **`TrCalendar`** | Calendário (único, múltiplo ou intervalo) | `controller`, `initialMonth` (`TrLocalDate`), `start`, `end`, `initialView` (`days`, `months`, `years`), `onDayPressed` |
+| **`TrScheduler`** | Calendário avançado com eventos (Dia/Semana/Mês/Agenda) | `controller` (`TrSchedulerController`), `eventsController` (`TrSchedulerEventsController`), `viewConfiguration` (`TrSchedulerDay/MultiDay/Month/ScheduleViewConfiguration`), `style`/`theme`, `onEventTapped`, `onSlotTapped`, arrastar/redimensionar |
+| **`TrJsonView`** | Editor JSON (árvore + texto) com erros precisos | `json` ou `controller` (`TrJsonViewController`: `format`/`minify`/`sortKeys`, modos `TrJsonViewMode.tree/text`, busca, undo/redo, edições por `TrJsonPath`), `onChanged` (só válido), `onTextChanged`, `onErrorsChanged` (`TrJsonDiagnostic`), `readOnly`, `labels`, `theme`/`style` |
 | **`TrDataTable<T>`** | Tabela de dados com ordenação e ações | `columns` (`TrDataTableColumn`), `TrDataTableActionColumn`, seleção e `cellBuilder` customizado |
 
 ### Mapa Completo de Categorias
@@ -258,10 +267,151 @@ Todas as classes públicas seguem o prefixo **`Tr`** e são exportadas a partir 
 | **Feedback** | `TrAlert`, `TrProgress`, `TrToast`, `TrToaster`, `TrTopSnackbar`, `TrSkeleton`, `TrEmptyState`, `TrRefreshIndicator` |
 | **Overlays** | `TrDialog`, `TrSheet`, `TrPersistentSheet`, `TrPopover`, `TrPopoverMenu`, `TrContextMenu`, `TrTooltip` |
 | **Tiles** | `TrTile`, `TrTileGroup`, `TrSelectMenuTile`, `TrSelectTileGroup` |
-| **Dados** | `TrAccordion`, `TrAvatar`, `TrBadge`, `TrCalendar`, `TrLineCalendar`, `TrCard`, `TrItem`, `TrItemGroup`, `TrDataTable`, `TrKpiCard`, `TrTimeline`, `TrAuditTimeline`, `TrCarouselSlider`, `TrPdfViewer`, `TrDocumentViewer`, `TrHtmlText` |
+| **Dados** | `TrAccordion`, `TrAvatar`, `TrBadge`, `TrCalendar`, `TrLineCalendar`, `TrScheduler`, `TrJsonView`, `TrCard`, `TrItem`, `TrItemGroup`, `TrDataTable`, `TrKpiCard`, `TrTimeline`, `TrAuditTimeline`, `TrCarouselSlider`, `TrPdfViewer`, `TrDocumentViewer`, `TrHtmlText` |
 | **Formulários** | `TrButton`, `TrTextField`, `TrTextFormField`, `TrSearchField`, `TrAutocomplete`, `TrCheckbox`, `TrSwitch`, `TrRadio`, `TrSelect`, `TrMultiSelect`, `TrSelectGroup`, `TrSlider`, `TrDateField`, `TrTimeField`, `TrTimePicker`, `TrPicker`, `TrOtpField`, `TrLabel`, `TrFilePicker` |
 | **Navegação** | `TrSidebar`, `TrBottomNavigationBar`, `TrBreadcrumb`, `TrHeader`, `TrAppBar`, `TrPagination`, `TrTabs`, `TrStepIndicator`, `TrMonthNavigation` |
 | **Iconografia** | `TrIcon`, `TrIcons`, `TrIconButton`, `TrIconData` |
+
+---
+
+## TrScheduler — calendário avançado com eventos
+
+O **`TrScheduler`** é o calendário completo do `trama_ui` para telas que precisam de **eventos com horário** (agendas de clínicas, reservas, grades de aula, rituais de time): quatro visualizações — **Dia**, **Semana (multi-dia)**, **Mês** e **Agenda (schedule)** — com eventos **arrastáveis** (pressão longa) e **redimensionáveis** pelas bordas, faixa de **dia inteiro**, linha do horário atual ("agora"), destaque do dia atual e overlay "+N mais" na vista mensal. Toda a aparência deriva dos tokens do `TrTheme` (claro/escuro e temas customizados) por meio do tema dedicado `TrSchedulerTheme`/`TrSchedulerStyle`, sem dependências externas de calendário.
+
+> Para apenas **selecionar datas** (dia/mês/intervalo, sem horários), continue usando o `TrCalendar` — mais leve e direto. Use o `TrScheduler` quando a hora de início/fim do compromisso importa.
+
+### Modelo de uso (dois controllers + configurações de vista)
+
+```dart
+import 'package:trama_ui/trama_ui.dart';
+
+// 1) Eventos (fonte de dados). Horários em UTC — use DateTime.utc(...).
+final eventsController = TrSchedulerEventsController(
+  initialEvents: [
+    TrSchedulerEvent(
+      start: DateTime.utc(2026, 6, 15, 9),
+      end: DateTime.utc(2026, 6, 15, 10),
+      title: 'Consulta — Maria Silva',
+    ),
+    TrSchedulerEvent(
+      start: DateTime.utc(2026, 6, 18),
+      end: DateTime.utc(2026, 6, 19),
+      title: 'Inventário',
+      isAllDay: true, // faixa de dia inteiro no topo da grade
+    ),
+  ],
+);
+
+// 2) Navegação/visualização/seleção.
+final controller = TrSchedulerController(
+  viewConfiguration: const TrSchedulerMultiDayViewConfiguration(), // Semana
+  initialDate: DateTime.utc(2026, 6, 15),
+);
+
+// 3) Widget (precisa de altura limitada: Expanded ou SizedBox).
+SizedBox(
+  height: 520,
+  child: TrScheduler(
+    controller: controller,
+    eventsController: eventsController,
+    onEventTapped: controller.selectEvent,
+    onSlotTapped: (dateTime) {
+      // Toque em horário vazio: abra o formulário de novo evento.
+    },
+    onEventRescheduled: (event) {
+      // Arrastar concluiu: persista event.start/event.end.
+    },
+  ),
+)
+```
+
+- **Trocar a vista** mantendo a data âncora: `controller.viewConfiguration = const TrSchedulerMonthViewConfiguration();` (alternativas: `TrSchedulerDayViewConfiguration`, `TrSchedulerMultiDayViewConfiguration(numberOfDays: 7)`, `TrSchedulerScheduleViewConfiguration`). **Navegar**: `jumpToNextPage()`, `jumpToPreviousPage()`, `jumpToDate(date)` ou `animateToDate(date)`/`animateToEvent(event)`.
+- **Eventos ricos**: estenda `TrSchedulerEvent` com seus campos (ex.: paciente, sala) e sobrescreva `copyWithData` para que arrastar/redimensionar preserve os dados; use `TrSchedulerEventInteraction.readOnly()` para travar um evento e `color` para cor própria por bloco.
+- **Bloco personalizado**: `eventBuilder: (context, event, isSelected) => ...` (grade horária e agenda; a vista mensal usa mini-blocos padrão). Lembre de envolver seu bloco em `Semantics(button: true, label: ...)` para manter a acessibilidade.
+- **Somente leitura**: `allowReorder: false` no widget desabilita arrastar/redimensionar de uma vez.
+
+### Tema do scheduler na estrutura principal
+
+`TrTheme.light()`/`dark()` já registra um `TrSchedulerTheme` padrão (derivado dos seus tokens) nas `extensions` do `ThemeData`, então o calendário acompanha claro/escuro e white-label automaticamente. Para personalizar por tema:
+
+```dart
+MaterialApp(
+  theme: TrTheme.light(
+    schedulerTheme: TrSchedulerTheme.fromTrTheme(TrTheme.of(context)).copyWith(
+      hourHeight: 64,
+      style: TrSchedulerStyle.inherit(TrTheme.of(context)).copyWith(
+        eventBorderRadius: BorderRadius.circular(12),
+        todayIndicatorColor: Colors.deepPurple,
+      ),
+    ),
+  ),
+)
+```
+
+Ou pontualmente, sem tocar no tema global: `TrScheduler(..., style: TrSchedulerStyle.inherit(theme).copyWith(headerHeight: 44))`.
+
+### Documentação interativa
+
+No app de exemplo (`example/`), abra **Scheduler** na categoria *Apresentação de Dados*: **Visão Geral** (playground com troca de vista + exemplos reais de clínica/projeto/escola), **Variantes**, **Código** (snippets copiáveis), **Acessibilidade** (WCAG 2.1 AA) e **Storybook** (cenários prontos em claro/escuro).
+
+---
+
+## TrJsonView — editor JSON (árvore + texto)
+
+O **`TrJsonView`** é o editor JSON do `trama_ui` para telas de **configuração/backoffice** e **inspeção de payloads**: vista em **árvore** (expandir/recolher, edição inline, adicionar/duplicar/remover nós, badges de tipo) e vista de **texto** (números de linha, marcas de erro na calha), com **busca** nas duas vistas (`Ctrl/⌘+F`, `F3`/`Shift+F3`, `Esc`), desfazer/refazer e diagnósticos precisos de delimitadores (não fechado, inesperado, mismatched — todos de uma vez, com linha/coluna) vindos de um parser próprio. Toda a aparência deriva dos tokens do `TrTheme` via `TrJsonViewTheme`/`TrJsonViewStyle`, sem dependências externas.
+
+> Para apenas **exibir** JSON estático sem interação, um viewer leve basta. Use o `TrJsonView` (ou `readOnly: true` nele) quando busca, árvore e validade ajudam o usuário.
+
+### Modelo de uso (widget mínimo e controller)
+
+```dart
+import 'package:trama_ui/trama_ui.dart';
+
+// Mínimo — altura limitada obrigatória (Expanded ou SizedBox).
+SizedBox(
+  height: 520,
+  child: TrJsonView(
+    json: '{"tema": "escuro", "limite": 250}',
+    onChanged: (value) => salvar(value), // só documento válido, decodificado
+    onTextChanged: (text) => rascunho = text,
+    onErrorsChanged: (errors) => temErros = errors.isNotEmpty,
+  ),
+)
+
+// Com controller — toolbar externa (salvar só quando válido).
+final controller = TrJsonViewController(text: '{"b":1,"a":2}');
+controller.format();    // ou minify() / sortKeys()
+controller.goToDiagnostic(0);
+Expanded(child: TrJsonView(controller: controller))
+```
+
+- **Modos**: `TrJsonViewMode.tree` (padrão) e `TrJsonViewMode.text`, trocáveis pelo controller (`setMode`/`toggleMode`). `readOnly: true` trava edição mantendo busca/navegação.
+- **Edições programáticas**: `updateValue(TrJsonPath.parse(r'$.tema'), 'claro')`, `renameKey`, `addChild`, `removeAt`, `duplicate`, `moveUp`/`moveDown` e `changeType` operam por caminho tipado.
+- **Texto inválido nunca lança**: erros vão para `onErrorsChanged` (`List<TrJsonDiagnostic>` com `message`/`line`/`column`/`offset`/`kind`) e a árvore mostra a última versão válida em somente leitura, com banner.
+
+### Tema do editor na estrutura principal
+
+`TrTheme.light()`/`dark()` registra um `TrJsonViewTheme` padrão nas `extensions`. Para personalizar:
+
+```dart
+MaterialApp(
+  theme: TrTheme.light(
+    jsonViewTheme: TrJsonViewTheme.fromTrTheme(TrTheme.of(context)).copyWith(
+      style: TrJsonViewStyle.inherit(TrTheme.of(context)).copyWith(
+        fontSize: 14,
+        rowHeight: 36,
+        radius: BorderRadius.circular(16),
+      ),
+    ),
+  ),
+)
+```
+
+Ou pontualmente: `TrJsonView(..., style: TrJsonViewStyle.inherit(theme).copyWith(rowHeight: 28))`. Os textos da UI são substituíveis por `labels: const TrJsonViewLabels.ptBR().copyWith(...)` (padrão pt-BR; há `TrJsonViewLabels.english()`).
+
+### Documentação interativa
+
+No app de exemplo (`example/`), abra **JsonView** na categoria *Apresentação de Dados*: **Visão Geral** (playground com toolbar externa salvar-só-quando-válido + exemplos reais de backoffice/payload/settings), **Variantes**, **Código** (snippets copiáveis), **Acessibilidade** (WCAG 2.1 AA) e **Storybook** (cenários prontos em claro/escuro).
 
 ---
 
