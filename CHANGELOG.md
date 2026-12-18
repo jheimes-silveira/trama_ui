@@ -5,6 +5,12 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## 0.3.2 - 2026-12-18
+
+### Alterado
+- **README internacionalizado**: `README.md` em inglês (principal para o pub.dev) e versão em português em `README_pt_BR.md`, com links cruzados entre os arquivos.
+- **`pubspec.yaml`**: descrição do pacote traduzida para inglês, melhorando a descoberta e apresentação no pub.dev.
+
 ## 0.3.1 - 2026-12-18
 
 ### Adicionado

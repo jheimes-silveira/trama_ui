@@ -2,8 +2,8 @@
 # ignore_for_file: sort_pub_dependencies
 
 name: trama_ui
-description: "Trama UI â€” Biblioteca completa de Design System para Flutter com tokens, temas claro/escuro e mais de 50 componentes de interface acessÃ­veis."
-version: 0.3.1
+description: "Trama UI - Complete Flutter Design System with tokens, light/dark themes and 50+ accessible UI components."
+version: 0.3.2
 homepage: https://github.com/jheimes-silveira/trama_ui
 repository: https://github.com/jheimes-silveira/trama_ui
 issue_tracker: https://github.com/jheimes-silveira/trama_ui/issues
