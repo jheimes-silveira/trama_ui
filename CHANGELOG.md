@@ -5,6 +5,22 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## 0.3.1 - 2026-12-18
+
+### Adicionado
+- **`TrGridView`**: nova grade com layout mosaic, colunas/linhas configuráveis e renderização lazy em slivers (`RenderSliverMosaic`).
+- **`TrTable`**: tabela de exibição leve e responsiva (modo cards ou scroll), sem ordenação/seleção/paginação.
+- **Documentação em 5 abas no catálogo (`example/`)**: páginas de componentes padronizadas no novo layout com abas de Visão Geral, Variantes, Código, Acessibilidade e Storybook, além de novos guias em `doc/guias/`.
+
+### Alterado
+- **`TrJsonView`**: delegação para o pacote publicado `trama_json_view` (dependência hosted `^0.1.0`), com adaptador de tema `trJsonViewThemeFromTrTheme`/`trJsonViewStyleFromTrTheme`.
+- **Tokens de cores (`TrTokens`)**: alinhados aos valores WCAG AA do tema claro (`colorPrimary`, `colorSecondary`, `colorTertiary`).
+- **Ajustes de layout e tema** em `TrDataTable`, `TrTimeline`, `TrScaffold`, `TrSidebar`, `TrTopSnackbar`, `TrSkeleton`, `TrRefreshIndicator`, `TrCarouselSlider` e demais componentes.
+
+### Corrigido
+- **`TrSidebar`**: rótulo semântico do gatilho de busca (`Buscar`) alinhado aos testes de acessibilidade e prevenção de overflow do cabeçalho de grupo durante a animação de expandir/recolher.
+- **Testes**: atualizados para a nova estrutura de páginas do example, cor do token primário e foco/labels do sidebar; `flutter analyze` limpo.
+
 ## 0.3.0
 
 ### Adicionado

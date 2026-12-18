@@ -77,7 +77,7 @@ Widget _searchHarness({
 /// Envia um atalho com Ctrl como eventos físicos derivados (down/up).
 /// Abre a paleta pelo gatilho desktop (TrTappable + AbsorbPointer).
 Future<void> _tapDesktopSearchTrigger(WidgetTester tester) async {
-  await tester.tap(find.bySemanticsLabel('Buscar...').first);
+  await tester.tap(find.bySemanticsLabel('Buscar').first);
   await tester.pumpAndSettle();
 }
 
@@ -373,7 +373,7 @@ void main() {
       // Fechar pelo Escape devolve o foco ao gatilho de busca (TrTappable).
       final trigger = tester.widget<TrTappable>(
         find.descendant(
-          of: find.bySemanticsLabel('Buscar...').first,
+          of: find.bySemanticsLabel('Buscar').first,
           matching: find.byType(TrTappable),
         ),
       );

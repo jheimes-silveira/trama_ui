@@ -1557,25 +1557,29 @@ class _TrSidebarGroupWidget extends StatelessWidget {
               onPress: onGroupTap,
               child: Padding(
                 padding: style.itemPadding,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        group.label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: style.groupLabelStyle,
-                      ),
-                    ),
-                    if (isExpandable) ...[
-                      const SizedBox(width: 8),
-                      TrIcon(
-                        groupExpanded ? TrIcons.caretUp : TrIcons.caretDown,
-                        size: 14,
-                        color: style.iconColor,
-                      ),
-                    ],
-                  ],
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final showCaret =
+                        isExpandable && constraints.maxWidth >= 24;
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            group.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: style.groupLabelStyle,
+                          ),
+                        ),
+                        if (showCaret)
+                          TrIcon(
+                            groupExpanded ? TrIcons.caretUp : TrIcons.caretDown,
+                            size: 14,
+                            color: style.iconColor,
+                          ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),

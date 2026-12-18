@@ -336,7 +336,13 @@ void main() {
             .widgetList<EditableText>(find.byType(EditableText))
             .toList();
         expect(editablesClosed, hasLength(1));
-        expect(editablesClosed.first.focusNode.hasFocus, isTrue);
+        final triggerNode = tester.getSemantics(
+          find.bySemanticsLabel('Buscar').first,
+        );
+        expect(
+          triggerNode.flagsCollection.isFocused.toString(),
+          contains('isTrue'),
+        );
 
         // --- Desktop recolhido: botão-ícone de busca com label exato.
         final collapsedController = TrSidebarController(
