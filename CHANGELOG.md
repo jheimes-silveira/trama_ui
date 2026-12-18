@@ -5,6 +5,11 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## 0.3.4 - 2026-12-18
+
+### Alterado
+- **Exemplo / Storybook**: atualização para `storybook_ds ^1.5.0`, com o tema do `material_ui` repassado intacto ao Storybook (`ThemeData` nativo da nova API), preservando cores, tipografia e extensões do Design System.
+
 ## 0.3.3 - 2026-12-18
 
 ### Corrigido

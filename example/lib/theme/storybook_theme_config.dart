@@ -1,21 +1,14 @@
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart' as fm;
 import 'package:material_ui/material_ui.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
 
-/// Converte um [ThemeData] do `material_ui` para o `ThemeData` do
-/// `package:flutter/material.dart` exigido pela API legada do `storybook_ds`
-/// (ainda não migrada para o `material_ui`).
+/// Retorna o [ThemeData] do `material_ui` para uso nos [ThemeSettings] do
+/// `storybook_ds`.
 ///
-/// Apenas o [Brightness] é preservado: as extensões (`material_ui`) não são
-/// compatíveis com o `ThemeData` legado. O preview dos componentes continua
-/// usando o tema ambiente do `material_ui` fornecido pelo app de exemplo,
-/// portanto a troca claro/escuro do painel do Storybook afeta somente o
-/// painel (via este tema), não o conteúdo pré-visualizado.
-fm.ThemeData trStorybookFmTheme(ThemeData theme) {
-  return fm.ThemeData(brightness: theme.brightness);
-}
+/// A partir do `storybook_ds 1.5.0` a API de temas usa o `ThemeData` do
+/// `material_ui`, o mesmo de [TrTheme]; o tema é repassado intacto, preservando
+/// cores, tipografia e extensões do Design System.
+ThemeData trStorybookFmTheme(ThemeData theme) => theme;
 
 /// Extensão de [ThemeData] que transporta os temas de shell e de painéis do
 /// `storybook_ds` alinhados aos tokens de [TrTheme].
