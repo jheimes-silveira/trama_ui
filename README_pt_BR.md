@@ -4,7 +4,7 @@
 
 # trama_ui
 
-**Idioma:** [English](README.md) | **Português (pt-BR)**
+**Idioma:** [English](https://github.com/jheimes-silveira/trama_ui/blob/master/README.md) | **Português (pt-BR)**
 
 Olá! 👋 Bem-vindo ao **`trama_ui`**, um **Design System completo para Flutter** pensado para ajudar você a construir interfaces consistentes, acessíveis e bonitas em **mobile, web e desktop** — sem precisar reinventar componentes básicos a cada projeto.
 

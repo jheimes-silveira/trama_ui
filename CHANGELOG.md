@@ -5,6 +5,11 @@ Todas as alterações relevantes neste projeto serão documentadas neste arquivo
 O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## 0.3.3 - 2026-12-18
+
+### Corrigido
+- **README**: links de idioma (`README.md` ↔ `README_pt_BR.md`) convertidos para URLs absolutas do GitHub, garantindo que o link "Português (pt-BR)" fique clicável no pub.dev (que descarta links relativos).
+
 ## 0.3.2 - 2026-12-18
 
 ### Alterado

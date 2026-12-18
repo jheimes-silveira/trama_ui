@@ -3,7 +3,7 @@
 
 name: trama_ui
 description: "Trama UI - Complete Flutter Design System with tokens, light/dark themes and 50+ accessible UI components."
-version: 0.3.2
+version: 0.3.3
 homepage: https://github.com/jheimes-silveira/trama_ui
 repository: https://github.com/jheimes-silveira/trama_ui
 issue_tracker: https://github.com/jheimes-silveira/trama_ui/issues
