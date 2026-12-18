@@ -1,14 +1,56 @@
-import 'package:trama_ui/trama_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:trama_ui/src/iconography/iconography.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
+import 'package:trama_ui/src/tokens/tr_colors.dart';
 
-/// Wrapper de menu lateral com tematização do Trama UI.
-///
-/// Os itens são renderizados internamente (builder customizado ou item
-/// padrão) em vez do widget `SideMenu` do `easy_sidemenu`, porque aquela
-/// biblioteca ainda depende do `Material` do SDK do Flutter — incompatível
-/// com o `material_ui` a partir do Flutter 3.47. Os tipos públicos
-/// (`SideMenuController`, `SideMenuItem`, `SideMenuDisplayMode`) são
-/// mantidos para compatibilidade.
+/// Modo de exibição do menu lateral.
+enum SideMenuDisplayMode { auto, open, compact }
+
+/// Controlador nativo e leve de página ativa para [TrSideMenu].
+class SideMenuController extends ChangeNotifier {
+  SideMenuController({int initialPage = 0}) : _currentIndex = initialPage;
+
+  int _currentIndex;
+
+  /// Índice da página atualmente selecionada.
+  int get currentIndex => _currentIndex;
+
+  /// Altera a página ativa para [index].
+  void changePage(int index) {
+    if (_currentIndex == index) return;
+    _currentIndex = index;
+    notifyListeners();
+  }
+
+  /// Alias de [changePage] mantido para compatibilidade.
+  void goTo(int index) => changePage(index);
+}
+
+/// Definição de item para [TrSideMenu].
+class SideMenuItem {
+  const SideMenuItem({
+    this.key,
+    this.title,
+    this.icon,
+    this.iconWidget,
+    this.badge,
+    this.trailing,
+    this.onTap,
+    this.builder,
+  });
+
+  final Key? key;
+  final String? title;
+  final Icon? icon;
+  final Widget? iconWidget;
+  final Widget? badge;
+  final Widget? trailing;
+  final void Function(int index, SideMenuController controller)? onTap;
+  final Widget Function(BuildContext context, SideMenuDisplayMode displayMode)?
+  builder;
+}
+
+/// Wrapper de menu lateral nativo com tematização do Trama UI.
 @Deprecated('Use TrSidebar instead. Will be removed in a future major version.')
 class TrSideMenu extends StatefulWidget {
   const TrSideMenu({

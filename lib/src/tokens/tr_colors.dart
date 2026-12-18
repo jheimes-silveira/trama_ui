@@ -42,18 +42,25 @@ class TrColors extends ThemeExtension<TrColors> {
     required this.warningContainer,
     required this.onWarningContainer,
     required this.onWarning,
+    this.onSuccess = const Color(0xFFFFFFFF),
+    this.info = const Color(0xFF0284C7),
+    this.onInfo = const Color(0xFFFFFFFF),
+    this.infoContainer = const Color(0xFFE0F2FE),
+    this.onInfoContainer = const Color(0xFF0C4A6E),
   });
 
   /// Factory para tema claro
   factory TrColors.light() {
     return const TrColors(
-      primary: Color(0xFF6366F1), // Primária - Indigo 500
+      primary: Color(0xFF4F46E5), // Primária - Indigo 600 (WCAG AA >= 4.5:1)
       primaryContainer: Color(0xFFE0E7FF), // Indigo 100
       onPrimaryContainer: Color(0xFF1E1B4B), // Indigo 950
-      secondary: Color(0xFF8B5CF6), // Secundária - Violet 500
+      secondary: Color(
+        0xFF7C3AED,
+      ), // Secundária - Violet 600 (WCAG AA >= 4.5:1)
       secondaryContainer: Color(0xFFEDE9FE), // Violet 100
       onSecondaryContainer: Color(0xFF3B0764), // Violet 950
-      tertiary: Color(0xFFEC4899), // Pink 500
+      tertiary: Color(0xFFBE185D), // Pink 700 (WCAG AA >= 4.5:1)
       onTertiary: Color(0xFFFFFFFF),
       tertiaryContainer: Color(0xFFFCE7F3), // Pink 100
       onTertiaryContainer: Color(0xFF4A044E), // Pink 950
@@ -66,12 +73,13 @@ class TrColors extends ThemeExtension<TrColors> {
       inverseSurface: Color(0xFF1E293B), // Slate 800
       onInverseSurface: Color(0xFFF8FAFC), // Slate 50
       inversePrimary: Color(0xFF818CF8), // Indigo 400
-      error: Color(0xFFEF4444), // Erro - Red 500
+      error: Color(0xFFDC2626), // Erro - Red 600 (WCAG AA >= 4.5:1)
       errorContainer: Color(0xFFFEE2E2), // Red 100
       onErrorContainer: Color(0xFF7F1D1D), // Red 900
-      success: Color(0xFF22C55E), // Sucesso - Green 500
+      success: Color(0xFF15803D), // Sucesso - Green 700 (WCAG AA >= 4.5:1)
       successContainer: Color(0xFFDCFCE7), // Green 100
       onSuccessContainer: Color(0xFF14532D), // Green 900
+      onSuccess: Color(0xFFFFFFFF),
       onPrimary: Color(0xFFFFFFFF),
       onSecondary: Color(0xFFFFFFFF),
       onSurface: Color(0xFF1E293B), // Slate 800
@@ -81,12 +89,16 @@ class TrColors extends ThemeExtension<TrColors> {
       outlineVariant: Color(0xFFE2E8F0), // Slate 200
       scrim: Color(0xFF000000),
       disabled: Color(0xFF94A3B8), // Slate 400
-      splashColor: Color(0x336366F1),
-      highlightColor: Color(0x1F6366F1),
+      splashColor: Color(0x334F46E5),
+      highlightColor: Color(0x1F4F46E5),
       warning: Color(0xFFF59E0B), // Aviso - Amber 500
       warningContainer: Color(0xFFFEF3C7), // Amber 100
       onWarningContainer: Color(0xFF78350F), // Amber 900
       onWarning: Color(0xFF78350F), // Amber 900
+      info: Color(0xFF0284C7), // Info - Sky 600 (WCAG AA >= 4.5:1)
+      onInfo: Color(0xFFFFFFFF),
+      infoContainer: Color(0xFFE0F2FE), // Sky 100
+      onInfoContainer: Color(0xFF0C4A6E), // Sky 900
     );
   }
 
@@ -133,6 +145,11 @@ class TrColors extends ThemeExtension<TrColors> {
       warningContainer: Color(0xFF78350F), // Amber 900
       onWarningContainer: Color(0xFFFEF3C7), // Amber 100
       onWarning: Color(0xFF0F172A), // Slate 900
+      onSuccess: Color(0xFF052E16), // Green 950
+      info: Color(0xFF38BDF8), // Info (escuro) - Sky 400
+      onInfo: Color(0xFF0F172A), // Slate 900
+      infoContainer: Color(0xFF0C4A6E), // Sky 900
+      onInfoContainer: Color(0xFFE0F2FE), // Sky 100
     );
   }
 
@@ -337,6 +354,21 @@ class TrColors extends ThemeExtension<TrColors> {
   /// Cor de conteúdo sobre a cor de alerta/aviso.
   final Color onWarning;
 
+  /// Cor de conteúdo sobre a cor de sucesso.
+  final Color onSuccess;
+
+  /// Cor informativa. Indica mensagens neutras de contexto ou ajuda.
+  final Color info;
+
+  /// Cor de conteúdo sobre a cor informativa.
+  final Color onInfo;
+
+  /// Cor de container informativo.
+  final Color infoContainer;
+
+  /// Cor de conteúdo sobre o container informativo.
+  final Color onInfoContainer;
+
   @override
   TrColors copyWith({
     Color? primary,
@@ -379,6 +411,11 @@ class TrColors extends ThemeExtension<TrColors> {
     Color? warningContainer,
     Color? onWarningContainer,
     Color? onWarning,
+    Color? onSuccess,
+    Color? info,
+    Color? onInfo,
+    Color? infoContainer,
+    Color? onInfoContainer,
   }) {
     return TrColors(
       primary: primary ?? this.primary,
@@ -422,6 +459,11 @@ class TrColors extends ThemeExtension<TrColors> {
       warningContainer: warningContainer ?? this.warningContainer,
       onWarningContainer: onWarningContainer ?? this.onWarningContainer,
       onWarning: onWarning ?? this.onWarning,
+      onSuccess: onSuccess ?? this.onSuccess,
+      info: info ?? this.info,
+      onInfo: onInfo ?? this.onInfo,
+      infoContainer: infoContainer ?? this.infoContainer,
+      onInfoContainer: onInfoContainer ?? this.onInfoContainer,
     );
   }
 
@@ -525,6 +567,11 @@ class TrColors extends ThemeExtension<TrColors> {
         t,
       )!,
       onWarning: Color.lerp(onWarning, other.onWarning, t)!,
+      onSuccess: Color.lerp(onSuccess, other.onSuccess, t)!,
+      info: Color.lerp(info, other.info, t)!,
+      onInfo: Color.lerp(onInfo, other.onInfo, t)!,
+      infoContainer: Color.lerp(infoContainer, other.infoContainer, t)!,
+      onInfoContainer: Color.lerp(onInfoContainer, other.onInfoContainer, t)!,
     );
   }
 }

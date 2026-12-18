@@ -1,6 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_appbar/flutter_appbar.dart' as fa;
-import 'package:flutter_nested_scroll/flutter_nested_scroll.dart' as fns;
 import 'package:trama_ui/src/components/scaffold/tr_fixed_bottom_bar.dart';
 import 'package:trama_ui/src/components/scaffold/tr_scaffold_style.dart';
 import 'package:trama_ui/src/components/tr_app_bar.dart';
@@ -121,25 +119,9 @@ class TrScaffold extends StatelessWidget {
     final useAppBar = appBar != null;
 
     if (!useAppBar && isScrollable && appBars != null && appBars!.isNotEmpty) {
-      final faAppBars = appBars!.map((trAppBar) {
-        final behavior = switch (trAppBar.behavior) {
-          TrAppBarBehavior.floating => const fa.MaterialAppBarBehavior(
-            floating: true,
-            bouncing: true,
-          ),
-          TrAppBarBehavior.pinned => const fa.AbsoluteAppBarBehavior(),
-          TrAppBarBehavior.normal => const fa.MaterialAppBarBehavior(
-            bouncing: true,
-          ),
-        };
-
-        return fa.AppBar(behavior: behavior, body: trAppBar);
-      }).toList();
-
-      effectiveContent = fa.AppBarConnection(
-        appBars: faAppBars,
-        controller: controller?.appBarController,
-        scrollController: controller,
+      effectiveContent = TrScrollableAppBarHost(
+        appBars: appBars!,
+        controller: controller,
         child: effectiveContent,
       );
     }
@@ -246,19 +228,127 @@ class TrScaffold extends StatelessWidget {
   }
 }
 
+/// Controlador interno que gerencia as frações de recolhimento das barras superiores.
+class TrAppBarController extends ChangeNotifier {
+  final Map<int, double> _shrinkedPercents = <int, double>{};
+
+  /// Retorna a fração de recolhimento (`0.0..1.0`) da barra superior no índice [index].
+  double shrinkedPercentOf(int index) => _shrinkedPercents[index] ?? 0.0;
+
+  /// Atualiza a fração de recolhimento (`0.0..1.0`) da barra superior no índice [index].
+  void setShrinkedPercent(int index, double percent) {
+    final clamped = percent.clamp(0.0, 1.0);
+    if (_shrinkedPercents[index] == clamped) return;
+    _shrinkedPercents[index] = clamped;
+    notifyListeners();
+  }
+}
+
 /// Controlador de rolagem especializado para cabeçalhos sincronizados dentro de [TrScaffold].
-class TrScrollController extends fns.NestedScrollController {
+class TrScrollController extends ScrollController {
   /// Controlador interno que gerencia as posições sincronizadas das barras superiores.
-  final fa.AppBarController appBarController = fa.AppBarController();
+  final TrAppBarController appBarController = TrAppBarController();
 
   /// Retorna a fração de recolhimento (`0.0..1.0`) da barra superior no índice [index].
   double getShrinkedPercent(int index) {
-    return appBarController.positionOf(index)?.shrinkedPercent ?? 0.0;
+    return appBarController.shrinkedPercentOf(index);
   }
 
   @override
   void dispose() {
     appBarController.dispose();
     super.dispose();
+  }
+}
+
+/// Host nativo e leve que sincroniza uma lista de [TrAppBar] com a rolagem do [child].
+class TrScrollableAppBarHost extends StatefulWidget {
+  const TrScrollableAppBarHost({
+    required this.appBars,
+    required this.child,
+    super.key,
+    this.controller,
+  });
+
+  final List<TrAppBar> appBars;
+  final Widget child;
+  final TrScrollController? controller;
+
+  @override
+  State<TrScrollableAppBarHost> createState() => _TrScrollableAppBarHostState();
+}
+
+class _TrScrollableAppBarHostState extends State<TrScrollableAppBarHost> {
+  late List<double> _shrinkPercents;
+
+  @override
+  void initState() {
+    super.initState();
+    _shrinkPercents = List<double>.filled(widget.appBars.length, 0.0);
+  }
+
+  @override
+  void didUpdateWidget(TrScrollableAppBarHost oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.appBars.length != widget.appBars.length) {
+      _shrinkPercents = List<double>.filled(widget.appBars.length, 0.0);
+    }
+  }
+
+  bool _handleScrollNotification(ScrollNotification notification) {
+    if (notification.metrics.axis != Axis.vertical) return false;
+    if (notification is! ScrollUpdateNotification) return false;
+
+    final delta = notification.scrollDelta ?? 0.0;
+    if (delta == 0.0) return false;
+
+    var changed = false;
+    for (var i = 0; i < widget.appBars.length; i++) {
+      final appBar = widget.appBars[i];
+      if (appBar.behavior == TrAppBarBehavior.pinned) continue;
+
+      final barHeight = appBar.preferredSize.height;
+      if (barHeight <= 0) continue;
+
+      final double next;
+      if (appBar.behavior == TrAppBarBehavior.floating) {
+        next = (_shrinkPercents[i] + delta / barHeight).clamp(0.0, 1.0);
+      } else {
+        next = (notification.metrics.pixels / barHeight).clamp(0.0, 1.0);
+      }
+
+      if ((next - _shrinkPercents[i]).abs() > 0.001) {
+        _shrinkPercents[i] = next;
+        widget.controller?.appBarController.setShrinkedPercent(i, next);
+        changed = true;
+      }
+    }
+
+    if (changed && mounted) {
+      setState(() {});
+    }
+
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return NotificationListener<ScrollNotification>(
+      onNotification: _handleScrollNotification,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < widget.appBars.length; i++)
+            ClipRect(
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                heightFactor: (1.0 - _shrinkPercents[i]).clamp(0.0, 1.0),
+                child: widget.appBars[i],
+              ),
+            ),
+          Expanded(child: widget.child),
+        ],
+      ),
+    );
   }
 }

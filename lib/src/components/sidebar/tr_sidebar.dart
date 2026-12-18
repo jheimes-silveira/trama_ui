@@ -419,6 +419,7 @@ class _TrSidebarState extends State<TrSidebar> {
     }
     return null;
   }
+
   int _paletteHighlightedIndex = 0;
   String _paletteQuery = '';
 
@@ -736,9 +737,7 @@ class _TrSidebarState extends State<TrSidebar> {
       }
       // Se o item pai possui subníveis e o destino atual ainda não é um filho
       // dele, seleciona o primeiro subitem disponível (ou o próprio id).
-      final firstSubItem = item.subGroups
-          .expand((g) => g.children)
-          .firstOrNull;
+      final firstSubItem = item.subGroups.expand((g) => g.children).firstOrNull;
       widget.onDestinationSelected?.call(firstSubItem?.id ?? item.id);
     } else {
       widget.onDestinationSelected?.call(item.id);
@@ -1337,7 +1336,9 @@ class _TrSidebarState extends State<TrSidebar> {
     final collapseButton = widget.showCollapseButton
         ? Semantics(
             button: true,
-            label: isExpanded ? 'Recolher menu lateral' : 'Expandir menu lateral',
+            label: isExpanded
+                ? 'Recolher menu lateral'
+                : 'Expandir menu lateral',
             child: Tooltip(
               message: isExpanded ? 'Recolher menu' : 'Expandir menu',
               child: TrTappable(
@@ -1474,16 +1475,13 @@ class _TrSidebarPaletteSearchTrigger extends StatelessWidget {
     return TrTappable(
       focusNode: focusNode,
       onPress: onPress,
-      semanticsLabel: 'Buscar...',
+      semanticsLabel: 'Buscar',
       child: AbsorbPointer(
         child: ExcludeSemantics(
           child: Stack(
             alignment: Alignment.centerRight,
             children: [
-              const TrSearchField(
-                hintText: 'Buscar',
-                readOnly: true,
-              ),
+              const TrSearchField(hintText: 'Buscar', readOnly: true),
               if (shortcutLabel != null)
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
@@ -1569,19 +1567,25 @@ class _TrSidebarGroupWidget extends StatelessWidget {
                         style: style.groupLabelStyle,
                       ),
                     ),
-                    if (isExpandable)
+                    if (isExpandable) ...[
+                      const SizedBox(width: 8),
                       TrIcon(
                         groupExpanded ? TrIcons.caretUp : TrIcons.caretDown,
                         size: 14,
                         color: style.iconColor,
                       ),
+                    ],
                   ],
                 ),
               ),
             ),
           ),
         TrCollapsible(
-          value: (!sidebarExpanded || !hasGroupLabel || !isExpandable || groupExpanded)
+          value:
+              (!sidebarExpanded ||
+                  !hasGroupLabel ||
+                  !isExpandable ||
+                  groupExpanded)
               ? 1.0
               : 0.0,
           child: Column(
@@ -1621,7 +1625,11 @@ class _TrSidebarGroupWidget extends StatelessWidget {
                         ? 1.0
                         : 0.0,
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 16, top: 2, bottom: 4),
+                      padding: const EdgeInsets.only(
+                        left: 16,
+                        top: 2,
+                        bottom: 4,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -1797,11 +1805,7 @@ class _TrSidebarItemTileState extends State<_TrSidebarItemTile> {
 
     // Tooltip apenas no recolhido (RN-03)
     if (!sidebarExpanded) {
-      tile = Tooltip(
-        message: item.label,
-        preferBelow: false,
-        child: tile,
-      );
+      tile = Tooltip(message: item.label, preferBelow: false, child: tile);
     }
 
     return tile;
@@ -1918,10 +1922,7 @@ class _TrSidebarSubPanel extends StatelessWidget {
         color: style.subPanelBackgroundColor,
         border: borderWidth > 0
             ? Border(
-                right: BorderSide(
-                  color: style.borderColor,
-                  width: borderWidth,
-                ),
+                right: BorderSide(color: style.borderColor, width: borderWidth),
               )
             : null,
       ),
@@ -2151,9 +2152,7 @@ class _TrSidebarAssistantButton extends StatelessWidget {
           builder: (context, constraints) {
             final isWide = sidebarExpanded && constraints.maxWidth >= 80;
             final showShortcut =
-                isWide &&
-                shortcutLabel != null &&
-                constraints.maxWidth >= 160;
+                isWide && shortcutLabel != null && constraints.maxWidth >= 160;
             return Container(
               padding: isWide
                   ? style.itemPadding
@@ -2940,9 +2939,7 @@ class _TrSidebarDrawer extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(4, 14, 4, 6),
                     child: Text(
                       subGroup.label.toUpperCase(),
-                      style: style.groupLabelStyle.copyWith(
-                        letterSpacing: 0.6,
-                      ),
+                      style: style.groupLabelStyle.copyWith(letterSpacing: 0.6),
                     ),
                   ),
                 _buildDrawerCard(

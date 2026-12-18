@@ -4,14 +4,14 @@ import 'package:trama_ui/trama_ui.dart';
 import 'package:trama_ui_example/presentation/pages/containers/card_page.dart';
 import 'package:trama_ui_example/presentation/pages/containers/grid_view_page.dart';
 import 'package:trama_ui_example/presentation/pages/containers/layout_grid_page.dart';
-import 'package:trama_ui_example/presentation/pages/feedback/alert_page.dart';
-import 'package:trama_ui_example/presentation/pages/feedback/empty_state_page.dart';
-import 'package:trama_ui_example/presentation/pages/feedback/progress_page.dart';
-import 'package:trama_ui_example/presentation/pages/feedback/skeleton_page.dart';
-import 'package:trama_ui_example/presentation/pages/feedback/top_snackbar_page.dart';
-import 'package:trama_ui_example/presentation/pages/layout/divider_page.dart';
-import 'package:trama_ui_example/presentation/pages/layout/resizable_page.dart';
-import 'package:trama_ui_example/presentation/pages/layout/scaffold_page.dart';
+import 'package:trama_ui_example/presentation/pages/feedback/alert/alert_page.dart';
+import 'package:trama_ui_example/presentation/pages/feedback/empty_state/empty_state_page.dart';
+import 'package:trama_ui_example/presentation/pages/feedback/progress/progress_page.dart';
+import 'package:trama_ui_example/presentation/pages/feedback/skeleton/skeleton_page.dart';
+import 'package:trama_ui_example/presentation/pages/feedback/top_snackbar/top_snackbar_page.dart';
+import 'package:trama_ui_example/presentation/pages/layout/divider/divider_page.dart';
+import 'package:trama_ui_example/presentation/pages/layout/resizable/resizable_page.dart';
+import 'package:trama_ui_example/presentation/pages/layout/scaffold/scaffold_page.dart';
 import 'package:trama_ui_example/presentation/widgets/component_doc_tabs_scaffold.dart';
 
 /// Estados de construção das páginas documentais da Onda 1.

@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:trama_ui/trama_ui.dart';
-import 'package:trama_ui_example/presentation/pages/foundation/collapsible_page.dart';
-import 'package:trama_ui_example/presentation/pages/foundation/focused_outline_page.dart';
-import 'package:trama_ui_example/presentation/pages/foundation/portal_page.dart';
-import 'package:trama_ui_example/presentation/pages/foundation/tappable_page.dart';
+import 'package:trama_ui_example/presentation/pages/foundation/collapsible/collapsible_page.dart';
+import 'package:trama_ui_example/presentation/pages/foundation/focused_outline/focused_outline_page.dart';
+import 'package:trama_ui_example/presentation/pages/foundation/portal/portal_page.dart';
+import 'package:trama_ui_example/presentation/pages/foundation/tappable/tappable_page.dart';
 import 'package:trama_ui_example/presentation/widgets/component_doc_tabs_scaffold.dart';
 
 GoRouter _buildRouter({

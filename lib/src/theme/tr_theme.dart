@@ -1,7 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:trama_ui/src/components/json_view/tr_json_view_theme.dart';
 import 'package:trama_ui/src/components/scheduler/tr_scheduler_theme.dart';
 import 'package:trama_ui/src/tokens/tr_border_radius.dart';
 import 'package:trama_ui/src/tokens/tr_colors.dart';
@@ -29,7 +28,7 @@ class TrTheme extends ThemeExtension<TrTheme> {
         typography: TrTypography.regular(),
         spacing: TrSpacing.regular(),
         borderRadius: TrBorderRadius.regular(),
-        shadows: TrShadows.regular(),
+        shadows: isDark ? TrShadows.dark() : TrShadows.regular(),
       );
     }
     return extension;
@@ -85,7 +84,6 @@ class TrTheme extends ThemeExtension<TrTheme> {
     TrBorderRadius? borderRadius,
     TrShadows? shadows,
     TrSchedulerTheme? schedulerTheme,
-    TrJsonViewTheme? jsonViewTheme,
     double borderWidth = 1.0,
     String? fontFamily,
     Iterable<ThemeExtension<dynamic>>? extensions,
@@ -110,7 +108,6 @@ class TrTheme extends ThemeExtension<TrTheme> {
       fontFamily: fontFamily,
       extensions: extensions,
       schedulerTheme: schedulerTheme,
-      jsonViewTheme: jsonViewTheme,
     );
   }
 
@@ -121,7 +118,6 @@ class TrTheme extends ThemeExtension<TrTheme> {
     TrBorderRadius? borderRadius,
     TrShadows? shadows,
     TrSchedulerTheme? schedulerTheme,
-    TrJsonViewTheme? jsonViewTheme,
     double borderWidth = 1.0,
     String? fontFamily,
     Iterable<ThemeExtension<dynamic>>? extensions,
@@ -146,7 +142,6 @@ class TrTheme extends ThemeExtension<TrTheme> {
       fontFamily: fontFamily,
       extensions: extensions,
       schedulerTheme: schedulerTheme,
-      jsonViewTheme: jsonViewTheme,
     );
   }
 
@@ -196,7 +191,6 @@ class TrTheme extends ThemeExtension<TrTheme> {
     String? fontFamily,
     Iterable<ThemeExtension<dynamic>>? extensions,
     TrSchedulerTheme? schedulerTheme,
-    TrJsonViewTheme? jsonViewTheme,
   }) {
     final resolvedFontFamily = fontFamily ?? 'Outfit';
     final borderStyle = borderWidth == 0.0
@@ -213,18 +207,14 @@ class TrTheme extends ThemeExtension<TrTheme> {
     );
     final resolvedSchedulerTheme =
         schedulerTheme ?? TrSchedulerTheme.fromTrTheme(trThemeExtension);
-    final resolvedJsonViewTheme =
-        jsonViewTheme ?? TrJsonViewTheme.fromTrTheme(trThemeExtension);
+    final filteredExtensions = extensions?.where(
+      (ext) => ext is! TrTheme && ext is! TrSchedulerTheme,
+    );
+
     final List<ThemeExtension<dynamic>> resolvedExtensions = [
-      if (extensions != null)
-        for (final ext in extensions)
-          if (ext is! TrTheme &&
-              ext is! TrSchedulerTheme &&
-              ext is! TrJsonViewTheme)
-            ext,
       trThemeExtension,
       resolvedSchedulerTheme,
-      resolvedJsonViewTheme,
+      ...?filteredExtensions,
     ];
 
     return ThemeData(

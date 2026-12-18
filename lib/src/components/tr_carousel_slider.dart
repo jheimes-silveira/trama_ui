@@ -1,6 +1,7 @@
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:trama_ui/src/theme/tr_theme.dart';
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
 
 class TrCarouselSlider extends StatefulWidget {
   const TrCarouselSlider({super.key, this.items, this.headline, this.subhead});
@@ -14,7 +15,52 @@ class TrCarouselSlider extends StatefulWidget {
 }
 
 class _DSCarouselSliderState extends State<TrCarouselSlider> {
+  static const int _initialInfinitePage = 10000;
+
+  late final PageController _pageController;
+  Timer? _autoPlayTimer;
   int _currentIndex = 0;
+
+  bool get _hasMultipleItems => (widget.items?.length ?? 0) > 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(
+      initialPage: _hasMultipleItems ? _initialInfinitePage : 0,
+    );
+    _startAutoPlay();
+  }
+
+  @override
+  void didUpdateWidget(TrCarouselSlider oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if ((oldWidget.items?.length ?? 0) != (widget.items?.length ?? 0)) {
+      _currentIndex = 0;
+      _autoPlayTimer?.cancel();
+      _startAutoPlay();
+    }
+  }
+
+  @override
+  void dispose() {
+    _autoPlayTimer?.cancel();
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _startAutoPlay() {
+    if (!_hasMultipleItems) return;
+    _autoPlayTimer = Timer.periodic(const Duration(seconds: 5), (_) {
+      if (!mounted || !_pageController.hasClients) return;
+      final nextPage = (_pageController.page?.round() ?? 0) + 1;
+      _pageController.animateToPage(
+        nextPage,
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.easeInOutCubic,
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,33 +96,26 @@ class _DSCarouselSliderState extends State<TrCarouselSlider> {
             child: SizedBox(
               height: height,
               width: double.infinity,
-              child: CarouselSlider(
-                items: items
-                    .map(
-                      (child) => Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          ColoredBox(
-                            color: ds.colors.surfaceContainerHighest,
-                            child: child,
-                          ),
-                          ?overlay,
-                        ],
+              child: PageView.builder(
+                controller: _pageController,
+                itemCount: items.length > 1 ? null : items.length,
+                onPageChanged: (page) {
+                  if (!mounted) return;
+                  setState(() => _currentIndex = page % items.length);
+                },
+                itemBuilder: (context, index) {
+                  final child = items[index % items.length];
+                  return Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      ColoredBox(
+                        color: ds.colors.surfaceContainerHighest,
+                        child: child,
                       ),
-                    )
-                    .toList(),
-                options: CarouselOptions(
-                  height: height,
-                  viewportFraction: 1,
-                  enableInfiniteScroll: items.length > 1,
-                  autoPlay: items.length > 1,
-                  autoPlayInterval: const Duration(seconds: 5),
-                  autoPlayCurve: Curves.easeInOutCubic,
-                  onPageChanged: (index, _) {
-                    if (!mounted) return;
-                    setState(() => _currentIndex = index);
-                  },
-                ),
+                      ?overlay,
+                    ],
+                  );
+                },
               ),
             ),
           ),

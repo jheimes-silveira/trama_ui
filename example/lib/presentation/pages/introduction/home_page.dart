@@ -269,8 +269,9 @@ class HomePage extends StatelessWidget {
                       Text(
                         'pub.dev/packages/trama_ui',
                         style: ds.typography.bodyMedium.copyWith(
-                          color: ds.colors.onPrimaryContainer
-                              .withValues(alpha: 0.75),
+                          color: ds.colors.onPrimaryContainer.withValues(
+                            alpha: 0.75,
+                          ),
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),

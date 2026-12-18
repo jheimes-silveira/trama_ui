@@ -1,7 +1,7 @@
-import 'package:trama_ui/src/components/card/card.dart';
-import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skeletonizer/skeletonizer.dart';
+import 'package:trama_ui/src/components/card/card.dart';
+import 'package:trama_ui/src/components/tr_skeleton.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Skeleton genérico para páginas de lista.
 ///
@@ -34,12 +34,32 @@ class TrListPageSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Skeletonizer(child: _SkeletonContent());
+    return TrSkeleton(
+      child: _SkeletonContent(
+        itemCount: itemCount,
+        showHeader: showHeader,
+        showFilters: showFilters,
+        showKpis: showKpis,
+        kpiCount: kpiCount,
+      ),
+    );
   }
 }
 
 class _SkeletonContent extends StatelessWidget {
-  const _SkeletonContent();
+  const _SkeletonContent({
+    required this.itemCount,
+    required this.showHeader,
+    required this.showFilters,
+    required this.showKpis,
+    required this.kpiCount,
+  });
+
+  final int itemCount;
+  final bool showHeader;
+  final bool showFilters;
+  final bool showKpis;
+  final int kpiCount;
 
   @override
   Widget build(BuildContext context) {
@@ -50,20 +70,19 @@ class _SkeletonContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Skeleton do cabeçalho
-          _SkeletonHeader(ds: ds),
-          SizedBox(height: ds.spacing.lg),
-
-          // Skeleton dos KPIs
-          _SkeletonKpis(ds: ds),
-          SizedBox(height: ds.spacing.lg),
-
-          // Skeleton dos filtros
-          _SkeletonFilters(ds: ds),
-          SizedBox(height: ds.spacing.lg),
-
-          // Skeleton dos itens da lista
-          _SkeletonListItems(ds: ds),
+          if (showHeader) ...[
+            _SkeletonHeader(ds: ds),
+            SizedBox(height: ds.spacing.lg),
+          ],
+          if (showKpis) ...[
+            _SkeletonKpis(ds: ds, count: kpiCount),
+            SizedBox(height: ds.spacing.lg),
+          ],
+          if (showFilters) ...[
+            _SkeletonFilters(ds: ds),
+            SizedBox(height: ds.spacing.lg),
+          ],
+          _SkeletonListItems(ds: ds, count: itemCount),
         ],
       ),
     );
@@ -116,9 +135,10 @@ class _SkeletonHeader extends StatelessWidget {
 }
 
 class _SkeletonKpis extends StatelessWidget {
-  const _SkeletonKpis({required this.ds});
+  const _SkeletonKpis({required this.ds, required this.count});
 
   final TrTheme ds;
+  final int count;
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +149,7 @@ class _SkeletonKpis extends StatelessWidget {
         if (isMobile) {
           return Column(
             children: List.generate(
-              4,
+              count,
               (index) => Padding(
                 padding: EdgeInsets.only(bottom: ds.spacing.sm),
                 child: _buildKpiCard(ds),
@@ -140,10 +160,12 @@ class _SkeletonKpis extends StatelessWidget {
 
         return Row(
           children: List.generate(
-            4,
+            count,
             (index) => Expanded(
               child: Padding(
-                padding: EdgeInsets.only(right: index < 3 ? ds.spacing.md : 0),
+                padding: EdgeInsets.only(
+                  right: index < count - 1 ? ds.spacing.md : 0,
+                ),
                 child: _buildKpiCard(ds),
               ),
             ),
@@ -253,15 +275,16 @@ class _SkeletonFilters extends StatelessWidget {
 }
 
 class _SkeletonListItems extends StatelessWidget {
-  const _SkeletonListItems({required this.ds});
+  const _SkeletonListItems({required this.ds, required this.count});
 
   final TrTheme ds;
+  final int count;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: List.generate(
-        5,
+        count,
         (index) => Padding(
           padding: EdgeInsets.only(bottom: ds.spacing.sm),
           child: _buildListItem(ds),

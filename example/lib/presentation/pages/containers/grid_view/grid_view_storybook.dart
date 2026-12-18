@@ -12,6 +12,9 @@ const _gridViewBuildersAll = <String>[''];
 /// Presets de padding interno para o [TrGridView].
 enum GridViewPaddingPreset { none, compact, comfortable, spacious }
 
+/// Modo de layout da grade no Storybook.
+enum GridViewLayoutPreset { rows, masonry }
+
 /// Contextos reais de apresentação do [TrGridView] no preview interativo.
 enum GridViewPresentationContext {
   productCatalog(
@@ -51,6 +54,9 @@ class _GridViewQuickPreset {
     required this.mainAxisSpacing,
     required this.paddingPreset,
     required this.reverse,
+    this.layoutPreset = GridViewLayoutPreset.rows,
+    this.rowFit = TrGridRowFit.stretch,
+    this.spanFeatured = false,
     required this.context,
   });
 
@@ -61,6 +67,9 @@ class _GridViewQuickPreset {
   final double mainAxisSpacing;
   final GridViewPaddingPreset paddingPreset;
   final bool reverse;
+  final GridViewLayoutPreset layoutPreset;
+  final TrGridRowFit rowFit;
+  final bool spanFeatured;
   final GridViewPresentationContext context;
 }
 
@@ -104,6 +113,29 @@ const _quickPresets = <_GridViewQuickPreset>[
     paddingPreset: GridViewPaddingPreset.none,
     reverse: false,
     context: GridViewPresentationContext.standalone,
+  ),
+  _GridViewQuickPreset(
+    title: 'Masonry 2 col',
+    crossAxisCount: 2,
+    itemCount: 6,
+    crossAxisSpacing: 12,
+    mainAxisSpacing: 12,
+    paddingPreset: GridViewPaddingPreset.none,
+    reverse: false,
+    layoutPreset: GridViewLayoutPreset.masonry,
+    context: GridViewPresentationContext.productCatalog,
+  ),
+  _GridViewQuickPreset(
+    title: 'Destaque span 2',
+    crossAxisCount: 2,
+    itemCount: 5,
+    crossAxisSpacing: 12,
+    mainAxisSpacing: 12,
+    paddingPreset: GridViewPaddingPreset.none,
+    reverse: false,
+    rowFit: TrGridRowFit.stretch,
+    spanFeatured: true,
+    context: GridViewPresentationContext.productCatalog,
   ),
   _GridViewQuickPreset(
     title: 'Ordem reversa',
@@ -156,6 +188,31 @@ List<AttributeModel> _buildGridViewAttributes() {
       description: 'Preenchimento interno aplicado ao redor da grade.',
       selectedValue: GridViewPaddingPreset.none,
       values: GridViewPaddingPreset.values,
+      builders: _gridViewBuildersAll,
+    ),
+    AttributeModel.enumType(
+      name: 'layout',
+      description: 'Layout da grade: linhas alinhadas (rows) ou masonry.',
+      selectedValue: GridViewLayoutPreset.rows,
+      values: GridViewLayoutPreset.values,
+      builders: _gridViewBuildersAll,
+    ),
+    AttributeModel.enumType(
+      name: 'rowFit',
+      description: 'Encaixe de tiles menores no modo rows (TrGridRowFit).',
+      selectedValue: TrGridRowFit.stretch,
+      values: TrGridRowFit.values,
+      builders: _gridViewBuildersAll,
+    ),
+    AttributeModel(
+      name: 'spanFeatured',
+      type: 'bool',
+      description: 'Primeiro item ocupa 2 colunas via columnSpan.',
+      selectedValue: VariableOption(value: false),
+      variableOptions: <VariableOption>[
+        VariableOption(value: false),
+        VariableOption(value: true),
+      ],
       builders: _gridViewBuildersAll,
     ),
     AttributeModel(
@@ -347,7 +404,7 @@ class _GridViewStorybookContentState
 
   @override
   String get description =>
-      'Grade alinhada com animação de entrada escalonada baseada em AlignedGridView.count.';
+      'Grade dinâmica com linhas alinhadas ou masonry, colunas responsivas, columnSpan, paginação e salto para item.';
 
   @override
   String get nameObjectInDisplay => 'TrGridView';
@@ -381,6 +438,12 @@ class _GridViewStorybookContentState
           attr.selectedValue = VariableOption(value: preset.mainAxisSpacing);
         case 'paddingPreset':
           attr.selectedValue = VariableOption(value: preset.paddingPreset);
+        case 'layout':
+          attr.selectedValue = VariableOption(value: preset.layoutPreset);
+        case 'rowFit':
+          attr.selectedValue = VariableOption(value: preset.rowFit);
+        case 'spanFeatured':
+          attr.selectedValue = VariableOption(value: preset.spanFeatured);
         case 'reverse':
           attr.selectedValue = VariableOption(value: preset.reverse);
       }
@@ -456,7 +519,16 @@ class _GridViewStorybookContentState
           final paddingPreset =
               _knob<GridViewPaddingPreset>('paddingPreset') ??
               GridViewPaddingPreset.none;
+          final layoutPreset =
+              _knob<GridViewLayoutPreset>('layout') ??
+              GridViewLayoutPreset.rows;
+          final rowFit = _knob<TrGridRowFit>('rowFit') ?? TrGridRowFit.stretch;
+          final spanFeatured = _knob<bool>('spanFeatured') ?? false;
           final reverse = _knob<bool>('reverse') ?? false;
+
+          final resolvedLayout = layoutPreset == GridViewLayoutPreset.masonry
+              ? const TrGridLayout.masonry()
+              : TrGridLayout.rows(fit: rowFit);
 
           return Scaffold(
             backgroundColor: ds.colors.background,
@@ -465,6 +537,8 @@ class _GridViewStorybookContentState
               builder: (context, currentContext, _) {
                 final gridWidget = TrGridView(
                   crossAxisCount: crossAxisCount,
+                  layout: resolvedLayout,
+                  columnSpan: spanFeatured ? (i) => i == 0 ? 2 : 1 : null,
                   itemCount: itemCount,
                   crossAxisSpacing: crossAxisSpacing,
                   mainAxisSpacing: mainAxisSpacing,

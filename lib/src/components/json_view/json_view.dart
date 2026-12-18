@@ -1,9 +1,3 @@
-export 'tr_json_diagnostic.dart';
-export 'tr_json_edit.dart';
-export 'tr_json_parser.dart';
-export 'tr_json_path.dart';
-export 'tr_json_view.dart';
-export 'tr_json_view_controller.dart';
-export 'tr_json_view_labels.dart';
-export 'tr_json_view_style.dart';
-export 'tr_json_view_theme.dart';
+export 'tr_json_view_trama.dart';
+
+export 'package:trama_json_view/trama_json_view.dart';

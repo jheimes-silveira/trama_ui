@@ -15,118 +15,130 @@ class GridViewVariantsPage extends StatelessWidget {
 
     return DocumentationPage(
       title: 'TrGridView — Variantes',
-      description: 'Configurações de colunas (2, 3 e 4), densidade de espaçamento, preenchimento interno (padding) e ordem reversa.',
+      description: 'Layouts de linhas alinhadas (TrGridLayout.rows com stretch, start, center e end), masonry (TrGridLayout.masonry), tiles com múltiplas colunas (columnSpan), colunas responsivas (TrGridColumns), rolagem horizontal e ordem reversa.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
-            title: '2 Colunas (Padrão)',
-            description: 'Ideal para cards de produto, métricas e blocos informativos em telas mobile.',
+            title: 'Linhas Alinhadas (TrGridLayout.rows) e TrGridRowFit',
+            description: 'Cada linha assume a altura do seu item mais alto. O parâmetro fit define como os itens menores ocupam o espaço restante: stretch (padrão), start, center ou end.',
+            child: Column(
+              children: <Widget>[
+                for (final fit in TrGridRowFit.values) ...<Widget>[
+                  TrCard(
+                    padding: EdgeInsets.all(ds.spacing.sm),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'TrGridLayout.rows(fit: TrGridRowFit.${fit.name})',
+                          style: ds.typography.labelMedium.copyWith(
+                            color: ds.colors.onSurfaceVariant,
+                          ),
+                        ),
+                        SizedBox(height: ds.spacing.xs),
+                        TrGridView(
+                          crossAxisCount: 3,
+                          layout: TrGridLayout.rows(fit: fit),
+                          crossAxisSpacing: ds.spacing.sm,
+                          mainAxisSpacing: ds.spacing.sm,
+                          itemCount: 3,
+                          itemBuilder: (context, index) => _VariantTile(
+                            title: 'Card ${index + 1}',
+                            subtitle: index == 1
+                                ? 'Card mais alto com texto em três linhas para expandir a altura da linha.'
+                                : 'Curto',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: ds.spacing.sm),
+                ],
+              ],
+            ),
+          ),
+          ComponentSection(
+            title: 'Masonry (TrGridLayout.masonry)',
+            description: 'Estilo Pinterest: cada tile mantém sua altura natural e é posicionado na coluna que termina primeiro.',
             child: TrCard(
               padding: EdgeInsets.all(ds.spacing.md),
               child: TrGridView(
-                crossAxisCount: 2,
+                crossAxisCount: 3,
+                layout: const TrGridLayout.masonry(),
                 crossAxisSpacing: ds.spacing.sm,
                 mainAxisSpacing: ds.spacing.sm,
-                itemCount: 4,
+                itemCount: 6,
                 itemBuilder: (context, index) => _VariantTile(
-                  title: 'Card ${index + 1}',
-                  subtitle: '2 colunas',
+                  title: 'Nota #${index + 1}',
+                  subtitle: switch (index % 3) {
+                    0 => 'Texto curto.',
+                    1 => 'Texto médio com duas linhas de conteúdo para variar a altura.',
+                    _ => 'Texto mais longo ocupando várias linhas para demonstrar o empilhamento livre do layout masonry.',
+                  },
                 ),
               ),
             ),
           ),
           ComponentSection(
-            title: '3 Colunas',
-            description: 'Indicado para grades de categorias, atalhos com ícone ou miniaturas.',
+            title: 'Tiles com Múltiplas Colunas (columnSpan)',
+            description: 'Itens podem ocupar 2 ou mais colunas em ambos os layouts. Um span maior que o total de colunas ocupa a linha inteira (ex.: banner no topo).',
             child: TrCard(
               padding: EdgeInsets.all(ds.spacing.md),
               child: TrGridView(
                 crossAxisCount: 3,
                 crossAxisSpacing: ds.spacing.sm,
                 mainAxisSpacing: ds.spacing.sm,
-                itemCount: 6,
+                itemCount: 5,
+                columnSpan: (i) => i == 0 ? 3 : (i == 1 ? 2 : 1),
                 itemBuilder: (context, index) => _VariantTile(
-                  title: 'Atalho ${index + 1}',
-                  subtitle: '3 colunas',
+                  title: switch (index) {
+                    0 => 'Banner Full-Width (span: 3)',
+                    1 => 'Destaque (span: 2)',
+                    _ => 'Item ${index + 1}',
+                  },
+                  subtitle: 'columnSpan dinâmico',
+                  highlighted: index < 2,
                 ),
               ),
             ),
           ),
           ComponentSection(
-            title: '4 Colunas',
-            description: 'Adequado para tablets/desktop ou seletores compactos de ícones e cores.',
+            title: 'Colunas Responsivas (TrGridColumns)',
+            description: 'TrGridColumns.minExtent mantém largura mínima legível (com teto opcional maxCount), enquanto TrGridColumns.maxExtent limita a largura máxima.',
             child: TrCard(
               padding: EdgeInsets.all(ds.spacing.md),
               child: TrGridView(
-                crossAxisCount: 4,
-                crossAxisSpacing: ds.spacing.xs,
-                mainAxisSpacing: ds.spacing.xs,
-                itemCount: 8,
-                itemBuilder: (context, index) =>
-                    _VariantTile(title: '#${index + 1}', subtitle: '4 col'),
+                columns: const TrGridColumns.minExtent(150, maxCount: 4),
+                crossAxisSpacing: ds.spacing.sm,
+                mainAxisSpacing: ds.spacing.sm,
+                itemCount: 6,
+                itemBuilder: (context, index) => _VariantTile(
+                  title: 'Tile ${index + 1}',
+                  subtitle: 'minExtent: 150, max: 4',
+                ),
               ),
             ),
           ),
           ComponentSection(
-            title: 'Espaçamento Compacto vs Amplo e Padding',
-            description: 'Compare crossAxisSpacing/mainAxisSpacing compactos (4px) com espaçamentos amplos (20px) combinados com padding.',
-            child: Column(
-              children: <Widget>[
-                TrCard(
-                  padding: EdgeInsets.all(ds.spacing.sm),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        'Compacto (spacing: 4, padding: EdgeInsets.zero)',
-                        style: ds.typography.labelMedium.copyWith(
-                          color: ds.colors.onSurfaceVariant,
-                        ),
-                      ),
-                      SizedBox(height: ds.spacing.xs),
-                      TrGridView(
-                        crossAxisCount: 3,
-                        crossAxisSpacing: 4,
-                        mainAxisSpacing: 4,
-                        padding: EdgeInsets.zero,
-                        itemCount: 6,
-                        itemBuilder: (context, index) => _VariantTile(
-                          title: 'C${index + 1}',
-                          subtitle: '4px',
-                        ),
-                      ),
-                    ],
+            title: 'Grade Horizontal (scrollDirection: Axis.horizontal)',
+            description: 'No modo horizontal, as colunas viram faixas verticais e cada tile define sua própria largura.',
+            child: TrCard(
+              padding: EdgeInsets.all(ds.spacing.md),
+              child: SizedBox(
+                height: 160,
+                child: TrGridView.builder(
+                  scrollDirection: Axis.horizontal,
+                  crossAxisCount: 2,
+                  crossAxisSpacing: ds.spacing.sm,
+                  mainAxisSpacing: ds.spacing.sm,
+                  itemCount: 10,
+                  itemBuilder: (context, index) => _VariantTile(
+                    title: 'Item ${index + 1}',
+                    subtitle: index.isEven ? 'Curto' : 'Largura maior no eixo',
                   ),
                 ),
-                SizedBox(height: ds.spacing.md),
-                TrCard(
-                  padding: EdgeInsets.all(ds.spacing.sm),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        'Amplo (spacing: 20, padding: EdgeInsets.all(16))',
-                        style: ds.typography.labelMedium.copyWith(
-                          color: ds.colors.onSurfaceVariant,
-                        ),
-                      ),
-                      SizedBox(height: ds.spacing.xs),
-                      TrGridView(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 20,
-                        mainAxisSpacing: 20,
-                        padding: const EdgeInsets.all(16),
-                        itemCount: 4,
-                        itemBuilder: (context, index) => _VariantTile(
-                          title: 'Bloco ${index + 1}',
-                          subtitle: '20px + padding',
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
           ComponentSection(
@@ -153,24 +165,24 @@ class GridViewVariantsPage extends StatelessWidget {
             child: VariantList(
               variants: <VariantItem>[
                 VariantItem(
-                  name: '2 Colunas (crossAxisCount: 2)',
-                  description: 'Configuração padrão para vitrines de produtos e painéis de KPIs.',
+                  name: 'TrGridLayout.rows (stretch / start / center / end)',
+                  description: 'Linhas alinhadas pela altura do maior item, com controle de encaixe via TrGridRowFit.',
                 ),
                 VariantItem(
-                  name: '3 Colunas (crossAxisCount: 3)',
-                  description: 'Densidade intermediária para atalhos de navegação e galerias.',
+                  name: 'TrGridLayout.masonry',
+                  description: 'Colunas estilo Pinterest onde cada tile mantém sua altura natural.',
                 ),
                 VariantItem(
-                  name: '4 Colunas (crossAxisCount: 4)',
-                  description: 'Alta densidade recomendada para telas largas ou itens compactos.',
+                  name: 'Multi-Column Spanning (columnSpan)',
+                  description: 'Permite banners full-width e cards em destaque ocupando múltiplas colunas.',
                 ),
                 VariantItem(
-                  name: 'Espaçamento e Padding',
-                  description: 'Controle independente via crossAxisSpacing, mainAxisSpacing e padding.',
+                  name: 'TrGridColumns (count / minExtent / maxExtent)',
+                  description: 'Resolve automaticamente o número de colunas a partir do espaço real da grade.',
                 ),
                 VariantItem(
-                  name: 'Ordem Reversa (reverse: true)',
-                  description: 'Inverte a ordem das linhas mantendo a animação de entrada escalonada.',
+                  name: 'TrGridView.builder e TrSliverGridView',
+                  description: 'Construção lazy sob demanda, paginação com onEndReached, header/footer e uso em CustomScrollView.',
                 ),
               ],
             ),
@@ -182,10 +194,15 @@ class GridViewVariantsPage extends StatelessWidget {
 }
 
 class _VariantTile extends StatelessWidget {
-  const _VariantTile({required this.title, required this.subtitle});
+  const _VariantTile({
+    required this.title,
+    required this.subtitle,
+    this.highlighted = false,
+  });
 
   final String title;
   final String subtitle;
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
@@ -193,9 +210,13 @@ class _VariantTile extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(ds.spacing.sm),
       decoration: BoxDecoration(
-        color: ds.colors.background,
+        color: highlighted
+            ? ds.colors.primaryContainer.withValues(alpha: 0.4)
+            : ds.colors.background,
         borderRadius: ds.borderRadius.sm,
-        border: Border.all(color: ds.colors.outlineVariant),
+        border: Border.all(
+          color: highlighted ? ds.colors.primary : ds.colors.outlineVariant,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,8 +227,6 @@ class _VariantTile extends StatelessWidget {
             style: ds.typography.labelLarge.copyWith(
               color: ds.colors.onSurface,
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
           SizedBox(height: ds.spacing.xxs),
           Text(
@@ -215,8 +234,6 @@ class _VariantTile extends StatelessWidget {
             style: ds.typography.bodySmall.copyWith(
               color: ds.colors.onSurfaceVariant,
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),

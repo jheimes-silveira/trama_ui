@@ -57,32 +57,32 @@ class _TrJsonViewVariantsPageState extends State<TrJsonViewVariantsPage> {
   @override
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
-    final compactStyle = TrJsonViewStyle.inherit(TrTheme.of(context))
+    final compactStyle = trJsonViewStyleFromTrTheme(TrTheme.of(context))
         .copyWith(rowHeight: 28, fontSize: 12);
 
     return DocumentationPage(
-      title: 'TrJsonView — Variantes',
+      title: 'TrJsonView â€” Variantes',
       description:
-          'Vista em árvore, vista de texto, somente leitura, sem barra de ferramentas '
-          'ou de status, documento inválido com marcas de erro e estilo compacto.',
+          'Vista em Ã¡rvore, vista de texto, somente leitura, sem barra de ferramentas '
+          'ou de status, documento invÃ¡lido com marcas de erro e estilo compacto.',
       componentPath:
           'lib/src/components/json_view/tr_json_view_controller.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
-            title: 'Vista em árvore',
-            description: 'Expandir/recolher, editar valores e ações por nó (adicionar, duplicar, remover).',
+            title: 'Vista em Ã¡rvore',
+            description: 'Expandir/recolher, editar valores e aÃ§Ãµes por nÃ³ (adicionar, duplicar, remover).',
             child: _demo(
               context,
-              'Árvore',
-              'mode: TrJsonViewMode.tree (padrão)',
+              'Ãrvore',
+              'mode: TrJsonViewMode.tree (padrÃ£o)',
               TrJsonView(json: _sampleJson, initialExpandDepth: 2),
             ),
           ),
           ComponentSection(
             title: 'Vista de texto',
-            description: 'Editor de texto com números de linha e marcas de erro na calha.',
+            description: 'Editor de texto com nÃºmeros de linha e marcas de erro na calha.',
             child: _demo(
               context,
               'Texto',
@@ -92,8 +92,7 @@ class _TrJsonViewVariantsPageState extends State<TrJsonViewVariantsPage> {
           ),
           ComponentSection(
             title: 'Somente leitura',
-            description:
-                'Busca e navegação liberadas; edição e formatação travadas.',
+            description: 'Busca e navegaÃ§Ã£o liberadas; ediÃ§Ã£o e formataÃ§Ã£o travadas.',
             child: _demo(
               context,
               'Somente leitura',
@@ -108,7 +107,7 @@ class _TrJsonViewVariantsPageState extends State<TrJsonViewVariantsPage> {
           ComponentSection(
             title: 'Sem barra de ferramentas / sem status',
             description:
-                'Para incorporar o editor em fluxos com controles próprios.',
+                'Para incorporar o editor em fluxos com controles prÃ³prios.',
             child: _demo(
               context,
               'Embutido',
@@ -121,46 +120,47 @@ class _TrJsonViewVariantsPageState extends State<TrJsonViewVariantsPage> {
             ),
           ),
           ComponentSection(
-            title: 'Documento inválido',
-            description: 'Delimitadores quebrados são reportados com linha/coluna; toque na status bar para ir ao primeiro erro.',
+            title: 'Documento invÃ¡lido',
+            description: 'Delimitadores quebrados sÃ£o reportados com linha/coluna; toque na status bar para ir ao primeiro erro.',
             child: _demo(
               context,
-              'Inválido',
+              'InvÃ¡lido',
               'TrJsonViewController(text: quebrado, mode: text)',
               TrJsonView(controller: _brokenController),
             ),
           ),
           ComponentSection(
             title: 'Estilo compacto',
-            description: 'TrJsonViewStyle.inherit(theme).copyWith(rowHeight: 28, fontSize: 12).',
+            description: 'trJsonViewStyleFromTrTheme(theme).copyWith(rowHeight: 28, fontSize: 12).',
             child: _demo(
               context,
               'Compacto',
-              'style: TrJsonViewStyle.inherit(theme).copyWith(...)',
+              'style: trJsonViewStyleFromTrTheme(theme).copyWith(...)',
               TrJsonView(json: _sampleJson, style: compactStyle),
             ),
           ),
           ComponentSection(
-            title: 'Observações',
+            title: 'ObservaÃ§Ãµes',
             description: 'Quando preferir cada variante.',
             child: DoAndDontList(
               items: <DoAndDontItem>[
                 DoAndDontItem(
                   type: DoAndDontType.do_,
-                  title: 'Árvore para edição guiada; texto para colar/formatar',
+                  title:
+                      'Ãrvore para ediÃ§Ã£o guiada; texto para colar/formatar',
                   description:
-                      'Usuários leigos editam melhor pela árvore (tipos rotulados); texto '
+                      'UsuÃ¡rios leigos editam melhor pela Ã¡rvore (tipos rotulados); texto '
                       'bruto vence para colar payloads e comparar estrutura.',
                   code:
                       "controller.setMode(TrJsonViewMode.text);\n"
-                      '// colar -> formatar -> voltar para a árvore',
+                      '// colar -> formatar -> voltar para a Ã¡rvore',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
-                  title: 'Não esconda a status bar se erros são prováveis',
+                  title: 'NÃ£o esconda a status bar se erros sÃ£o provÃ¡veis',
                   description:
-                      'Sem status bar o usuário não descobre onde o JSON quebrou. '
-                      'Em formulários de edição, mantenha showStatusBar: true.',
+                      'Sem status bar o usuÃ¡rio nÃ£o descobre onde o JSON quebrou. '
+                      'Em formulÃ¡rios de ediÃ§Ã£o, mantenha showStatusBar: true.',
                   code:
                       '// Evite em editores livres:\n'
                       'TrJsonView(showStatusBar: false)',

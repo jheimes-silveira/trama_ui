@@ -170,32 +170,31 @@ void main() {
       expect(find.byKey(_mobileBarKey), findsNothing);
     });
 
-    testWidgets(
-      'CT-021b: media_query_override_alinha_gaveta_e_barra',
-      (tester) async {
-        tester.view.physicalSize = const Size(1200, 800);
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
+    testWidgets('CT-021b: media_query_override_alinha_gaveta_e_barra', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1200, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-        final controller = TrSidebarController();
-        addTearDown(controller.dispose);
+      final controller = TrSidebarController();
+      addTearDown(controller.dispose);
 
-        await tester.pumpWidget(
-          _mobileHarnessWithMediaQuery(
-            controller: controller,
-            simulatedSize: const Size(390, 844),
-          ),
-        );
-        await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        _mobileHarnessWithMediaQuery(
+          controller: controller,
+          simulatedSize: const Size(390, 844),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-        expect(find.byKey(_desktopRailKey), findsNothing);
-        expect(find.byKey(_mobileBarKey), findsOneWidget);
+      expect(find.byKey(_desktopRailKey), findsNothing);
+      expect(find.byKey(_mobileBarKey), findsOneWidget);
 
-        await _openDrawerViaMenu(tester);
-        expect(tester.getSize(find.byKey(_drawerSearchKey)).width, 390);
-      },
-    );
+      await _openDrawerViaMenu(tester);
+      expect(tester.getSize(find.byKey(_drawerSearchKey)).width, 390);
+    });
 
     testWidgets('CT-022: mobile_presentation_enabled_false_suprime_barra', (
       tester,

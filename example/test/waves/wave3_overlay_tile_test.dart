@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trama_ui/trama_ui.dart';
-import 'package:trama_ui_example/presentation/pages/overlay/context_menu_page.dart';
-import 'package:trama_ui_example/presentation/pages/overlay/dialog_page.dart';
-import 'package:trama_ui_example/presentation/pages/overlay/persistent_sheet_page.dart';
-import 'package:trama_ui_example/presentation/pages/overlay/popover_menu_page.dart';
-import 'package:trama_ui_example/presentation/pages/overlay/popover_page.dart';
-import 'package:trama_ui_example/presentation/pages/overlay/sheet_page.dart';
-import 'package:trama_ui_example/presentation/pages/overlay/toast_page.dart';
-import 'package:trama_ui_example/presentation/pages/overlay/tooltip_page.dart';
-import 'package:trama_ui_example/presentation/pages/tile/select_menu_tile_page.dart';
-import 'package:trama_ui_example/presentation/pages/tile/select_tile_group_page.dart';
-import 'package:trama_ui_example/presentation/pages/tile/tile_group_page.dart';
-import 'package:trama_ui_example/presentation/pages/tile/tile_page.dart';
+import 'package:trama_ui_example/presentation/pages/overlay/context_menu/context_menu_page.dart';
+import 'package:trama_ui_example/presentation/pages/overlay/dialog/dialog_page.dart';
+import 'package:trama_ui_example/presentation/pages/overlay/persistent_sheet/persistent_sheet_page.dart';
+import 'package:trama_ui_example/presentation/pages/overlay/popover_menu/popover_menu_page.dart';
+import 'package:trama_ui_example/presentation/pages/overlay/popover/popover_page.dart';
+import 'package:trama_ui_example/presentation/pages/overlay/sheet/sheet_page.dart';
+import 'package:trama_ui_example/presentation/pages/overlay/toast/toast_page.dart';
+import 'package:trama_ui_example/presentation/pages/overlay/tooltip/tooltip_page.dart';
+import 'package:trama_ui_example/presentation/pages/tile/select_menu_tile/select_menu_tile_page.dart';
+import 'package:trama_ui_example/presentation/pages/tile/select_tile_group/select_tile_group_page.dart';
+import 'package:trama_ui_example/presentation/pages/tile/tile_group/tile_group_page.dart';
+import 'package:trama_ui_example/presentation/pages/tile/tile/tile_page.dart';
 import 'package:trama_ui_example/presentation/widgets/component_doc_tabs_scaffold.dart';
 
 /// Estados de construção das páginas documentais da Onda 3 (overlay/tile).

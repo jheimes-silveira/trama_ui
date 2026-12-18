@@ -18,60 +18,62 @@ import '../../presentation/pages/data_presentation/line_calendar_page.dart';
 import '../../presentation/pages/data_presentation/tr_json_view_page.dart';
 import '../../presentation/pages/data_presentation/tr_scheduler_page.dart';
 import '../../presentation/pages/examples/examples_page.dart';
-import '../../presentation/pages/feedback/alert_page.dart';
-import '../../presentation/pages/feedback/empty_state_page.dart';
-import '../../presentation/pages/feedback/progress_page.dart';
-import '../../presentation/pages/feedback/skeleton_page.dart';
-import '../../presentation/pages/feedback/top_snackbar_page.dart';
-import '../../presentation/pages/form/autocomplete_page.dart';
-import '../../presentation/pages/form/button_page.dart';
-import '../../presentation/pages/form/checkbox_page.dart';
-import '../../presentation/pages/form/date_field_page.dart';
-import '../../presentation/pages/form/label_page.dart';
-import '../../presentation/pages/form/multi_select_page.dart';
-import '../../presentation/pages/form/otp_field_page.dart';
-import '../../presentation/pages/form/picker_page.dart';
-import '../../presentation/pages/form/radio_page.dart';
-import '../../presentation/pages/form/select_group_page.dart';
-import '../../presentation/pages/form/select_page.dart';
-import '../../presentation/pages/form/slider_page.dart';
-import '../../presentation/pages/form/switch_page.dart';
-import '../../presentation/pages/form/text_field_page.dart';
-import '../../presentation/pages/form/text_form_field_page.dart';
-import '../../presentation/pages/form/time_field_page.dart';
-import '../../presentation/pages/form/time_picker_page.dart';
-import '../../presentation/pages/foundation/collapsible_page.dart';
+import '../../presentation/pages/feedback/alert/alert_page.dart';
+import '../../presentation/pages/feedback/empty_state/empty_state_page.dart';
+import '../../presentation/pages/feedback/progress/progress_page.dart';
+import '../../presentation/pages/feedback/skeleton/skeleton_page.dart';
+import '../../presentation/pages/feedback/top_snackbar/top_snackbar_page.dart';
+import '../../presentation/pages/form/autocomplete/autocomplete_page.dart';
+import '../../presentation/pages/form/button/button_page.dart';
+import '../../presentation/pages/form/checkbox/checkbox_page.dart';
+import '../../presentation/pages/form/date_field/date_field_page.dart';
+import '../../presentation/pages/form/label/label_page.dart';
+import '../../presentation/pages/form/multi_select/multi_select_page.dart';
+import '../../presentation/pages/form/otp_field/otp_field_page.dart';
+import '../../presentation/pages/form/picker/picker_page.dart';
+import '../../presentation/pages/form/radio/radio_page.dart';
+import '../../presentation/pages/form/select_group/select_group_page.dart';
+import '../../presentation/pages/form/select/select_page.dart';
+import '../../presentation/pages/form/slider/slider_page.dart';
+import '../../presentation/pages/form/switch/switch_page.dart';
+import '../../presentation/pages/form/text_field/text_field_page.dart';
+import '../../presentation/pages/form/text_form_field/text_form_field_page.dart';
+import '../../presentation/pages/form/time_field/time_field_page.dart';
+import '../../presentation/pages/form/time_picker/time_picker_page.dart';
+import '../../presentation/pages/foundation/collapsible/collapsible_page.dart';
 import '../../presentation/pages/iconography/icon_button_page.dart';
 import '../../presentation/pages/iconography/icons_catalog_page.dart';
-import '../../presentation/pages/inputs/chosen_page.dart';
-import '../../presentation/pages/inputs/input_page.dart';
-import '../../presentation/pages/inputs/search_field_page.dart';
-import '../../presentation/pages/inputs/selection_group_page.dart';
-import '../../presentation/pages/layout/divider_page.dart';
-import '../../presentation/pages/layout/resizable_page.dart';
-import '../../presentation/pages/layout/scaffold_page.dart' as layout_pages;
-import '../../presentation/pages/lists/carousel_page.dart';
-import '../../presentation/pages/lists/category_chip_page.dart';
-import '../../presentation/pages/lists/list_horizontal_page.dart';
-import '../../presentation/pages/lists/refresh_indicator_page.dart';
-import '../../presentation/pages/navigation/app_bar_page.dart';
-import '../../presentation/pages/navigation/bottom_navigation_bar_page.dart';
-import '../../presentation/pages/navigation/breadcrumb_page.dart';
-import '../../presentation/pages/navigation/fixed_bottom_bar_page.dart';
-import '../../presentation/pages/navigation/header_page.dart';
-import '../../presentation/pages/navigation/pagination_page.dart';
-import '../../presentation/pages/navigation/sidebar_page.dart';
-import '../../presentation/pages/navigation/step_indicator_page.dart';
-import '../../presentation/pages/navigation/tabs_page.dart';
-import '../../presentation/pages/overlay/context_menu_page.dart';
-import '../../presentation/pages/overlay/dialog_page.dart';
-import '../../presentation/pages/overlay/persistent_sheet_page.dart';
-import '../../presentation/pages/overlay/popover_menu_page.dart';
-import '../../presentation/pages/overlay/popover_page.dart';
-import '../../presentation/pages/overlay/sheet_page.dart';
-import '../../presentation/pages/overlay/toast_page.dart';
-import '../../presentation/pages/overlay/tooltip_page.dart';
+import '../../presentation/pages/inputs/chosen/chosen_page.dart';
+import '../../presentation/pages/inputs/input/input_page.dart';
+import '../../presentation/pages/inputs/search_field/search_field_page.dart';
+import '../../presentation/pages/inputs/selection_group/selection_group_page.dart';
+import '../../presentation/pages/layout/divider/divider_page.dart';
+import '../../presentation/pages/layout/resizable/resizable_page.dart';
+import '../../presentation/pages/layout/scaffold/scaffold_page.dart'
+    as layout_pages;
+import '../../presentation/pages/lists/carousel/carousel_page.dart';
+import '../../presentation/pages/lists/category_chip/category_chip_page.dart';
+import '../../presentation/pages/lists/list_horizontal/list_horizontal_page.dart';
+import '../../presentation/pages/lists/refresh_indicator/refresh_indicator_page.dart';
+import '../../presentation/pages/navigation/app_bar/app_bar_page.dart';
+import '../../presentation/pages/navigation/bottom_navigation_bar/bottom_navigation_bar_page.dart';
+import '../../presentation/pages/navigation/breadcrumb/breadcrumb_page.dart';
+import '../../presentation/pages/navigation/fixed_bottom_bar/fixed_bottom_bar_page.dart';
+import '../../presentation/pages/navigation/header/header_page.dart';
+import '../../presentation/pages/navigation/pagination/pagination_page.dart';
+import '../../presentation/pages/navigation/sidebar/sidebar_page.dart';
+import '../../presentation/pages/navigation/step_indicator/step_indicator_page.dart';
+import '../../presentation/pages/navigation/tabs/tabs_page.dart';
+import '../../presentation/pages/overlay/context_menu/context_menu_page.dart';
+import '../../presentation/pages/overlay/dialog/dialog_page.dart';
+import '../../presentation/pages/overlay/persistent_sheet/persistent_sheet_page.dart';
+import '../../presentation/pages/overlay/popover_menu/popover_menu_page.dart';
+import '../../presentation/pages/overlay/popover/popover_page.dart';
+import '../../presentation/pages/overlay/sheet/sheet_page.dart';
+import '../../presentation/pages/overlay/toast/toast_page.dart';
+import '../../presentation/pages/overlay/tooltip/tooltip_page.dart';
 import '../../presentation/pages/specialized/data_table_page.dart';
+import '../../presentation/pages/specialized/tr_table/tr_table_page.dart';
 import '../../presentation/pages/specialized/document_viewer_page.dart';
 import '../../presentation/pages/specialized/enterprise_status_page.dart';
 import '../../presentation/pages/specialized/fading_network_product_image_page.dart';
@@ -87,10 +89,10 @@ import '../../presentation/pages/theme/colors_page.dart';
 import '../../presentation/pages/theme/shadows_page.dart';
 import '../../presentation/pages/theme/spacing_page.dart';
 import '../../presentation/pages/theme/typography_page.dart';
-import '../../presentation/pages/tile/select_menu_tile_page.dart';
-import '../../presentation/pages/tile/select_tile_group_page.dart';
-import '../../presentation/pages/tile/tile_group_page.dart';
-import '../../presentation/pages/tile/tile_page.dart';
+import '../../presentation/pages/tile/select_menu_tile/select_menu_tile_page.dart';
+import '../../presentation/pages/tile/select_tile_group/select_tile_group_page.dart';
+import '../../presentation/pages/tile/tile_group/tile_group_page.dart';
+import '../../presentation/pages/tile/tile/tile_page.dart';
 
 /// Menu section model with ID for expand/collapse support.
 class MenuSectionModel {
@@ -238,6 +240,7 @@ List<MenuSectionModel> getMenuSections({
   Widget Function()? appBarPage,
   Widget Function()? stepIndicatorPage,
   Widget Function()? dataTablePage,
+  Widget Function()? trTablePage,
   Widget Function()? timelinePage,
   Widget Function()? pdfViewerPage,
   Widget Function()? sideMenuPage,
@@ -887,6 +890,13 @@ List<MenuSectionModel> getMenuSections({
           icon: TrIcons.table,
           selectedIcon: TrIcons.table,
           pageBuilder: dataTablePage ?? () => const DataTablePage(),
+        ),
+        MenuItemModel(
+          id: 'tr-table',
+          title: 'TrTable',
+          icon: TrIcons.table,
+          selectedIcon: TrIcons.table,
+          pageBuilder: trTablePage ?? () => const TrTablePage(),
         ),
         MenuItemModel(
           id: 'timeline',

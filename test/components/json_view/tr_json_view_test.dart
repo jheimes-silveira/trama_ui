@@ -255,23 +255,18 @@ void main() {
     });
   });
 
-  group('Tema', () {
-    test('TrTheme registra TrJsonViewTheme nas extensões (claro/escuro)', () {
-      expect(TrTheme.light().extension<TrJsonViewTheme>(), isNotNull);
-      expect(TrTheme.dark().extension<TrJsonViewTheme>(), isNotNull);
+  group('Tema / bridge trama_ui', () {
+    test('trJsonViewThemeFromTrTheme deriva do TrTheme', () {
+      final trTheme = TrTheme.light().extension<TrTheme>()!;
+      final theme = trJsonViewThemeFromTrTheme(trTheme);
+      expect(theme.style.fontSize, greaterThan(0));
+      expect(theme.style.backgroundColor, trTheme.colors.surface);
     });
 
-    test('jsonViewTheme customizado é respeitado', () {
-      final custom =
-          TrJsonViewTheme.fromTrTheme(TrTheme.light().extension<TrTheme>()!)
-              .copyWith(
-                style: TrJsonViewStyle.inherit(
-                  TrTheme.light().extension<TrTheme>()!,
-                ).copyWith(fontSize: 15),
-              );
-      final themeData = TrTheme.light(jsonViewTheme: custom);
-      expect(themeData.extension<TrJsonViewTheme>(), same(custom));
-      expect(themeData.extension<TrJsonViewTheme>()!.style.fontSize, 15);
+    test('trJsonViewStyleFromTrTheme permite copyWith', () {
+      final trTheme = TrTheme.light().extension<TrTheme>()!;
+      final style = trJsonViewStyleFromTrTheme(trTheme).copyWith(fontSize: 15);
+      expect(style.fontSize, 15);
     });
 
     testWidgets('TrJsonViewTheme.of nunca é nulo sem extensão registrada', (

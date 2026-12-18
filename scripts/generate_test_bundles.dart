@@ -29,15 +29,13 @@ void main(List<String> args) {
   }
   bundleDir.createSync(recursive: true);
 
-  final testFiles = testDir
-      .listSync(recursive: true)
-      .whereType<File>()
-      .where((file) {
-        final normalized = file.path.replaceAll('\\', '/');
-        return normalized.endsWith('_test.dart') &&
-            !normalized.startsWith('test/test_bundle/');
-      })
-      .toList();
+  final testFiles = testDir.listSync(recursive: true).whereType<File>().where((
+    file,
+  ) {
+    final normalized = file.path.replaceAll('\\', '/');
+    return normalized.endsWith('_test.dart') &&
+        !normalized.startsWith('test/test_bundle/');
+  }).toList();
 
   if (testFiles.isEmpty) {
     stderr.writeln('Nenhum arquivo *_test.dart encontrado em test/.');
@@ -71,8 +69,7 @@ void main(List<String> args) {
       ..writeln("import 'package:flutter_test/flutter_test.dart';");
 
     for (var j = 0; j < shardFiles.length; j++) {
-      final relativeFromTest = shardFiles[j]
-          .path
+      final relativeFromTest = shardFiles[j].path
           .replaceAll('\\', '/')
           .replaceFirst(RegExp(r'^test/'), '');
       buffer.writeln("import '../$relativeFromTest' as test_$j;");

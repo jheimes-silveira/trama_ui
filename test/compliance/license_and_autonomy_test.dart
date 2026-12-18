@@ -195,11 +195,14 @@ void main() {
           }
 
           final pageFile = File(
+            '${root.path}${Platform.pathSeparator}example${Platform.pathSeparator}lib${Platform.pathSeparator}presentation${Platform.pathSeparator}pages${Platform.pathSeparator}$group${Platform.pathSeparator}$slug${Platform.pathSeparator}${slug}_page.dart',
+          );
+          final legacyPageFile = File(
             '${root.path}${Platform.pathSeparator}example${Platform.pathSeparator}lib${Platform.pathSeparator}presentation${Platform.pathSeparator}pages${Platform.pathSeparator}$group${Platform.pathSeparator}${slug}_page.dart',
           );
-          if (!pageFile.existsSync()) {
+          if (!pageFile.existsSync() && !legacyPageFile.existsSync()) {
             missingPaths.add(
-              'example/lib/presentation/pages/$group/${slug}_page.dart',
+              'example/lib/presentation/pages/$group/$slug/${slug}_page.dart',
             );
           }
         }

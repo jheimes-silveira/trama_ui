@@ -1,7 +1,6 @@
-import 'package:trama_ui/src/components/tr_skeleton.dart';
-import 'package:trama_ui/src/components/paged_grid_view/tr_pagination.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:trama_ui/src/components/paged_grid_view/tr_pagination.dart';
+import 'package:trama_ui/src/components/tr_skeleton.dart';
 
 /// [GridView] em grade alinhada com carregamento incremental.
 class TrPagedGridView extends StatefulWidget {
@@ -198,24 +197,48 @@ class TrPagedGridViewState extends State<TrPagedGridView> {
         ? widget.itemCount + widget.crossAxisCount
         : widget.itemCount;
 
-    return AlignedGridView.count(
+    final crossAxisCount = widget.crossAxisCount.clamp(1, 100);
+    final rowCount = (totalItems / crossAxisCount).ceil();
+
+    return ListView.builder(
       padding: widget.padding,
-      crossAxisCount: widget.crossAxisCount,
-      mainAxisSpacing: widget.mainAxisSpacing,
-      crossAxisSpacing: widget.crossAxisSpacing,
       controller: _gridController,
       physics: widget.physics,
       shrinkWrap: widget.shrinkWrap,
       primary: widget.primary,
       reverse: widget.reverse,
       clipBehavior: widget.clipBehavior,
-      itemCount: totalItems,
-      itemBuilder: (context, index) {
-        if (index >= widget.itemCount) {
-          return TrSkeleton(child: widget.itemBuilder(context, 0));
-        }
-        return widget.itemBuilder(context, index);
+      itemCount: rowCount,
+      itemBuilder: (context, rowIndex) {
+        final start = rowIndex * crossAxisCount;
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: rowIndex < rowCount - 1 ? widget.mainAxisSpacing : 0,
+          ),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var col = 0; col < crossAxisCount; col++) ...[
+                  if (col > 0) SizedBox(width: widget.crossAxisSpacing),
+                  Expanded(
+                    child: start + col < totalItems
+                        ? _buildItem(context, start + col)
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
       },
     );
+  }
+
+  Widget _buildItem(BuildContext context, int index) {
+    if (index >= widget.itemCount) {
+      return TrSkeleton(child: widget.itemBuilder(context, 0));
+    }
+    return widget.itemBuilder(context, index);
   }
 }

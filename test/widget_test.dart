@@ -5,7 +5,7 @@ import 'package:trama_ui/trama_ui.dart';
 void main() {
   group('TrTokens', () {
     test('exposes predictable static color, space, radius and text tokens', () {
-      expect(TrTokens.colorPrimary, const Color(0xFF6366F1));
+      expect(TrTokens.colorPrimary, const Color(0xFF4F46E5));
       expect(TrTokens.spaceMd, 16);
       expect(TrTokens.radiusMd, const BorderRadius.all(Radius.circular(12)));
       expect(TrTokens.textBodyMedium.fontSize, 14);

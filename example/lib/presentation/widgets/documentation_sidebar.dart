@@ -88,6 +88,7 @@ class DocumentationSidebar extends StatefulWidget {
     this.searchController,
     this.searchFocusNode,
     this.onSearchChanged,
+    this.isCompact = false,
     super.key,
   });
 
@@ -111,6 +112,10 @@ class DocumentationSidebar extends StatefulWidget {
 
   /// Optional callback notified whenever the search text changes.
   final ValueChanged<String>? onSearchChanged;
+
+  /// When `true` (e.g. inside Mobile Drawer), increases touch targets and
+  /// hides desktop-only keyboard shortcut hints.
+  final bool isCompact;
 
   @override
   State<DocumentationSidebar> createState() => _DocumentationSidebarState();
@@ -205,7 +210,10 @@ class _DocumentationSidebarState extends State<DocumentationSidebar> {
         horizontal: ds.spacing.sm,
         vertical: ds.spacing.sm,
       ),
-      itemPadding: EdgeInsets.symmetric(horizontal: ds.spacing.sm, vertical: 6),
+      itemPadding: EdgeInsets.symmetric(
+        horizontal: ds.spacing.sm,
+        vertical: widget.isCompact ? ds.spacing.sm : ds.spacing.xs,
+      ),
       borderRadius: ds.borderRadius.sm,
     );
   }
@@ -252,6 +260,7 @@ class _DocumentationSidebarState extends State<DocumentationSidebar> {
         searchFocusNode: _effectiveSearchFocusNode,
         hasQuery: query.isNotEmpty,
         showEmptyState: showEmptyState,
+        isCompactMode: widget.isCompact,
         onClearSearch: _clearSearch,
       ),
       groups: groups,
@@ -265,6 +274,7 @@ class _SidebarHeader extends StatelessWidget {
     required this.searchFocusNode,
     required this.hasQuery,
     required this.showEmptyState,
+    required this.isCompactMode,
     required this.onClearSearch,
   });
 
@@ -272,6 +282,7 @@ class _SidebarHeader extends StatelessWidget {
   final FocusNode searchFocusNode;
   final bool hasQuery;
   final bool showEmptyState;
+  final bool isCompactMode;
   final VoidCallback onClearSearch;
 
   @override
@@ -322,6 +333,7 @@ class _SidebarHeader extends StatelessWidget {
               controller: searchController,
               focusNode: searchFocusNode,
               hasQuery: hasQuery,
+              isCompact: isCompactMode,
               onClear: onClearSearch,
             ),
             if (showEmptyState) ...[
@@ -374,85 +386,117 @@ class _InlineSearchField extends StatelessWidget {
     required this.controller,
     required this.focusNode,
     required this.hasQuery,
+    required this.isCompact,
     required this.onClear,
   });
 
   final TextEditingController controller;
   final FocusNode focusNode;
   final bool hasQuery;
+  final bool isCompact;
   final VoidCallback onClear;
 
   @override
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
     final colors = ds.colors;
+    final fieldHeight = isCompact ? 44.0 : 40.0;
+    final clearButtonSize = isCompact ? 44.0 : 32.0;
 
-    return Container(
-      height: 36,
-      padding: EdgeInsets.symmetric(horizontal: ds.spacing.sm),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.withValues(alpha: 0.4),
-        borderRadius: ds.borderRadius.sm,
-        border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.6)),
-      ),
-      child: Row(
-        children: [
-          TrIcon(TrIcons.search, size: 15, color: colors.onSurfaceVariant),
-          SizedBox(width: ds.spacing.xs),
-          Expanded(
-            child: TextField(
-              controller: controller,
-              focusNode: focusNode,
-              style: ds.typography.bodySmall.copyWith(color: colors.onSurface),
-              decoration: InputDecoration(
-                hintText: 'Buscar...',
-                hintStyle: ds.typography.bodySmall.copyWith(
-                  color: colors.onSurfaceVariant,
-                ),
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(vertical: 8),
-              ),
+    return ListenableBuilder(
+      listenable: focusNode,
+      builder: (context, _) {
+        final hasFocus = focusNode.hasFocus;
+        return Container(
+          height: fieldHeight,
+          padding: EdgeInsets.only(left: ds.spacing.sm, right: ds.spacing.xxs),
+          decoration: BoxDecoration(
+            color: colors.surfaceContainerHighest.withValues(alpha: 0.4),
+            borderRadius: ds.borderRadius.sm,
+            border: Border.all(
+              color: hasFocus
+                  ? colors.primary
+                  : colors.outlineVariant.withValues(alpha: 0.6),
+              width: hasFocus ? 2 : 1,
             ),
           ),
-          if (hasQuery)
-            Semantics(
-              button: true,
-              label: 'Limpar busca',
-              child: TrTappable(
-                onPress: onClear,
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
-                  child: TrIcon(
-                    TrIcons.close,
-                    size: 14,
-                    color: colors.onSurfaceVariant,
+          child: Row(
+            children: [
+              TrIcon(
+                TrIcons.search,
+                size: 16,
+                color: hasFocus ? colors.primary : colors.onSurfaceVariant,
+              ),
+              SizedBox(width: ds.spacing.xs),
+              Expanded(
+                child: TextField(
+                  controller: controller,
+                  focusNode: focusNode,
+                  style: ds.typography.bodySmall.copyWith(
+                    color: colors.onSurface,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: 'Buscar...',
+                    hintStyle: ds.typography.bodySmall.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    isDense: true,
+                    contentPadding: EdgeInsets.symmetric(
+                      vertical: ds.spacing.xs,
+                    ),
                   ),
                 ),
               ),
-            )
-          else
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-              decoration: BoxDecoration(
-                color: colors.surface,
-                borderRadius: ds.borderRadius.xs,
-                border: Border.all(
-                  color: colors.outlineVariant.withValues(alpha: 0.7),
+              if (hasQuery)
+                Semantics(
+                  button: true,
+                  label: 'Limpar busca',
+                  child: TrTappable(
+                    onPress: onClear,
+                    borderRadius: ds.borderRadius.xs,
+                    child: SizedBox(
+                      width: clearButtonSize,
+                      height: clearButtonSize,
+                      child: Center(
+                        child: TrIcon(
+                          TrIcons.close,
+                          size: 16,
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              else if (!isCompact)
+                Padding(
+                  padding: EdgeInsets.only(right: ds.spacing.xxs),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: ds.spacing.xs,
+                      vertical: ds.spacing.xxs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.surface,
+                      borderRadius: ds.borderRadius.xs,
+                      border: Border.all(
+                        color: colors.outlineVariant.withValues(alpha: 0.7),
+                      ),
+                    ),
+                    child: Text(
+                      'Ctrl+K',
+                      style: ds.typography.labelSmall.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-              child: Text(
-                'Ctrl+K',
-                style: ds.typography.labelSmall.copyWith(
-                  color: colors.onSurfaceVariant,
-                  fontSize: 10,
-                ),
-              ),
-            ),
-        ],
-      ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

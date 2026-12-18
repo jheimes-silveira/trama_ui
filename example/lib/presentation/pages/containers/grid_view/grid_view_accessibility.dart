@@ -12,26 +12,30 @@ class GridViewAccessibilityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DocumentationPage(
       title: 'TrGridView — Acessibilidade',
-      description: 'Diretrizes WCAG 2.1 AA para navegação em grade, ordem de leitura, áreas de toque e contraste.',
+      description: 'Diretrizes WCAG 2.1 AA para navegação em grade, escalonamento de fonte do sistema, ordem de leitura, áreas de toque e contraste.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
             title: 'Critérios WCAG 2.1 AA Atendidos',
-            description: 'Como estruturar itens dentro de TrGridView para leitores de tela e navegação por teclado.',
+            description: 'Como TrGridView e TrSliverGridView garantem acessibilidade para leitores de tela, teclado e fontes ampliadas.',
             child: Column(
               children: const <Widget>[
                 UsageRule(
-                  rule: '1.3.2 Sequência Significativa',
-                  description: 'A ordem de foco e leitura segue a sequência dos índices (esquerda para direita, topo para base). Use reverse: true apenas quando a ordem invertida fizer sentido semântico.',
+                  rule: '1.4.4 Redimensionamento de Texto (até 200%)',
+                  description: 'Diferente do GridView com childAspectRatio fixo, cada tile de TrGridView define sua própria altura. Quando o usuário aumenta o tamanho da fonte do sistema (100% → 150%+), as linhas crescem automaticamente sem cortar texto nem gerar overflow.',
+                ),
+                UsageRule(
+                  rule: '1.3.2 Sequência Significativa e Índices Semânticos',
+                  description: 'addSemanticIndexes vem ativado por padrão, envolvendo cada tile em IndexedSemantics na ordem exata dos índices. Use reverse: true apenas quando a ordem invertida fizer sentido semântico.',
                 ),
                 UsageRule(
                   rule: '1.4.10 Refluxo (Reflow)',
-                  description: 'Adapte crossAxisCount com LayoutBuilder em telas estreitas para evitar texto truncado ou rolagem horizontal indesejada.',
+                  description: 'Use TrGridColumns.minExtent(180) para adaptar automaticamente o número de colunas à largura real da viewport ou painel lateral, evitando texto espremido ou rolagem horizontal indesejada.',
                 ),
                 UsageRule(
                   rule: '2.5.8 Tamanho do Alvo (Mínimo)',
-                  description: 'Garanta que cards interativos dentro da grade mantenham área de toque mínima de 44×44 dp e espaçamento adequado entre células.',
+                  description: 'Garanta que cards interativos dentro da grade mantenham área de toque mínima de 44×44 dp e espaçamento adequado (crossAxisSpacing / mainAxisSpacing).',
                 ),
                 UsageRule(
                   rule: '1.4.3 Contraste Mínimo',
@@ -52,14 +56,19 @@ class GridViewAccessibilityPage extends StatelessWidget {
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.do_,
+                  title: 'Use Keys e findItemIndexCallback em listas filtráveis ou reordenáveis',
+                  description: 'Mantém o estado e o foco de acessibilidade dos tiles corretos quando a lista muda de ordem.',
+                ),
+                DoAndDontItem(
+                  type: DoAndDontType.do_,
                   title:
                       'Mantenha espaçamento mínimo entre células interativas',
                   description: 'Use crossAxisSpacing e mainAxisSpacing de pelo menos 8px para reduzir toques acidentais em dispositivos móveis.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,
-                  title: 'Não comprima textos com colunas demais em telas estreitas',
-                  description: 'Grades com 4 colunas em smartphones impedem o aumento de fonte (TextScaler) e quebram a legibilidade.',
+                  title: 'Não fixe colunas demais em telas estreitas sem minExtent',
+                  description: 'Grades fixas com 4+ colunas em smartphones comprimem textos e prejudicam a leitura com TextScaler ampliado. Prefira TrGridColumns.minExtent.',
                 ),
                 DoAndDontItem(
                   type: DoAndDontType.dont_,

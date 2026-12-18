@@ -34,17 +34,17 @@ class TrTokens {
   // ---------------------------------------------------------------------------
   // Cores (padrão claro)
   // ---------------------------------------------------------------------------
-  static const Color colorPrimary = Color(0xFF6366F1);
+  static const Color colorPrimary = Color(0xFF4F46E5);
   static const Color colorPrimaryContainer = Color(0xFFE0E7FF);
   static const Color colorOnPrimary = Color(0xFFFFFFFF);
   static const Color colorOnPrimaryContainer = Color(0xFF1E1B4B);
 
-  static const Color colorSecondary = Color(0xFF8B5CF6);
+  static const Color colorSecondary = Color(0xFF7C3AED);
   static const Color colorSecondaryContainer = Color(0xFFEDE9FE);
   static const Color colorOnSecondary = Color(0xFFFFFFFF);
   static const Color colorOnSecondaryContainer = Color(0xFF3B0764);
 
-  static const Color colorTertiary = Color(0xFFEC4899);
+  static const Color colorTertiary = Color(0xFFBE185D);
   static const Color colorTertiaryContainer = Color(0xFFFCE7F3);
   static const Color colorOnTertiary = Color(0xFFFFFFFF);
   static const Color colorOnTertiaryContainer = Color(0xFF4A044E);

@@ -1,5 +1,6 @@
-import 'package:trama_ui/trama_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:trama_ui/src/components/card/card.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
 
 class TrTimelineItem {
   const TrTimelineItem({
@@ -17,7 +18,7 @@ class TrTimelineItem {
   final Color? accentColor;
 }
 
-/// Timeline no estilo "delivery tracking" (conectores + indicador) com card.
+/// Timeline nativa no estilo "delivery tracking" (conectores + indicador) com card.
 class TrTimeline extends StatelessWidget {
   const TrTimeline({
     required this.items,
@@ -38,48 +39,52 @@ class TrTimeline extends StatelessWidget {
 
     return Padding(
       padding: padding,
-      child: FixedTimeline.tileBuilder(
-        theme: TimelineThemeData(
-          nodePosition: 0,
-          indicatorPosition: 0,
-          connectorTheme: ConnectorThemeData(
-            thickness: 2,
-            color: ds.colors.outlineVariant,
-          ),
-        ),
-        builder: TimelineTileBuilder.connected(
-          itemCount: items.length,
-          firstConnectorBuilder: (_) => const SizedBox.shrink(),
-          lastConnectorBuilder: (_) => const SizedBox.shrink(),
-          connectorBuilder: (context, index, _) {
-            return const SolidLineConnector();
-          },
-          indicatorBuilder: (context, index) {
-            final item = items[index];
-            final accent = item.accentColor ?? ds.colors.primary;
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var index = 0; index < items.length; index++)
+            _buildTile(ds, items[index], index == items.length - 1),
+        ],
+      ),
+    );
+  }
 
-            return Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Container(
-                width: 12,
-                height: 12,
-                margin: const EdgeInsets.symmetric(vertical: 2),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: accent,
-                  border: Border.all(color: ds.colors.surface, width: 2),
+  Widget _buildTile(TrTheme ds, TrTimelineItem item, bool isLast) {
+    final accent = item.accentColor ?? ds.colors.primary;
+
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            width: 16,
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Container(
+                    width: 12,
+                    height: 12,
+                    margin: const EdgeInsets.symmetric(vertical: 2),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: accent,
+                      border: Border.all(color: ds.colors.surface, width: 2),
+                    ),
+                  ),
                 ),
-              ),
-            );
-          },
-          contentsBuilder: (context, index) {
-            final item = items[index];
-            final accent = item.accentColor ?? ds.colors.primary;
-
-            return Padding(
+                if (!isLast)
+                  Expanded(
+                    child: Container(width: 2, color: ds.colors.outlineVariant),
+                  ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Padding(
               padding: EdgeInsets.only(
                 left: ds.spacing.sm,
-                bottom: index == items.length - 1 ? 0 : ds.spacing.md,
+                bottom: isLast ? 0 : ds.spacing.md,
               ),
               child: TrCard(
                 elevation: 0,
@@ -131,9 +136,9 @@ class TrTimeline extends StatelessWidget {
                   ],
                 ),
               ),
-            );
-          },
-        ),
+            ),
+          ),
+        ],
       ),
     );
   }

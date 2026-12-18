@@ -1,4 +1,4 @@
-﻿/// Breakpoints padronizados para responsividade no Design System.
+/// Breakpoints padronizados para responsividade no Design System.
 ///
 /// Usados para determinar layouts baseados no tamanho da tela:
 /// - Mobile: < 600px (telas pequenas, celulares)
@@ -19,14 +19,23 @@ class TrBreakpoints {
   /// Acima deste valor, layouts podem usar múltiplas colunas ou tabelas.
   static const double desktop = 1200;
 
+  /// Breakpoint para telas desktop largas (widescreen).
+  static const double wide = 1440;
+
   /// Verifica se a largura atual é mobile.
   static bool isMobile(double width) => width < mobile;
 
   /// Verifica se a largura atual é tablet.
   static bool isTablet(double width) => width >= mobile && width < tablet;
 
-  /// Verifica se a largura atual é desktop.
+  /// Verifica se a largura atual é desktop (>= 900px).
   static bool isDesktop(double width) => width >= tablet;
+
+  /// Verifica se a largura atual é desktop grande (>= 1200px).
+  static bool isLargeDesktop(double width) => width >= desktop;
+
+  /// Verifica se a largura atual é widescreen (>= 1440px).
+  static bool isWide(double width) => width >= wide;
 
   /// Retorna o tipo de dispositivo baseado na largura.
   static TrDeviceType getDeviceType(double width) {

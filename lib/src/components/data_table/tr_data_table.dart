@@ -1,7 +1,9 @@
-import 'package:trama_ui/src/components/card/card.dart';
-import 'package:trama_ui/src/theme/tr_theme.dart';
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
-import 'package:pluto_grid/pluto_grid.dart';
+import 'package:trama_ui/src/components/card/card.dart';
+import 'package:trama_ui/src/components/data_table/tr_data_table_header_cell.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Tipo de callback para quando uma linha é tocada.
 typedef TrDataTableRowTapCallback<T extends Object> = void Function(T row);
@@ -9,6 +11,12 @@ typedef TrDataTableRowTapCallback<T extends Object> = void Function(T row);
 /// Tipo de callback para quando a seleção muda.
 typedef TrDataTableSelectionCallback<T extends Object> = void Function(
   List<T> selectedRows,
+);
+
+/// Tipo de callback para quando uma ação de linha é acionada.
+typedef TrDataTableActionCallback<T extends Object> = void Function(
+  String actionKey,
+  T row,
 );
 
 /// Definição de coluna para [TrDataTable].
@@ -66,11 +74,15 @@ class TrDataTableActionColumn<T extends Object> {
     required this.actions,
     this.width = 100.0,
     this.title = 'Ações',
+    this.onActionTap,
   });
 
   final List<TrDataTableAction> actions;
   final double width;
   final String title;
+
+  /// Callback opcional chamado quando um botão de ação é pressionado.
+  final TrDataTableActionCallback<T>? onActionTap;
 }
 
 /// Estado de ordenação para a tabela de dados.
@@ -90,10 +102,10 @@ class TrDataTableSortConfig {
 /// Modo de seleção para a tabela de dados.
 enum TrDataTableSelectionMode { none, single, multiple }
 
-/// Componente de tabela de dados com ordenação, filtragem, seleção e ações.
+/// Componente nativo e leve de tabela de dados com ordenação, seleção e ações.
 ///
-/// Envolve [PlutoGrid] com estilização do Design System e fornece uma API
-/// consistente para tabelas administrativas em contextos web/desktop.
+/// Implementado diretamente com widgets Flutter e tokens do [TrTheme],
+/// sem dependências externas de data grid.
 class TrDataTable<T extends Object> extends StatefulWidget {
   const TrDataTable({
     required this.columns,
@@ -156,50 +168,64 @@ class TrDataTable<T extends Object> extends StatefulWidget {
   /// Indica se a linha de cabeçalho deve ser exibida.
   final bool showHeader;
 
-  /// Callback chamado quando a tabela é rolada.
-  final void Function(PlutoGridScrollController)? onScroll;
+  /// Callback chamado quando a tabela é rolada verticalmente.
+  final void Function(ScrollController)? onScroll;
 
   @override
-  State<TrDataTable<T>> createState() => _DSDataTableState<T>();
+  State<TrDataTable<T>> createState() => _TrDataTableState<T>();
 }
 
-class _DSDataTableState<T extends Object> extends State<TrDataTable<T>> {
-  List<PlutoColumn> _plutoColumns = [];
-  List<PlutoRow> _plutoRows = [];
+class _TrDataTableState<T extends Object> extends State<TrDataTable<T>> {
+  static const double _selectionColumnWidth = 48.0;
+  static const double _defaultFlexMinWidth = 120.0;
+  static const double _headerHeight = 44.0;
 
-  TrDataTableSortConfig _sortConfig = const TrDataTableSortConfig();
+  late final ScrollController _verticalController;
+  late TrDataTableSortConfig _sortConfig;
+  late Set<T> _selectedRows;
   List<T> _processedRows = [];
-  bool _isGridInitialized = false;
 
   @override
   void initState() {
     super.initState();
-    _sortConfig = widget.sortConfig ?? _sortConfig;
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_isGridInitialized) {
-      _isGridInitialized = true;
-      _initializePlutoGrid();
-    }
+    _verticalController = ScrollController()..addListener(_handleScroll);
+    _sortConfig = widget.sortConfig ?? const TrDataTableSortConfig();
+    _selectedRows = Set<T>.from(widget.initialSelectedRows);
+    _processedRows = _applySort(widget.rows);
   }
 
   @override
   void didUpdateWidget(TrDataTable<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.sortConfig != widget.sortConfig &&
+        widget.sortConfig != null) {
+      _sortConfig = widget.sortConfig!;
+    }
     if (oldWidget.rows != widget.rows ||
-        oldWidget.columns != widget.columns ||
-        oldWidget.actionsColumn != widget.actionsColumn) {
-      _initializePlutoGrid();
+        oldWidget.sortConfig != widget.sortConfig) {
+      _processedRows = _applySort(widget.rows);
+      _selectedRows.removeWhere((row) => !widget.rows.contains(row));
+    }
+    if (oldWidget.selectionMode != widget.selectionMode) {
+      if (widget.selectionMode == TrDataTableSelectionMode.none) {
+        _selectedRows.clear();
+      } else if (widget.selectionMode == TrDataTableSelectionMode.single &&
+          _selectedRows.length > 1) {
+        _selectedRows = {_selectedRows.first};
+      }
     }
   }
 
-  void _initializePlutoGrid() {
-    _processedRows = _applySort(widget.rows);
-    _buildColumns();
-    _buildRows();
+  @override
+  void dispose() {
+    _verticalController
+      ..removeListener(_handleScroll)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _handleScroll() {
+    widget.onScroll?.call(_verticalController);
   }
 
   List<T> _applySort(List<T> rows) {
@@ -210,7 +236,18 @@ class _DSDataTableState<T extends Object> extends State<TrDataTable<T>> {
       result.sort((a, b) {
         final aValue = _getFieldValue(a, _sortConfig.field!);
         final bValue = _getFieldValue(b, _sortConfig.field!);
-        final comparison = aValue.toString().compareTo(bValue.toString());
+
+        int comparison;
+        if (aValue is num && bValue is num) {
+          comparison = aValue.compareTo(bValue);
+        } else if (aValue is DateTime && bValue is DateTime) {
+          comparison = aValue.compareTo(bValue);
+        } else {
+          comparison = (aValue?.toString() ?? '').compareTo(
+            bValue?.toString() ?? '',
+          );
+        }
+
         return _sortConfig.state == TrDataTableSortState.ascending
             ? comparison
             : -comparison;
@@ -223,80 +260,86 @@ class _DSDataTableState<T extends Object> extends State<TrDataTable<T>> {
   dynamic _getFieldValue(T row, String field) {
     try {
       return (row as dynamic)[field];
-    } on Exception {
+    } on Object {
       return '';
     }
   }
 
-  void _buildColumns() {
-    final ds = TrTheme.of(context);
-    _plutoColumns = [];
+  void _handleSort(String field) {
+    final TrDataTableSortState nextState;
+    if (_sortConfig.field != field) {
+      nextState = TrDataTableSortState.ascending;
+    } else {
+      nextState = switch (_sortConfig.state) {
+        TrDataTableSortState.none => TrDataTableSortState.ascending,
+        TrDataTableSortState.ascending => TrDataTableSortState.descending,
+        TrDataTableSortState.descending => TrDataTableSortState.none,
+      };
+    }
 
+    final nextConfig = TrDataTableSortConfig(
+      field: nextState == TrDataTableSortState.none ? null : field,
+      state: nextState,
+    );
+
+    setState(() {
+      _sortConfig = nextConfig;
+      _processedRows = _applySort(widget.rows);
+    });
+
+    widget.onSortChanged?.call(nextConfig);
+  }
+
+  void _toggleRowSelection(T row) {
+    if (widget.selectionMode == TrDataTableSelectionMode.none) return;
+
+    setState(() {
+      if (widget.selectionMode == TrDataTableSelectionMode.single) {
+        if (_selectedRows.contains(row)) {
+          _selectedRows.clear();
+        } else {
+          _selectedRows
+            ..clear()
+            ..add(row);
+        }
+      } else {
+        if (_selectedRows.contains(row)) {
+          _selectedRows.remove(row);
+        } else {
+          _selectedRows.add(row);
+        }
+      }
+    });
+
+    widget.onSelectionChanged?.call(_selectedRows.toList(growable: false));
+  }
+
+  void _toggleSelectAll(bool? value) {
+    if (widget.selectionMode != TrDataTableSelectionMode.multiple) return;
+
+    setState(() {
+      if (value ?? false) {
+        _selectedRows = Set<T>.from(_processedRows);
+      } else {
+        _selectedRows.clear();
+      }
+    });
+
+    widget.onSelectionChanged?.call(_selectedRows.toList(growable: false));
+  }
+
+  double _calculateMinWidth() {
+    var total = 0.0;
+    if (widget.selectionMode != TrDataTableSelectionMode.none) {
+      total += _selectionColumnWidth;
+    }
     for (final column in widget.columns) {
-      _plutoColumns.add(
-        PlutoColumn(
-          title: column.title,
-          field: column.field,
-          type: PlutoColumnType.text(),
-          enableSorting: column.enableSorting,
-          textAlign: _toPlutoTextAlign(column.textAlign),
-          width: column.width ?? 150,
-          cellPadding: EdgeInsets.symmetric(
-            horizontal: ds.spacing.md,
-            vertical: ds.spacing.sm,
-          ),
-        ),
-      );
+      total += column.width ?? (_defaultFlexMinWidth * column.flex);
     }
-
     if (widget.actionsColumn != null) {
-      _plutoColumns.add(
-        PlutoColumn(
-          title: widget.actionsColumn!.title,
-          field: '_actions',
-          type: PlutoColumnType.text(),
-          enableSorting: false,
-          width: widget.actionsColumn!.width,
-          cellPadding: EdgeInsets.symmetric(
-            horizontal: ds.spacing.md,
-            vertical: ds.spacing.sm,
-          ),
-        ),
-      );
+      total += widget.actionsColumn!.width;
     }
-  }
-
-  PlutoColumnTextAlign _toPlutoTextAlign(TextAlign align) {
-    switch (align) {
-      case TextAlign.center:
-        return PlutoColumnTextAlign.center;
-      case TextAlign.right:
-        return PlutoColumnTextAlign.right;
-      default:
-        return PlutoColumnTextAlign.left;
-    }
-  }
-
-  void _buildRows() {
-    _plutoRows = _processedRows.asMap().entries.map((entry) {
-      final rowMap = <String, PlutoCell>{};
-      for (final column in widget.columns) {
-        rowMap[column.field] = PlutoCell(
-          value: _getFieldValue(entry.value, column.field),
-        );
-      }
-      if (widget.actionsColumn != null) {
-        rowMap['_actions'] = PlutoCell();
-      }
-      return PlutoRow(cells: rowMap);
-    }).toList();
-  }
-
-  void _handleRowDoubleTap(PlutoGridOnRowDoubleTapEvent event) {
-    final rowIndex = event.rowIdx;
-    if (rowIndex >= 0 && rowIndex < _processedRows.length) {
-      widget.rowTap?.call(_processedRows[rowIndex]);
-    }
+    return total;
   }
 
   @override
@@ -311,6 +354,8 @@ class _DSDataTableState<T extends Object> extends State<TrDataTable<T>> {
       return widget.emptyState ?? _buildDefaultEmptyState(ds);
     }
 
+    final minTableWidth = _calculateMinWidth();
+
     return Container(
       decoration: BoxDecoration(
         color: ds.colors.surface,
@@ -318,40 +363,270 @@ class _DSDataTableState<T extends Object> extends State<TrDataTable<T>> {
         border: Border.all(color: ds.colors.outline),
       ),
       clipBehavior: Clip.antiAlias,
-      child: PlutoGrid(
-        columns: _plutoColumns,
-        rows: _plutoRows,
-        onLoaded: (PlutoGridOnLoadedEvent event) {
-          // Grade carregada
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final hasBoundedWidth = constraints.maxWidth.isFinite;
+          final tableWidth = hasBoundedWidth
+              ? math.max(constraints.maxWidth, minTableWidth)
+              : minTableWidth;
+          final needsHorizontalScroll =
+              hasBoundedWidth && minTableWidth > constraints.maxWidth;
+
+          final tableContent = SizedBox(
+            width: tableWidth,
+            child: Column(
+              mainAxisSize: constraints.hasBoundedHeight
+                  ? MainAxisSize.max
+                  : MainAxisSize.min,
+              children: [
+                if (widget.showHeader) _buildHeader(ds),
+                if (constraints.hasBoundedHeight)
+                  Expanded(child: _buildBody(ds, shrinkWrap: false))
+                else
+                  _buildBody(ds, shrinkWrap: true),
+              ],
+            ),
+          );
+
+          if (!needsHorizontalScroll) {
+            return tableContent;
+          }
+
+          return SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: tableContent,
+          );
         },
-        onRowDoubleTap: _handleRowDoubleTap,
-        onChanged: (PlutoGridOnChangedEvent event) {
-          // Célula alterada
-        },
-        configuration: _buildConfiguration(ds),
       ),
     );
   }
 
-  PlutoGridConfiguration _buildConfiguration(TrTheme ds) {
-    return PlutoGridConfiguration(
-      columnSize: const PlutoGridColumnSizeConfig(
-        autoSizeMode: PlutoAutoSizeMode.scale,
+  Widget _buildHeader(TrTheme ds) {
+    final allSelected =
+        _processedRows.isNotEmpty &&
+        _selectedRows.length == _processedRows.length;
+    final someSelected =
+        _selectedRows.isNotEmpty &&
+        _selectedRows.length < _processedRows.length;
+
+    return Container(
+      height: _headerHeight,
+      decoration: BoxDecoration(
+        color: ds.colors.surfaceContainerHighest.withValues(alpha: 0.4),
+        border: Border(bottom: BorderSide(color: ds.colors.outlineVariant)),
       ),
-      style: PlutoGridStyleConfig(
-        gridBackgroundColor: ds.colors.surface,
-        rowColor: ds.colors.surface,
-        activatedColor: ds.colors.primaryContainer.withValues(alpha: 0.3),
-        gridBorderColor: ds.colors.outlineVariant,
-        activatedBorderColor: ds.colors.primary,
-        cellTextStyle: ds.typography.bodyMedium,
-        columnTextStyle: ds.typography.labelMedium.copyWith(
-          fontWeight: FontWeight.bold,
-          color: ds.colors.onSurfaceVariant,
-        ),
-        borderColor: ds.colors.outlineVariant,
+      child: Row(
+        children: [
+          if (widget.selectionMode == TrDataTableSelectionMode.multiple)
+            SizedBox(
+              width: _selectionColumnWidth,
+              child: Center(
+                child: Checkbox(
+                  value: someSelected ? null : allSelected,
+                  tristate: true,
+                  onChanged: _toggleSelectAll,
+                ),
+              ),
+            )
+          else if (widget.selectionMode == TrDataTableSelectionMode.single)
+            const SizedBox(width: _selectionColumnWidth),
+          for (final column in widget.columns) _buildHeaderCell(column, ds),
+          if (widget.actionsColumn != null)
+            SizedBox(
+              width: widget.actionsColumn!.width,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: ds.spacing.md),
+                child: Text(
+                  widget.actionsColumn!.title,
+                  style: ds.typography.labelMedium.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: ds.colors.onSurfaceVariant,
+                  ),
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+        ],
       ),
     );
+  }
+
+  Widget _buildHeaderCell(TrDataTableColumn<T> column, TrTheme ds) {
+    final bool? sortAscending;
+    if (_sortConfig.field == column.field &&
+        _sortConfig.state != TrDataTableSortState.none) {
+      sortAscending = _sortConfig.state == TrDataTableSortState.ascending;
+    } else {
+      sortAscending = null;
+    }
+
+    final headerCell = TrDataTableHeaderCell(
+      title: column.title,
+      flex: column.width != null ? 1 : column.flex,
+      align: column.textAlign,
+      sortable: column.enableSorting,
+      sortAscending: sortAscending,
+      onSort: column.enableSorting ? () => _handleSort(column.field) : null,
+    );
+
+    if (column.width != null) {
+      return SizedBox(
+        width: column.width,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: ds.spacing.md),
+          child: Row(children: [headerCell]),
+        ),
+      );
+    }
+
+    return Expanded(
+      flex: column.flex,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: ds.spacing.md),
+        child: Row(
+          children: [
+            TrDataTableHeaderCell(
+              title: column.title,
+              align: column.textAlign,
+              sortable: column.enableSorting,
+              sortAscending: sortAscending,
+              onSort: column.enableSorting
+                  ? () => _handleSort(column.field)
+                  : null,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBody(TrTheme ds, {required bool shrinkWrap}) {
+    return ListView.separated(
+      controller: _verticalController,
+      shrinkWrap: shrinkWrap,
+      physics: shrinkWrap ? const NeverScrollableScrollPhysics() : null,
+      itemCount: _processedRows.length,
+      separatorBuilder: (_, _) =>
+          Divider(height: 1, thickness: 1, color: ds.colors.outlineVariant),
+      itemBuilder: (context, index) =>
+          _buildRow(context, _processedRows[index], ds),
+    );
+  }
+
+  Widget _buildRow(BuildContext context, T row, TrTheme ds) {
+    final isSelected = _selectedRows.contains(row);
+    final hasRowTap =
+        widget.rowTap != null ||
+        widget.selectionMode != TrDataTableSelectionMode.none;
+
+    return Material(
+      color: isSelected
+          ? ds.colors.primaryContainer.withValues(alpha: 0.3)
+          : ds.colors.surface,
+      child: InkWell(
+        onTap: hasRowTap
+            ? () {
+                if (widget.selectionMode != TrDataTableSelectionMode.none) {
+                  _toggleRowSelection(row);
+                }
+                widget.rowTap?.call(row);
+              }
+            : null,
+        child: SizedBox(
+          height: widget.rowHeight,
+          child: Row(
+            children: [
+              if (widget.selectionMode != TrDataTableSelectionMode.none)
+                SizedBox(
+                  width: _selectionColumnWidth,
+                  child: Center(
+                    child: Checkbox(
+                      value: isSelected,
+                      onChanged: (_) => _toggleRowSelection(row),
+                    ),
+                  ),
+                ),
+              for (final column in widget.columns)
+                _buildDataCell(context, row, column, ds),
+              if (widget.actionsColumn != null)
+                _buildActionsCell(row, widget.actionsColumn!, ds),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDataCell(
+    BuildContext context,
+    T row,
+    TrDataTableColumn<T> column,
+    TrTheme ds,
+  ) {
+    final cellContent = column.cellBuilder != null
+        ? column.cellBuilder!(context, row, ds)
+        : Text(
+            _getFieldValue(row, column.field)?.toString() ?? '',
+            style: ds.typography.bodyMedium,
+            textAlign: column.textAlign,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+
+    final alignedCell = Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: ds.spacing.md,
+        vertical: ds.spacing.xs,
+      ),
+      child: Align(
+        alignment: _toAlignment(column.textAlign),
+        child: cellContent,
+      ),
+    );
+
+    if (column.width != null) {
+      return SizedBox(width: column.width, child: alignedCell);
+    }
+
+    return Expanded(flex: column.flex, child: alignedCell);
+  }
+
+  Widget _buildActionsCell(
+    T row,
+    TrDataTableActionColumn<T> actionsColumn,
+    TrTheme ds,
+  ) {
+    return SizedBox(
+      width: actionsColumn.width,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final action in actionsColumn.actions)
+            IconButton(
+              icon: Icon(
+                action.icon,
+                size: 18,
+                color: action.isDestructive
+                    ? ds.colors.error
+                    : ds.colors.onSurfaceVariant,
+              ),
+              tooltip: action.tooltip,
+              visualDensity: VisualDensity.compact,
+              onPressed: () => actionsColumn.onActionTap?.call(action.key, row),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Alignment _toAlignment(TextAlign align) {
+    return switch (align) {
+      TextAlign.center => Alignment.center,
+      TextAlign.right || TextAlign.end => Alignment.centerRight,
+      _ => Alignment.centerLeft,
+    };
   }
 
   Widget _buildDefaultLoading(TrTheme ds) {

@@ -63,7 +63,7 @@ class _DocumentationShellPageState extends State<DocumentationShellPage> {
   Widget build(BuildContext context) {
     final ds = TrTheme.of(context);
     final screenWidth = MediaQuery.sizeOf(context).width;
-    final isCompact = screenWidth < 900;
+    final isCompact = !TrBreakpoints.isDesktop(screenWidth);
 
     final currentLocation = _resolveCurrentPath(context);
     final currentItemId = RouteMapping.getId(currentLocation) ?? 'home';
@@ -92,6 +92,7 @@ class _DocumentationShellPageState extends State<DocumentationShellPage> {
                       controller: _sidebarController,
                       searchController: _searchController,
                       searchFocusNode: _searchFocusNode,
+                      isCompact: true,
                       onSearchChanged: _handleSearchChanged,
                       onItemSelected: (id) =>
                           _onItemSelected(context, id, closeDrawer: true),
@@ -237,10 +238,6 @@ class _DocumentationShellPageState extends State<DocumentationShellPage> {
     required String? pageContext,
   }) {
     return Container(
-      height: 52,
-      padding: EdgeInsets.symmetric(
-        horizontal: isCompact ? ds.spacing.sm : ds.spacing.md,
-      ),
       decoration: BoxDecoration(
         color: ds.colors.surface,
         border: Border(
@@ -249,73 +246,84 @@ class _DocumentationShellPageState extends State<DocumentationShellPage> {
           ),
         ),
       ),
-      child: Row(
-        children: [
-          if (isCompact)
-            TrIconButton(
-              icon: TrIcons.menu,
-              onPressed: () => _scaffoldKey.currentState?.openDrawer(),
-              tooltip: 'Abrir menu',
-            )
-          else
-            TrIconButton(
-              icon: TrIcons.menu,
-              onPressed: _toggleSidebar,
-              tooltip: _isSidebarVisible ? 'Ocultar menu' : 'Mostrar menu',
-            ),
-          SizedBox(width: ds.spacing.xs),
-          TrIconButton(
-            icon: _getThemeIcon(context),
-            onPressed: widget.onThemeModeChanged,
-            tooltip: _getThemeTooltip(context),
+      child: SafeArea(
+        bottom: false,
+        child: Container(
+          height: ds.spacing.xxxl,
+          padding: EdgeInsets.symmetric(
+            horizontal: isCompact ? ds.spacing.sm : ds.spacing.md,
           ),
-          SizedBox(width: ds.spacing.xs),
-          ThemeSelectorButton(
-            selectedTheme: widget.selectedTheme,
-            onThemeSelected: widget.onThemeSelected ?? (_) {},
-            compact: isCompact,
-          ),
-          SizedBox(width: ds.spacing.sm),
-          Expanded(
-            child: Row(
-              children: [
-                Flexible(
-                  child: Text(
-                    'Trama UI',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: ds.typography.labelLarge.copyWith(
-                      color: ds.colors.onSurface,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+          child: Row(
+            children: [
+              if (isCompact)
+                TrIconButton(
+                  icon: TrIcons.menu,
+                  onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+                  tooltip: 'Abrir menu',
+                )
+              else
+                TrIconButton(
+                  icon: TrIcons.menu,
+                  onPressed: _toggleSidebar,
+                  tooltip: _isSidebarVisible ? 'Ocultar menu' : 'Mostrar menu',
                 ),
-                if (pageContext != null) ...[
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: ds.spacing.xs),
-                    child: Text(
-                      '/',
-                      style: ds.typography.bodySmall.copyWith(
-                        color: ds.colors.onSurfaceVariant,
+              SizedBox(width: ds.spacing.sm),
+              Expanded(
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        'Trama UI',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: ds.typography.labelLarge.copyWith(
+                          color: ds.colors.onSurface,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: Text(
-                      pageContext,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: ds.typography.bodySmall.copyWith(
-                        color: ds.colors.onSurfaceVariant,
+                    if (pageContext != null) ...[
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: ds.spacing.xs,
+                        ),
+                        child: Text(
+                          '/',
+                          style: ds.typography.bodySmall.copyWith(
+                            color: ds.colors.onSurfaceVariant,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          pageContext,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: ds.typography.bodySmall.copyWith(
+                            color: ds.colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              SizedBox(width: ds.spacing.sm),
+              ThemeSelectorButton(
+                selectedTheme: widget.selectedTheme,
+                onThemeSelected: widget.onThemeSelected ?? (_) {},
+                compact: isCompact,
+              ),
+              SizedBox(width: ds.spacing.xs),
+              TrIconButton(
+                icon: _getThemeIcon(context),
+                onPressed: widget.onThemeModeChanged,
+                tooltip: _getThemeTooltip(context),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

@@ -1,7 +1,9 @@
-import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_layout_grid/flutter_layout_grid.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
 
+/// Grade responsiva nativa que calcula o número de colunas com base em
+/// [minColumnWidth] e [maxColumns], mantendo todos os itens de cada linha
+/// com a mesma altura.
 class TrLayoutGrid extends StatelessWidget {
   const TrLayoutGrid({
     required this.children,
@@ -10,7 +12,7 @@ class TrLayoutGrid extends StatelessWidget {
     this.maxColumns,
     this.columnGap,
     this.rowGap,
-    this.rowHeight = auto,
+    this.rowHeight,
   });
 
   final List<Widget> children;
@@ -18,10 +20,12 @@ class TrLayoutGrid extends StatelessWidget {
   final int? maxColumns;
   final double? columnGap;
   final double? rowGap;
-  final IntrinsicContentTrackSize rowHeight;
+  final double? rowHeight;
 
   @override
   Widget build(BuildContext context) {
+    if (children.isEmpty) return const SizedBox.shrink();
+
     final ds = TrTheme.of(context);
     final gap = columnGap ?? ds.spacing.md;
     final rGap = rowGap ?? ds.spacing.md;
@@ -29,22 +33,49 @@ class TrLayoutGrid extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final columns = _computeColumns(constraints.maxWidth, gap);
-        final rows = (children.length / columns).ceil();
+        final rowCount = (children.length / columns).ceil();
 
-        return LayoutGrid(
-          columnSizes: List.filled(columns, 1.fr),
-          rowSizes: List.filled(rows, rowHeight),
-          columnGap: gap,
-          rowGap: rGap,
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final child in children) SizedBox.expand(child: child),
+            for (var rowIndex = 0; rowIndex < rowCount; rowIndex++) ...[
+              if (rowIndex > 0) SizedBox(height: rGap),
+              _buildRow(rowIndex, columns, gap),
+            ],
           ],
         );
       },
     );
   }
 
+  Widget _buildRow(int rowIndex, int columns, double gap) {
+    final start = rowIndex * columns;
+    final rowWidget = Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var col = 0; col < columns; col++) ...[
+          if (col > 0) SizedBox(width: gap),
+          Expanded(
+            child: start + col < children.length
+                ? children[start + col]
+                : const SizedBox.shrink(),
+          ),
+        ],
+      ],
+    );
+
+    if (rowHeight != null) {
+      return SizedBox(height: rowHeight, child: rowWidget);
+    }
+
+    return IntrinsicHeight(child: rowWidget);
+  }
+
   int _computeColumns(double availableWidth, double gap) {
+    if (!availableWidth.isFinite) {
+      return maxColumns ?? children.length;
+    }
     var columns = ((availableWidth + gap) / (minColumnWidth + gap)).floor();
     columns = columns.clamp(1, children.length);
 

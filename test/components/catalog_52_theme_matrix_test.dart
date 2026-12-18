@@ -425,7 +425,12 @@ List<_CatalogEntry> _buildCatalog52() {
               id: 'menu',
               label: 'Menu',
               children: [
-                TrSidebarItem(id: 'home', label: 'Início', selected: true, onPress: () {}),
+                TrSidebarItem(
+                  id: 'home',
+                  label: 'Início',
+                  selected: true,
+                  onPress: () {},
+                ),
               ],
             ),
           ],

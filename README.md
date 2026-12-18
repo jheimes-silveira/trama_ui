@@ -4,7 +4,7 @@
 
 # trama_ui
 
-**Design System completo para Flutter** — tokens unificados, suporte nativo a múltiplos temas claro/escuro via `ThemeExtension` e mais de 50 componentes acessíveis prontos para mobile, web e desktop.
+Olá! 👋 Bem-vindo ao **`trama_ui`**, um **Design System completo para Flutter** pensado para ajudar você a construir interfaces consistentes, acessíveis e bonitas em **mobile, web e desktop** — sem precisar reinventar componentes básicos a cada projeto.
 
 <p align="center">
   <a href="https://pub.dev/packages/trama_ui"><img src="https://img.shields.io/pub/v/trama_ui.svg" alt="pub package" /></a>
@@ -13,216 +13,197 @@
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
 </p>
 
-> 🚀 **Explore todos os componentes no navegador:** acesse a **[Demo Interativa do trama_ui](https://trama-ui-demo.web.app)** para testar variantes, estados, acessibilidade e alternar ao vivo entre **4 temas completos (claro e escuro)** direto no AppBar.
+> 🚀 **Quer ver tudo funcionando antes de instalar?** Acesse a **[Demo Interativa do trama_ui](https://trama-ui-demo.web.app)** no navegador para testar variantes, copiar código, conferir acessibilidade e alternar ao vivo entre **4 temas completos (claro e escuro)**.
 
 ---
 
-## Por que usar o trama_ui?
+## Por que usar o `trama_ui`?
 
-- **Tokens duplos sem fricção (`TrTokens` + `TrTheme`):** use constantes estáticas (`TrTokens.spaceMd`, `TrTokens.radiusMd`) ou valores reativos ao tema via `ThemeExtension` (`TrTheme.of(context)`), com fallback seguro que nunca retorna `null`.
-- **Múltiplos temas sem complicação (white-label, presets e claro/escuro):** crie quantos temas quiser com `TrTheme.light(...)` e `TrTheme.dark(...)` redefinindo **cores, tipografia (`fontFamily` + escala), densidade (`spacing`), geometria (`borderRadius`), elevação (`shadows`) e espessura de bordas (`borderWidth`)**. Alterne o tema em tempo real no `MaterialApp` com transição suave nativa (`TrTheme.lerp`) e transforme todos os componentes ativos sem tocar nas telas — ou faça ajustes pontuais com `Tr<Componente>Style.inherit(theme)`.
-- **Pronto para apps brasileiros e globais:** `TrTextField` já traz factories com máscaras de domínio (`.cpf()`, `.phone()`, `.cpfOrCnpj()`, `.email()`, `.password()`), e `TrLocalizations` oferece `pt_BR` (padrão) e `en` sem geradores externos.
-- **Acessibilidade e teclado de primeira classe:** foco confinado em modais (`FocusScope` + `Escape`), navegação por setas em abas (`TrTabs`), anúncios em `Semantics(liveRegion: true)` em alertas/toasts e suíte automatizada de contraste WCAG AA.
-- **Catálogo completo com prefixo único `Tr`:** mais de 50 componentes cobrindo desde fundação (`TrTappable`, `TrPortal`) e formulários até overlays, calendários com `TrLocalDate`/`TrDateRange`, toasts empilháveis estilo Sonner e tabelas de dados (`TrDataTable`).
+- **Curva de aprendizado suave:** todas as classes públicas seguem o prefixo **`Tr`** e são exportadas em um único import (`package:trama_ui/trama_ui.dart`).
+- **Tokens estáticos e tema reativo:** use `TrTokens` para valores constantes ou `TrTheme.of(context)` para valores que reagem ao tema ativo (com fallback seguro que nunca retorna `null`).
+- **Múltiplos temas sem dor de cabeça:** suporte nativo a claro/escuro e apps **white-label** com transição animada (`TrTheme.lerp`), sem espalhar condicionais pelas telas.
+- **Pronto para apps brasileiros e globais:** máscaras prontas em `TrTextField` (`.cpf()`, `.phone()`, `.cpfOrCnpj()`, `.email()`, `.password()`) e localização nativa (`pt_BR` e `en`) via `TrLocalizations`.
+- **Acessibilidade de primeira classe:** foco gerenciado em modais (`Escape`), navegação por teclado em abas, anúncios em `Semantics(liveRegion: true)` e contraste validado em WCAG 2.1 AA.
 
 ---
 
-## Instalação
+## Primeiros Passos
 
-Pela linha de comando:
+Adicione o pacote ao seu projeto Flutter:
 
 ```bash
 flutter pub add trama_ui
 ```
 
-Ou adicione manualmente ao seu `pubspec.yaml`:
-
-```yaml
-dependencies:
-  trama_ui: ^0.3.0
-```
-
-> Requer Dart SDK `^3.13.0` e Flutter `>=3.47.0`. Suporta Android, iOS, macOS, **Web**, Windows e Linux.
-
-### Novidades da 0.3.0
-
-- **`TrSidebar` completo (Desktop/Web e Mobile):** navegação multinível (`subGroups`) com painel secundário recolhível ou sublista interna (`TrSidebarSubMenuMode`), busca com paleta (`Ctrl+K`), ação principal genérica (`TrSidebarAction`), internacionalização (`TrSidebarLabels`), menu de perfil flutuante (`TrPortal`) e modo mobile autônomo com barra flutuante em pílula, FAB separado e gaveta com drill-down em subníveis.
-- **Novos componentes:** `TrJsonView` (visualizador interativo de JSON) e `TrScheduler` (agenda/calendário).
-
-### Notas de migração para a 0.2.0
-
-- **Imports Material/Cupertino modulares:** a partir do Flutter 3.47, `Material` e `Cupertino` foram extraídos do SDK. Substitua `package:flutter/material.dart` por `package:material_ui/material_ui.dart` e `package:flutter/cupertino.dart` por `package:cupertino_ui/cupertino_ui.dart` (já são dependências diretas do pacote).
-- **`TrFilePicker` sem arrastar e soltar:** o suporte a drag-and-drop foi removido por incompatibilidade das versões atuais de `syncfusion_flutter_pdfviewer`/`file_picker` com `super_drag_and_drop`/`desktop_drop`. A seleção por clique/toque permanece inalterada.
-- **`TrHtmlText` com renderer interno:** a dependência `flutter_html` foi removida (incompatível com `html 0.15.7+`). O componente agora usa um renderer interno sobre `package:html` para um subconjunto (parágrafos, ênfase, listas, títulos, citações, blocos de código, links estilizados e imagens); as APIs auxiliares (`trHtmlDecodeEntities`, `trHtmlLooksLikeHtml` etc.) foram mantidas.
-- **`TrSideMenu`:** a renderização dos itens passou a ser interna (o widget `SideMenu` do `easy_sidemenu` ainda depende do `Material` do SDK); os tipos públicos (`SideMenuController`, `SideMenuItem`) foram mantidos.
-
----
-
-## Como usar (Quick Start)
-
-### 1. Configure o tema e a localização no `MaterialApp`
+Configure o `TrTheme` no seu `MaterialApp`:
 
 ```dart
 import 'package:material_ui/material_ui.dart';
 import 'package:trama_ui/trama_ui.dart';
-
-void main() => runApp(const MyApp());
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'App com Trama UI',
-      theme: TrTheme.light(),
-      darkTheme: TrTheme.dark(),
-      supportedLocales: TrLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        TrLocalizations.delegate,
-        DefaultMaterialLocalizations.delegate,
-        DefaultWidgetsLocalizations.delegate,
-      ],
-      home: const HomePage(),
-    );
-  }
-}
-```
-
-### 2. Monte sua tela com tokens e componentes
-
-```dart
-import 'package:material_ui/material_ui.dart';
-import 'package:trama_ui/trama_ui.dart';
-
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = TrTheme.of(context);
-
-    return TrScaffold(
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Padding(
-            padding: const EdgeInsets.all(TrTokens.spaceMd),
-            child: TrCard(
-              title: Text('Cadastro rápido', style: theme.typography.titleLarge),
-              subtitle: const Text('Componentes tematizados com validação e feedback.'),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  TrTextField.cpf(
-                    label: const Text('CPF'),
-                    clearable: true,
-                  ),
-                  const SizedBox(height: TrTokens.spaceMd),
-                  TrButton(
-                    label: 'Salvar',
-                    variant: TrButtonVariant.primary,
-                    onPressed: () {
-                      showTrToast(
-                        context: context,
-                        title: const Text('Salvo com sucesso'),
-                        description: const Text('Os dados foram atualizados.'),
-                        variant: TrToastVariant.success,
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-```
-
----
-
-## Múltiplos temas com troca instantânea
-
-Lidar com **múltiplos temas** — seja para apps **white-label**, múltiplas marcas, perfis visuais selecionáveis pelo usuário ou modos claro/escuro — é simples no `trama_ui` porque todo componente público ativo herda seus estilos diretamente de `TrTheme.of(context)`.
-
-Basta definir seus temas com `TrTheme.light(...)` e `TrTheme.dark(...)` e alterná-los no `MaterialApp`. Toda a interface — cores, cantos, espaçamentos, tipografia, sombras e bordas — se atualiza automaticamente com **transição animada nativa** (`TrTheme.lerp`), sem condicionais espalhadas pelas telas nem duplicação de widgets.
-
-<p align="center">
-  <img src="doc/img/linkedin_trama_ui_temas.gif" alt="Demonstração do trama_ui alternando ao vivo entre múltiplos temas (Trama Padrão, Corporativo, Orgânico e Editorial) nos modos claro e escuro" width="100%" />
-</p>
-<p align="center">
-  <em>Alternância ao vivo entre múltiplos temas completos (Trama Padrão, Corporativo, Orgânico e Editorial) nos modos claro e escuro — sem alterar uma linha das telas.</em>
-</p>
-
-### Defina e alterne entre temas com facilidade
-
-Você pode criar um tema com identidade totalmente própria — de um visual corporativo compacto a um estilo orgânico arredondado ou editorial de alto contraste — passando apenas os tokens desejados:
-
-```dart
-final brandTheme = TrTheme.light(
-  colors: TrColors.light().copyWith(
-    primary: const Color(0xFFB91C1C),
-    secondary: const Color(0xFF111111),
-    surface: const Color(0xFFFFFFFF),
-  ),
-  borderRadius: const TrBorderRadius(
-    zero: BorderRadius.zero,
-    xs: BorderRadius.zero,
-    sm: BorderRadius.zero,
-    md: BorderRadius.zero,
-    lg: BorderRadius.zero,
-    xl: BorderRadius.zero,
-    full: BorderRadius.zero,
-  ),
-  spacing: TrSpacing.regular().copyWith(md: 18, lg: 26),
-  shadows: const TrShadows(
-    none: BoxShadow(color: Colors.transparent),
-    sm: BoxShadow(color: Color(0xFF111111), blurRadius: 0, offset: Offset(2, 2)),
-    md: BoxShadow(color: Color(0xFF111111), blurRadius: 0, offset: Offset(4, 4)),
-    lg: BoxShadow(color: Color(0xFF111111), blurRadius: 0, offset: Offset(6, 6)),
-  ),
-  borderWidth: 2.0,
-  fontFamily: 'Space Grotesk',
-);
-```
-
-Para suportar vários temas simultaneamente em tempo de execução, basta mapear os presets e injetar o tema selecionado no `MaterialApp`:
-
-```dart
-final themes = <String, ({ThemeData light, ThemeData dark})>{
-  'padrao': (light: TrTheme.light(), dark: TrTheme.dark()),
-  'marca': (light: brandTheme, dark: brandDarkTheme),
-};
-
-// Troque apenas a chave ativa (via ValueNotifier, Provider, Riverpod, Bloc, etc.)
-final active = themes[selectedThemeKey]!;
 
 MaterialApp(
-  theme: active.light,
-  darkTheme: active.dark,
-  themeMode: currentThemeMode,
+  theme: TrTheme.light(),
+  darkTheme: TrTheme.dark(),
+  supportedLocales: TrLocalizations.supportedLocales,
+  localizationsDelegates: const [
+    TrLocalizations.delegate,
+    DefaultMaterialLocalizations.delegate,
+    DefaultWidgetsLocalizations.delegate,
+  ],
   home: const HomePage(),
 );
 ```
 
-| Dimensão do tema | O que transforma nos componentes |
-| :--- | :--- |
-| **`colors`** | Paleta semântica completa (`primary`, `secondary`, `surface`, `outline`, `error`, `success`, `warning` e pares `on*`) |
-| **`borderRadius`** | Curvatura de botões, cards, inputs, badges, alertas, diálogos, sheets, menus e tabelas (de cantos retos `0px` a pílulas suaves) |
-| **`spacing`** | Densidade e respiro interno/externo dos componentes (de dashboards compactos a layouts arejados) |
-| **`typography` + `fontFamily`** | Escala tipográfica, pesos e família de fonte propagados para todo o `ThemeData` e widgets `Tr*` |
-| **`shadows`** | Elevação de cards, popovers, modais e menus (suave, difusa, dura ou plana) |
-| **`borderWidth`** | Espessura global de bordas (`0.0` sem hairline até contornos marcantes como `2.0`) herdada automaticamente pelos `Tr*Style.inherit(theme)` |
-| **`schedulerTheme`** | Tema dedicado do `TrScheduler` (`TrSchedulerTheme`/`TrSchedulerStyle`): fundos da grade, cores de hoje/agora, blocos de evento e alturas — registrado automaticamente e substituível por tema |
-| **`jsonViewTheme`** | Tema dedicado do `TrJsonView` (`TrJsonViewTheme`/`TrJsonViewStyle`): fundos, cores de sintaxe, erros/busca e métricas do editor — registrado automaticamente e substituível por tema |
+> Requer **Dart SDK `^3.13.0`** e **Flutter `>=3.47.0`**.
 
-### Aplicativo de Exemplo (`example/`)
+📖 **Aprofunde-se:**
+- [Guia completo de Primeiros Passos](doc/guias/primeiros-passos.md) — instalação, localização e sua primeira tela passo a passo.
+- [Novidades da 0.3.0 e Notas de Migração](doc/guias/migracao.md) — o que mudou e como atualizar projetos antigos.
 
-O repositório inclui um catálogo visual completo na pasta [`example/`](https://github.com/jheimes-silveira/trama_ui/tree/master/example) com exemplos interativos, variações, código, alternância claro/escuro e um **seletor multi-temas no AppBar** com 4 arquétipos contrastantes (*Trama Padrão*, *Corporativo*, *Orgânico* e *Editorial* — 8 combinações validadas em WCAG 2.1 AA):
+---
+
+## Temas e Personalização
+
+No `trama_ui`, um **tema** não muda apenas a cor principal do app: ele controla de forma centralizada **cores, tipografia, espaçamentos, cantos arredondados, sombras e espessura de bordas**.
+
+**Na prática, como isso ajuda você?**  
+Imagine que você desenvolve um app para múltiplos clientes (**white-label**) ou quer oferecer modo claro/escuro e perfis visuais (como um visual corporativo compacto ou um visual orgânico arredondado). Com o `TrTheme`, você troca o tema em um único lugar no `MaterialApp` e **todas as telas se atualizam automaticamente com animação suave** — sem mexer nos widgets.
+
+<p align="center">
+  <img src="doc/img/guia_temas_anatomia.jpg" alt="Anatomia de um tema no Trama UI mostrando Cores, Tipografia, Espaçamento, Bordas, Sombras e Modo Claro/Escuro" width="100%" />
+</p>
+
+<p align="center">
+  <img src="doc/img/linkedin_trama_ui_temas.gif" alt="Demonstração do trama_ui alternando ao vivo entre múltiplos temas nos modos claro e escuro" width="100%" />
+</p>
+<p align="center">
+  <em>Alternância ao vivo entre 4 arquétipos de tema (Trama Padrão, Corporativo, Orgânico e Editorial) nos modos claro e escuro.</em>
+</p>
+
+👉 **Escolha seu próximo passo sobre temas:**
+- 🎨 **[Como usar temas](doc/guias/temas-como-usar.md)** — entenda `TrTokens` vs `TrTheme.of(context)`, modo claro/escuro e ajustes pontuais.
+- 🛠️ **[Como implementar temas customizados](doc/guias/temas-como-implementar.md)** — crie sua própria marca, configure múltiplos temas em tempo real e personalize sub-temas.
+
+---
+
+## Componentes Avançados em Destaque
+
+Além dos componentes do dia a dia, o `trama_ui` traz blocos completos para cenários ricos de produto:
+
+- **`TrScheduler`:** calendário de eventos com horários (vistas Dia, Semana, Mês e Agenda), arrastar e redimensionar compromissos, sem dependências externas.
+- **`TrJsonView`:** editor e visualizador interativo de JSON com modo árvore + texto, busca (`Ctrl+F`), undo/redo e diagnósticos de sintaxe precisos.
+- **`TrSidebar`:** barra lateral multinível para Desktop/Web (com busca `Ctrl+K`) e navegação mobile autônoma com barra flutuante e gaveta.
+
+📖 **[Ver guia prático dos Componentes Avançados](doc/guias/componentes-avancados.md)**
+
+---
+
+## Componentes Trama_ui
+
+Todos os componentes abaixo possuem demonstração interativa na **[Demo ao Vivo](https://trama-ui-demo.web.app)**. Use os links de **Variantes**, **Código** e **Acessibilidade** para abrir diretamente a aba desejada de cada componente.
+
+| Componente | O que faz | Variantes | Código | Acessibilidade |
+| :--- | :--- | :---: | :---: | :---: |
+| **Fundação** | | | | |
+| `TrCollapsible` | Expande e recolhe conteúdos com animação suave. | [Variantes](https://trama-ui-demo.web.app/#/components/foundation/collapsible?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/foundation/collapsible?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/foundation/collapsible?tab=accessibility) |
+| `TrFocusedOutline` | Exibe anel de foco acessível para navegação por teclado. | [Variantes](https://trama-ui-demo.web.app/#/components/foundation/focused-outline?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/foundation/focused-outline?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/foundation/focused-outline?tab=accessibility) |
+| `TrPortal` | Renderiza elementos flutuantes ancorados a um alvo na tela. | [Variantes](https://trama-ui-demo.web.app/#/components/foundation/portal?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/foundation/portal?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/foundation/portal?tab=accessibility) |
+| `TrTappable` | Base interativa com estados de toque, hover e foco. | [Variantes](https://trama-ui-demo.web.app/#/components/foundation/tappable?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/foundation/tappable?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/foundation/tappable?tab=accessibility) |
+| **Layout e Containers** | | | | |
+| `TrScaffold` | Estrutura principal de página com cabeçalho, sidebar, corpo e rodapé. | [Variantes](https://trama-ui-demo.web.app/#/components/layout/scaffold?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/layout/scaffold?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/layout/scaffold?tab=accessibility) |
+| `TrDivider` | Linha divisória horizontal ou vertical para separar seções. | [Variantes](https://trama-ui-demo.web.app/#/components/layout/divider?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/layout/divider?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/layout/divider?tab=accessibility) |
+| `TrResizable` | Painéis redimensionáveis pelo usuário com divisória arrastável. | [Variantes](https://trama-ui-demo.web.app/#/components/layout/resizable?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/layout/resizable?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/layout/resizable?tab=accessibility) |
+| `TrCard` | Superfície estruturada para agrupar informações e ações. | [Variantes](https://trama-ui-demo.web.app/#/components/containers/card?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/containers/card?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/containers/card?tab=accessibility) |
+| `TrLayoutGrid` | Grade responsiva estilo CSS Grid para layouts complexos. | [Variantes](https://trama-ui-demo.web.app/#/components/containers/layout-grid?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/containers/layout-grid?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/containers/layout-grid?tab=accessibility) |
+| `TrGridView` | Grade de itens com espaçamento consistente pelos tokens. | [Variantes](https://trama-ui-demo.web.app/#/components/containers/grid-view?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/containers/grid-view?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/containers/grid-view?tab=accessibility) |
+| `TrFixedBottomBar` | Barra inferior fixa para ações principais persistentes. | [Variantes](https://trama-ui-demo.web.app/#/barra-inferior-fixa?tab=variants) | [Código](https://trama-ui-demo.web.app/#/barra-inferior-fixa?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/barra-inferior-fixa?tab=accessibility) |
+| **Formulários e Entradas** | | | | |
+| `TrButton` | Botão principal com variantes visuais, ícones e estado de carregamento. | [Variantes](https://trama-ui-demo.web.app/#/components/form/button?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/button?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/button?tab=accessibility) |
+| `TrTextField` | Campo de texto com validação e factories brasileiras (CPF, telefone, senha). | [Variantes](https://trama-ui-demo.web.app/#/components/form/text-field?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/text-field?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/text-field?tab=accessibility) |
+| `TrTextFormField` | Campo de texto integrado ao `Form` do Flutter com validação nativa. | [Variantes](https://trama-ui-demo.web.app/#/components/form/text-form-field?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/text-form-field?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/text-form-field?tab=accessibility) |
+| `TrInput` | Entrada de texto enxuta para composições customizadas. | [Variantes](https://trama-ui-demo.web.app/#/input?tab=variants) | [Código](https://trama-ui-demo.web.app/#/input?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/input?tab=accessibility) |
+| `TrSearchField` | Campo de busca com ícone de lupa e botão de limpar. | [Variantes](https://trama-ui-demo.web.app/#/campo-busca?tab=variants) | [Código](https://trama-ui-demo.web.app/#/campo-busca?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/campo-busca?tab=accessibility) |
+| `TrAutocomplete` | Campo de texto com sugestões filtradas conforme a digitação. | [Variantes](https://trama-ui-demo.web.app/#/components/form/autocomplete?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/autocomplete?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/autocomplete?tab=accessibility) |
+| `TrCheckbox` | Caixa de seleção para múltiplas escolhas ou confirmações. | [Variantes](https://trama-ui-demo.web.app/#/components/form/checkbox?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/checkbox?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/checkbox?tab=accessibility) |
+| `TrSwitch` | Interruptor liga/desliga para preferências instantâneas. | [Variantes](https://trama-ui-demo.web.app/#/components/form/switch?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/switch?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/switch?tab=accessibility) |
+| `TrRadio` | Botão de opção única entre escolhas mutuamente exclusivas. | [Variantes](https://trama-ui-demo.web.app/#/components/form/radio?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/radio?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/radio?tab=accessibility) |
+| `TrSelect` | Lista suspensa (dropdown) com suporte a busca e seções. | [Variantes](https://trama-ui-demo.web.app/#/components/form/select?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/select?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/select?tab=accessibility) |
+| `TrMultiSelect` | Seletor suspenso que permite escolher múltiplos itens. | [Variantes](https://trama-ui-demo.web.app/#/components/form/multi-select?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/multi-select?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/multi-select?tab=accessibility) |
+| `TrSelectGroup` | Grupo de opções selecionáveis com rótulo e validação. | [Variantes](https://trama-ui-demo.web.app/#/components/form/select-group?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/select-group?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/select-group?tab=accessibility) |
+| `TrSelectionGroup` | Grupo visual de seleção para filtros e escolhas rápidas. | [Variantes](https://trama-ui-demo.web.app/#/grupo-selecao?tab=variants) | [Código](https://trama-ui-demo.web.app/#/grupo-selecao?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/grupo-selecao?tab=accessibility) |
+| `TrChosen` | Seletor compacto destacando o item escolhido. | [Variantes](https://trama-ui-demo.web.app/#/selecao-escolhida?tab=variants) | [Código](https://trama-ui-demo.web.app/#/selecao-escolhida?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/selecao-escolhida?tab=accessibility) |
+| `TrSlider` | Controle deslizante para escolher valores ou intervalos numéricos. | [Variantes](https://trama-ui-demo.web.app/#/components/form/slider?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/slider?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/slider?tab=accessibility) |
+| `TrDateField` | Campo de entrada de data com calendário integrado. | [Variantes](https://trama-ui-demo.web.app/#/components/form/date-field?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/date-field?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/date-field?tab=accessibility) |
+| `TrTimeField` | Campo de entrada de horário com formatação e validação. | [Variantes](https://trama-ui-demo.web.app/#/components/form/time-field?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/time-field?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/time-field?tab=accessibility) |
+| `TrTimePicker` | Seletor visual de horas e minutos em roda. | [Variantes](https://trama-ui-demo.web.app/#/components/form/time-picker?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/time-picker?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/time-picker?tab=accessibility) |
+| `TrPicker` | Seletor genérico em roda para listas de valores. | [Variantes](https://trama-ui-demo.web.app/#/components/form/picker?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/picker?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/picker?tab=accessibility) |
+| `TrOtpField` | Campo segmentado para códigos de verificação (OTP/PIN). | [Variantes](https://trama-ui-demo.web.app/#/components/form/otp-field?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/otp-field?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/otp-field?tab=accessibility) |
+| `TrLabel` | Rótulo acessível com suporte a descrição e mensagem de erro. | [Variantes](https://trama-ui-demo.web.app/#/components/form/label?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/form/label?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/form/label?tab=accessibility) |
+| **Feedback** | | | | |
+| `TrAlert` | Banner contextual de aviso, sucesso, erro ou informação. | [Variantes](https://trama-ui-demo.web.app/#/components/feedback/alert?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/feedback/alert?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/feedback/alert?tab=accessibility) |
+| `TrProgress` | Barra ou indicador de progresso linear e circular. | [Variantes](https://trama-ui-demo.web.app/#/components/feedback/progress?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/feedback/progress?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/feedback/progress?tab=accessibility) |
+| `TrTopSnackbar` | Notificação rápida exibida no topo da tela. | [Variantes](https://trama-ui-demo.web.app/#/notificacao-superior?tab=variants) | [Código](https://trama-ui-demo.web.app/#/notificacao-superior?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/notificacao-superior?tab=accessibility) |
+| `TrSkeleton` | Placeholder animado (shimmer) enquanto dados carregam. | [Variantes](https://trama-ui-demo.web.app/#/esqueleto?tab=variants) | [Código](https://trama-ui-demo.web.app/#/esqueleto?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/esqueleto?tab=accessibility) |
+| `TrEmptyState` | Estado vazio amigável com ilustração, mensagem e ação. | [Variantes](https://trama-ui-demo.web.app/#/estado-vazio?tab=variants) | [Código](https://trama-ui-demo.web.app/#/estado-vazio?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/estado-vazio?tab=accessibility) |
+| `TrRefreshIndicator` | Indicador pull-to-refresh estilizado para listas. | [Variantes](https://trama-ui-demo.web.app/#/atualizacao-indicador?tab=variants) | [Código](https://trama-ui-demo.web.app/#/atualizacao-indicador?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/atualizacao-indicador?tab=accessibility) |
+| **Overlays** | | | | |
+| `TrDialog` | Modal acessível com foco confinado e fechamento por `Escape`. | [Variantes](https://trama-ui-demo.web.app/#/components/overlay/dialog?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/overlay/dialog?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/overlay/dialog?tab=accessibility) |
+| `TrSheet` | Painel deslizante (bottom ou lateral) sobre o conteúdo. | [Variantes](https://trama-ui-demo.web.app/#/components/overlay/sheet?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/overlay/sheet?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/overlay/sheet?tab=accessibility) |
+| `TrPersistentSheet` | Painel deslizante persistente que convive com a tela de fundo. | [Variantes](https://trama-ui-demo.web.app/#/components/overlay/persistent-sheet?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/overlay/persistent-sheet?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/overlay/persistent-sheet?tab=accessibility) |
+| `TrToast` | Notificações empilháveis estilo Sonner com variantes semânticas. | [Variantes](https://trama-ui-demo.web.app/#/components/overlay/toast?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/overlay/toast?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/overlay/toast?tab=accessibility) |
+| `TrPopover` | Balão flutuante ancorado para exibir conteúdo contextual. | [Variantes](https://trama-ui-demo.web.app/#/components/overlay/popover?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/overlay/popover?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/overlay/popover?tab=accessibility) |
+| `TrPopoverMenu` | Menu suspenso de ações aberto a partir de um botão ou gatilho. | [Variantes](https://trama-ui-demo.web.app/#/components/overlay/popover-menu?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/overlay/popover-menu?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/overlay/popover-menu?tab=accessibility) |
+| `TrContextMenu` | Menu de contexto acionado por clique direito ou toque longo. | [Variantes](https://trama-ui-demo.web.app/#/components/overlay/context-menu?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/overlay/context-menu?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/overlay/context-menu?tab=accessibility) |
+| `TrTooltip` | Dica flutuante breve exibida ao passar o mouse ou focar. | [Variantes](https://trama-ui-demo.web.app/#/components/overlay/tooltip?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/overlay/tooltip?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/overlay/tooltip?tab=accessibility) |
+| **Tiles** | | | | |
+| `TrTile` | Linha interativa com ícone, título, subtítulo e ação lateral. | [Variantes](https://trama-ui-demo.web.app/#/components/tile/tile?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/tile/tile?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/tile/tile?tab=accessibility) |
+| `TrTileGroup` | Agrupa múltiplos `TrTile` com divisórias e bordas unificadas. | [Variantes](https://trama-ui-demo.web.app/#/components/tile/tile-group?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/tile/tile-group?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/tile/tile-group?tab=accessibility) |
+| `TrSelectTileGroup` | Grupo de tiles selecionáveis (única ou múltipla escolha). | [Variantes](https://trama-ui-demo.web.app/#/components/tile/select-tile-group?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/tile/select-tile-group?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/tile/select-tile-group?tab=accessibility) |
+| `TrSelectMenuTile` | Tile que abre um menu popover para seleção de valor. | [Variantes](https://trama-ui-demo.web.app/#/components/tile/select-menu-tile?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/tile/select-menu-tile?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/tile/select-menu-tile?tab=accessibility) |
+| **Apresentação de Dados e Listas** | | | | |
+| `TrAccordion` | Seções expansíveis para FAQs e conteúdos agrupados. | [Variantes](https://trama-ui-demo.web.app/#/components/data-presentation/accordion?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/data-presentation/accordion?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/data-presentation/accordion?tab=accessibility) |
+| `TrAvatar` | Representação visual de usuário com imagem ou iniciais. | [Variantes](https://trama-ui-demo.web.app/#/components/data-presentation/avatar?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/data-presentation/avatar?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/data-presentation/avatar?tab=accessibility) |
+| `TrBadge` | Etiqueta compacta para status, contadores e categorias. | [Variantes](https://trama-ui-demo.web.app/#/components/data-presentation/badge?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/data-presentation/badge?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/data-presentation/badge?tab=accessibility) |
+| `TrCalendar` | Calendário para seleção de data única, múltipla ou intervalo. | [Variantes](https://trama-ui-demo.web.app/#/components/data-presentation/calendar?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/data-presentation/calendar?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/data-presentation/calendar?tab=accessibility) |
+| `TrLineCalendar` | Calendário horizontal compacto para navegação rápida por dia. | [Variantes](https://trama-ui-demo.web.app/#/components/data-presentation/line-calendar?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/data-presentation/line-calendar?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/data-presentation/line-calendar?tab=accessibility) |
+| `TrScheduler` | Agenda completa com eventos por horário (Dia, Semana, Mês, Agenda). | [Variantes](https://trama-ui-demo.web.app/#/components/data-presentation/scheduler?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/data-presentation/scheduler?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/data-presentation/scheduler?tab=accessibility) |
+| `TrJsonView` | Editor e visualizador JSON em árvore e texto com diagnósticos. | [Variantes](https://trama-ui-demo.web.app/#/components/data-presentation/json-view?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/data-presentation/json-view?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/data-presentation/json-view?tab=accessibility) |
+| `TrItem` | Elemento de lista versátil para menus e listagens simples. | [Variantes](https://trama-ui-demo.web.app/#/components/data-presentation/item?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/data-presentation/item?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/data-presentation/item?tab=accessibility) |
+| `TrItemGroup` | Agrupador estruturado de `TrItem` com cabeçalho e divisórias. | [Variantes](https://trama-ui-demo.web.app/#/components/data-presentation/item-group?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/data-presentation/item-group?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/data-presentation/item-group?tab=accessibility) |
+| `TrCarouselSlider` | Carrossel deslizante para banners, cards e galerias. | [Variantes](https://trama-ui-demo.web.app/#/carrossel?tab=variants) | [Código](https://trama-ui-demo.web.app/#/carrossel?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/carrossel?tab=accessibility) |
+| `TrCategoryChip` | Chip interativo para filtrar ou destacar categorias. | [Variantes](https://trama-ui-demo.web.app/#/chip-categoria?tab=variants) | [Código](https://trama-ui-demo.web.app/#/chip-categoria?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/chip-categoria?tab=accessibility) |
+| `TrListHorizontal` | Lista com rolagem horizontal pronta para vitrines e carrosséis. | [Variantes](https://trama-ui-demo.web.app/#/lista-horizontal?tab=variants) | [Código](https://trama-ui-demo.web.app/#/lista-horizontal?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/lista-horizontal?tab=accessibility) |
+| **Navegação** | | | | |
+| `TrSidebar` | Barra lateral multinível com busca (`Ctrl+K`) e modo mobile. | [Variantes](https://trama-ui-demo.web.app/#/components/navigation/sidebar?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/navigation/sidebar?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/navigation/sidebar?tab=accessibility) |
+| `TrAppBar` | Barra superior de aplicativo com título, voltar e ações. | [Variantes](https://trama-ui-demo.web.app/#/barra-app?tab=variants) | [Código](https://trama-ui-demo.web.app/#/barra-app?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/barra-app?tab=accessibility) |
+| `TrHeader` | Cabeçalho de página ou seção com ações alinhadas. | [Variantes](https://trama-ui-demo.web.app/#/components/navigation/header?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/navigation/header?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/navigation/header?tab=accessibility) |
+| `TrBottomNavigationBar` | Barra de navegação inferior para troca rápida de destinos. | [Variantes](https://trama-ui-demo.web.app/#/components/navigation/bottom-navigation-bar?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/navigation/bottom-navigation-bar?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/navigation/bottom-navigation-bar?tab=accessibility) |
+| `TrBreadcrumb` | Trilha de navegação hierárquica mostrando o caminho atual. | [Variantes](https://trama-ui-demo.web.app/#/components/navigation/breadcrumb?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/navigation/breadcrumb?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/navigation/breadcrumb?tab=accessibility) |
+| `TrTabs` | Abas com indicador animado e navegação por teclado. | [Variantes](https://trama-ui-demo.web.app/#/components/navigation/tabs?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/navigation/tabs?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/navigation/tabs?tab=accessibility) |
+| `TrPagination` | Controles de paginação para listas e tabelas extensas. | [Variantes](https://trama-ui-demo.web.app/#/components/navigation/pagination?tab=variants) | [Código](https://trama-ui-demo.web.app/#/components/navigation/pagination?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/components/navigation/pagination?tab=accessibility) |
+| `TrStepIndicator` | Indicador visual de etapas para fluxos e formulários guiados. | [Variantes](https://trama-ui-demo.web.app/#/indicador-passos?tab=variants) | [Código](https://trama-ui-demo.web.app/#/indicador-passos?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/indicador-passos?tab=accessibility) |
+| **Iconografia** | | | | |
+| `TrIcons` | Catálogo unificado de ícones disponíveis no Design System. | [Variantes](https://trama-ui-demo.web.app/#/catalogo-icones?tab=variants) | [Código](https://trama-ui-demo.web.app/#/catalogo-icones?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/catalogo-icones?tab=accessibility) |
+| `TrIconButton` | Botão compacto de ícone com área de toque acessível. | [Variantes](https://trama-ui-demo.web.app/#/botao-icone?tab=variants) | [Código](https://trama-ui-demo.web.app/#/botao-icone?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/botao-icone?tab=accessibility) |
+| **Especializados** | | | | |
+| `TrDataTable` | Tabela de dados com ordenação, seleção e coluna de ações. | [Variantes](https://trama-ui-demo.web.app/#/especializados/data-table?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/data-table?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/data-table?tab=accessibility) |
+| `TrTable` | Tabela de exibição leve e responsiva (modo cards ou scroll), sem ordenação/seleção/paginação. | [Variantes](https://trama-ui-demo.web.app/#/especializados/tr-table?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/tr-table?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/tr-table?tab=accessibility) |
+| `TrTimeline` | Linha do tempo cronológica para eventos e histórico. | [Variantes](https://trama-ui-demo.web.app/#/especializados/timeline?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/timeline?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/timeline?tab=accessibility) |
+| `TrPdfViewer` | Visualizador integrado de documentos PDF. | [Variantes](https://trama-ui-demo.web.app/#/especializados/pdf-viewer?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/pdf-viewer?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/pdf-viewer?tab=accessibility) |
+| `TrDocumentViewer` | Visualizador genérico para anexos e documentos. | [Variantes](https://trama-ui-demo.web.app/#/especializados/document-viewer?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/document-viewer?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/document-viewer?tab=accessibility) |
+| `TrSideMenu` | Menu lateral clássico com controlador de seleção. | [Variantes](https://trama-ui-demo.web.app/#/especializados/side-menu?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/side-menu?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/side-menu?tab=accessibility) |
+| `TrHtmlText` | Renderizador interno de conteúdo HTML seguro e estilizado. | [Variantes](https://trama-ui-demo.web.app/#/especializados/html-text?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/html-text?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/html-text?tab=accessibility) |
+| `TrPagedGridView` | Grade paginada com carregamento incremental de itens. | [Variantes](https://trama-ui-demo.web.app/#/especializados/paged-grid-view?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/paged-grid-view?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/paged-grid-view?tab=accessibility) |
+| `TrEnterpriseStatus` | Indicador de status corporativo e operacional. | [Variantes](https://trama-ui-demo.web.app/#/especializados/enterprise-status?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/enterprise-status?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/enterprise-status?tab=accessibility) |
+| `TrFadingNetworkProductImage` | Imagem de produto com carregamento suave em fade e cache. | [Variantes](https://trama-ui-demo.web.app/#/especializados/fading-network-product-image?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/fading-network-product-image?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/fading-network-product-image?tab=accessibility) |
+| `TrProductDescriptionWebview` | Exibe descrições ricas de produto em WebView integrada. | [Variantes](https://trama-ui-demo.web.app/#/especializados/product-description-webview?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/product-description-webview?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/product-description-webview?tab=accessibility) |
+| `TrProductImageEmpty` | Placeholder padrão para produtos sem imagem cadastrada. | [Variantes](https://trama-ui-demo.web.app/#/especializados/product-image-empty?tab=variants) | [Código](https://trama-ui-demo.web.app/#/especializados/product-image-empty?tab=code) | [Acessibilidade](https://trama-ui-demo.web.app/#/especializados/product-image-empty?tab=accessibility) |
+
+---
+
+## Aplicativo de Exemplo (`example/`)
+
+Quer rodar o catálogo completo localmente? O projeto [`example/`](https://github.com/jheimes-silveira/trama_ui/tree/master/example) é exatamente o mesmo app publicado na [Demo ao Vivo](https://trama-ui-demo.web.app):
 
 ```bash
 cd example
@@ -232,192 +213,19 @@ flutter run
 
 ---
 
-## Principais Componentes e API
+## Skill para Agentes de IA (`trama-ui-screen-standards`)
 
-Todas as classes públicas seguem o prefixo **`Tr`** e são exportadas a partir de `package:trama_ui/trama_ui.dart`.
+Desenvolve com agentes de IA (Antigravity, Cursor, Claude Code, Codex, entre outros)? Este repositório disponibiliza a skill oficial **[`trama-ui-screen-standards`](https://github.com/jheimes-silveira/trama_ui/tree/master/.agents/skills/trama-ui-screen-standards)** pronta para uso.
 
-### API Principal
+**O que ela faz:** orienta o agente a criar, revisar e refatorar telas Flutter usando exclusivamente os componentes oficiais e os tokens dinâmicos (`TrTheme.of(context)`) do `trama_ui` — garantindo consistência visual, hierarquia de botões, suporte a temas claro/escuro/white-label e responsividade sem hardcoding.
 
-| Classe / Função | Papel | Principais parâmetros / recursos |
-| :--- | :--- | :--- |
-| **`TrTheme`** | `ThemeExtension` central do Design System | `TrTheme.light(...)`, `TrTheme.dark(...)`, `TrTheme.of(context)` (`colors`, `typography`, `spacing`, `borderRadius`, `shadows`, `borderWidth`, `fontFamily`, `schedulerTheme`, `jsonViewTheme`, `extensions`) |
-| **`TrTokens`** | Tokens estáticos de design | `colorPrimary`, `spaceXxs`..`spaceXxxxl`, `radiusXs`..`radiusFull`, tipografia, sombras e breakpoints |
-| **`TrLocalizations`** | Localização nativa (`pt_BR` e `en`) | `TrLocalizations.delegate`, `supportedLocales`, `TrLocalizations.of(context)` |
-| **`TrButton`** | Botão canônico e modo ícone (`TrButton.icon`) | `label`, `child`, `variant` (`primary`, `secondary`, `destructive`, `outline`, `ghost`, `text`), `prefix`, `suffix`, `isLoading`, `enabled`, `style` |
-| **`TrTextField`** | Campo de texto + factories brasileiras | `label`, `description`, `error`, `hint`, `clearable`, `showPasswordVisibilityToggle`; factories `.cpf()`, `.phone()`, `.email()`, `.cpfOrCnpj()`, `.password()` |
-| **`TrSelect<T>`** | Dropdown com busca (`.search`) e seções | `options` (`TrSelectOption`), `sections` (`TrSelectSection`), `controller`, `searchable`, `clearable`, `placeholder` |
-| **`TrCard`** | Superfície estruturada ou livre (`TrCard.raw`) | `title`, `subtitle`, `image`, `child`, `onTap`, `padding`, `elevation`, `style` |
-| **`TrScaffold`** | Layout estrutural de página | `body`/`child`, `header`, `sidebar`, `footer`, `appBars` (`TrAppBar`), `fixedBottomBar`, `bottomNavigationBar`, `drawer` |
-| **`TrSidebar`** | Barra lateral com grupos recolhíveis | `groups` (`TrSidebarGroup` / `TrSidebarItem`), `controller`, `header`, `footer`, `onExpandedChanged` |
-| **`TrDialog` / `showTrDialog`** | Modal acessível com scrim e `Escape` | `title`, `body`, `actions`, `direction`, `barrierDismissible`, `constraints`, `style` |
-| **`TrToast` / `showTrToast`** | Notificações empilháveis estilo Sonner | `title`, `description`, `variant` (`default_`, `success`, `warning`, `destructive`), `duration`, `suffix`, `showCloseButton` |
-| **`TrAlert`** | Banner contextual com `liveRegion` | `title`, `subtitle`, `icon`, `variant`; construtores `.success()`, `.warning()`, `.destructive()` |
-| **`TrTabs`** | Abas com navegação por teclado | `children` (`TrTabEntry`), `controller` (`TrTabsController`), `initialIndex`, `onChange` |
-| **`TrCalendar`** | Calendário (único, múltiplo ou intervalo) | `controller`, `initialMonth` (`TrLocalDate`), `start`, `end`, `initialView` (`days`, `months`, `years`), `onDayPressed` |
-| **`TrScheduler`** | Calendário avançado com eventos (Dia/Semana/Mês/Agenda) | `controller` (`TrSchedulerController`), `eventsController` (`TrSchedulerEventsController`), `viewConfiguration` (`TrSchedulerDay/MultiDay/Month/ScheduleViewConfiguration`), `style`/`theme`, `onEventTapped`, `onSlotTapped`, arrastar/redimensionar |
-| **`TrJsonView`** | Editor JSON (árvore + texto) com erros precisos | `json` ou `controller` (`TrJsonViewController`: `format`/`minify`/`sortKeys`, modos `TrJsonViewMode.tree/text`, busca, undo/redo, edições por `TrJsonPath`), `onChanged` (só válido), `onTextChanged`, `onErrorsChanged` (`TrJsonDiagnostic`), `readOnly`, `labels`, `theme`/`style` |
-| **`TrDataTable<T>`** | Tabela de dados com ordenação e ações | `columns` (`TrDataTableColumn`), `TrDataTableActionColumn`, seleção e `cellBuilder` customizado |
-
-### Mapa Completo de Categorias
-
-| Categoria | Componentes |
-| :--- | :--- |
-| **Fundação** | `TrCollapsible`, `TrFocusedOutline`, `TrPortal`, `TrTappable` |
-| **Layout** | `TrScaffold`, `TrFixedBottomBar`, `TrDivider`, `TrResizable`, `TrAdminShell`, `TrLayoutGrid`, `TrGridView`, `TrPagedGridView`, `TrContentSafeArea` |
-| **Feedback** | `TrAlert`, `TrProgress`, `TrToast`, `TrToaster`, `TrTopSnackbar`, `TrSkeleton`, `TrEmptyState`, `TrRefreshIndicator` |
-| **Overlays** | `TrDialog`, `TrSheet`, `TrPersistentSheet`, `TrPopover`, `TrPopoverMenu`, `TrContextMenu`, `TrTooltip` |
-| **Tiles** | `TrTile`, `TrTileGroup`, `TrSelectMenuTile`, `TrSelectTileGroup` |
-| **Dados** | `TrAccordion`, `TrAvatar`, `TrBadge`, `TrCalendar`, `TrLineCalendar`, `TrScheduler`, `TrJsonView`, `TrCard`, `TrItem`, `TrItemGroup`, `TrDataTable`, `TrKpiCard`, `TrTimeline`, `TrAuditTimeline`, `TrCarouselSlider`, `TrPdfViewer`, `TrDocumentViewer`, `TrHtmlText` |
-| **Formulários** | `TrButton`, `TrTextField`, `TrTextFormField`, `TrSearchField`, `TrAutocomplete`, `TrCheckbox`, `TrSwitch`, `TrRadio`, `TrSelect`, `TrMultiSelect`, `TrSelectGroup`, `TrSlider`, `TrDateField`, `TrTimeField`, `TrTimePicker`, `TrPicker`, `TrOtpField`, `TrLabel`, `TrFilePicker` |
-| **Navegação** | `TrSidebar`, `TrBottomNavigationBar`, `TrBreadcrumb`, `TrHeader`, `TrAppBar`, `TrPagination`, `TrTabs`, `TrStepIndicator`, `TrMonthNavigation` |
-| **Iconografia** | `TrIcon`, `TrIcons`, `TrIconButton`, `TrIconData` |
-
----
-
-## TrScheduler — calendário avançado com eventos
-
-O **`TrScheduler`** é o calendário completo do `trama_ui` para telas que precisam de **eventos com horário** (agendas de clínicas, reservas, grades de aula, rituais de time): quatro visualizações — **Dia**, **Semana (multi-dia)**, **Mês** e **Agenda (schedule)** — com eventos **arrastáveis** (pressão longa) e **redimensionáveis** pelas bordas, faixa de **dia inteiro**, linha do horário atual ("agora"), destaque do dia atual e overlay "+N mais" na vista mensal. Toda a aparência deriva dos tokens do `TrTheme` (claro/escuro e temas customizados) por meio do tema dedicado `TrSchedulerTheme`/`TrSchedulerStyle`, sem dependências externas de calendário.
-
-> Para apenas **selecionar datas** (dia/mês/intervalo, sem horários), continue usando o `TrCalendar` — mais leve e direto. Use o `TrScheduler` quando a hora de início/fim do compromisso importa.
-
-### Modelo de uso (dois controllers + configurações de vista)
-
-```dart
-import 'package:trama_ui/trama_ui.dart';
-
-// 1) Eventos (fonte de dados). Horários em UTC — use DateTime.utc(...).
-final eventsController = TrSchedulerEventsController(
-  initialEvents: [
-    TrSchedulerEvent(
-      start: DateTime.utc(2026, 6, 15, 9),
-      end: DateTime.utc(2026, 6, 15, 10),
-      title: 'Consulta — Maria Silva',
-    ),
-    TrSchedulerEvent(
-      start: DateTime.utc(2026, 6, 18),
-      end: DateTime.utc(2026, 6, 19),
-      title: 'Inventário',
-      isAllDay: true, // faixa de dia inteiro no topo da grade
-    ),
-  ],
-);
-
-// 2) Navegação/visualização/seleção.
-final controller = TrSchedulerController(
-  viewConfiguration: const TrSchedulerMultiDayViewConfiguration(), // Semana
-  initialDate: DateTime.utc(2026, 6, 15),
-);
-
-// 3) Widget (precisa de altura limitada: Expanded ou SizedBox).
-SizedBox(
-  height: 520,
-  child: TrScheduler(
-    controller: controller,
-    eventsController: eventsController,
-    onEventTapped: controller.selectEvent,
-    onSlotTapped: (dateTime) {
-      // Toque em horário vazio: abra o formulário de novo evento.
-    },
-    onEventRescheduled: (event) {
-      // Arrastar concluiu: persista event.start/event.end.
-    },
-  ),
-)
-```
-
-- **Trocar a vista** mantendo a data âncora: `controller.viewConfiguration = const TrSchedulerMonthViewConfiguration();` (alternativas: `TrSchedulerDayViewConfiguration`, `TrSchedulerMultiDayViewConfiguration(numberOfDays: 7)`, `TrSchedulerScheduleViewConfiguration`). **Navegar**: `jumpToNextPage()`, `jumpToPreviousPage()`, `jumpToDate(date)` ou `animateToDate(date)`/`animateToEvent(event)`.
-- **Eventos ricos**: estenda `TrSchedulerEvent` com seus campos (ex.: paciente, sala) e sobrescreva `copyWithData` para que arrastar/redimensionar preserve os dados; use `TrSchedulerEventInteraction.readOnly()` para travar um evento e `color` para cor própria por bloco.
-- **Bloco personalizado**: `eventBuilder: (context, event, isSelected) => ...` (grade horária e agenda; a vista mensal usa mini-blocos padrão). Lembre de envolver seu bloco em `Semantics(button: true, label: ...)` para manter a acessibilidade.
-- **Somente leitura**: `allowReorder: false` no widget desabilita arrastar/redimensionar de uma vez.
-
-### Tema do scheduler na estrutura principal
-
-`TrTheme.light()`/`dark()` já registra um `TrSchedulerTheme` padrão (derivado dos seus tokens) nas `extensions` do `ThemeData`, então o calendário acompanha claro/escuro e white-label automaticamente. Para personalizar por tema:
-
-```dart
-MaterialApp(
-  theme: TrTheme.light(
-    schedulerTheme: TrSchedulerTheme.fromTrTheme(TrTheme.of(context)).copyWith(
-      hourHeight: 64,
-      style: TrSchedulerStyle.inherit(TrTheme.of(context)).copyWith(
-        eventBorderRadius: BorderRadius.circular(12),
-        todayIndicatorColor: Colors.deepPurple,
-      ),
-    ),
-  ),
-)
-```
-
-Ou pontualmente, sem tocar no tema global: `TrScheduler(..., style: TrSchedulerStyle.inherit(theme).copyWith(headerHeight: 44))`.
-
-### Documentação interativa
-
-No app de exemplo (`example/`), abra **Scheduler** na categoria *Apresentação de Dados*: **Visão Geral** (playground com troca de vista + exemplos reais de clínica/projeto/escola), **Variantes**, **Código** (snippets copiáveis), **Acessibilidade** (WCAG 2.1 AA) e **Storybook** (cenários prontos em claro/escuro).
-
----
-
-## TrJsonView — editor JSON (árvore + texto)
-
-O **`TrJsonView`** é o editor JSON do `trama_ui` para telas de **configuração/backoffice** e **inspeção de payloads**: vista em **árvore** (expandir/recolher, edição inline, adicionar/duplicar/remover nós, badges de tipo) e vista de **texto** (números de linha, marcas de erro na calha), com **busca** nas duas vistas (`Ctrl/⌘+F`, `F3`/`Shift+F3`, `Esc`), desfazer/refazer e diagnósticos precisos de delimitadores (não fechado, inesperado, mismatched — todos de uma vez, com linha/coluna) vindos de um parser próprio. Toda a aparência deriva dos tokens do `TrTheme` via `TrJsonViewTheme`/`TrJsonViewStyle`, sem dependências externas.
-
-> Para apenas **exibir** JSON estático sem interação, um viewer leve basta. Use o `TrJsonView` (ou `readOnly: true` nele) quando busca, árvore e validade ajudam o usuário.
-
-### Modelo de uso (widget mínimo e controller)
-
-```dart
-import 'package:trama_ui/trama_ui.dart';
-
-// Mínimo — altura limitada obrigatória (Expanded ou SizedBox).
-SizedBox(
-  height: 520,
-  child: TrJsonView(
-    json: '{"tema": "escuro", "limite": 250}',
-    onChanged: (value) => salvar(value), // só documento válido, decodificado
-    onTextChanged: (text) => rascunho = text,
-    onErrorsChanged: (errors) => temErros = errors.isNotEmpty,
-  ),
-)
-
-// Com controller — toolbar externa (salvar só quando válido).
-final controller = TrJsonViewController(text: '{"b":1,"a":2}');
-controller.format();    // ou minify() / sortKeys()
-controller.goToDiagnostic(0);
-Expanded(child: TrJsonView(controller: controller))
-```
-
-- **Modos**: `TrJsonViewMode.tree` (padrão) e `TrJsonViewMode.text`, trocáveis pelo controller (`setMode`/`toggleMode`). `readOnly: true` trava edição mantendo busca/navegação.
-- **Edições programáticas**: `updateValue(TrJsonPath.parse(r'$.tema'), 'claro')`, `renameKey`, `addChild`, `removeAt`, `duplicate`, `moveUp`/`moveDown` e `changeType` operam por caminho tipado.
-- **Texto inválido nunca lança**: erros vão para `onErrorsChanged` (`List<TrJsonDiagnostic>` com `message`/`line`/`column`/`offset`/`kind`) e a árvore mostra a última versão válida em somente leitura, com banner.
-
-### Tema do editor na estrutura principal
-
-`TrTheme.light()`/`dark()` registra um `TrJsonViewTheme` padrão nas `extensions`. Para personalizar:
-
-```dart
-MaterialApp(
-  theme: TrTheme.light(
-    jsonViewTheme: TrJsonViewTheme.fromTrTheme(TrTheme.of(context)).copyWith(
-      style: TrJsonViewStyle.inherit(TrTheme.of(context)).copyWith(
-        fontSize: 14,
-        rowHeight: 36,
-        radius: BorderRadius.circular(16),
-      ),
-    ),
-  ),
-)
-```
-
-Ou pontualmente: `TrJsonView(..., style: TrJsonViewStyle.inherit(theme).copyWith(rowHeight: 28))`. Os textos da UI são substituíveis por `labels: const TrJsonViewLabels.ptBR().copyWith(...)` (padrão pt-BR; há `TrJsonViewLabels.english()`).
-
-### Documentação interativa
-
-No app de exemplo (`example/`), abra **JsonView** na categoria *Apresentação de Dados*: **Visão Geral** (playground com toolbar externa salvar-só-quando-válido + exemplos reais de backoffice/payload/settings), **Variantes**, **Código** (snippets copiáveis), **Acessibilidade** (WCAG 2.1 AA) e **Storybook** (cenários prontos em claro/escuro).
+**Use nos seus projetos multiplataforma:** você pode baixar a pasta [`trama-ui-screen-standards`](https://github.com/jheimes-silveira/trama_ui/tree/master/.agents/skills/trama-ui-screen-standards) (`SKILL.md` e `references/`) e copiá-la para o diretório de skills do seu projeto Flutter (por exemplo, `.agents/skills/trama-ui-screen-standards/`) para padronizar automaticamente as interfaces geradas por IA em **mobile, web e desktop**.
 
 ---
 
 ## Contribuindo
 
-Contribuições são bem-vindas! Leia o [guia de contribuição](https://github.com/jheimes-silveira/trama_ui/blob/master/CONTRIBUTING.md) e o [Código de Conduta](https://github.com/jheimes-silveira/trama_ui/blob/master/CODE_OF_CONDUCT.md) antes de abrir uma issue ou pull request.
+Contribuições são muito bem-vindas! Antes de abrir uma issue ou pull request, dê uma olhada no nosso [guia de contribuição](https://github.com/jheimes-silveira/trama_ui/blob/master/CONTRIBUTING.md) e no [Código de Conduta](https://github.com/jheimes-silveira/trama_ui/blob/master/CODE_OF_CONDUCT.md).
 
 ## Licença
 

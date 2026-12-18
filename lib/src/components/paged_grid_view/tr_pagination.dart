@@ -1,5 +1,3 @@
-import 'package:trama_ui/trama_ui.dart' show TrPagedGridView;
-import 'package:trama_ui/src/components/components.dart' show TrPagedGridView;
 import 'package:trama_ui/src/components/paged_grid_view/tr_paged_grid_view.dart'
     show TrPagedGridView;
 

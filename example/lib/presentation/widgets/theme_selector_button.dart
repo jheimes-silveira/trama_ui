@@ -33,8 +33,8 @@ class ThemeSelectorButton extends StatelessWidget {
     return TrPopover(
       dismissOnEscape: true,
       dismissOnTapOutside: true,
-      targetAnchor: AlignmentDirectional.bottomStart,
-      followerAnchor: AlignmentDirectional.topStart,
+      targetAnchor: AlignmentDirectional.bottomEnd,
+      followerAnchor: AlignmentDirectional.topEnd,
       semanticsLabel: 'Selecionar tema do catálogo',
       style: TrPopoverStyle.inherit(ds).copyWith(
         minWidth: 272,
@@ -61,9 +61,9 @@ class ThemeSelectorButton extends StatelessWidget {
             borderRadius: ds.borderRadius.sm,
             child: ExcludeSemantics(
               child: Container(
-                height: 36,
+                height: compact ? 44 : 40,
                 padding: EdgeInsets.symmetric(
-                  horizontal: compact ? ds.spacing.xs : ds.spacing.sm,
+                  horizontal: compact ? ds.spacing.sm : ds.spacing.sm,
                 ),
                 decoration: BoxDecoration(
                   color: ds.colors.surfaceVariant.withValues(alpha: 0.45),
@@ -81,10 +81,10 @@ class ThemeSelectorButton extends StatelessWidget {
                       size: 16,
                       color: ds.colors.onSurfaceVariant,
                     ),
-                    const SizedBox(width: 6),
+                    SizedBox(width: ds.spacing.xs),
                     Container(
-                      width: 10,
-                      height: 10,
+                      width: 12,
+                      height: 12,
                       decoration: BoxDecoration(
                         color: activePreset.previewColors.first,
                         shape: BoxShape.circle,
@@ -95,7 +95,7 @@ class ThemeSelectorButton extends StatelessWidget {
                       ),
                     ),
                     if (!compact) ...[
-                      const SizedBox(width: 6),
+                      SizedBox(width: ds.spacing.xs),
                       Text(
                         activePreset.name,
                         maxLines: 1,
@@ -105,10 +105,10 @@ class ThemeSelectorButton extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      const SizedBox(width: 4),
+                      SizedBox(width: ds.spacing.xxs),
                       TrIcon(
                         TrIcons.chevronDown,
-                        size: 14,
+                        size: 16,
                         color: ds.colors.onSurfaceVariant,
                       ),
                     ],
@@ -224,7 +224,7 @@ class _ThemeOptionTile extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  SizedBox(height: ds.spacing.xxs),
                   Text(
                     preset.description,
                     maxLines: 2,
@@ -268,7 +268,7 @@ class _ThemePreviewSwatch extends StatelessWidget {
         : primary.withValues(alpha: 0.35);
 
     return Container(
-      width: 38,
+      width: 40,
       height: 28,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
@@ -283,8 +283,8 @@ class _ThemePreviewSwatch extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            width: 11,
-            height: 11,
+            width: 12,
+            height: 12,
             decoration: BoxDecoration(
               color: primary,
               borderRadius: preset.previewBorderRadius,
@@ -292,8 +292,8 @@ class _ThemePreviewSwatch extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           Container(
-            width: 11,
-            height: 11,
+            width: 12,
+            height: 12,
             decoration: BoxDecoration(
               color: secondary,
               borderRadius: preset.previewBorderRadius,

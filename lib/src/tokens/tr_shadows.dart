@@ -29,6 +29,29 @@ class TrShadows extends ThemeExtension<TrShadows> {
     );
   }
 
+  /// Sombras adaptadas para tema escuro (maior opacidade para contraste em
+  /// superfícies escuras).
+  factory TrShadows.dark() {
+    return const TrShadows(
+      none: BoxShadow(color: Colors.transparent),
+      sm: BoxShadow(
+        color: Color(0x3D000000),
+        blurRadius: 8,
+        offset: Offset(0, 2),
+      ),
+      md: BoxShadow(
+        color: Color(0x52000000),
+        blurRadius: 16,
+        offset: Offset(0, 4),
+      ),
+      lg: BoxShadow(
+        color: Color(0x66000000),
+        blurRadius: 24,
+        offset: Offset(0, 8),
+      ),
+    );
+  }
+
   /// Sem sombra.
   /// **Onde usar:** Elementos que devem parecer planos
   ///   na superfície ou fundos de tela.

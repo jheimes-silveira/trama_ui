@@ -1,5 +1,9 @@
 export '_legacy/legacy.dart';
 export 'accordion/accordion.dart';
+export 'table/tr_table.dart';
+export 'table/tr_table_column.dart';
+export 'table/tr_table_header_cell.dart';
+export 'table/tr_table_style.dart';
 export 'alert/alert.dart';
 export 'autocomplete/autocomplete.dart';
 export 'avatar/avatar.dart';

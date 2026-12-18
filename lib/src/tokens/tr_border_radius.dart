@@ -28,8 +28,8 @@ class TrBorderRadius extends ThemeExtension<TrBorderRadius> {
       xs: BorderRadius.circular(4),
       sm: BorderRadius.circular(8),
       md: BorderRadius.circular(12),
-      lg: BorderRadius.circular(24),
-      xl: BorderRadius.circular(32),
+      lg: BorderRadius.circular(16),
+      xl: BorderRadius.circular(24),
       full: BorderRadius.circular(100),
     );
   }

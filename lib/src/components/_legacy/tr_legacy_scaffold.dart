@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_appbar/flutter_appbar.dart' as fa;
 import 'package:trama_ui/src/components/scaffold/scaffold.dart';
 import 'package:trama_ui/src/components/tr_app_bar.dart';
 import 'package:trama_ui/src/theme/tr_theme.dart';
@@ -88,25 +87,9 @@ class TrLegacyScaffold extends StatelessWidget {
     final useAppBar = appBar != null;
 
     if (!useAppBar && isScrollable && appBars != null && appBars!.isNotEmpty) {
-      final faAppBars = appBars!.map((trAppBar) {
-        final behavior = switch (trAppBar.behavior) {
-          TrAppBarBehavior.floating => const fa.MaterialAppBarBehavior(
-            floating: true,
-            bouncing: true,
-          ),
-          TrAppBarBehavior.pinned => const fa.AbsoluteAppBarBehavior(),
-          TrAppBarBehavior.normal => const fa.MaterialAppBarBehavior(
-            bouncing: true,
-          ),
-        };
-
-        return fa.AppBar(behavior: behavior, body: trAppBar);
-      }).toList();
-
-      effectiveBody = fa.AppBarConnection(
-        appBars: faAppBars,
-        controller: controller?.appBarController,
-        scrollController: controller,
+      effectiveBody = TrScrollableAppBarHost(
+        appBars: appBars!,
+        controller: controller,
         child: body,
       );
     }

@@ -34,11 +34,11 @@ class TrJsonViewCodePage extends StatelessWidget {
               ),
               IconButton(
                 icon: const Icon(Icons.copy, size: 18),
-                tooltip: 'Copiar código',
+                tooltip: 'Copiar cÃ³digo',
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: code));
                   ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-                    const SnackBar(content: Text('Código copiado.')),
+                    const SnackBar(content: Text('CÃ³digo copiado.')),
                   );
                 },
               ),
@@ -52,16 +52,16 @@ class TrJsonViewCodePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DocumentationPage(
-      title: 'TrJsonView — Código',
+      title: 'TrJsonView â€” CÃ³digo',
       description:
-          'Copie e adapte: modelo mínimo, uso com controller e toolbar externa '
-          '(salvar só quando válido) e personalização via TrJsonViewTheme/TrJsonViewStyle.',
+          'Copie e adapte: modelo mÃ­nimo, uso com controller e toolbar externa '
+          '(salvar sÃ³ quando vÃ¡lido) e personalizaÃ§Ã£o via TrJsonViewTheme/TrJsonViewStyle.',
       componentPath: 'lib/src/components/json_view/tr_json_view.dart',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ComponentSection(
-            title: 'Uso básico',
+            title: 'Uso bÃ¡sico',
             description: 'Widget com altura limitada e callbacks de validade.',
             child: _snippet(
               context,
@@ -78,10 +78,10 @@ class TrJsonViewCodePage extends StatelessWidget {
             ),
           ),
           ComponentSection(
-            title: 'Uso em situação real — controller + toolbar externa',
+            title: 'Uso em situaÃ§Ã£o real â€” controller + toolbar externa',
             description:
-                'Controller fora do widget: Formatar/Minificar/Salvar (só quando válido) '
-                'e ir ao primeiro diagnóstico.',
+                'Controller fora do widget: Formatar/Minificar/Salvar (sÃ³ quando vÃ¡lido) '
+                'e ir ao primeiro diagnÃ³stico.',
             child: _snippet(
               context,
               'final controller = TrJsonViewController(\n'
@@ -101,78 +101,76 @@ class TrJsonViewCodePage extends StatelessWidget {
             ),
           ),
           ComponentSection(
-            title: 'Uso avançado — tema, labels e edições por caminho',
+            title: 'Uso avanÃ§ado â€” tema, labels e ediÃ§Ãµes por caminho',
             description:
-                'Tema registrado no TrTheme principal, textos em pt-BR substituíveis e '
-                'edições programáticas via TrJsonPath.',
+                'Tema registrado no TrTheme principal, textos em pt-BR substituÃ­veis e '
+                'ediÃ§Ãµes programÃ¡ticas via TrJsonPath.',
             child: _snippet(
               context,
-              '// main.dart — tema principal com editor customizado\n'
+              '// main.dart â€” tema principal com editor customizado\n'
               'MaterialApp(\n'
               '  theme: TrTheme.light(\n'
-              '    jsonViewTheme: TrJsonViewTheme.fromTrTheme(theme).copyWith(\n'
-              '      style: TrJsonViewStyle.inherit(theme)\n'
+              '    jsonViewTheme: trJsonViewThemeFromTrTheme(theme).copyWith(\n'
+              '      style: trJsonViewStyleFromTrTheme(theme)\n'
               '          .copyWith(fontSize: 14, rowHeight: 36),\n'
               '    ),\n'
               '  ),\n'
               ')\n\n'
-              '// Na tela — labels e acessibilidade\n'
+              '// Na tela â€” labels e acessibilidade\n'
               'TrJsonView(\n'
               '  controller: controller,\n'
               '  labels: const TrJsonViewLabels.ptBR().copyWith(format: \'Pretty\'),\n'
-              "  semanticsLabel: 'Editor de configurações',\n"
+              "  semanticsLabel: 'Editor de configuraÃ§Ãµes',\n"
               ')\n\n'
-              '// Edições programáticas\n'
+              '// EdiÃ§Ãµes programÃ¡ticas\n'
               "controller.updateValue(TrJsonPath.parse('\$.tema'), 'claro');\n"
               "controller.renameKey(TrJsonPath.parse('\$.tema'), 'aparencia');\n"
               "controller.addChild(TrJsonPath.root, keyHint: 'recursoNovo');\n",
             ),
           ),
           ComponentSection(
-            title: 'Parâmetros de TrJsonView',
-            description: 'API pública do widget principal.',
+            title: 'ParÃ¢metros de TrJsonView',
+            description: 'API pÃºblica do widget principal.',
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 ParamRow(
                   param: 'json',
                   type: 'Object?',
-                  description: 'Documento inicial: String (texto JSON) ou valor já decodificado. Nunca junto com controller.',
+                  description: 'Documento inicial: String (texto JSON) ou valor jÃ¡ decodificado. Nunca junto com controller.',
                 ),
                 ParamRow(
                   param: 'controller',
                   type: 'TrJsonViewController?',
-                  description: 'Controla texto, valor válido, modo, busca e histórico de fora.',
+                  description: 'Controla texto, valor vÃ¡lido, modo, busca e histÃ³rico de fora.',
                 ),
                 ParamRow(
                   param: 'onChanged',
                   type: 'ValueChanged<Object?>?',
-                  description:
-                      'Dispara somente com documento válido, já decodificado.',
+                  description: 'Dispara somente com documento vÃ¡lido, jÃ¡ decodificado.',
                 ),
                 ParamRow(
                   param: 'onTextChanged',
                   type: 'ValueChanged<String>?',
-                  description: 'Dispara a cada mudança do texto bruto.',
+                  description: 'Dispara a cada mudanÃ§a do texto bruto.',
                 ),
                 ParamRow(
                   param: 'onErrorsChanged',
                   type: 'ValueChanged<List<TrJsonDiagnostic>>?',
                   description:
-                      'Lista de diagnósticos (vazia = válido) quando muda.',
+                      'Lista de diagnÃ³sticos (vazia = vÃ¡lido) quando muda.',
                 ),
                 ParamRow(
                   param: 'mode',
                   type: 'TrJsonViewMode?',
                   description:
-                      'Modo inicial sem controller (árvore por padrão).',
+                      'Modo inicial sem controller (Ã¡rvore por padrÃ£o).',
                 ),
                 ParamRow(
                   param: 'readOnly',
                   type: 'bool',
                   defaultValue: 'false',
-                  description:
-                      'Trava edição/formatação; busca e navegação continuam.',
+                  description: 'Trava ediÃ§Ã£o/formataÃ§Ã£o; busca e navegaÃ§Ã£o continuam.',
                 ),
                 ParamRow(
                   param: 'showToolbar / showStatusBar',
@@ -185,49 +183,48 @@ class TrJsonViewCodePage extends StatelessWidget {
                   param: 'showLineNumbers / wordWrap',
                   type: 'bool',
                   defaultValue: 'true / false',
-                  description: 'Números de linha na vista de texto e preferência de quebra.',
+                  description: 'NÃºmeros de linha na vista de texto e preferÃªncia de quebra.',
                 ),
                 ParamRow(
                   param: 'indent / initialExpandDepth',
                   type: 'int',
                   defaultValue: '2 / 1',
-                  description: 'Indentação ao formatar e profundidade inicial da árvore.',
+                  description: 'IndentaÃ§Ã£o ao formatar e profundidade inicial da Ã¡rvore.',
                 ),
                 ParamRow(
                   param: 'theme / style',
                   type: 'TrJsonViewTheme? / TrJsonViewStyle?',
-                  description: 'Tema/estilo pontuais (prioridade sobre a extensão do ThemeData).',
+                  description: 'Tema/estilo pontuais (prioridade sobre a extensÃ£o do ThemeData).',
                 ),
                 ParamRow(
                   param: 'labels',
                   type: 'TrJsonViewLabels',
                   defaultValue: 'ptBR()',
-                  description: 'Todos os textos da UI (pt-BR padrão; english() disponível).',
+                  description: 'Todos os textos da UI (pt-BR padrÃ£o; english() disponÃ­vel).',
                 ),
                 ParamRow(
                   param: 'toolbarActions / borderRadius / semanticsLabel',
                   type: 'List<Widget>? / BorderRadiusGeometry? / String?',
-                  description:
-                      'Ações extras, raio e rótulo acessível do contêiner.',
+                  description: 'AÃ§Ãµes extras, raio e rÃ³tulo acessÃ­vel do contÃªiner.',
                 ),
               ],
             ),
           ),
           ComponentSection(
             title: 'Propriedades de TrJsonViewStyle',
-            description: 'Tokens customizáveis via TrJsonViewStyle.inherit(theme).copyWith(...).',
+            description: 'Tokens customizÃ¡veis via trJsonViewStyleFromTrTheme(theme).copyWith(...).',
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 ParamRow(
                   param: 'backgroundColor / surfaceColor / toolbarColor',
                   type: 'Color',
-                  description: 'Fundos do editor, superfícies e barra (surface/surfaceVariant).',
+                  description: 'Fundos do editor, superfÃ­cies e barra (surface/surfaceVariant).',
                 ),
                 ParamRow(
                   param: 'keyColor / stringColor / numberColor',
                   type: 'Color',
-                  description: 'Cores de sintaxe: chaves (primary), textos (success), números (secondary).',
+                  description: 'Cores de sintaxe: chaves (primary), textos (success), nÃºmeros (secondary).',
                 ),
                 ParamRow(
                   param: 'booleanColor / nullColor / bracketColor',
@@ -243,13 +240,13 @@ class TrJsonViewCodePage extends StatelessWidget {
                   param: 'radius',
                   type: 'BorderRadiusGeometry',
                   description:
-                      'Raio do contêiner do editor (borderRadius.md do tema).',
+                      'Raio do contÃªiner do editor (borderRadius.md do tema).',
                 ),
                 ParamRow(
                   param: 'fontSize / rowHeight / indentWidth',
                   type: 'double',
                   defaultValue: '13 / 34 / 20',
-                  description: 'Fonte monospace, altura das linhas da árvore e indentação.',
+                  description: 'Fonte monospace, altura das linhas da Ã¡rvore e indentaÃ§Ã£o.',
                 ),
               ],
             ),

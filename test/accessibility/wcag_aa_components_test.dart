@@ -320,7 +320,7 @@ void main() {
 
         // Foco: abrir a paleta pelo gatilho foca o campo da paleta;
         // Escape (TrSidebarShortcuts) fecha e devolve o foco ao gatilho.
-        await tester.tap(find.byType(TrSearchField).first);
+        await tester.tap(find.bySemanticsLabel('Buscar').first);
         await tester.pumpAndSettle();
         expect(expandedController.paletteOpen, isTrue);
         final editablesOpen = tester

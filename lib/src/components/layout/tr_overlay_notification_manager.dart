@@ -1,6 +1,6 @@
-import 'package:trama_ui/src/theme/tr_theme.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:top_snackbar_flutter/top_snack_bar.dart';
+import 'package:trama_ui/src/components/top_snackbar/tr_top_snackbar.dart';
+import 'package:trama_ui/src/theme/tr_theme.dart';
 
 /// Tipo de notificação.
 enum TrOverlayNotificationType { success, error, warning, info }

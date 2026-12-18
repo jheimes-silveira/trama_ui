@@ -45,6 +45,12 @@ class DoAndDontList extends StatelessWidget {
           final item = entry.value;
           final isDo = item.type == DoAndDontType.do_;
           final color = isDo ? ds.colors.success : ds.colors.error;
+          final containerColor = isDo
+              ? ds.colors.successContainer
+              : ds.colors.errorContainer;
+          final onContainerColor = isDo
+              ? ds.colors.onSuccessContainer
+              : ds.colors.onErrorContainer;
           final icon = isDo ? TrIcons.checkCircle : TrIcons.close;
           final label = isDo ? 'Do' : "Don't";
 
@@ -60,13 +66,13 @@ class DoAndDontList extends StatelessWidget {
                     vertical: ds.spacing.xxs,
                   ),
                   decoration: BoxDecoration(
-                    color: color,
+                    color: containerColor,
                     borderRadius: ds.borderRadius.xs,
                   ),
                   child: Text(
                     label,
                     style: ds.typography.labelSmall.copyWith(
-                      color: Colors.white,
+                      color: onContainerColor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -338,23 +344,28 @@ class StateList extends StatelessWidget {
             padding: EdgeInsets.only(bottom: ds.spacing.sm),
             child: Row(
               children: [
-                Container(
-                  width: 80,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: ds.spacing.sm,
-                    vertical: ds.spacing.xxs,
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minWidth: 80,
+                    maxWidth: 140,
                   ),
-                  decoration: BoxDecoration(
-                    color: ds.colors.primaryContainer,
-                    borderRadius: ds.borderRadius.xs,
-                  ),
-                  child: Text(
-                    state.name,
-                    style: ds.typography.labelSmall.copyWith(
-                      fontFamily: 'monospace',
-                      color: ds.colors.onPrimaryContainer,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: ds.spacing.sm,
+                      vertical: ds.spacing.xxs,
                     ),
-                    textAlign: TextAlign.center,
+                    decoration: BoxDecoration(
+                      color: ds.colors.primaryContainer,
+                      borderRadius: ds.borderRadius.xs,
+                    ),
+                    child: Text(
+                      state.name,
+                      style: ds.typography.labelSmall.copyWith(
+                        fontFamily: 'monospace',
+                        color: ds.colors.onPrimaryContainer,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
                 SizedBox(width: ds.spacing.md),

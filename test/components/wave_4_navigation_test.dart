@@ -415,9 +415,7 @@ void main() {
           of: find.text(label),
           matching: find.byType(ExcludeSemantics),
         );
-        return tester
-            .widget<ExcludeSemantics>(finder.first)
-            .excluding;
+        return tester.widget<ExcludeSemantics>(finder.first).excluding;
       }
 
       expect(controller.isGroupExpanded('atendimento'), isFalse);
@@ -640,16 +638,16 @@ void main() {
       controller.collapse();
       await tester.pumpAndSettle();
 
-      // Recolhido: rótulo oculto, Tooltip deve existir
+      // Recolhido: rótulo oculto, Tooltip do item deve existir
       expect(find.text('Dashboard'), findsNothing);
-      expect(find.byType(Tooltip), findsOneWidget);
+      expect(find.byTooltip('Dashboard'), findsOneWidget);
 
-      // Expandir novamente: rótulo restaurado, sem Tooltip
+      // Expandir novamente: rótulo restaurado, sem Tooltip do item
       controller.expand();
       await tester.pumpAndSettle();
 
       expect(find.text('Dashboard'), findsOneWidget);
-      expect(find.byType(Tooltip), findsNothing);
+      expect(find.byTooltip('Dashboard'), findsNothing);
     });
 
     testWidgets('CT-017: utilitario_oculto_some_no_recolhido', (tester) async {

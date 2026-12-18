@@ -24,24 +24,74 @@ class TrTypography extends ThemeExtension<TrTypography> {
         fontSize: 48,
         fontWeight: FontWeight.w900,
         letterSpacing: -1,
+        height: 1.12,
       ),
       displayMedium: TextStyle(
         fontSize: 32,
         fontWeight: FontWeight.w800,
         letterSpacing: -0.5,
+        height: 1.20,
       ),
-      headlineLarge: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-      headlineMedium: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-      headlineSmall: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-      titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-      titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-      titleSmall: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-      bodyLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.normal),
-      bodyMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
-      bodySmall: TextStyle(fontSize: 12, fontWeight: FontWeight.normal),
-      labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-      labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
-      labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
+      headlineLarge: TextStyle(
+        fontSize: 28,
+        fontWeight: FontWeight.bold,
+        height: 1.25,
+      ),
+      headlineMedium: TextStyle(
+        fontSize: 22,
+        fontWeight: FontWeight.bold,
+        height: 1.27,
+      ),
+      headlineSmall: TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+        height: 1.30,
+      ),
+      titleLarge: TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.w600,
+        height: 1.33,
+      ),
+      titleMedium: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        height: 1.38,
+      ),
+      titleSmall: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        height: 1.43,
+      ),
+      bodyLarge: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.normal,
+        height: 1.50,
+      ),
+      bodyMedium: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.normal,
+        height: 1.50,
+      ),
+      bodySmall: TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.normal,
+        height: 1.50,
+      ),
+      labelLarge: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        height: 1.33,
+      ),
+      labelMedium: TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        height: 1.33,
+      ),
+      labelSmall: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w500,
+        height: 1.36,
+      ),
     );
   }
 

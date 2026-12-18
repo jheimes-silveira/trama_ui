@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:storybook_ds/storybook_ds.dart';
 import 'package:trama_ui/trama_ui.dart';
-import 'package:trama_ui_example/presentation/pages/layout/divider/divider_storybook.dart';
-import 'package:trama_ui_example/presentation/pages/layout/divider_page.dart';
+import 'package:trama_ui_example/presentation/pages/layout/divider/tabs/divider_storybook.dart';
+import 'package:trama_ui_example/presentation/pages/layout/divider/divider_page.dart';
 import 'package:trama_ui_example/theme/storybook_theme_config.dart';
 
 Future<void> _waitForStorybookLoaded(WidgetTester tester) async {
